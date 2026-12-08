@@ -8,83 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F7F5FB;
-  --ink:#1F2A5C;
-  --muted:#5A5E78;
-  --rule:#D9D4E6;
-  --pink:#C2407F;
-  --purple:#6A4C9C;
-  --blue:#2F5DA8;
-  --sans:"Schibsted Grotesk",system-ui,sans-serif;
-  --serif:"Literata",Georgia,serif;
-  --gutter:clamp(1.25rem,5vw,4rem);
-  --measure:38rem;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;border-top:4px solid;border-image:linear-gradient(90deg,var(--blue),var(--purple),var(--pink)) 1;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{color:var(--purple)}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:2px}
-.wrap{max-width:60rem;margin:0 auto;padding:0 var(--gutter)}
-
-/* header */
-.top{display:flex;justify-content:flex-end;align-items:baseline;gap:1rem;padding-top:1.5rem;font-family:var(--sans);font-weight:500;font-size:.95rem}
-.top nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;list-style:none;margin:0;padding:0}
-.top nav a{text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
-
-/* intro */
-.intro{max-width:var(--measure);padding:clamp(2.5rem,6vw,4rem) 0 clamp(1rem,3vw,2rem)}
-.intro h1{color:var(--blue);font:700 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .6rem}
-.roles{font-family:var(--sans);font-size:.98rem;line-height:1.5;color:var(--muted);margin:0 0 1.5rem}
-.roles span{display:block}
-.intro p{margin:0 0 1rem}
-.links{margin:1.25rem 0 0;font-family:var(--sans);font-weight:500}
-.links a{margin-right:1.25rem}
-
-/* publications */
-.pubs{padding:clamp(2.5rem,6vw,4rem) 0 0}
-.pubs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 2rem;border-bottom:1px solid var(--ink);padding-bottom:.75rem}
-h2{font:700 1.4rem/1.2 var(--sans);letter-spacing:-.01em;margin:0}
-.count{margin:0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
-.year{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.5rem;border-bottom:1px solid var(--rule);padding:1.1rem 0}
-.yr{margin:0;font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums;position:sticky;top:1rem;align-self:start}
-.yr.soon{color:var(--purple)}
-.year ol{list-style:none;margin:0;padding:0;max-width:46rem}
-.year li{padding-left:1.25rem;text-indent:-1.25rem;margin:0 0 .8rem;font-size:1rem;line-height:1.6}
-.year li:last-child{margin-bottom:0}
-.year b{font-weight:600}
-cite{font-style:italic}
-.st{color:var(--purple);font-family:var(--sans);font-weight:700;font-size:.8em;line-height:0}
-
-/* personal */
-.personal{display:grid;grid-template-columns:6.5rem minmax(0,var(--measure));gap:1.5rem;padding:clamp(3.5rem,8vw,6rem) 0}
-.personal h2{font-size:1rem;letter-spacing:0;line-height:1.6}
-.personal p{margin:0}
-footer{border-top:1px solid var(--ink);padding:1.25rem 0 2.5rem;font-family:var(--sans);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-
-@media (max-width:760px){
-    .year,.personal{grid-template-columns:1fr;gap:.4rem}
-  .yr{position:static}
-  .top{flex-direction:column;gap:.75rem}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{
-  .top nav{display:none}
-  body{background:#fff}
-}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <nav aria-label="Main">
       <ul>
-                <li><a href="#articles">Publications</a></li>
-        <li><a href="#personal">Personal</a></li>
+        <li><a href="#articles">Publications</a></li>
+        <li class="has-sub"><a href="#personal">Personal</a>
+          <ul class="sub">
+            <li><a href="/music/">Music</a></li>
+          </ul>
+        </li>
         <li><a href="https://drive.google.com/file/d/1swhuSBe1nIX6GwRmDmi4-2cvIyozk9Iu/view">CV</a></li>
       </ul>
     </nav>
