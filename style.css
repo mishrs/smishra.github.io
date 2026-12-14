@@ -62,6 +62,7 @@ cite{font-style:italic}
 .project-head{border-bottom:1px solid var(--ink);padding-bottom:.75rem;margin-bottom:1.25rem}
 .project-head p{margin:.4rem 0 0;max-width:var(--measure)}
 .project .links{margin:.75rem 0 0}
+.project.course{padding:1.5rem 0 0}
 .covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .covers a{display:block;text-decoration:none}
 .covers img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule)}
