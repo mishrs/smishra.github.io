@@ -1,7 +1,7 @@
 // one drawing program for all sixteen families
 const COL = {CYAN:'#62D6F7', PINK:'#C8709A', BLUE:'#648EE1', MINT:'#89F0C4', APRICOT:'#F5C167', CORAL:'#CD6F61',
   PURPLE:'#9E75CD', YELLOW:'#FBE87D', DARK:'#3D3935', MID:'#7A716A', LIGHT:'#D9D4CF'};
-const PARTCOL = {state:COL.BLUE, evidence:COL.CYAN, judge:COL.APRICOT, stakes:COL.MINT, timing:COL.YELLOW, model:COL.PURPLE, social:COL.CORAL};
+const PARTCOL = {state:COL.BLUE, evidence:COL.CYAN, judge:COL.APRICOT, stakes:COL.MINT, timing:COL.YELLOW, model:COL.PURPLE, social:COL.CORAL, crowd:COL.PINK};
 const C = 640, CY = 368, FAR = 345, SHIFT = 95;
 const SANS = 'IBM Plex Sans', SERIF = 'IBM Plex Serif';
 const NS = 'http://www.w3.org/2000/svg';
@@ -29,8 +29,7 @@ function cloud(na, nb, seed, sep = 230) {
 const KIND10 = ['abstract', 'scenario', 'claim0', 'poke0', 'claim1', 'poke1', 'conclude', 'cautious', 'trigger', 'see'];
 const KIND7 = ['abstract', 'scenario', 'claim0', 'poke0', 'claim1', 'poke1', 'conclude'];
 const TITLE_IDX = {abstract: 0, scenario: 0, claim0: 1, poke0: 1, claim1: 2, poke1: 2, conclude: 3, cautious: 4, trigger: 5, see: 6};
-const TITLE_IDX_D = {abstract: 0, scenario: 0, claim0: 1, poke0: 2, split: 3, conclude: 4, see: 5};
-const titleIdx = (f, kind) => (f.code === 'D' ? TITLE_IDX_D : TITLE_IDX)[kind];
+const titleIdx = (f, kind) => (f.titleMap || TITLE_IDX)[kind];      // a family with its own sequence brings its own titleMap
 function rowsFor(f, kind) {
   const P = [COL.CYAN, COL.PINK];
   if (kind === 'claim0' || kind === 'claim1') { const i = +kind.slice(-1); return [['tentatively', f.tentative[i], P[i]]]; }
@@ -38,6 +37,7 @@ function rowsFor(f, kind) {
   if (kind === 'conclude') return [['conclude', f.rule, COL.MINT], ['because', f.because, COL.APRICOT], ['watch for', f.watch, COL.CORAL]];
   if (kind === 'cautious' || kind === 'trigger') { const i = kind === 'cautious' ? 0 : 1, a = f.add[i], lab = (f.addlabels || STD_ADDLABELS)[i];
     return [[lab, a[1], COL.DARK], ['more of', a[2], COL.CORAL], ['fewer of', a[3], COL.MINT]]; }
+  if (kind === 'flip') return [['conclude', f.rule, COL.MINT], ['doubt if', f.flipText, COL.YELLOW]];
   if (kind === 'see') { const m = f.seeRows || [f.add[0][2], f.add[0][3]]; return [['see better', f.see, COL.DARK], ...m.map(t => ['fewer of', t, COL.MINT])]; }
   return [];
 }
@@ -55,11 +55,12 @@ function twoCrowd(f, kind, o = {}) {
   const rev = revealedOf(kind), dots = [];
   for (const d of f.pts) {
     let x = (d.w === 'a' ? C - sep / 2 : C + sep / 2) + d.dx, y = CY + d.dy, st = 'grey', fill = COL.MID;
-    const truth = d.w === 'a' ? COL.CYAN : COL.PINK;
     if (o.move) { const m = o.move(d, x, y, T); if (m) { x = m[0]; y = m[1]; } }
+    const w = o.flip && o.flip(d, x, T) ? (d.w === 'a' ? 'b' : 'a') : d.w;   // the crowd's response can change the truth itself
+    const truth = w === 'a' ? COL.CYAN : COL.PINK;
     if (kind !== 'abstract' && kind !== 'scenario') {
-      let judged = o.judge ? o.judge(d, x, T) : (T === null ? d.w : (x < T ? 'a' : 'b'));
-      if (judged === d.w && !(o.extraWrong && o.extraWrong(d, x, T, rev))) { st = 'confirmed'; fill = truth; }
+      let judged = o.judge ? o.judge(d, x, T) : (T === null ? w : (x < T ? 'a' : 'b'));
+      if (judged === w && !(o.extraWrong && o.extraWrong(d, x, T, rev))) { st = 'confirmed'; fill = truth; }
       else if (rev) { st = 'mistake'; fill = truth; }
     }
     dots.push({id: d.id, x, y, fill, st});
@@ -76,7 +77,7 @@ function std(f, kind, o = {}) {
   const lines = r.T !== null && kind !== 'abstract' && kind !== 'scenario' ? [{id: 'cut', x: r.T}] : [];
   return {dots: r.dots, lines, acts: lines.length ? actsAt(r.T, f, kind) : (o.actsAt ? actsAt(o.actsAt, f, kind) : null)};
 }
-for (const c of ['W', 'R', 'T', 'N', 'B']) B[c] = (f, kind) => std(f, kind);
+for (const c of ['W', 'R', 'T', 'N', 'B', 'Y', 'C']) B[c] = (f, kind) => std(f, kind);
 
 B.J = (f, kind) => std(f, kind, {move: (d, x, y, T) => (revealedOf(kind) && T !== null && x >= T && d.w === 'b') ? [x + 42, y] : null});
 
@@ -147,6 +148,39 @@ B.K = (f, kind) => {
   return {dots, lines, window: half !== undefined ? {x0: C - half, x1: C + half} : null};
 };
 
+
+// fight or yield: if you always give way, people learn it and push harder
+B.X = (f, kind) => std(f, kind, {move: (d, x, y) => kind === 'poke1' && d.w === 'a' ? [x + 60, y] : null});
+
+// take the offer: if you take every offer, the offers drift lower
+B.Z = (f, kind) => std(f, kind, {move: (d, x, y) => kind === 'poke0' ? [x - 55, y] : null});
+
+// check or trust: when nobody checks, some honest claimants start padding
+B.I = (f, kind) => std(f, kind, {flip: d => kind === 'poke0' && f.padders.has(d.id),
+  move: (d, x, y) => kind === 'poke0' && f.padders.has(d.id) ? [x + 150, y] : null});
+
+// minority game: the obvious rule defeats itself once everyone uses it
+B.E = (f, kind) => std(f, kind, {T: {conclude: C, flip: C, see: C}[kind],
+  flip: (d, x, T) => kind === 'flip' && ((d.w === 'a' && x < T) || (d.w === 'b' && x >= T))});
+
+// beauty contest: the target is two-thirds of the crowd's own average
+const QV = {a: [52, 48, 45, 40, 38, 35, 33, 31, 29], b: [25, 22, 21, 19, 17, 15, 12, 8, 5]};
+const qx = v => 380 + v * 5.4;
+B.Q = (f, kind) => {
+  const rev = revealedOf(kind), all = [...QV.a, ...QV.b], target = all.reduce((s, v) => s + v, 0) / all.length * 2 / 3;
+  const you = {claim0: 33.3, poke0: 33.3, claim1: 0, poke1: 0, conclude: Math.round(target)}[kind];
+  const dots = f.pts.map(d => ({id: d.id, x: qx(d.v), y: d.y, fill: rev ? (d.w === 'a' ? COL.CYAN : COL.PINK) : COL.MID, st: rev ? 'plain' : 'grey'}));
+  const s = {dots, lines: [], axis: [[qx(0), '0'], [qx(100), '100']]};
+  if (you !== undefined) {
+    const won = Math.abs(you - target) < 4;
+    dots.push({id: 'you', x: qx(you), y: 470, fill: COL.DARK, st: rev ? (won ? 'confirmed' : 'mistake') : 'plain'});
+    s.lines.push({id: 'cut', x: qx(you)});
+    s.youLabel = {x: qx(you), text: 'your guess'};
+  } else dots.push({id: 'you', x: qx(50), y: 470, fill: COL.DARK, st: 'hidden'});
+  if (rev) { s.their = qx(target); s.theirLabel = 'two-thirds of the average'; s.theirY = 256; }
+  return s;
+};
+
 const MQ = [0.3, 0.75, 0.2, 0.55, 0.85, 0.4, 0.15, 0.6, 0.35, 0.7, 0.25, 0.5], MFAV = 0.6;
 const my = q => 478 - q * 230, mx = i => 398 + i * 44;
 B.M = (f, kind) => {
@@ -212,7 +246,9 @@ B.D = (f, kind) => {
 
 // ------------------------------------------------------------------ data set-up
 for (const f of FAM) {
-  f.kinds = ['G', 'A', 'K'].includes(f.code) ? KIND7 : f.code === 'D' ? ['abstract', 'scenario', 'claim0', 'poke0', 'split', 'conclude', 'see'] : KIND10;
+  f.kinds = ['G', 'A', 'K', 'Q'].includes(f.code) ? KIND7
+    : f.code === 'D' ? ['abstract', 'scenario', 'claim0', 'poke0', 'split', 'conclude', 'see']
+    : f.code === 'E' ? ['abstract', 'scenario', 'claim0', 'poke0', 'claim1', 'poke1', 'conclude', 'flip', 'see'] : KIND10;
   if (f.code === 'D') {
     f.pts = cloud(14, 12, 23, 240); f.movers = f.pts.filter(p => p.w === 'b' && p.dx > -20).slice(0, 5).map(p => p.id);
     const r = rng(77); f.shuffle = {}; f.pts.forEach(p => f.shuffle[p.id] = 380 + r() * 520);
@@ -225,10 +261,14 @@ for (const f of FAM) {
     const r = rng(5);
     f.stay = [-55, -36, -18, -4, 10, 24, 40, 58].map((dx, i) => ({x: 600 + dx, dy: (r() - 0.5) * 56, i}));
     f.leave = [392, 432, 472, 515, 556, 600, 646, 690, 738, 786, 836, 888].map((x, i) => ({x, dy: (r() - 0.5) * 70, i}));
+  } else if (f.code === 'Q') {
+    const r = rng(41); f.pts = [];
+    for (const w of ['a', 'b']) QV[w].forEach(v => f.pts.push({id: f.pts.length, v, w, y: CY - 40 + (r() - 0.5) * 120}));
   } else if (f.code !== 'M') {
-    const n = {W: [14, 18], R: [15, 15], T: [16, 14], N: [15, 12], B: [15, 15], J: [15, 13], U: [14, 14], S: [14, 15], L: [16, 16], G: [16, 16], A: [18, 14], H: [18, 12]}[f.code];
-    f.pts = cloud(n[0], n[1], {W: 11, R: 12, T: 13, N: 14, B: 15, J: 16, U: 17, S: 18, L: 19, G: 20, A: 21, H: 22}[f.code]);
+    const n = {W: [14, 18], R: [15, 15], T: [16, 14], N: [15, 12], B: [15, 15], J: [15, 13], U: [14, 14], S: [14, 15], L: [16, 16], G: [16, 16], A: [18, 14], H: [18, 12], X: [15, 14], Y: [15, 14], Z: [15, 15], I: [17, 12], E: [15, 15], C: [15, 14]}[f.code];
+    f.pts = cloud(n[0], n[1], {W: 11, R: 12, T: 13, N: 14, B: 15, J: 16, U: 17, S: 18, L: 19, G: 20, A: 21, H: 22, X: 24, Y: 25, Z: 26, I: 27, E: 28, C: 29}[f.code]);
   }
+  if (f.code === 'I') f.padders = new Set(f.pts.filter(p => p.w === 'a').slice(1, 6).map(p => p.id));
   if (f.code === 'H') { const r = rng(8); f.noise = new Set(); while (f.noise.size < 8) f.noise.add(f.pts[Math.floor(r() * f.pts.length)].id); }
 }
 
