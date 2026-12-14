@@ -1,4 +1,4 @@
-# Sixteen decision families
+# Decision families
 
 An HTML presenter for the decision-family animations. Each family is one everyday scenario drawn as dots around a threshold, stepped through as a short sequence of slides.
 
@@ -29,7 +29,7 @@ Every family uses the same marks:
 - **Ring = confirmed.** The judgment held.
 - **Dark outline and yellow halo = mistake.** The judgment failed.
 - **One solid line = your rule.** Cases on one side are treated one way, cases on the other side the other way.
-- **Motion.** Dots and lines move between steps when the situation changes (clouds pull apart, people respond).
+- **Motion.** Dots and lines move between steps when the situation changes: clouds pull apart, people respond, and in some games the truth itself changes because of what you or everyone else does.
 - **At most one signature element per family**, labelled where it sits: the cost bar (look first?, learning), the friends' dashed lines (aggregation), the window (calibration), the favourite's dashed level (how much of each?), the "your call" zone (hand it off?), the payoff bars (me or us?), their dashed line (how do I come across?).
 
 The legend always has exactly two entries: confirmed and mistake.
@@ -51,10 +51,10 @@ Most families run ten steps (`KIND10` in `engine.js`):
 | 9 | trigger | the line shifts the other way |
 | 10 | see | the two crowds pull apart: fewer of both mistakes |
 
-Learning, aggregation and calibration stop at step 7. What's really driving it? has its own seven steps (`split` reveals the hidden third factor; `see` randomizes the seats). Worth it? uses "need less" and "need more" in place of cautious and trigger-happy, because need moves the line.
+Learning, aggregation, calibration and the beauty contest stop at step 7. What's really driving it? has its own seven steps (`split` reveals the hidden third factor; `see` randomizes the seats). The minority game adds a step where everyone uses the same rule and it defeats itself. Worth it? uses "need less" and "need more" in place of cautious and trigger-happy, because need moves the line.
 
 ## Adding or changing a family
 
-1. Add or edit its entry in `data.js` (copy a similar family). `part` sets the side-band colour.
+1. Add or edit its entry in `data.js` (copy a similar family). `part` sets the side-band colour: state (blue), evidence (cyan), judge (apricot), stakes (mint), timing (yellow), model (purple), social (coral), crowd (pink, for games where the crowd sets the line itself or selects your mistakes). A family with its own step sequence also gives `titleMap`.
 2. If it is a plain two-crowd family, add its code to the `for (const c of [...]) B[c] = ...` line in `engine.js` and give it a crowd size and seed in the set-up block at the bottom. Otherwise write a builder `B.X = (f, kind) => {...}` returning `{dots, lines, acts}` plus any signature element.
 3. Open the page in a browser and run `validate()` in the console: it lists any step that is missing a title, theory name or setting.

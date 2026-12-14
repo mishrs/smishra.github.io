@@ -93,7 +93,9 @@ function draw() {
   (S.judges || []).forEach((x, k) => setLine('j' + k, x, {dash: '7 6', col: COL.MID, w: 2}));
   if (S.their !== undefined) setLine('their', S.their, {dash: '7 6', col: COL.CORAL, w: 2.5});
   for (const g of G.lines.children) if (g.dataset.live !== '1') g.style.opacity = 0;
-  if (S.their !== undefined) txt(st, S.their + 10, 474, "what they'll believe →", {size: 15, fill: COL.CORAL});
+  if (S.their !== undefined) txt(st, S.their + 10, S.theirY || 474, S.theirLabel || "what they'll believe →", {size: 15, fill: COL.CORAL});
+  if (S.axis) S.axis.forEach(([x, s]) => txt(st, x, 506, s, {size: 17, fill: COL.MID, anchor: 'middle'}));
+  if (S.youLabel) txt(st, S.youLabel.x + 22, 470, S.youLabel.text, {size: 15, fill: COL.DARK});
   if (S.hline) { el('line', {x1: S.hline.x0, x2: S.hline.x1, y1: S.hline.y, y2: S.hline.y, stroke: COL.MID, 'stroke-width': 2, 'stroke-dasharray': '7 6'}, st);
     txt(st, S.hline.x0 - 10, S.hline.y, S.hline.label, {size: 15, fill: COL.MID, anchor: 'end'}); }
   if (S.rowlabels) S.rowlabels.forEach(([s, y]) => txt(st, 345, y, s, {size: 18, fill: COL.MID, anchor: 'end'}));
