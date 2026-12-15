@@ -60,8 +60,9 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; sec.appendChild(t);
     const grid = h('div', 'cards');
     const live = p => !!LIB.sims[p.id];                                     // simulated principles first; an unbuilt simulation's sketch is greyed
-    [...items.filter(live), ...items.filter(p => !live(p))].forEach(p => {
+    [...items.filter(live), ...items.filter(p => !live(p))].forEach((p, k) => {
       const i = LIB.principles.indexOf(p), on = live(p), a = h('a', on ? 'card' : 'card soon'); a.href = '#/p/' + p.id;
+      if (!LIB.mapSeen) { a.classList.add('enter'); a.style.setProperty('--i', k); }   // first visit only: cards arrive in reading order
       const hit = matches(p);
       if (active.length) { a.classList.toggle('dim', !hit); a.classList.toggle('hit', hit); }
       a.appendChild(LIB.thumb(p, i));
@@ -70,6 +71,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
       a.appendChild(on ? h('span', 'tag plays', '▶ plays') : h('span', 'tag', 'simulation coming'));
       grid.appendChild(a);
     });
+    requestAnimationFrame(() => { LIB.mapSeen = true; });
     sec.appendChild(grid); root.appendChild(sec);
   });
 };

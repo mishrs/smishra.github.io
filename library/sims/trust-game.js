@@ -13,8 +13,8 @@ LIB.sims['trust-game'] = () => {
     net += g * x; if (g < 0) kept += -g * x; else missed += g * (M - x); } return {kept, missed, net}; };
   let E = {};
   return {
-    counters: [{label: 'money handed to people who kept it', sub: '$ lost on friends who returned too little', col: COL.CORAL},
-      {label: 'gains lost by holding back', sub: '$ the generous friends would have made you', col: COL.BLUE}],
+    counters: [{label: 'money handed to people who kept it', sub: 'dollars lost on friends who returned too little', col: COL.CORAL},
+      {label: 'gains lost by holding back', sub: 'dollars the generous friends would have made you', col: COL.BLUE}],
     lever: {name: 'friends who keep everything', min: 0, max: 0.8, step: 0.05, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 5, lever: 0.25, show: false, ctl: false, money: false, slider: false},
     track: {x0: xx(0), x1: xx(M), toX: s => xx(s.x), fromX: px => Math.round(clamp(xx.inv(px), 0, M))},

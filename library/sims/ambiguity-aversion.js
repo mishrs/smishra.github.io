@@ -33,7 +33,7 @@ LIB.sims['ambiguity-aversion'] = () => {
       E.known = K.vline(svg, {y0: 108, y1: 300, label: 'the jar you can see', labelY: 100, col: COL.BLUE});
       E.worst = el('rect', {class: 'mv', y: 112, height: 188, fill: '#FBEFEA'}, svg);
       E.wlab = K.label(svg, 0, 0, 'feared range', {size: 12.5, fill: COL.CORAL});
-      E.aaxis = K.axisX(svg, {x0: ax(0), x1: ax(0.5), y: RY, ticks: [[ax(0), 'no fear'], [ax(0.5), 'could hold none']], title: 'how far below half you fear'});
+      E.aaxis = K.axisX(svg, {x0: ax(0), x1: ax(0.5), y: RY, ticks: [[ax(0), 'no fear'], [ax(0.5), 'none']], title: 'how far below half you fear'});
       E.bench = K.marker(svg, {y: RY - 30, label: 'expected value', up: false});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },

@@ -10,7 +10,7 @@ LIB.gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); ret
 LIB.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 LIB.el = (tag, attrs, parent) => { const e = document.createElementNS(LIB.NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-LIB.txt = (parent, x, y, s, o = {}) => { const t = LIB.el('text', {x, y, 'font-family': 'IBM Plex Sans', 'font-size': o.size || 14,
+LIB.txt = (parent, x, y, s, o = {}) => { const t = LIB.el('text', {x, y, 'font-family': 'IBM Plex Sans', 'font-size': ((o.size || 14) * 1.08).toFixed(1),
   fill: o.fill || LIB.COL.MID, 'text-anchor': o.anchor || 'start', 'font-weight': o.weight || 400}, parent); t.textContent = s; return t; };
 LIB.moveTo = (g, x, y) => { g.style.transform = `translate(${x}px, ${y}px)`; };
 LIB.h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

@@ -1,22 +1,23 @@
-// stage: the player every simulation runs in. Fixed 1000 px wide and scaled as one picture, so the drawing,
-// caption, counters and controls stay together at any window size.
+// stage: the player every simulation runs in. The drawing is one SVG that scales to the column's width; the caption,
+// counters and controls are ordinary text at full size underneath it.
 // A simulation (sims/*.js) supplies: counters, lever, init, beats, track, build(svg), render(state), and optionally resolve, tick.
 // THE RULE: every step changes exactly one thing (one key of the state, to a new value). A simulation has as many steps
 // as its explanation needs; the last one opens explore mode and changes nothing. checkSteps() enforces this on load.
 'use strict';
 LIB.mountStage = (host, sim) => {
-  const {h, clamp} = LIB, W = 1000;
+  const {h, clamp} = LIB;
   host.innerHTML = '';
   const wrap = h('div', 'stagewrap'), box = h('div', 'stagebox');
   wrap.appendChild(box); host.appendChild(wrap);
   box.innerHTML = `
-    <svg class="stage" viewBox="0 72 1000 345" width="1000" height="345" role="img" aria-label="simulation"></svg>
+    <svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg>
     <div class="caption" aria-live="polite"></div>
     <div class="row">
-      <div class="counter"><b></b><span></span></div>
-      <div class="counter"><b></b><span></span></div>
-      <div class="lever"><label><span class="levname"></span><span class="levval"></span></label><input type="range" aria-label="lever"></div>
+      <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
+      <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
+      <div class="lever"><span class="levname"></span><span class="levval"></span><input type="range"></div>
     </div>
+    <div class="tally" aria-live="polite"></div>
     <div class="controls">
       <button class="back" aria-label="previous step">◀ back</button>
       <button class="play">▶ play</button>
@@ -28,8 +29,9 @@ LIB.mountStage = (host, sim) => {
   let st, beat = 0, explore = false, timer = null, dragging = false, alive = true, last = performance.now();
 
   sim.build(svg);
-  sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('span').textContent = `${c.label} · ${c.sub}`; });
-  q('.levname').textContent = sim.lever.name; inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
+  sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('.clab').textContent = c.label;
+    counters[i].querySelector('.csub').textContent = c.sub; });
+  q('.levname').textContent = sim.lever.name; inp.setAttribute('aria-label', sim.lever.name); inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
   sim.beats.forEach((b, i) => { const p = h('button', 'pip'); p.setAttribute('aria-label', 'step ' + (i + 1));
     p.onclick = () => { stop(); go(i); }; q('.pips').appendChild(p); });
 
@@ -62,16 +64,35 @@ LIB.mountStage = (host, sim) => {
       el.textContent = v.toFixed(dec); shown[i] = k < 1 ? v : to; if (k < 1) tweens[i] = requestAnimationFrame(step); };
     tweens[i] = requestAnimationFrame(step);
   }
+  // a crowd that appears arrives in order, a few milliseconds apart, so the eye reads it as a row filling in
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isOn = e => e.style.visibility !== 'hidden' && e.style.opacity !== '0';
+  let revealTimer = 0;
+  function reveal(before) {
+    const fresh = [...svg.querySelectorAll('.mv')].filter(e => !before.get(e) && isOn(e) && !e.closest('.handle'));
+    const crowd = fresh.filter(e => e.parentNode === svg || fresh.includes(e.parentNode) === false);
+    if (reduce || crowd.length < 6) return;
+    const gap = Math.min(28, 900 / crowd.length);
+    crowd.forEach(e => { e.dataset.op = e.style.opacity || ''; e.style.transition = 'none'; e.style.opacity = 0; });
+    svg.getBoundingClientRect();
+    crowd.forEach((e, i) => { e.style.transition = ''; e.style.transitionDelay = `${Math.round(i * gap)}ms, ${Math.round(i * gap)}ms`;
+      e.style.opacity = e.dataset.op || 1; });
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => crowd.forEach(e => { e.style.transitionDelay = ''; }), crowd.length * gap + 700);
+  }
   function draw() {
+    const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
     q('.caption').textContent = b.cap;
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !explore; inp.value = st.lever;
-    q('.levval').textContent = sim.lever.fmt(st.lever) + (out.total ? '  ·  ' + out.total : '');
+    q('.levval').textContent = sim.lever.fmt(st.lever);
+    const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
     q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
+    if (!dragging) reveal(before);
   }
   // autoplay waits for the motion to settle, then for the caption to be read
   const dwell = () => 1400 + 55 * sim.beats[beat].cap.length;
@@ -97,12 +118,10 @@ LIB.mountStage = (host, sim) => {
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(); } };
   document.addEventListener('keydown', onKey);
 
-  function fit() { const s = Math.min(wrap.clientWidth / W, 1, (window.innerHeight * 0.94) / box.offsetHeight); box.style.transform = `scale(${s})`;
-    wrap.style.height = box.offsetHeight * s + 'px'; }
-  const ro = new ResizeObserver(fit); ro.observe(wrap); window.addEventListener('resize', fit);
+
   function loop(t) { if (!alive) return; const dt = Math.min(0.1, (t - last) / 1000); last = t;
     if (sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
-  go(0); fit(); requestAnimationFrame(loop);
-  return {destroy() { alive = false; stop(); ro.disconnect(); window.removeEventListener('resize', fit); document.removeEventListener('keydown', onKey); }};
+  go(0); requestAnimationFrame(loop);
+  return {destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); }};
 };

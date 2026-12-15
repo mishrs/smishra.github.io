@@ -25,7 +25,7 @@ LIB.sims['expected-utility-and-risk-premiums'] = () => {
       {set: {show: true}, cap: 'You have $2000 saved. The curve is how much each amount is worth to you: every extra dollar matters a little less than the one before.'},
       {set: {chord: true}, cap: 'A repair may cost nothing (seven times in ten) or $1000 (three in ten). On average it costs $300, leaving $1700: the dashed point.'},
       {set: {ce: true}, cap: 'But the gamble is worth only what the curve says: the same as a sure amount below $1700. The gap is your risk premium.'},
-      {set: {ctl: true}, cap: 'Ten fixed-price repair plans cost $300 to $480. This sets how curved a utility you act on. Acting risk-neutral, you buy only the $300 plan.'},
+      {set: {ctl: true}, cap: 'Ten fixed-price repair plans cost $300 to $480. This sets how cautiously you act. Acting risk-neutral, you buy only the $300 plan.'},
       {set: {bench: true}, cap: 'Your true curve says certainty is worth about $75 above the expected cost to you here.'},
       {set: {x: 3}, cap: 'Act far more cautious than you are: you buy plans that charge more for certainty than it is worth to you.'},
       {set: {x: 1}, cap: 'Act on your true curve: buy exactly the plans worth their price. Paying above the expected cost is not a mistake when certainty is worth it.'},
@@ -44,9 +44,9 @@ LIB.sims['expected-utility-and-risk-premiums'] = () => {
       E.ce = el('circle', {class: 'mv', r: 6, fill: COL.PURPLE}, svg);
       E.prem = el('line', {class: 'mv', stroke: COL.CORAL, 'stroke-width': 4}, svg);
       E.plabel = K.label(svg, 0, 0, '', {size: 12.5, fill: COL.CORAL, anchor: 'middle'});
-      E.plans = PLANS.map((p, i) => { const g = K.group(svg); el('rect', {width: 18, height: 18, rx: 3}, g); LIB.txt(g, 9, 34, '$' + p, {size: 10.5, anchor: 'middle'});
+      E.plans = PLANS.map((p, i) => { const g = K.group(svg); el('rect', {width: 18, height: 18, rx: 3}, g); if (i % 3 === 0) LIB.txt(g, 9, 34, '$' + p, {size: 10.5, anchor: 'middle'});
         LIB.moveTo(g, 700 + i * 25, 120); return g; });
-      E.raxis = K.axisX(svg, {x0: rx(0), x1: rx(3), y: RY, ticks: [[rx(0), 'risk-neutral'], [rx(3), 'very cautious']], title: 'the curve you act on'});
+      E.raxis = K.axisX(svg, {x0: rx(0), x1: rx(3), y: RY, ticks: [[rx(0), 'risk-neutral'], [rx(3), 'cautious']], title: 'the curve you act on'});
       E.bench = K.marker(svg, {y: RY - 30, label: 'your true curve', up: false});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },

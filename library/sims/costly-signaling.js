@@ -32,7 +32,7 @@ LIB.sims['costly-signaling'] = () => {
       {explore: true, cap: 'Your turn: drag the promise you require, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
-      E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, opacity: 0.25, class: 'mv'}, svg);
+      E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
       E.axis = K.axisX(svg, {x0: wx(0), x1: wx(WMAX), y: 380, ticks: K.range(0, WMAX, 1).map(v => [wx(v), v + ' yr']), title: ''});
       E.dots = K.dots(svg, N, 7);
       E.h = K.handle(svg, {y0: 130, y1: 372, label: 'trust from here →', knobY: 380});

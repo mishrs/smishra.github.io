@@ -12,7 +12,7 @@ LIB.sims['hawk-dove'] = () => {
     if (ha && hb) crash++; else if (ha !== hb) yielded++; } return {crash, damage: crash * C / 2, yielded}; };
   let E = {};
   return {
-    counters: [{label: 'damage from both insisting', sub: 'cost units, across forty meetings', col: COL.CORAL},
+    counters: [{label: 'damage from both insisting', sub: 'total damage across forty meetings', col: COL.CORAL},
       {label: 'spots given up', sub: 'one driver yields to the other', col: COL.BLUE}],
     lever: {name: 'damage when both insist', min: 5, max: 24, step: 1, fmt: v => v + ' (the spot is worth 4)'},
     init: {x: 0.1, lever: 10, show: false, ctl: false, pays: false, bench: false, slider: false},
@@ -38,7 +38,7 @@ LIB.sims['hawk-dove'] = () => {
       el('line', {x1: qx(0), x2: qx(1), y1: py(0), y2: py(0), stroke: COL.LIGHT, 'stroke-width': 1.5}, E.axes);
       LIB.txt(E.axes, qx(0), 84, 'what each choice pays', {size: 12.5});
       E.cH = K.curve(svg, {col: COL.CORAL, w: 3}); E.cD = K.curve(svg, {col: COL.BLUE, w: 3});
-      E.lH = K.label(svg, qx(0) + 4, py(V) - 8, 'insist', {size: 12.5, fill: COL.CORAL}); E.lD = K.label(svg, qx(0) + 4, py(V / 2) + 18, 'yield', {size: 12.5, fill: COL.BLUE});
+      E.lH = K.label(svg, qx(0) + 4, py(V) + 22, 'insist', {size: 12.5, fill: COL.CORAL}); E.lD = K.label(svg, qx(0) + 4, py(V / 2) + 22, 'yield', {size: 12.5, fill: COL.BLUE});
       E.qaxis = K.axisX(svg, {x0: qx(0), x1: qx(1), y: RY, ticks: [[qx(0), 'nobody'], [qx(1), 'everyone']], title: ''});
       E.bench = K.vline(svg, {y0: 120, y1: RY, label: 'stable mix', labelY: 104});
       E.knob = K.knob(svg, {y: RY, label: ''});

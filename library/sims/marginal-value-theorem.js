@@ -33,7 +33,7 @@ LIB.sims['marginal-value-theorem'] = () => {
       el('line', {x1: tx(-10), x2: tx(TMAX), y1: gy(0), y2: gy(0), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
       el('line', {x1: tx(0), x2: tx(0), y1: gy(0), y2: gy(66), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
       LIB.txt(E.axes, tx(TMAX), gy(0) + 20, 'minutes at this bush →', {size: 12.5, anchor: 'end'});
-      LIB.txt(E.axes, tx(0) + 8, gy(66) + 4, '↑ berries picked', {size: 12.5});
+      LIB.txt(E.axes, tx(0) - 6, gy(66) - 14, '↑ berries picked', {size: 12.5});
       E.curve = K.curve(svg, {col: COL.MINT, w: 3.5});
       E.walk = el('line', {class: 'mv', y1: gy(0), y2: gy(0), stroke: COL.DARK, 'stroke-width': 5, 'stroke-linecap': 'round'}, svg);
       E.walktxt = K.label(svg, 0, gy(0) + 20, 'the walk', {size: 12.5, anchor: 'middle'});

@@ -31,7 +31,7 @@ LIB.sims['batna-and-zopa'] = () => {
       {explore: true, cap: 'Your turn: drag your walk-away price and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), batna: batna(s.lever)}),
     build(svg) {
-      E.zone = el('rect', {y: 120, height: 260, fill: COL.MINT, opacity: 0.25, class: 'mv'}, svg);
+      E.zone = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
       E.axis = K.axisX(svg, {x0: px(20), x1: px(80), y: 380, ticks: [20, 40, 60, 80].map(v => [px(v), '$' + v]), title: ''});
       E.dots = K.dots(svg, N, 7);
       E.batna = K.vline(svg, {y0: 120, y1: 380, label: 'your alternative', labelY: 112, dash: true});
