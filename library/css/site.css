@@ -23,7 +23,7 @@ button { font: 13px 'IBM Plex Sans', sans-serif; color: var(--dark); background:
 button:hover { border-color: var(--mid); } button:disabled { opacity: .4; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #648EE1; outline-offset: 2px; }
 
-#bowtie { display: flex; align-items: center; gap: 7px; }
+#bowtie { display: inline-flex; align-items: center; gap: 7px; }
 #bowtie svg { width: 22px; height: 13px; fill: none; stroke: var(--dark); stroke-width: 1.6; stroke-linejoin: round; }
 #bowtie[aria-pressed="true"] svg { fill: var(--dark); }
 #main { margin: 6px 0 28px; padding: 8px 0 18px; background: transparent; }
@@ -41,8 +41,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .clear { padding: 2px 10px; font-size: 12px; }
 .family { scroll-margin-top: 12px; }
 .family h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 32px; line-height: 1.15; margin: 34px 0 14px; }
-.jumps { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
-.jump { font: inherit; font-size: 19px; font-weight: 600; color: var(--ink); border: 2px solid; border-radius: 999px; padding: 6px 20px; cursor: pointer; }
 .family h2 i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
 .family h2 small { font-weight: 400; font-size: 15px; color: var(--mid); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }

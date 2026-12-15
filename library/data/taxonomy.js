@@ -14,8 +14,6 @@
   LIB.chipRows = [
     {id: 'discipline', values: ['biology', 'psychology', 'economics', 'sociology', 'statistics'], of: p => p.disciplines},
     {id: 'application', values: ['marketing', 'management', 'finance', 'public policy', 'medicine'], of: p => p.applications},
-    {id: 'claim', values: ['normative', 'descriptive', 'formal result'], of: p => [p.claim]},
-    {id: 'tags', values: ['over time', 'at scale'], of: p => [p.time === 'yes' && 'over time', p.scale === 'yes' && 'at scale'].filter(Boolean)},
     {id: 'course', values: ['negotiation', 'conflict management', 'research methods', 'artificial intelligence'], of: p => p.courses}];
   LIB.chipsOf = p => LIB.chipRows.map(r => ({row: r.id, vals: r.of(p)}));
 })();
