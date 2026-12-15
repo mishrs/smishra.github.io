@@ -67,15 +67,10 @@
 .creds{font:400 .93rem/1.5 var(--sans);color:var(--muted);margin:.3rem 0;max-width:46rem}
 .clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
 .clients h2{color:var(--title);margin-bottom:1rem}
-.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
-.wall li{position:relative;overflow:hidden;display:flex;align-items:flex-start;min-height:6.75rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);font:600 .95rem/1.3 var(--sans);color:var(--muted);transition:color .2s,border-color .2s}
-.wall li span{position:relative;z-index:1;max-width:80%}
-/* decorative watermark: the client's initials (or logo, as <img class="mark">) cropped into the bottom-right corner */
-.wall li::after{content:attr(data-mark);position:absolute;right:-.08em;bottom:-.3em;font:700 var(--mk,4.75rem)/1 var(--sans);letter-spacing:-.05em;color:var(--muted);opacity:.13;pointer-events:none;transition:opacity .25s,transform .35s;transform-origin:100% 100%}
-.wall li:hover{color:var(--ink);border-color:var(--muted)}
-.wall li:hover::after{opacity:.22;transform:scale(1.06)}
-.wall li .mark{position:absolute;right:-12%;bottom:-18%;height:110%;filter:grayscale(1);opacity:.13;pointer-events:none}
-.wall li.has-logo::after{content:none}
+.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.6rem 2.2rem}
+.sector h3{margin:0 0 .55rem;padding-bottom:.45rem;border-bottom:1px solid var(--line);font:600 .78rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sector ul{list-style:none;margin:0;padding:0}
+.sector li{font:400 1.12rem/1.35 var(--serif);color:var(--ink);margin:0 0 .55rem}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
 .contact .cta{margin-top:0}
 @media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
@@ -156,20 +151,13 @@
 
     <section class="clients" aria-labelledby="clients-h">
       <h2 id="clients-h">Clients and partners</h2>
-      <!-- Each tile watermarks the client's initials. To use a logo instead, add class="has-logo" to the <li> and put <img class="mark" src="/consulting/logos/FILE.svg" alt=""> inside it. -->
-      <ul class="wall">
-        <li data-mark="CAO" style="--mk:4.75rem"><span>Crown Attorneys of Ontario</span></li>
-        <li data-mark="CIC" style="--mk:4.75rem"><span>Crown Investments Corporation of Saskatchewan</span></li>
-        <li data-mark="IBEW" style="--mk:3.9rem"><span>International Brotherhood of Electrical Workers</span></li>
-        <li data-mark="RGC" style="--mk:4.75rem"><span>Responsible Gambling Council</span></li>
-        <li data-mark="BA" style="--mk:5.6rem"><span>Boundless Accelerator</span></li>
-        <li data-mark="AGRI" style="--mk:3.9rem"><span>Alberta Gambling Research Institute</span></li>
-        <li data-mark="OPGRC" style="--mk:3.2rem"><span>Ontario Problem Gambling Research Centre</span></li>
-        <li data-mark="RCHC" style="--mk:3.9rem"><span>Regina Community Health Clinic</span></li>
-        <li data-mark="YMCA" style="--mk:3.9rem"><span>YMCA Regina</span></li>
-        <li data-mark="UR" style="--mk:5.6rem"><span>University of Regina</span></li>
-        <li data-mark="UG" style="--mk:5.6rem"><span>University of Guelph</span></li>
-      </ul>
+      <div class="sectors">
+        <div class="sector"><h3>Public sector and justice</h3><ul><li>Crown Attorneys of Ontario</li><li>Crown Investments Corporation of Saskatchewan</li></ul></div>
+        <div class="sector"><h3>Labour and enterprise</h3><ul><li>International Brotherhood of Electrical Workers</li><li>Boundless Accelerator</li></ul></div>
+        <div class="sector"><h3>Health and community</h3><ul><li>Regina Community Health Clinic</li><li>YMCA Regina</li></ul></div>
+        <div class="sector"><h3>Gambling research and policy</h3><ul><li>Responsible Gambling Council</li><li>Alberta Gambling Research Institute</li><li>Ontario Problem Gambling Research Centre</li></ul></div>
+        <div class="sector"><h3>Higher education</h3><ul><li>University of Regina</li><li>University of Guelph</li></ul></div>
+      </div>
     </section>
 
     <section class="contact" aria-label="Contact">
