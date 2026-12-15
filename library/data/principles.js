@@ -42,7 +42,7 @@ LIB.principles = [
   ],
   "courses": [
    "conflict management",
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "error-management"
@@ -129,7 +129,7 @@ LIB.principles = [
   ],
   "courses": [
    "conflict management",
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "change-detection"
@@ -174,7 +174,7 @@ LIB.principles = [
   ],
   "courses": [
    "negotiation",
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "value-of-information"
@@ -212,7 +212,7 @@ LIB.principles = [
   ],
   "applications": [],
   "courses": [
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "learning-from-feedback"
@@ -256,7 +256,7 @@ LIB.principles = [
    "management"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "wisdom-of-crowds"
@@ -300,7 +300,7 @@ LIB.principles = [
   ],
   "courses": [
    "negotiation",
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "calibration"
@@ -465,7 +465,7 @@ LIB.principles = [
    "public policy"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "causal-inference"
@@ -755,7 +755,7 @@ LIB.principles = [
   ],
   "courses": [
    "conflict management",
-   "statistics"
+   "research methods"
   ],
   "id": "inspection-game"
  },
@@ -1261,7 +1261,7 @@ LIB.principles = [
    "medicine"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "negotiation",
    "artificial intelligence"
   ],
@@ -1303,7 +1303,7 @@ LIB.principles = [
    "medicine"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "negotiation"
   ],
   "id": "regression-to-the-mean"
@@ -1344,7 +1344,7 @@ LIB.principles = [
    "finance"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "negotiation"
   ],
   "id": "survivorship-bias"
@@ -1510,7 +1510,7 @@ LIB.principles = [
   ],
   "applications": [],
   "courses": [
-   "statistics"
+   "research methods"
   ],
   "id": "streaks-hot-hand-and-gamblers-fallacy"
  },
@@ -1671,7 +1671,7 @@ LIB.principles = [
    "medicine"
   ],
   "courses": [
-   "statistics"
+   "research methods"
   ],
   "id": "multiple-comparisons"
  },
@@ -1711,7 +1711,7 @@ LIB.principles = [
    "management"
   ],
   "courses": [
-   "statistics"
+   "research methods"
   ],
   "id": "noise-and-bias"
  },
@@ -1747,7 +1747,7 @@ LIB.principles = [
   ],
   "applications": [],
   "courses": [
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "overfitting"
@@ -1788,7 +1788,7 @@ LIB.principles = [
   ],
   "applications": [],
   "courses": [
-   "statistics",
+   "research methods",
    "negotiation"
   ],
   "id": "law-of-small-numbers"
@@ -1997,7 +1997,7 @@ LIB.principles = [
    "medicine"
   ],
   "courses": [
-   "statistics"
+   "research methods"
   ],
   "id": "equivalence-and-meaningful-effects"
  },
@@ -2039,7 +2039,7 @@ LIB.principles = [
    "medicine"
   ],
   "courses": [
-   "statistics",
+   "research methods",
    "artificial intelligence"
   ],
   "id": "bayesian-updating"
@@ -2359,7 +2359,7 @@ LIB.principles = [
   ],
   "applications": [],
   "courses": [
-   "statistics"
+   "research methods"
   ],
   "id": "streak-selection-bias"
  }
