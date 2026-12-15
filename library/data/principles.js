@@ -94,7 +94,7 @@ LIB.principles = [
  },
  {
   "name": "change detection",
-  "question": "has your friend changed?",
+  "question": "has something changed?",
   "status": "admit",
   "note": "scored on how early versus how late you notice the change",
   "claim": "normative",
@@ -263,7 +263,7 @@ LIB.principles = [
  },
  {
   "name": "calibration (coverage and sharpness)",
-  "question": "how precise should your promise be?",
+  "question": "how wide should your guess be?",
   "status": "admit",
   "note": "scored over many trips: how often the window holds and how wide it is",
   "claim": "normative",
@@ -307,7 +307,7 @@ LIB.principles = [
  },
  {
   "name": "explore and exploit",
-  "question": "where should your friday nights go?",
+  "question": "try something new, or stick with what you know?",
   "status": "admit",
   "note": "twelve nights is a finite horizon, solved by backward induction; the Gittins index covers only the discounted, open-ended case",
   "claim": "normative",
@@ -429,7 +429,7 @@ LIB.principles = [
  },
  {
   "name": "causal inference (confounding)",
-  "question": "does sitting up front raise your grade?",
+  "question": "did it cause that, or did something else?",
   "status": "admit",
   "note": "randomizing seats identifies the effect of being assigned a seat, not every effect of sitting up front",
   "claim": "normative",
@@ -720,7 +720,7 @@ LIB.principles = [
  },
  {
   "name": "inspection game",
-  "question": "do you check the receipts?",
+  "question": "how often should you check?",
   "status": "simulated",
   "note": "checking an honest claim is a cost of deterrence, not a mistake; the prototype uses the version where you announce a checking rate (inspector leadership), so the benchmark is a point; the simultaneous version has a mixed equilibrium",
   "claim": "normative",
@@ -761,7 +761,7 @@ LIB.principles = [
  },
  {
   "name": "El Farol (minority game)",
-  "question": "should you go to the popular bar tonight?",
+  "question": "go where everyone else might go?",
   "status": "admit",
   "note": "El Farol uses a capacity; the minority game, which rewards the smaller side, is a variant",
   "claim": "normative",
@@ -847,7 +847,7 @@ LIB.principles = [
  },
  {
   "name": "winner's curse",
-  "question": "is winning the auction good news?",
+  "question": "is winning good news?",
   "status": "admit",
   "note": "winning tells you your estimate was likely the highest; the equilibrium bid shades for that",
   "claim": "normative",
@@ -1556,7 +1556,7 @@ LIB.principles = [
  },
  {
   "name": "advertising goodwill (Nerlove–Arrow)",
-  "question": "how much should you keep advertising?",
+  "question": "how much should you keep reminding them?",
   "status": "admit",
   "note": "a stock of goodwill builds with spending and decays; mere exposure split out",
   "claim": "normative",
@@ -1594,7 +1594,7 @@ LIB.principles = [
  },
  {
   "name": "Hotelling's law",
-  "question": "where do you set up shop?",
+  "question": "where do you stand against a rival?",
   "status": "admit",
   "note": "clustering in the middle holds with fixed, equal prices; price competition pushes sellers apart (a second mode)",
   "claim": "normative",
@@ -1840,7 +1840,7 @@ LIB.principles = [
  },
  {
   "name": "informational cascades",
-  "question": "is the line outside a sign it's good?",
+  "question": "is the crowd a sign it's good?",
   "status": "admit",
   "note": "new: once the line outweighs any one person's own information, everyone copies and the line stops carrying news",
   "claim": "normative",
@@ -2123,7 +2123,7 @@ LIB.principles = [
  },
  {
   "name": "screening",
-  "question": "can a menu make them reveal themselves?",
+  "question": "can a choice make them reveal themselves?",
   "status": "admit",
   "note": "split from costly signaling: here the uninformed side designs the test",
   "claim": "normative",
@@ -2326,7 +2326,7 @@ LIB.principles = [
  },
  {
   "name": "streak-selection bias",
-  "question": "after a streak, what should the next shot look like?",
+  "question": "what should follow a streak?",
   "status": "admit",
   "note": "drafted 15 Dec from the streaks split; in a finite run of fair throws, the hit rate measured right after 3 hits averages well below 50% (about 36% at 20 throws), which biased the original test against a hot hand",
   "claim": "formal result",
