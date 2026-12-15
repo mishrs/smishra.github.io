@@ -7,15 +7,15 @@
 @font-face{font-family:"IBM Plex Serif";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Serif";font-weight:600;font-style:italic;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-600-italic.woff2) format("woff2")}
 
-/* palette: the lecture decks' pastels, in a light and a dark theme (toggle: /theme.js, bulb in the header).
-   Light: pastels are fills and marks (yellow bars under headings, cyan year tags, mint link underlines,
-   current-page pill and student stars); all text is warm grey. Dark: pastels become the text colours
-   (yellow titles, cyan years, mint links and student stars). Every text role is at least 4.5:1. */
+/* palette: the lecture decks' pastels, with one job per colour in both themes (toggle: /theme.js).
+   Yellow: bar under page titles and section headings. Blue: years and labels. Pink: links.
+   Green: what is selected or marked (current page, filter pills, student stars).
+   Light: the colours are fills and marks and all text is warm grey. Dark: they also colour text. */
 :root{
   color-scheme:light;
   --paper:#FFFFFF;--ink:#3D3935;--muted:#7A716A;--line:#D9D4CF;--rule:#EEEAE6;--card:#FFFFFF;
   --title:#3D3935;--bar:#FBE87D;--label:#3D3935;--label-bg:#62D6F7;--label-pad:0 .55em;--star:#3D3935;--star-bg:#89F0C4;
-  --link:#3D3935;--link-ul:#89F0C4;--ul-w:4px;--link-hover:#648EE1;
+  --link:#3D3935;--link-ul:#C8709A;--ul-w:4px;--link-hover:#648EE1;
   --sel-bg:#89F0C4;--sel-ink:#3D3935;--focus:#648EE1;
   --cta-bg:#3D3935;--cta-ink:#FFFFFF;--tog:#648EE1;--pole-bg:#F4F2EF;--pole-a:#FBE87D;--pole-b:#62D6F7;--pole-ink:#3D3935;
   --bulb:#FBE87D;
@@ -28,10 +28,10 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#1F1C1A;--ink:#F4F2EF;--muted:#B8B0A9;--line:#3D3935;--rule:#2C2826;--card:#262220;
-  --title:#FBE87D;--bar:#9E75CD;--label:#62D6F7;--label-bg:transparent;--label-pad:0;--star:#89F0C4;--star-bg:transparent;
-  --link:#89F0C4;--link-ul:#89F0C4;--ul-w:1.5px;--link-hover:#62D6F7;
+  --title:#FBE87D;--bar:#FBE87D;--label:#62D6F7;--label-bg:transparent;--label-pad:0;--star:#89F0C4;--star-bg:transparent;
+  --link:#C8709A;--link-ul:#C8709A;--ul-w:1.5px;--link-hover:#62D6F7;
   --sel-bg:#89F0C4;--sel-ink:#1F1C1A;--focus:#62D6F7;
-  --cta-bg:#62D6F7;--cta-ink:#1F1C1A;--tog:#62D6F7;--pole-bg:#2C2826;--pole-a:#FBE87D;--pole-b:#62D6F7;--pole-ink:#1F1C1A;
+  --cta-bg:#F4F2EF;--cta-ink:#1F1C1A;--tog:#62D6F7;--pole-bg:#2C2826;--pole-a:#FBE87D;--pole-b:#62D6F7;--pole-ink:#1F1C1A;
   --chart-a:#C8709A;--chart-b:#62D6F7;--verdict-bg:#2C2826;--verdict-ink:#F4F2EF;--verdict-rule:#F4F2EF40;
 }
 *{box-sizing:border-box}
@@ -63,9 +63,8 @@ a:hover{text-decoration-color:var(--link-hover)}
 strong,b{font-weight:600}
 .links{margin:1.25rem 0 0;font-family:var(--sans)}
 .links a{margin-right:1.25rem}
+.kicker a{color:var(--link)}
 .kicker{margin:0 0 .5rem;font-family:var(--sans);font-size:.95rem;color:var(--label)}
-.kicker a{text-decoration:none}
-.kicker a:hover{text-decoration:underline}
 
 /* publications */
 .research-intro{padding-bottom:0}
@@ -97,7 +96,9 @@ cite{font-style:italic}
 .pubfilter + .pubs{padding-top:1.5rem}
 @media (max-width:40rem){.pubfilter .chiprow{grid-template-columns:1fr}}
 
-.pubs-head h2,.personal h2,.project-head h2{display:inline-block;border-bottom:5px solid var(--bar);padding-bottom:3px}
+/* every page title and section heading carries the yellow bar */
+main h1,main h2,.libintro h1{width:fit-content;max-width:100%;border-bottom:5px solid var(--bar);padding-bottom:3px}
+.libintro h1 a{text-decoration:none}
 
 /* personal */
 .personal{display:grid;grid-template-columns:6.5rem minmax(0,var(--measure));gap:1.5rem;padding:clamp(3.5rem,8vw,6rem) 0}
