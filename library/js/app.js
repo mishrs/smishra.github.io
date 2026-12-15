@@ -15,7 +15,15 @@
     if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' | Concept library | Sandeep Mishra'; }
     else { const sel = decode((location.hash.split('?')[1]) || ''); LIB.renderMap(root, sel, formal, next => go('#/?' + encode(next)));
       document.title = 'Concept library | Sandeep Mishra'; }
+    placeBow();
     window.scrollTo(0, 0);
+  }
+  // the casual/formal pill sits with the other pills: a row of its own on the map, the chip line on a principle page
+  function placeBow() {
+    let spot = root.querySelector('.chips');
+    const rows = root.querySelector('.chiprows');
+    if (rows) { spot = LIB.h('div', 'chiprow'); spot.appendChild(LIB.h('span', 'rowname', 'wording')); rows.appendChild(spot); }
+    (spot || document.querySelector('.kickrow')).appendChild(bow);
   }
   function setBow() { bow.setAttribute('aria-pressed', formal); bow.querySelector('span').textContent = formal ? 'formal' : 'casual'; }
   bow.onclick = () => { formal = !formal; LIB.store.set('library-formal', formal ? '1' : '0'); setBow(); route(); };

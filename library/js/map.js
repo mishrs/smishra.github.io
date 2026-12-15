@@ -1,5 +1,5 @@
 // map: the home page. Every live principle as a card with its own cover drawing, grouped by family,
-// with four rows of chips that light up the principles they match (several rows combine).
+// with rows of chips that light up the principles they match (several rows combine).
 // Colour means family and nothing else: chips are neutral, a match is ringed in dark.
 'use strict';
 LIB.thumb = p => {
@@ -24,10 +24,11 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     }
     chipbox.appendChild(line);
   }
-  const jumps = h('nav', 'jumps'); jumps.setAttribute('aria-label', 'Jump to a family');   // buttons, because the hash belongs to the router
-  root.append(jumps, chipbox);
+  const jumps = h('nav', 'chiprow'); jumps.setAttribute('aria-label', 'Jump to a family'); jumps.appendChild(h('span', 'rowname', 'jump to'));   // buttons, because the hash belongs to the router
+  chipbox.prepend(jumps);
+  root.appendChild(chipbox);
 
-  const active = Object.entries(sel);
+  const active = Object.entries(sel).filter(([row]) => LIB.chipRows.some(r => r.id === row));   // old links may name a row that is gone
   const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
   if (active.length) {
     const status = h('div', 'filterline'), c = h('button', 'clear', 'clear');
@@ -37,7 +38,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   LIB.families.forEach(fam => {
     const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
     if (active.length && !items.some(matches)) return;                     // a family with no match folds away
-    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'jump', fam.id);
+    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'chip jump', fam.id);
     jump.type = 'button'; jump.style.background = fam.col + '40'; jump.style.borderColor = fam.col;
     jump.onclick = () => sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     jumps.appendChild(jump);
