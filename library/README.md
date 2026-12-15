@@ -18,6 +18,7 @@ Open `index.html` (live at sandeepmishra.ca/library). This folder in the website
 | `js/core.js` | namespace, palette, helpers |
 | `js/stage.js` | the player: beats, play and explore, drag, lever, counters; scales as one picture |
 | `sims/<id>.js` | one simulation each, keyed by the principle's id |
+| `js/covers.js` | one cover drawing per principle id: add one with each new principle |
 | `js/map.js` | the home map and chip filter |
 | `js/page.js` | a principle's page |
 | `js/app.js` | routing and the casual/formal bowtie |
