@@ -37,8 +37,22 @@
 .formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
 .fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
-.proof{font-family:var(--sans);font-size:.95rem;color:var(--muted);padding:1.5rem 0 2.5rem;border-top:1px solid var(--rule);margin-top:1.5rem;display:grid;gap:.4rem}
-.proof b{color:var(--ink);font-weight:600}
+.expert{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
+.expert h2{color:var(--teal);margin-bottom:.75rem}
+.lead2{max-width:46rem;margin:0 0 1.5rem;font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.25rem}
+.stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--magenta);letter-spacing:-.01em}
+.stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
+.creds{font:400 .93rem/1.5 var(--sans);color:var(--muted);margin:.3rem 0;max-width:46rem}
+.clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
+.clients h2{color:var(--teal);margin-bottom:1rem}
+.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
+.wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:5.5rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:12px;font:600 .95rem/1.3 var(--sans);color:var(--muted);letter-spacing:.01em;transition:color .2s,border-color .2s}
+.wall li:hover{color:var(--ink);border-color:var(--muted)}
+.wall img{max-width:100%;max-height:3.5rem;filter:grayscale(1);opacity:.75}
+.wall li:hover img{filter:none;opacity:1}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
+.contact .cta{margin-top:0}
 @media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
 </style>
 
@@ -87,9 +101,37 @@
       <div class="fmt"><b>AI integration</b><span>What to delegate, and who owns it</span></div>
     </section>
 
-    <section class="proof" aria-label="Background">
-      <span><b>Recent:</b> Lang Leadership Conference 2026 · Crown attorneys leadership session 2026</span>
-      <span><b>Sandeep Mishra</b>, Associate Professor, Lang School of Business and Economics, University of Guelph · 70+ MBA, executive and university courses taught · 4,000+ research citations</span>
+    <section class="expert" aria-labelledby="expert-h">
+      <h2 id="expert-h">An unusual vantage point on hard decisions</h2>
+      <p class="lead2">Sandeep Mishra studies how people decide when outcomes are uncertain and the stakes are high. His work crosses evolutionary biology, psychology, economics and management, and has appeared in <i>Proceedings of the Royal Society B</i>, <i>Behavioral and Brain Sciences</i>, <i>Personality and Social Psychology Review</i> and the <i>Journal of Personality and Social Psychology</i>. He teaches negotiation, sales and artificial intelligence at the Lang School of Business and Economics, University of Guelph, and directs the Adaptive Ventures Lab. Clients get the science of risk, competition and cooperation applied to the decision in front of them.</p>
+      <div class="stats">
+        <div><b>4,200+</b><span>research citations</span></div>
+        <div><b>50+</b><span>journal articles</span></div>
+        <div><b>$1.25M+</b><span>research funding</span></div>
+        <div><b>70+</b><span>MBA, executive, PhD and university courses</span></div>
+      </div>
+      <p class="creds">Governor General’s Academic Gold Medal · Fellow, Max Planck Institute Summer Institute in Bounded Rationality · Invited speaker at Harvard, UCLA, UC Santa Barbara, the University of Basel and the Royal Swedish Academy of Sciences</p>
+      <p class="creds">Off the clock: drummer, producer, strategy board gamer.</p>
+    </section>
+
+    <section class="clients" aria-labelledby="clients-h">
+      <h2 id="clients-h">Clients and partners</h2>
+      <!-- Each tile shows the name as a wordmark. To use a logo, add an <img src="/consulting/logos/FILE.svg" alt="NAME"> inside the tile in place of the text. -->
+      <ul class="wall">
+        <li>Crown Attorneys of Ontario</li>
+        <li>Crown Investments Corporation of Saskatchewan</li>
+        <li>International Brotherhood of Electrical Workers</li>
+        <li>Responsible Gambling Council</li>
+        <li>Boundless Accelerator</li>
+        <li>Alberta Gambling Research Institute</li>
+        <li>Ontario Problem Gambling Research Centre</li>
+        <li>Regina Community Health Clinic</li>
+        <li>University of Guelph</li>
+      </ul>
+    </section>
+
+    <section class="contact" aria-label="Contact">
+      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Adaptive%20Ventures%20Consulting">Start a conversation</a>
       <span><a href="mailto:sandeep.mishra@uoguelph.ca">sandeep.mishra@uoguelph.ca</a></span>
     </section>
   </main>
