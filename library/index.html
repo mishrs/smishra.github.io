@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept library</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="top">
+  <a href="https://sandeepmishra.ca/teaching/">← teaching</a>
+  <button id="bowtie" aria-pressed="false" title="switch between casual questions and formal names">
+    <svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 2 L12 6.5 L12 9.5 L2 14 Z M26 2 L16 6.5 L16 9.5 L26 14 Z"/><rect x="11.5" y="5.5" width="5" height="5" rx="1.2"/></svg>
+    <span>casual</span>
+  </button>
+</div>
+<main id="main"></main>
+
+<!-- core and data -->
+<script src="js/core.js"></script>
+<script src="data/taxonomy.js"></script>
+<script src="data/principles.js"></script>
+<!-- the player -->
+<script src="js/stage.js"></script>
+<!-- simulations: one file each, named by the principle's id -->
+<script src="sims/error-management.js"></script>
+<script src="sims/public-goods.js"></script>
+<script src="sims/inspection-game.js"></script>
+<!-- pages -->
+<script src="js/map.js"></script>
+<script src="js/page.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
