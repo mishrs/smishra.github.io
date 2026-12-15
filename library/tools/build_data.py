@@ -3,10 +3,10 @@
 import csv, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 KEYS = {"principle": "name", "casual question": "question", "status": "status", "note": "note", "claim type": "claim",
-        "formal model": "model", "shelf": "shelf", "engine": "engine", "lever": "lever", "sources": "sources",
+        "formal model": "model", "sources": "sources",
         "evolutionary prototype": "evo", "everyday scenario": "scenario", "mistake or cost one": "one",
         "mistake or cost two": "two", "domains": "domains", "drag": "drag", "counters": "counters",
-        "benchmark": "benchmark", "strategic": "strategic", "cross-links": "links",
+        "benchmark": "benchmark", "cross-links": "links",
         "family": "family", "over time": "time", "at scale": "scale"}
 def slug(name):
     base = re.sub(r"\s*\(.*?\)", "", name).lower().replace("'", "")

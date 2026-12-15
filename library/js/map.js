@@ -6,20 +6,21 @@ LIB.thumb = (p, i) => {
   const {el, rng, gauss, clamp} = LIB, col = LIB.family(p.family).col, r = rng(i * 97 + 13);
   const s = el('svg', {viewBox: '0 0 140 60', class: 'thumb', 'aria-hidden': 'true'});
   const dot = (x, y, f, o = 1) => el('circle', {cx: x.toFixed(1), cy: y.toFixed(1), r: 3.4, fill: f, opacity: o}, s);
-  const e = p.engine;
-  if (/sequence|columns over time/.test(e)) {                                // dots arriving in order
+  // the sketch follows what you drag: a sequence if the problem unfolds over time, otherwise a cutoff between
+  // two crowds, a curve for a parameter, two axes for an allocation, or an alternating row for a mix
+  const kind = p.time === 'yes' ? 'sequence' : ({cutoff: 'crowds', parameter: 'curve', allocation: 'axes', mix: 'mix'})[p.drag] || 'crowds';
+  if (kind === 'sequence') {
     for (let k = 0; k < 14; k++) dot(10 + k * 9, 30 + gauss(r) * 9, k < 9 ? col : LIB.COL.LIGHT);
-  } else if (/curve|urns/.test(e)) {                                         // a curve with levers
+  } else if (kind === 'curve') {
     let d = ''; for (let x = 0; x <= 120; x += 4) d += (x ? 'L' : 'M') + (10 + x) + ' ' + (52 - 40 * Math.sqrt(x / 120)).toFixed(1);
     el('path', {d, fill: 'none', stroke: col, 'stroke-width': 2.2}, s); dot(78, 52 - 40 * Math.sqrt(68 / 120), LIB.COL.DARK);
-  } else if (/two-axis/.test(e)) {                                           // dots on two axes
+  } else if (kind === 'axes') {
     el('path', {d: 'M12 6 L12 54 L132 54', fill: 'none', stroke: LIB.COL.LIGHT}, s);
     for (let k = 0; k < 16; k++) dot(22 + r() * 105, 10 + r() * 38, col, 0.85);
     el('line', {x1: 20, y1: 50, x2: 128, y2: 10, stroke: LIB.COL.DARK, 'stroke-width': 1.4}, s);
-  } else if (/one crowd/.test(e)) {                                          // one crowd and a line or window
-    for (let k = 0; k < 18; k++) dot(clamp(70 + gauss(r) * 24, 8, 132), 30 + gauss(r) * 8, col, 0.85);
-    el('rect', {x: 52, y: 8, width: 36, height: 44, fill: 'none', stroke: LIB.COL.DARK, 'stroke-width': 1.2}, s);
-  } else {                                                                   // two crowds and a line
+  } else if (kind === 'mix') {
+    for (let k = 0; k < 14; k++) dot(10 + k * 9, 30 + (r() - 0.5) * 14, r() < 0.4 ? col : LIB.COL.LIGHT);
+  } else {
     for (let k = 0; k < 20; k++) { const b = k % 2; dot(clamp((b ? 88 : 52) + gauss(r) * 14, 8, 132), b ? 40 + r() * 12 : 10 + r() * 12, b ? col : LIB.COL.LIGHT); }
     el('line', {x1: 72, y1: 4, x2: 72, y2: 56, stroke: LIB.COL.DARK, 'stroke-width': 1.6}, s);
   }
