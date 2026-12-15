@@ -1137,12 +1137,11 @@ LIB.principles = [
   "name": "streaks: hot hand and gambler's fallacy",
   "question": "is the streak real?",
   "status": "admit",
-  "note": "three generators: independent tosses, draws without replacement, changing skill; belief in a hot hand is not automatically wrong",
-  "claim": "formal result",
-  "model": "streak statistics; streak-selection bias",
+  "note": "40 friends, 20 throws each: half throw at chance (50%) throughout, half change form partway (50% to 80%); call someone hot once they hit k in a row; fewest mistakes at k = 5. Streak-selection bias split into its own entry (15 Dec)",
+  "claim": "normative",
+  "model": "longest-run statistic as a signal-detection cutoff",
   "sources": [
-   "Gilovich, Vallone & Tversky 1985",
-   "Miller & Sanjurjo 2018"
+   "Gilovich, Vallone & Tversky 1985"
   ],
   "evo": "",
   "scenario": "a friend on a winning streak at darts",
@@ -1156,7 +1155,8 @@ LIB.principles = [
   "counters": "mistakes",
   "benchmark": "point",
   "links": [
-   "law of small numbers (sampling variance)"
+   "law of small numbers (sampling variance)",
+   "streak-selection bias"
   ],
   "family": "believing",
   "time": "yes",
@@ -1369,7 +1369,8 @@ LIB.principles = [
   "benchmark": "point",
   "links": [
    "value of information",
-   "streaks: hot hand and gambler's fallacy"
+   "streaks: hot hand and gambler's fallacy",
+   "streak-selection bias"
   ],
   "family": "believing",
   "time": "no",
@@ -1787,5 +1788,36 @@ LIB.principles = [
   "time": "no",
   "scale": "no",
   "id": "availability"
+ },
+ {
+  "name": "streak-selection bias",
+  "question": "after a streak, what should the next shot look like?",
+  "status": "admit",
+  "note": "drafted 15 Dec from the streaks split; in a finite run of fair throws, the hit rate measured right after 3 hits averages well below 50% (about 36% at 20 throws), which biased the original test against a hot hand",
+  "claim": "formal result",
+  "model": "finite-sample selection bias in conditional frequencies",
+  "sources": [
+   "Miller & Sanjurjo 2018",
+   "Gilovich, Vallone & Tversky 1985"
+  ],
+  "evo": "",
+  "scenario": "checking how a friend throws right after three hits in a row",
+  "one": "reading a fair thrower as cold after streaks",
+  "two": "reading no hot hand into a test that was biased against one",
+  "domains": [
+   "JDM",
+   "methods"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "streaks: hot hand and gambler's fallacy",
+   "law of small numbers (sampling variance)"
+  ],
+  "family": "believing",
+  "time": "yes",
+  "scale": "no",
+  "id": "streak-selection-bias"
  }
 ];
