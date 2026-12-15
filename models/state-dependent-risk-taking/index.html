@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State-dependent risk-taking: interactive model</title>
 <meta name="description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 @font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
@@ -12,11 +14,12 @@
 @font-face{font-family:'IBM Plex Sans';font-style:italic;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:normal;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:italic;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2')}
-:root{color-scheme:light;--dark:#3D3935;--mid:#7A716A;--light:#D9D4CF;--paper:#F4F2EF;--cyan:#62D6F7;--pink:#C8709A;--blue:#648EE1;--mint:#89F0C4;--apricot:#F5C167;--coral:#CD6F61;--purple:#9E75CD;--yellow:#FBE87D}
+/* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
+:root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--pink:var(--chart-a);--blue:var(--focus)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px}
-button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:#fff;border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
+button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,7 +27,8 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 </head>
 <body>
 <style>
-.home{max-width:1240px;margin:0 auto;padding:16px 24px 0;font-size:14px}
+.sitehead{max-width:1240px;margin:0 auto;padding:0 24px}
+.sitehead .top{padding-top:1.1rem}
 .home a{color:var(--mid);text-decoration:none}.home a:hover{color:var(--dark)}
 header{max-width:900px;margin:0 auto;padding:22px 24px 20px;text-align:center}
 h1{font:400 36px/1.15 'IBM Plex Serif',serif;margin:0;letter-spacing:-.2px}
@@ -34,7 +38,22 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 .affil{font-size:14px;line-height:1.55;color:var(--mid)}
 .cite{font-size:13px;color:var(--mid);margin-top:14px;padding-top:10px;border-top:1px solid var(--light);display:inline-block;min-width:min(520px,100%)}
 </style>
-<nav class="home"><a href="/">← sandeepmishra.ca</a></nav>
+<div class="sitehead">
+  <header class="top">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#articles">Research</a></li>
+        <li><a href="/teaching/">Teaching</a></li>
+        <li><a href="/consulting/">Consulting</a></li>
+        <li><a href="/personal/">Personal</a></li>
+        <li><a href="https://drive.google.com/file/d/1swhuSBe1nIX6GwRmDmi4-2cvIyozk9Iu/view">CV</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header>
+</div>
 <header>
   <h1>State-dependent risk-taking<span>an interactive version of the linear model</span></h1>
   <div class="authors">Pat Barclay<sup>1</sup>, Sandeep Mishra<sup>2</sup> &amp; Adam Maxwell Sparks<sup>3</sup></div>
@@ -45,7 +64,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 <style>
 main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:#fff;border-radius:10px;box-shadow:0 1px 0 #E5E1DC;padding:18px 20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
 .viz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:620px){.viz{grid-template-columns:minmax(0,1fr)}}
 #chartbox{position:relative;transition:opacity .4s}
@@ -121,7 +140,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .kn label b{color:var(--dark);font-weight:600;font-variant-numeric:tabular-nums}
 .kn input{width:100%;accent-color:var(--dark);height:28px}
 .kn select{width:100%}
-footer{max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mid)}
 </style>
 <div id="knobs" class="locked"><div class="card" id="kcard"><h2>Controls<small id="lockmsg">live in explore mode, at the end of the walkthrough</small></h2></div></div>
@@ -209,8 +228,12 @@ if (typeof module !== 'undefined') Object.assign(module.exports, {INIT, BEATS, P
 </script>
 <script>
 {
-const COL = {PINK:'#C8709A',BLUE:'#648EE1',MINT:'#89F0C4',CORAL:'#CD6F61',PURPLE:'#9E75CD',DARK:'#3D3935',MID:'#7A716A',LIGHT:'#D9D4CF'};
-const LN = {s: [COL.DARK, 2, [2, 4]], f: [COL.PURPLE, 2.5, [7, 5]], wr: [COL.CORAL, 4, []], n: [COL.BLUE, 4, []]};
+// colours are read from the site theme and re-read when the light/dark toggle fires 'themechange'
+let COL, LN;
+function readCol() { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
+  COL = {A: g('--chart-a'), B: g('--chart-b'), DARK: g('--ink'), MID: g('--muted'), LIGHT: g('--line'), RULE: g('--rule'), CARD: g('--card'), SEL: g('--pole-a'), SELA: document.documentElement.dataset.theme === 'dark' ? .2 : .5};
+  LN = {s: [COL.DARK, 2, [2, 4]], f: [COL.MID, 2.5, [7, 5]], wr: [COL.A, 4, []], n: [COL.B, 4, []]}; }
+readCol();
 const $ = s => document.querySelector(s);
 const f2 = v => (Math.abs(v) < 5e-3 ? 0 : +v).toFixed(2), sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
 const num = v => (+v.toFixed(2)).toString();
@@ -248,10 +271,10 @@ function drawChart() {
   // shading: where taking the risk pays, and where avoiding it pays
   if (st.layer >= 3) { const N = 400;
     for (let i = 0; i < N; i++) { const x = (i + .5) / N;
-      ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.MINT + '66' : '#EFECE8';
-      ctx.fillRect(X(i / N), mt, pw / N + .6, ph); } }
+      ctx.globalAlpha = SR.r(st, x) > 1e-9 ? COL.SELA : 1; ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.SEL : COL.RULE;
+      ctx.fillRect(X(i / N), mt, pw / N + .6, ph); } ctx.globalAlpha = 1; }
   // gridlines
-  ctx.strokeStyle = '#E9E5E1'; ctx.lineWidth = 1;
+  ctx.strokeStyle = COL.RULE; ctx.lineWidth = 1;
   for (let v = y0; v <= y1; v++) { ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(ml + pw, Y(v)); ctx.stroke(); }
   const line = (fn, [c, w, dash]) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath();
     for (let i = 0; i <= 200; i++) { const x = i / 200; if (i) ctx.lineTo(X(x), Y(fn(st, x))); else ctx.moveTo(X(x), Y(fn(st, x))); }
@@ -262,8 +285,8 @@ function drawChart() {
   // the marked state
   if (st.layer >= 4) { ctx.strokeStyle = COL.DARK; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(X(st.x), mt); ctx.lineTo(X(st.x), mt + ph); ctx.stroke(); ctx.setLineDash([]);
-    for (const [fn, c] of [[SR.wr, COL.CORAL], [SR.En, COL.BLUE]]) { ctx.beginPath(); ctx.arc(X(st.x), Y(fn(st, st.x)), 6, 0, 7);
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); } }
+    for (const [fn, c] of [[SR.wr, COL.A], [SR.En, COL.B]]) { ctx.beginPath(); ctx.arc(X(st.x), Y(fn(st, st.x)), 6, 0, 7);
+      ctx.fillStyle = COL.CARD; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); } }
   ctx.restore();
   // axes
   ctx.strokeStyle = COL.MID; ctx.lineWidth = 1; ctx.strokeRect(ml, mt, pw, ph);
@@ -281,7 +304,7 @@ function drawChart() {
   if (st.layer >= 3) k.push(['n', 'payoff for avoiding it']);
   $('#key').innerHTML = k.map(([id, l]) => { const [c, w, d] = LN[id];
       return `<span><i style="border-top-color:${c};border-top-style:${d.length ? (d[0] < 3 ? 'dotted' : 'dashed') : 'solid'};border-top-width:${Math.max(2, w - 1)}px"></i>${l}</span>`; }).join('')
-    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.MINT}66"></i>taking the risk pays</span><span><i class="sw" style="background:#EFECE8"></i>avoiding it pays</span>` : '');
+    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.SEL};opacity:${COL.SELA}"></i>taking the risk pays</span><span><i class="sw" style="background:${COL.RULE}"></i>avoiding it pays</span>` : '');
 }
 new ResizeObserver(() => drawChart()).observe(cv);
 
@@ -316,11 +339,11 @@ function drawSide() {
     <span>avoiding it, w<sub>n</sub></span><span>${f2(n)}</span><span>benefit of risk, r</span><span>${sg(rr)}</span>
     <span class="act">${rr > 1e-9 ? 'takes the risk' : rr < -1e-9 ? 'avoids the risk' : 'indifferent'}</span></div>
     <h3>Four routes: how r changes with state (1.4)</h3>
-    ${row('probability of success', R.prob, COL.PINK)}
+    ${row('probability of success', R.prob, COL.A)}
     ${row('gain on success', R.gain, COL.DARK)}
-    ${row('buffer against failure', R.buffer, COL.PURPLE)}
-    ${row('safe trajectory', R.traj, COL.BLUE)}
-    ${row('total, ∂r/∂x', R.total, COL.MID, 'tot')}`;
+    ${row('buffer against failure', R.buffer, COL.MID)}
+    ${row('safe trajectory', R.traj, COL.B)}
+    ${row('total, ∂r/∂x', R.total, COL.DARK, 'tot')}`;
 }
 
 // ---- the math, with live values
@@ -397,8 +420,10 @@ document.addEventListener('keydown', e => { if (['INPUT', 'SELECT'].includes(e.t
   if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });
 if (document.fonts) document.fonts.ready.then(() => drawChart());
 window.__sr = {go, get st() { return st; }, problems};
+document.addEventListener('themechange', () => { readCol(); draw(); });
 go(0);
 }
 </script>
+<script src="/theme.js"></script>
 </body>
 </html>
