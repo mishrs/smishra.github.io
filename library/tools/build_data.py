@@ -6,7 +6,8 @@ KEYS = {"principle": "name", "casual question": "question", "status": "status", 
         "formal model": "model", "shelf": "shelf", "engine": "engine", "lever": "lever", "sources": "sources",
         "evolutionary prototype": "evo", "everyday scenario": "scenario", "mistake or cost one": "one",
         "mistake or cost two": "two", "domains": "domains", "drag": "drag", "counters": "counters",
-        "benchmark": "benchmark", "strategic": "strategic", "cross-links": "links"}
+        "benchmark": "benchmark", "strategic": "strategic", "cross-links": "links",
+        "family": "family", "over time": "time", "at scale": "scale"}
 def slug(name):
     base = re.sub(r"\s*\(.*?\)", "", name).lower().replace("'", "")
     return re.sub(r"[^a-z0-9]+", "-", base).strip("-")

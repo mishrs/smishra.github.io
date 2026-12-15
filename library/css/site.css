@@ -25,12 +25,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .rowname { width: 92px; font-size: 12px; color: var(--mid); }
 .chip { font-size: 12.5px; padding: 3px 11px; border: 1px solid var(--light); border-radius: 14px; background: #fff; text-decoration: none; }
 .chip.on { color: #fff; background: var(--dark); border-color: var(--dark); }
-.shelfchip { border-width: 1.5px; }
+.famchip { border-width: 1.5px; }
 .filterline { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--mid); margin: 4px 0 6px; min-height: 28px; }
 .clear { padding: 2px 10px; font-size: 12px; }
-.shelf h2 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 22px 0 10px; }
-.shelf h2 i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-.shelf h2 small { font-weight: 400; font-size: 13px; color: var(--mid); }
+.family h2 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 22px 0 10px; }
+.family h2 i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.family h2 small { font-weight: 400; font-size: 13px; color: var(--mid); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }
 .card { position: relative; display: block; text-decoration: none; border: 1px solid #EEEAE6; border-radius: 9px; padding: 10px 12px 12px;
   transition: opacity .3s, box-shadow .3s, transform .15s; background: #fff; }
@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 /* principle page */
 .back { font-size: 13px; color: var(--mid); text-decoration: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 12px; }
-.shelfchip { color: var(--dark); }
+.famchip { color: var(--dark); }
 .ptitle { font-size: 30px; font-weight: 600; margin: 0; letter-spacing: -.2px; }
 .ptitle.formal { font-family: 'IBM Plex Serif', serif; font-style: italic; font-weight: 400; }
 .psub { font-size: 14px; color: var(--mid); margin-top: 3px; }
