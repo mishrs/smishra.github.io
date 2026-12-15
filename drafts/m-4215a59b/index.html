@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Working model (draft)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 @font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
@@ -12,16 +14,35 @@
 @font-face{font-family:'IBM Plex Sans';font-style:italic;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:normal;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:italic;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2')}
-:root{color-scheme:light;--dark:#3D3935;--mid:#7A716A;--light:#D9D4CF;--paper:#F4F2EF;--cyan:#62D6F7;--pink:#C8709A;--blue:#648EE1;--mint:#89F0C4;--apricot:#F5C167;--coral:#CD6F61;--purple:#9E75CD;--yellow:#FBE87D}
+/* text and surfaces follow the site theme (/style.css, light and dark); the pastels below are category colours */
+:root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--cyan:#62D6F7;--pink:#C8709A;--blue:#648EE1;--mint:#89F0C4;--apricot:#F5C167;--coral:#CD6F61;--purple:#9E75CD;--yellow:#FBE87D}
+.sitehead{max-width:1240px;margin:0 auto;padding:0 24px}
+.sitehead header.top{max-width:none;margin:0;padding:1.1rem 0 0;text-align:left}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
-button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:#fff;border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
+button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sitehead">
+  <header class="top">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#articles">Research</a></li>
+        <li><a href="/teaching/">Teaching</a></li>
+        <li><a href="/consulting/">Consulting</a></li>
+        <li><a href="/personal/">Personal</a></li>
+        <li><a href="https://drive.google.com/file/d/1swhuSBe1nIX6GwRmDmi4-2cvIyozk9Iu/view">CV</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header>
+</div>
 <style>
 header{max-width:900px;margin:0 auto;padding:34px 24px 20px;text-align:center}
 h1{font:400 36px/1.15 'IBM Plex Serif',serif;margin:0;letter-spacing:-.2px}
@@ -41,7 +62,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 <style>
 main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:#fff;border-radius:10px;box-shadow:0 1px 0 #E5E1DC;padding:18px 20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
 .viz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:620px){.viz{grid-template-columns:minmax(0,1fr)}}
 #mapbox{position:relative;transition:opacity .4s}
@@ -52,7 +73,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #types{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;font-size:13px;transition:opacity .4s}
 #types .hd{color:var(--mid);text-align:center;align-self:end;line-height:1.2}
 #types .rh{color:var(--mid);align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px}
-.cell{border:1.5px solid var(--light);border-radius:8px;padding:7px 8px;background:#fff;transition:background .4s,border-color .4s,box-shadow .3s;min-height:84px}
+.cell{border:1.5px solid var(--light);border-radius:8px;padding:7px 8px;background:var(--card);transition:background .4s,border-color .4s,box-shadow .3s;min-height:84px}
 .cell b{font-size:15px;display:block}
 .cell .v{font-variant-numeric:tabular-nums;color:var(--mid);line-height:1.35}
 .cell .hide{visibility:hidden}
@@ -222,6 +243,12 @@ const BEATS = [
 if (typeof module !== 'undefined') module.exports = {INIT, BEATS};
 
 {
+const THEME = () => { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
+  return {DARK: g('--ink'), MID: g('--muted'), CARD: g('--card'), dark: document.documentElement.dataset.theme === 'dark'}; };
+let TH = THEME();
+// blend a category colour toward the card colour (dark theme): solid fills, so map cells leave no seams
+const mix = (a, b, t) => { const h = c => c.replace('#', '').match(/../g).map(x => parseInt(x, 16)), A = h(a), B = h(b);
+  return '#' + A.map((v, i) => Math.round(v * t + B[i] * (1 - t)).toString(16).padStart(2, '0')).join(''); };
 const COL = {CYAN:'#62D6F7',PINK:'#C8709A',BLUE:'#648EE1',MINT:'#89F0C4',APRICOT:'#F5C167',CORAL:'#CD6F61',PURPLE:'#9E75CD',YELLOW:'#FBE87D',DARK:'#3D3935',MID:'#7A716A',LIGHT:'#D9D4CF'};
 const $ = s => document.querySelector(s);
 const f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3);
@@ -238,7 +265,7 @@ const FILL = {
     'grants everyone': ['#E9E5E1', 'ignores risk (grants all)'], 'grants no one': ['#D9D4CF', 'ignores risk (grants none)'],
     'uninformative': ['#FFFFFF', 'no one, or everyone, takes it']},
   compare: {'opposite': ['#9E75CD', 'opposite verdicts'], 'differ': ['#F8DDA9', 'different, not opposite'], 'agree': ['#FFFFFF', 'same verdict']}};
-const LINE = {G: COL.BLUE, M: COL.DARK, D: COL.PINK};
+const LINE = {G: COL.BLUE, M: null, D: COL.PINK}; // M takes the theme's ink colour
 
 // ---- state and the one-change rule
 let st, beat = 0, explore = false, timer = null;
@@ -275,39 +302,41 @@ function drawMap() {
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const P = Object.assign({}, st, {p: (i + .5) / N}); const y = (j + .5) / N;
     if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; }
-    ctx.fillStyle = fill[kindAt(P, st.color)][0];
-    ctx.fillRect(X(i / N), Y((j + 1) / N), pw / N + .6, ph / N + .6);
+    const fc = fill[kindAt(P, st.color)][0];
+    ctx.fillStyle = fc === '#FFFFFF' ? TH.CARD : TH.dark ? mix(fc, TH.CARD, .55) : fc;
+    const x0 = Math.floor(X(i / N)), y0 = Math.floor(Y((j + 1) / N)); // whole pixels, so neighbouring cells leave no seams
+    ctx.fillRect(x0, y0, Math.ceil(X((i + 1) / N)) - x0 + 1, Math.ceil(Y(j / N)) - y0 + 1);
   }
   // each type's boundary: pi = p * k(y) = cutoff, so p = cutoff / k(y)
   for (const t of RS.TYPES) {
     const cut = RS.cutoff(st, t[1], st.b);
-    ctx.strokeStyle = LINE[t[1]]; ctx.lineWidth = 2; ctx.setLineDash(t[0] === 'L' ? [5, 4] : []);
+    ctx.strokeStyle = LINE[t[1]] || TH.DARK; ctx.lineWidth = 2; ctx.setLineDash(t[0] === 'L' ? [5, 4] : []);
     ctx.beginPath(); let on = false, end = null;
     for (let j = 0; j <= 200; j++) { const y = j / 200;
       const P = Object.assign({}, st, {p: 1}); if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; }
       const k = RS.pi(P, t), p = k > 0 ? cut / k : Infinity;
       if (p >= 0 && p <= 1) { if (!on) ctx.moveTo(X(p), Y(y)); else ctx.lineTo(X(p), Y(y)); on = true; end = [p, y]; } else on = false; }
     ctx.stroke(); ctx.setLineDash([]);
-    if (end) { ctx.font = '600 11px IBM Plex Sans'; ctx.fillStyle = LINE[t[1]];
+    if (end) { ctx.font = '600 11px IBM Plex Sans'; ctx.fillStyle = LINE[t[1]] || TH.DARK;
       const lx = Math.min(X(end[0]) + 3, W - 22), ly = t[0] === 'H' ? Y(end[1]) + 12 : Y(end[1]) + 24;
       ctx.fillText(t, lx, Math.min(ly, mt + ph - 4)); }
   }
-  ctx.strokeStyle = COL.MID; ctx.lineWidth = 1; ctx.strokeRect(ml, mt, pw, ph);
-  ctx.fillStyle = COL.MID; ctx.font = '12px IBM Plex Sans'; ctx.textAlign = 'center';
+  ctx.strokeStyle = TH.MID; ctx.lineWidth = 1; ctx.strokeRect(ml, mt, pw, ph);
+  ctx.fillStyle = TH.MID; ctx.font = '12px IBM Plex Sans'; ctx.textAlign = 'center';
   for (const v of [0, .25, .5, .75, 1]) { ctx.fillText(v, X(v), mt + ph + 15); ctx.textAlign = 'right'; ctx.fillText(v, ml - 6, Y(v) + 4); ctx.textAlign = 'center'; }
-  ctx.font = '13px IBM Plex Sans'; ctx.fillStyle = COL.DARK;
+  ctx.font = '13px IBM Plex Sans'; ctx.fillStyle = TH.DARK;
   ctx.fillText('p, High quality’s chance of success in Good circumstance', ml + pw / 2, H - 8);
   ctx.save(); ctx.translate(13, mt + ph / 2); ctx.rotate(-Math.PI / 2);
   ctx.fillText(st.mapY === 'q' ? 'q, Low quality’s relative chance' : 'm = d, relative chance in Moderate or Desperate', 0, 0); ctx.restore();
   // the current values
   const yv = st.mapY === 'q' ? st.q : st.m;
-  ctx.beginPath(); ctx.arc(X(st.p), Y(yv), 7, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.DARK; ctx.stroke();
+  ctx.beginPath(); ctx.arc(X(st.p), Y(yv), 7, 0, 7); ctx.fillStyle = TH.CARD; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = TH.DARK; ctx.stroke();
   // key
   const seen = new Set(); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const P = Object.assign({}, st, {p: (i + .5) / 40}), y = (j + .5) / 40;
     if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; } seen.add(kindAt(P, st.color)); }
   const head = st.color === 'structure' ? `relative to ${AUD[st.target]}: ` : st.color === 'verdict' ? `an audience seeking ${AUD[st.target]}: ` : `${AUD[st.target]} vs ${AUD[st.target2]} audiences: `;
   $('#key').innerHTML = `<span>${head}</span>` + Object.entries(fill).filter(([k]) => seen.has(k))
-    .map(([, [c, l]]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')
+    .map(([, [c, l]]) => `<span><i style="background:${c === '#FFFFFF' ? TH.CARD : TH.dark ? mix(c, TH.CARD, .55) : c}"></i>${l}</span>`).join('')
     + `<span>lines: where each type starts; solid High, dashed Low; <b style="color:${COL.BLUE}">G</b> <b>M</b> <b style="color:${COL.PINK}">D</b></span>`;
 }
 new ResizeObserver(() => drawMap()).observe(cv);
@@ -407,8 +436,10 @@ document.addEventListener('keydown', e => { if (['INPUT', 'SELECT'].includes(e.t
   if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });
 if (document.fonts) document.fonts.ready.then(() => drawMap());
 window.__rs = {go, get st() { return st; }, problems};
+document.addEventListener('themechange', () => { TH = THEME(); draw(); });
 go(0);
 }
 </script>
+<script src="/theme.js"></script>
 </body>
 </html>
