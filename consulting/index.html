@@ -27,6 +27,12 @@
 #chart{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize;user-select:none}
 .lever{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;font:400 .92rem/1.3 var(--sans);color:var(--muted);margin:.4rem 0 1rem}
 .lever input{width:100%;accent-color:var(--ink)}
+.togrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:.1rem 0 .4rem;font:400 .9rem/1.3 var(--sans);color:var(--muted)}
+.togs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px dashed var(--muted);border-radius:999px;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
+.tg::before{content:"+ ";color:var(--muted)}
+.tg[aria-pressed="true"]{background:var(--violet);border:1px solid var(--violet);color:#fff}
+.tg[aria-pressed="true"]::before{content:"✓ ";color:#fff}
 .note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
 .verdict{border-radius:12px;padding:1.1rem 1.3rem;color:#fff;transition:background .35s}
 .vh{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
@@ -86,9 +92,10 @@
       <div class="card">
         <p class="sit" id="sit"></p>
         <h3 class="unknown" id="q"></h3>
+        <div class="togrow"><span>What else is true?</span><div id="togs" class="togs"></div></div>
         <svg id="chart" viewBox="0 0 720 300" role="img" aria-labelledby="q"></svg>
         <div class="lever"><span id="lo"></span><input id="x" type="range" min="0" max="1" step="0.01"><span id="hi"></span></div>
-        <p class="note">Payoffs are illustrative.</p>
+        <p class="note"><span id="ghost" hidden>Dashed lines: the picture before your changes. </span>Payoffs are illustrative.</p>
         <div class="verdict" id="verdict" aria-live="polite"><p class="vh" id="vh"></p><p class="move" id="move"></p><p class="find"><span>Worth finding out</span><span id="find"></span></p></div>
       </div>
     </section>
@@ -126,6 +133,8 @@
         <li>Alberta Gambling Research Institute</li>
         <li>Ontario Problem Gambling Research Centre</li>
         <li>Regina Community Health Clinic</li>
+        <li>YMCA Regina</li>
+        <li>University of Regina</li>
         <li>University of Guelph</li>
       </ul>
     </section>
@@ -147,34 +156,42 @@
 const S = [
   {chip: 'The other side went quiet', sit: 'Your counterpart has stopped responding.', q: 'are they stalling, stuck, or gone?', x: 'what one honest question could tell you', lo: 'not much', hi: 'everything',
    find: 'What has changed on their side: a new decision-maker, a budget cycle, a competing offer?',
+   t: [{label: 'A deadline is close', a: x => -0.25}, {label: 'You have a strong alternative', b: x => 0.15}, {label: 'Little history with them', a: x => -0.12}],
    a: {n: 'watch', f: x => 0.2, l: 'Their behaviour is probably more informative than anything they would say right now; a direct question risks a polite non-answer and signals urgency.'},
    b: {n: 'ask', f: x => x - 0.25, l: 'A well-chosen question could separate the explanations quickly, and the cost of asking is small relative to what you would learn.'}},
   {chip: 'We keep conceding', sit: 'Every round, your side gives a little more.', q: 'will they ever give anything back?', x: 'how often they’ve matched your moves', lo: 'never', hi: 'always',
    find: 'Are their moves real concessions, or cosmetic ones that cost them nothing?',
+   t: [{label: 'Their moves are small or cosmetic', b: x => -0.8 * x * x}, {label: 'You need this deal more than they do', a: x => -0.35}],
    a: {n: 'hold', f: x => -0.1, l: 'Without reciprocity, further concessions mostly teach them to wait. Holding has its own cost, though: it can stall a deal you need.'},
    b: {n: 'trade', f: x => 2 * x - 1, l: 'They have been moving with you, so linked trades can keep the deal advancing without giving value away.'}},
   {chip: 'Who names a number first?', sit: 'Someone has to put a number on the table.', q: 'what is this actually worth to them?', x: 'how sure you are of the range', lo: 'guessing', hi: 'certain',
    find: 'Which benchmarks, precedents or alternatives define what they would consider reasonable?',
+   t: [{label: 'Your number has a credible benchmark', b: x => 0.25}, {label: 'They are far more experienced', b: x => -0.5 * (1 - x) * (1 - x)}],
    a: {n: 'let them open', f: x => 0.15, l: 'With little sense of the range, your number risks anchoring in the wrong place. Their opening shows you where the room is, at the cost of letting them set the frame.'},
    b: {n: 'go first', f: x => 1.1 * x - 0.5, l: 'Knowing the range lets a well-justified first offer shape the bargaining, though an overly aggressive one can end the conversation.'}},
   {chip: 'Stuck on price', sit: 'The deal has narrowed to one number, and neither side will move.', q: 'is price really all they care about?', x: 'how differently you each value other terms', lo: 'the same', hi: 'very differently',
    find: 'Which terms are cheap for you and valuable to them, and which are the reverse?',
+   t: [{label: 'Many terms are still open', b: x => 0.35 * x}, {label: 'Both sides are short on time', b: x => -0.2}],
    a: {n: 'hold the core', f: x => 0.15, l: 'If both sides value the other terms similarly, adding issues mostly adds complexity; the work is in the price itself.'},
    b: {n: 'widen', f: x => x - 0.2, l: 'Differences in what each side values create room for trades, though every added issue is one more thing to agree on.'}},
   {chip: 'A partner broke a commitment', sit: 'A partner failed to deliver what they promised.', q: 'was it a mistake, or a sign of what’s coming?', x: 'how likely it was an honest mistake', lo: 'unlikely', hi: 'very likely',
    find: 'Has this happened before, and how did they respond when it was raised?',
+   t: [{label: 'They are hard to replace', b: x => 0.4 * x, a: x => -0.1}, {label: 'The loss was large', b: x => -0.6 * (1 - x)}],
    a: {n: 'protect', f: x => 0.4 * x, l: 'If the failure looks deliberate or likely to recur, safeguards protect you, though they also signal distrust and can cost you the relationship.'},
    b: {n: 'repair', f: x => 2 * x - 1, l: 'If it was likely an honest mistake, repair preserves what the relationship is worth, provided expectations are reset and trust is rebuilt in stages.'}},
   {chip: 'A key client wants a big discount', sit: 'A long-standing client is pushing hard on price.', q: 'will this relationship last?', x: 'how likely you’ll work together again', lo: 'one-off', hi: 'for years',
    find: 'How likely is renewal, and what does this client’s goodwill mean for others?',
+   t: [{label: 'Other clients will hear about it', b: x => 0.3}, {label: 'Your margins are thin', b: x => -0.3}],
    a: {n: 'take it now', f: x => 1.5 - x, l: 'With little future at stake, there is less reason to give ground, though how you handle this still travels to others who are watching.'},
    b: {n: 'invest', f: x => 1, l: 'A long horizon makes restraint worthwhile, as long as your concessions are reciprocated rather than simply expected.'}},
   {chip: 'AI is drafting our analysis', sit: 'Your team relies on AI for analysis and recommendations.', q: 'is the AI right this time?', x: 'how costly a mistake would be', lo: 'trivial', hi: 'severe',
    find: 'What does an error actually cost here, and how often has the tool been wrong on this kind of task?',
+   t: [{label: 'The tool has a good record on this task', a: x => 0.35 * x}, {label: 'Errors would be hard to spot later', a: x => -0.35 * x * x}],
    a: {n: 'let it run', f: x => -0.6 * x, l: 'When mistakes are cheap, the time saved probably outweighs the errors, though small errors compound if no one ever checks.'},
    b: {n: 'check it', f: x => -0.2, l: 'When mistakes are costly, verification is worth the time, because confident output is hard to tell from correct output.'}},
   {chip: 'Nobody owns the AI’s call', sit: 'An AI tool recommends, a team approves, and no one is clearly accountable.', q: 'if this goes wrong, who answers for it?', x: 'how much is riding on the decision', lo: 'little', hi: 'a lot',
    find: 'Who would be asked to explain this decision if it went wrong?',
+   t: [{label: 'Decisions are easily reversed', a: x => 0.4 * x}, {label: 'Regulators or the public may scrutinize it', a: x => -0.35 * x * x}],
    a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, l: 'At low stakes, broad AI input adds value without much risk, though habits formed now carry into higher-stakes decisions.'},
    b: {n: 'name an owner', f: x => 0.25, l: 'When much is riding on it, someone has to own the decision, or accountability spreads thin across the people and the tool.'}}];
 
@@ -182,37 +199,45 @@ const COL = {a: '#B00978', b: '#278D9F', ink: '#25132D', mid: '#6E5C74', line: '
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const W = 720, H = 300, T = 18;
 let L, R, B, pw, ph, ks;
-let cur = 0, xv = 0.2, last = null;
+let cur = 0, xv = 0.2, last = null, on = [];
+// value of a move: its base curve plus whatever the active toggles add
+const val = (s, k, x, base) => s[k].f(x) + (base ? 0 : s.t.reduce((v, t, i) => v + (on[i] && t[k] ? t[k](x) : 0), 0));
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
 const svg = $('chart');
-const cross = s => { let lo = 0, hi = 1; const d = x => s.b.f(x) - s.a.f(x); for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (d(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; };
+const cross = s => { let lo = 0, hi = 1; const d = x => val(s, 'b', x) - val(s, 'a', x); for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (d(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; };
 
 function draw() {
   ks = Math.min(1.9, Math.max(1, 560 / (svg.clientWidth || 720)));
   L = 30 + 16 * ks; R = 132 * ks; B = 34 + 18 * ks; pw = W - L - R; ph = H - T - B;
   const s = S[cur], sw = cross(s);
-  let ys = []; for (let i = 0; i <= 50; i++) { ys.push(s.a.f(i / 50), s.b.f(i / 50)); }
+  const any = on.some(Boolean);
+  let ys = []; for (let i = 0; i <= 50; i++) for (const k of ['a', 'b']) { ys.push(val(s, k, i / 50)); if (any) ys.push(val(s, k, i / 50, true)); }
   const y0 = Math.min(...ys), y1 = Math.max(...ys), pad = (y1 - y0) * 0.12 || 0.1;
   const X = x => L + x * pw, Y = v => T + (1 - (v - (y0 - pad)) / (y1 - y0 + 2 * pad)) * ph;
   svg.innerHTML = '';
   el('rect', {x: X(0), y: T, width: X(sw) - X(0), height: ph, fill: COL.a, 'fill-opacity': .07});
   el('rect', {x: X(sw), y: T, width: X(1) - X(sw), height: ph, fill: COL.b, 'fill-opacity': .07});
   el('line', {x1: X(0), x2: X(1), y1: T + ph, y2: T + ph, stroke: COL.line});
-  el('line', {x1: X(sw), x2: X(sw), y1: T, y2: T + ph, stroke: COL.mid, 'stroke-dasharray': '4 4'});
-  const st = el('text', {x: X(sw), y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = 'tipping point';
+  const tips = sw > 0.005 && sw < 0.995;
+  if (tips) el('line', {x1: X(sw), x2: X(sw), y1: T, y2: T + ph, stroke: COL.mid, 'stroke-dasharray': '4 4'});
+  const st = el('text', {x: tips ? X(sw) : L + pw / 2, y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = tips ? 'tipping point' : 'no tipping point: one move pays throughout';
   const ax = el('text', {x: L + pw / 2, y: H - 8, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, fill: COL.ink}); ax.textContent = s.x + ' →';
   const yl = el('text', {x: 14, y: T + ph / 2, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid, transform: `rotate(-90 14 ${T + ph / 2})`}); yl.textContent = 'how well it pays off';
-  for (const k of ['a', 'b']) {
-    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(s[k].f(x)).toFixed(1); }
-    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
-    const t = el('text', {x: X(1) + 8 * ks, y: Y(s[k].f(1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL[k]}); t.textContent = s[k].n;
+  if (any) for (const k of ['a', 'b']) {
+    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(val(s, k, x, true)).toFixed(1); }
+    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 2, 'stroke-opacity': .35, 'stroke-dasharray': '6 5'});
   }
-  const da = s.a.f(xv), db = s.b.f(xv), win = db > da ? 'b' : 'a';
+  for (const k of ['a', 'b']) {
+    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(val(s, k, x)).toFixed(1); }
+    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
+    const t = el('text', {x: X(1) + 8 * ks, y: Y(val(s, k, 1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL[k]}); t.textContent = s[k].n;
+  }
+  const da = val(s, 'a', xv), db = val(s, 'b', xv), win = db > da ? 'b' : 'a';
   const span = Math.max(...ys) - Math.min(...ys), gap = Math.abs(db - da) / span;
   const level = gap < 0.07 ? 'close' : gap < 0.3 ? 'lean' : 'clear';
   el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
-  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(s[k].f(xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
-  $('x').value = xv;
+  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(val(s, k, xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
+  $('x').value = xv; $('ghost').hidden = !any;
   const key = win + level;
   if (key !== last) { const v = $('verdict'); v.style.background = level === 'close' ? COL.ink : COL[win];
     const other = win === 'a' ? 'b' : 'a';
@@ -222,10 +247,15 @@ function draw() {
       $('find').textContent = s.find; v.classList.remove('fade'); };
     if (last === null) put(); else { v.classList.add('fade'); setTimeout(put, 160); } last = key; }
 }
-function pick(i) { cur = i; xv = 0.2; last = null; const s = S[i];
+function toggles() { const box = $('togs'); box.innerHTML = '';
+  S[cur].t.forEach((t, i) => { const b = document.createElement('button'); b.className = 'tg'; b.type = 'button';
+    b.setAttribute('aria-pressed', !!on[i]); b.textContent = t.label;
+    b.onclick = () => { on[i] = !on[i]; b.setAttribute('aria-pressed', on[i]); last = null; draw(); }; box.appendChild(b); });
+  $('ghost').hidden = !on.some(Boolean); }
+function pick(i) { cur = i; xv = 0.2; last = null; on = []; const s = S[i];
   document.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
   $('sit').textContent = s.sit; $('q').textContent = s.q;
-  $('lo').textContent = s.lo; $('hi').textContent = s.hi; $('x').setAttribute('aria-label', s.x); draw(); }
+  $('lo').textContent = s.lo; $('hi').textContent = s.hi; $('x').setAttribute('aria-label', s.x); toggles(); draw(); }
 S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip; b.onclick = () => pick(i); $('chips').appendChild(b); });
 new ResizeObserver(() => draw()).observe(svg);
 $('x').addEventListener('input', e => { xv = +e.target.value; draw(); });
