@@ -33,6 +33,18 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "biology",
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "conflict management",
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "error-management"
  },
  {
@@ -70,6 +82,14 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management",
+   "negotiation"
+  ],
   "id": "reciprocity"
  },
  {
@@ -101,6 +121,17 @@ LIB.principles = [
   "family": "believing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "conflict management",
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "change-detection"
  },
  {
@@ -133,6 +164,19 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "economics",
+   "statistics"
+  ],
+  "applications": [
+   "medicine",
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "value-of-information"
  },
  {
@@ -163,6 +207,14 @@ LIB.principles = [
   "family": "believing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "psychology"
+  ],
+  "applications": [],
+  "courses": [
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "learning-from-feedback"
  },
  {
@@ -196,6 +248,17 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "statistics",
+   "sociology"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "wisdom-of-crowds"
  },
  {
@@ -228,6 +291,18 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "negotiation",
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "calibration"
  },
  {
@@ -260,6 +335,16 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "artificial intelligence"
+  ],
   "id": "explore-and-exploit"
  },
  {
@@ -294,6 +379,14 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "biology",
+   "psychology"
+  ],
+  "applications": [],
+  "courses": [
+   "negotiation"
+  ],
   "id": "risk-sensitive-choice"
  },
  {
@@ -324,6 +417,14 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "economics",
+   "biology"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [],
   "id": "intertemporal-choice"
  },
  {
@@ -356,6 +457,17 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "medicine",
+   "public policy"
+  ],
+  "courses": [
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "causal-inference"
  },
  {
@@ -389,6 +501,15 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "public policy"
+  ],
+  "courses": [
+   "conflict management"
+  ],
   "id": "public-goods"
  },
  {
@@ -422,6 +543,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "sociology",
+   "economics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "conflict management"
+  ],
   "id": "coordination"
  },
  {
@@ -456,6 +587,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "bargaining"
  },
  {
@@ -489,6 +630,13 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management"
+  ],
   "id": "hawk-dove"
  },
  {
@@ -521,6 +669,13 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management"
+  ],
   "id": "war-of-attrition"
  },
  {
@@ -553,6 +708,14 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management",
+   "negotiation"
+  ],
   "id": "ultimatum-game"
  },
  {
@@ -583,6 +746,17 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "public policy",
+   "management"
+  ],
+  "courses": [
+   "conflict management",
+   "statistics"
+  ],
   "id": "inspection-game"
  },
  {
@@ -616,6 +790,17 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "conflict management",
+   "negotiation",
+   "artificial intelligence"
+  ],
   "id": "el-farol"
  },
  {
@@ -649,6 +834,15 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "conflict management"
+  ],
   "id": "beauty-contest"
  },
  {
@@ -682,6 +876,17 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance",
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "winners-curse"
  },
  {
@@ -711,6 +916,13 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management"
+  ],
   "id": "hamiltons-rule"
  },
  {
@@ -748,6 +960,18 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "biology",
+   "economics"
+  ],
+  "applications": [
+   "marketing",
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "costly-signaling"
  },
  {
@@ -779,6 +1003,13 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "negotiation"
+  ],
   "id": "marginal-value-theorem"
  },
  {
@@ -810,6 +1041,14 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "yes",
+  "disciplines": [
+   "sociology",
+   "psychology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management"
+  ],
   "id": "volunteers-dilemma"
  },
  {
@@ -842,6 +1081,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "batna-and-zopa"
  },
  {
@@ -874,6 +1123,17 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics",
+   "psychology"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "conflict management",
+   "negotiation"
+  ],
   "id": "logrolling"
  },
  {
@@ -908,6 +1168,17 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology"
+  ],
+  "applications": [
+   "marketing",
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "anchoring"
  },
  {
@@ -939,6 +1210,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "adverse-selection"
  },
  {
@@ -972,6 +1253,18 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "statistics",
+   "negotiation",
+   "artificial intelligence"
+  ],
   "id": "base-rates"
  },
  {
@@ -1003,6 +1296,16 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "statistics",
+   "negotiation"
+  ],
   "id": "regression-to-the-mean"
  },
  {
@@ -1034,6 +1337,16 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "statistics",
+   "negotiation"
+  ],
   "id": "survivorship-bias"
  },
  {
@@ -1066,6 +1379,15 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "statistics",
+   "economics"
+  ],
+  "applications": [],
+  "courses": [
+   "negotiation",
+   "artificial intelligence"
+  ],
   "id": "optimal-stopping"
  },
  {
@@ -1099,6 +1421,18 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "economics"
+  ],
+  "applications": [
+   "marketing",
+   "finance"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "reference-dependence-and-loss-aversion"
  },
  {
@@ -1131,6 +1465,16 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "probability-weighting"
  },
  {
@@ -1161,6 +1505,13 @@ LIB.principles = [
   "family": "believing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "psychology"
+  ],
+  "applications": [],
+  "courses": [
+   "statistics"
+  ],
   "id": "streaks-hot-hand-and-gamblers-fallacy"
  },
  {
@@ -1192,6 +1543,15 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "ambiguity-aversion"
  },
  {
@@ -1221,6 +1581,15 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "advertising-goodwill"
  },
  {
@@ -1252,6 +1621,17 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "marketing",
+   "public policy"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "hotellings-law"
  },
  {
@@ -1284,6 +1664,15 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "statistics"
+  ],
   "id": "multiple-comparisons"
  },
  {
@@ -1314,6 +1703,16 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "statistics"
+  ],
   "id": "noise-and-bias"
  },
  {
@@ -1343,6 +1742,14 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [],
+  "courses": [
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "overfitting"
  },
  {
@@ -1375,6 +1782,15 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [],
+  "courses": [
+   "statistics",
+   "negotiation"
+  ],
   "id": "law-of-small-numbers"
  },
  {
@@ -1411,6 +1827,15 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "expected-utility-and-risk-premiums"
  },
  {
@@ -1443,6 +1868,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "yes",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance",
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "informational-cascades"
  },
  {
@@ -1475,6 +1910,15 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "bet-hedging"
  },
  {
@@ -1507,6 +1951,14 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "yes",
+  "disciplines": [
+   "biology"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management",
+   "negotiation"
+  ],
   "id": "indirect-reciprocity"
  },
  {
@@ -1538,6 +1990,15 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "statistics"
+  ],
   "id": "equivalence-and-meaningful-effects"
  },
  {
@@ -1570,6 +2031,17 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "statistics",
+   "psychology"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "statistics",
+   "artificial intelligence"
+  ],
   "id": "bayesian-updating"
  },
  {
@@ -1601,6 +2073,14 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management",
+   "negotiation"
+  ],
   "id": "trust-game"
  },
  {
@@ -1632,6 +2112,13 @@ LIB.principles = [
   "family": "interacting",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [],
+  "courses": [
+   "conflict management"
+  ],
   "id": "centipede-game"
  },
  {
@@ -1663,6 +2150,16 @@ LIB.principles = [
   "family": "interacting",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "finance"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
   "id": "screening"
  },
  {
@@ -1695,6 +2192,16 @@ LIB.principles = [
   "family": "choosing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "economics",
+   "psychology"
+  ],
+  "applications": [
+   "public policy"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "present-bias"
  },
  {
@@ -1726,6 +2233,16 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "economics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "mental-accounting"
  },
  {
@@ -1757,6 +2274,17 @@ LIB.principles = [
   "family": "choosing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology",
+   "economics"
+  ],
+  "applications": [
+   "public policy",
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
   "id": "defaults"
  },
  {
@@ -1787,6 +2315,13 @@ LIB.principles = [
   "family": "believing",
   "time": "no",
   "scale": "no",
+  "disciplines": [
+   "psychology"
+  ],
+  "applications": [
+   "public policy"
+  ],
+  "courses": [],
   "id": "availability"
  },
  {
@@ -1818,6 +2353,14 @@ LIB.principles = [
   "family": "believing",
   "time": "yes",
   "scale": "no",
+  "disciplines": [
+   "statistics",
+   "economics"
+  ],
+  "applications": [],
+  "courses": [
+   "statistics"
+  ],
   "id": "streak-selection-bias"
  }
 ];
