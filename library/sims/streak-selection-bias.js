@@ -22,11 +22,11 @@ LIB.sims['streak-selection-bias'] = () => {
     beats: [
       {set: {show: true}, cap: 'Sixty friends throw twenty darts each. Each dot is one friend\'s hit rate on the throw right after three hits in a row.'},
       {set: {truth: true}, cap: 'Every one of them is a fair thrower: each dart hits half the time, streak or no streak.'},
-      {set: {avg: true}, cap: 'Yet their average after a streak sits well below 50%. Measured this way, fair throwers look as if they go cold.'},
+      {set: {avg: true}, cap: 'Yet their average after a streak sits well below 50%. Measured this way, fair throwers look as if they go cold: streak-selection bias.'},
       {set: {ctl: true}, cap: 'The cause is the count, not the throwers: in a short run, the throws right after a streak are more often misses. This sets how many throws each friend makes.'},
       {set: {x: 120}, cap: 'With 120 throws each, the average closes in on 50%. The bias belongs to short sequences.'},
       {set: {x: 10}, cap: 'With only ten throws, it is stronger still. A test that expects 50% here is tilted against finding a hot hand.'},
-      {set: {slider: true}, cap: 'This slider sets the streak you look after.'},
+      {set: {slider: true}, cap: 'What if you looked after a shorter streak? Try the slider.'},
       {set: {lever: 1}, cap: 'Look after a single hit: the bias shrinks. The longer the streak you condition on, the bigger it gets.'},
       {explore: true, cap: 'Your turn: drag the throws and the slider.'}],
     build(svg) {

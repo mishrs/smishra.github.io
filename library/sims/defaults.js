@@ -14,8 +14,8 @@ LIB.sims['defaults'] = () => {
   const best = sd => K.argbest(d => total(d, sd), K.range(0, 16, 0.5));
   let E = {};
   return {
-    counters: [{label: 'misfit of those who stay', sub: 'points, summed over everyone at the default', col: COL.CORAL},
-      {label: 'effort of those who switch', sub: 'points\' worth, summed', col: COL.BLUE}],
+    counters: [{label: 'misfit of those who stay', sub: 'points, summed over everyone at the default', col: COL.BLUE},
+      {label: 'effort of those who switch', sub: 'points\' worth, summed', col: COL.CORAL}],
     lever: {name: 'how much people\'s needs differ', min: 0.5, max: 6, step: 0.5, fmt: v => '±' + v + ' points'},
     init: {x: 0, lever: 2, show: false, ctl: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(16), toX: s => dx(s.x), fromX: px => Math.round(clamp(dx.inv(px), 0, 16) * 2) / 2},
@@ -25,7 +25,7 @@ LIB.sims['defaults'] = () => {
       {set: {x: 3}, cap: 'A default of 3%: more people stay, each carrying the gap between 3% and what fits them.'},
       {set: {bench: true}, cap: 'Counting both the misfit of stayers and the effort of switchers, the best default sits near the middle of what people need.'},
       {set: {x: 'best'}, cap: 'A good default spares most people the effort and leaves them close to what fits.'},
-      {set: {slider: true}, cap: 'This slider sets how much people\'s needs differ.'},
+      {set: {slider: true}, cap: 'What if people\'s needs differed more? Try the slider.'},
       {set: {lever: 6}, cap: 'When needs differ widely, no default fits many people, and most must decide anyway.'},
       {set: {x: 'best'}, cap: 'Then asking everyone to choose costs little extra. When people are alike and put things off, a good default does more.'},
       {explore: true, cap: 'Your turn: drag the default and the slider.'}],
@@ -42,7 +42,7 @@ LIB.sims['defaults'] = () => {
     },
     render(s) {
       emp.forEach((e, i) => { const v = ideal(e, s.lever), stay = Math.abs(v - s.x) <= KEFF;
-        LIB.moveTo(E.dots[i], ix(v), 130 + e.j * 180); K.paint(E.dots[i], {fill: s.ctl ? (stay ? COL.CORAL : COL.BLUE) : COL.MID, vis: s.show}); });
+        LIB.moveTo(E.dots[i], ix(v), 130 + e.j * 180); K.paint(E.dots[i], {fill: s.ctl ? (stay ? COL.BLUE : COL.CORAL) : COL.MID, vis: s.show}); });
       K.show(E.axis, s.show);
       E.band.setAttribute('x', ix(Math.max(0, s.x - KEFF))); E.band.setAttribute('width', ix(Math.min(16, s.x + KEFF)) - ix(Math.max(0, s.x - KEFF)));
       LIB.moveTo(E.def, ix(s.x), 0); K.show([E.def, E.band], s.ctl);

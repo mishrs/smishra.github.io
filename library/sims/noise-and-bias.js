@@ -21,9 +21,9 @@ LIB.sims['noise-and-bias'] = () => {
       {set: {target: true}, cap: 'The bag weighs exactly 1000 g. Every reading misses it.'},
       {set: {mean: true}, cap: 'Two different things go wrong: the readings centre 40 g too high (offset), and they wander from day to day (scatter).'},
       {set: {ctl: true}, cap: 'You can correct the scale by subtracting a fixed amount from every reading.'},
-      {set: {bench: true}, cap: 'Subtracting the offset is the best a fixed correction can do.'},
+      {set: {bench: true}, cap: 'Subtracting the offset is the best a fixed correction can do: it removes the bias and leaves the noise.'},
       {set: {x: 40}, cap: 'Subtract 40 g: the offset is gone, and the scatter is untouched. No correction can remove it.'},
-      {set: {slider: true}, cap: 'Scatter is fixed only by a steadier scale. This slider sets how much it scatters.'},
+      {set: {slider: true}, cap: 'Scatter is fixed only by a steadier scale. What if the scale scattered less? Try the slider.'},
       {set: {lever: 6}, cap: 'A steadier scale: now the readings sit close to the truth. Average squared error is offset squared plus scatter squared.'},
       {explore: true, cap: 'Your turn: drag the correction and the slider.'}],
     build(svg) {

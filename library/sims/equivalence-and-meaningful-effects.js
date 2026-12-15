@@ -22,9 +22,9 @@ LIB.sims['equivalence-and-meaningful-effects'] = () => {
       {set: {zero: true}, cap: 'Most bars cross zero: "no significant difference". That does not show the routes are the same.'},
       {set: {ctl: true}, cap: 'Decide first what difference would matter to you. The shaded band is that margin: here, three minutes either way.'},
       {set: {x: 1}, cap: 'Care about one minute: almost no bar fits inside the band, so ten trips cannot show the routes are the same.'},
-      {set: {slider: true}, cap: 'This slider sets how many trips each friend times.'},
+      {set: {slider: true}, cap: 'What if each friend timed many more trips? Try the slider.'},
       {set: {lever: 400}, cap: 'Four hundred trips: the bars shrink, most now exclude zero, and the new route is "significantly" slower, by about a minute.'},
-      {set: {x: 3}, cap: 'With a three-minute margin, those same bars show the routes are the same for every purpose you care about.'},
+      {set: {x: 3}, cap: 'With a three-minute margin, an equivalence test on those same bars shows the routes are the same for every purpose you care about.'},
       {explore: true, cap: 'Your turn: drag the margin and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {

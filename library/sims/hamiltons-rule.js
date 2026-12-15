@@ -21,7 +21,7 @@ LIB.sims['hamiltons-rule'] = () => {
       {set: {line: true}, cap: 'Your rule: help when their benefit is at least this many times your cost. You help above the line. Outlined dots are mistakes.'},
       {set: {bench: true}, cap: 'Hamilton\'s rule: help when relatedness times benefit beats the cost. A cousin shares one gene in eight, so the line sits at eight times the cost.'},
       {set: {x: 8}, cap: 'Help when they gain eight times what you give: in evolutionary terms, every remaining request costs more than it returns.'},
-      {set: {slider: true}, cap: 'This slider sets how related you are.'},
+      {set: {slider: true}, cap: 'What if they were more closely related to you? Try the slider.'},
       {set: {lever: 0.5}, cap: 'A sibling shares one gene in two, so far smaller benefits justify the same cost.'},
       {set: {x: 2}, cap: 'Move the line to twice the cost. Benefit and cost here are in fitness; money only stands in for them.'},
       {explore: true, cap: 'Your turn: drag the line and the slider.'}],

@@ -14,18 +14,18 @@ LIB.sims['batna-and-zopa'] = () => {
     return {walked, worse, deals, paid}; };
   let E = {};
   return {
-    counters: [{label: 'good deals you walked from', sub: 'inside the zone, but past your walk-away', col: COL.CORAL},
-      {label: 'deals worse than your alternative', sub: 'you paid more than driving on', col: COL.BLUE}],
+    counters: [{label: 'good deals you walked from', sub: 'inside the zone, but past your walk-away', col: COL.BLUE},
+      {label: 'deals worse than your alternative', sub: 'you paid more than driving on', col: COL.CORAL}],
     lever: {name: 'cost of the drive to the next sale', min: 0, max: 30, step: 1, fmt: v => '$' + v},
     init: {x: 35, lever: 10, show: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(20), x1: wx(80), toX: s => wx(s.x), fromX: p2 => Math.round(clamp(wx.inv(p2), 20, 80))},
     beats: [
       {set: {show: true}, cap: 'Forty garage sales have the lamp you want. Each dot is the lowest price that seller would take.'},
       {set: {ctl: true}, cap: 'Your walk-away price: you haggle with sellers below it and leave the rest. Set too low, you walk from deals worth taking.'},
-      {set: {bench: true}, cap: 'Your best alternative is the same lamp for $40 at the next sale, plus a $10 drive. Any deal under $50 beats it: that is the zone.'},
+      {set: {bench: true}, cap: 'Your best alternative to a negotiated agreement (BATNA) is the same lamp for $40 at the next sale, plus a $10 drive. Any deal under $50 beats it: that is the zone of possible agreement (ZOPA).'},
       {set: {x: 50}, cap: 'Walk away exactly at your alternative, and you take every deal in the zone and none outside it.'},
       {set: {x: 70}, cap: 'Set it higher to feel flexible, and you pay more than driving on would have cost.'},
-      {set: {slider: true}, cap: 'This slider sets what the drive costs you.'},
+      {set: {slider: true}, cap: 'What if the drive to the next sale cost more? Try the slider.'},
       {set: {lever: 25}, cap: 'A worse alternative widens the zone: more deals are worth taking, and sellers can ask more.'},
       {set: {x: 65}, cap: 'Your walk-away price should move with your alternative, and nothing else.'},
       {explore: true, cap: 'Your turn: drag your walk-away price and the slider.'}],

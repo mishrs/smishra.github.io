@@ -22,7 +22,7 @@ LIB.sims['calibration'] = () => {
       {set: {x: 50}, cap: 'A fifty-minute window always holds, and tells your friends almost nothing.'},
       {set: {bench: true}, cap: 'The narrowest window that holds eight times in ten sits here: calibrated, and as sharp as your trips allow.'},
       {set: {x: 'best'}, cap: 'Good calibration means your eight-in-ten promises come true eight times in ten. Sharpness means they are as narrow as that allows.'},
-      {set: {slider: true}, cap: 'This slider sets how variable your trips are.'},
+      {set: {slider: true}, cap: 'What if your trips were steadier? Try the slider.'},
       {set: {lever: 4}, cap: 'With steadier trips, the same eight-in-ten promise can be much narrower.'},
       {set: {x: 'best'}, cap: 'Only less variable trips buy a narrower honest window.'},
       {explore: true, cap: 'Your turn: drag the window and the slider.'}],

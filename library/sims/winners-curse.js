@@ -23,10 +23,10 @@ LIB.sims['winners-curse'] = () => {
     beats: [
       {set: {show: true}, cap: 'A jar of coins at a fundraiser holds $100. Forty times, you and four others bid on it, each going by a guess; the others bid 20% under theirs. Each row is one auction; the ring is your bid.'},
       {set: {ctl: true}, cap: 'This sets how far below your estimate you bid. Bid your honest estimate and you win only when you guessed highest, usually too high.'},
-      {set: {bench: true}, cap: 'Winning is bad news: it tells you your estimate was the most optimistic. The best shade allows for that.'},
+      {set: {bench: true}, cap: 'Winning is bad news: it tells you your estimate was the most optimistic. That is the winner\'s curse, and the best shade allows for it.'},
       {set: {x: 'best'}, cap: 'Shade by this much and wins turn profitable, though you win less often.'},
       {set: {x: 0.4}, cap: 'Shade too much and you almost never win, even when the jar was going cheap.'},
-      {set: {slider: true}, cap: 'This slider sets how far everyone\'s estimates stray.'},
+      {set: {slider: true}, cap: 'What if everyone\'s estimates strayed further? Try the slider.'},
       {set: {lever: 30}, cap: 'The noisier the estimates, the more the highest one overshoots, and the bigger the shade you need.'},
       {set: {x: 'best'}, cap: 'Move to the new best shade.'},
       {explore: true, cap: 'Your turn: drag your shade and the slider.'}],

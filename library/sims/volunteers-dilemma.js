@@ -21,10 +21,10 @@ LIB.sims['volunteers-dilemma'] = () => {
     beats: [
       {set: {show: true}, cap: 'Forty times the elevator breaks, and four neighbours notice. Reporting costs whoever does it a little time; a working elevator is worth far more to all of them.'},
       {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. A purple outline means you reported; mint means someone did.'},
-      {set: {bench: true}, cap: 'In the stable mix, each neighbour reports just often enough that reporting and waiting pay the same: here, about four times in ten.'},
+      {set: {bench: true}, cap: 'The volunteer\'s dilemma has a stable mix: each neighbour reports just often enough that reporting and waiting pay the same, here about four times in ten.'},
       {set: {x: 'best'}, cap: 'At that chance, no one gains by reporting more often or less.'},
       {set: {group: true}, cap: 'Your chance is one number; the building\'s chance that anyone reports is another. Here it is high.'},
-      {set: {slider: true}, cap: 'This slider sets how many neighbours notice.'},
+      {set: {slider: true}, cap: 'What if more neighbours noticed? Try the slider.'},
       {set: {lever: 30}, cap: 'With thirty watching, each one\'s best chance of reporting drops to a few percent.'},
       {set: {x: 'best'}, cap: 'And the chance anyone reports falls too: more bystanders, less help. That is the bystander effect.'},
       {explore: true, cap: 'Your turn: drag the chance of reporting, and the slider.'}],
