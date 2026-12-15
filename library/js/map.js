@@ -24,7 +24,8 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     }
     chipbox.appendChild(line);
   }
-  root.appendChild(chipbox);
+  const jumps = h('nav', 'jumps'); jumps.setAttribute('aria-label', 'Jump to a family');   // buttons, because the hash belongs to the router
+  root.append(jumps, chipbox);
 
   const active = Object.entries(sel);
   const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
@@ -37,7 +38,10 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   LIB.families.forEach(fam => {
     const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
     if (active.length && !items.some(matches)) return;                     // a family with no match folds away
-    const sec = h('section', 'family'), t = h('h2');
+    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'jump', fam.id);
+    jump.type = 'button'; jump.style.background = fam.col + '40'; jump.style.borderColor = fam.col;
+    jump.onclick = () => sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    jumps.appendChild(jump);
     t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; t.style.borderBottomColor = fam.col; sec.appendChild(t);
     const grid = h('div', 'cards');
     const live = p => !!LIB.sims[p.id];                                     // simulated principles first; an unbuilt simulation's sketch is greyed
