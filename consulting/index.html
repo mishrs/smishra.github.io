@@ -21,21 +21,23 @@
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--chartreuse);border-color:var(--chartreuse);font-weight:600}
 .card{border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);background:#fff}
-.q{font:600 1.12rem/1.4 var(--sans);margin:0 0 .25rem}
-.model{font:400 .88rem/1.45 var(--sans);color:var(--muted);margin:0 0 .75rem}
+.sit{font:400 .95rem/1.45 var(--sans);color:var(--muted);margin:0 0 .2rem}
+.unknown{font:600 clamp(1.3rem,2.6vw,1.6rem)/1.25 var(--sans);color:var(--ink);margin:0 0 .6rem;letter-spacing:-.01em}
+.unknown::before{content:"The unknown: ";color:var(--magenta);font-weight:600}
 #chart{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize;user-select:none}
 .lever{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;font:400 .92rem/1.3 var(--sans);color:var(--muted);margin:.4rem 0 1rem}
 .lever input{width:100%;accent-color:var(--ink)}
-.verdict{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--rule);padding-top:1rem}
-.badge{flex:none;font:600 .92rem/1 var(--sans);color:#fff;border-radius:999px;padding:.5rem .85rem;transition:background .3s}
-.move{font:400 1.05rem/1.55 var(--serif);margin:0;transition:opacity .2s}
-.move.fade{opacity:0}
+.note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
+.verdict{border-radius:12px;padding:1.1rem 1.3rem;color:#fff;transition:background .35s}
+.vh{font:600 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
+.move{font:400 1.08rem/1.5 var(--sans);margin:0;opacity:.95;transition:opacity .2s}
+.fade .vh,.fade .move{opacity:0}.fade .vh{transform:translateY(6px)}
 .formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
 .fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
 .proof{font-family:var(--sans);font-size:.95rem;color:var(--muted);padding:1.5rem 0 2.5rem;border-top:1px solid var(--rule);margin-top:1.5rem;display:grid;gap:.4rem}
 .proof b{color:var(--ink);font-weight:600}
-@media (prefers-reduced-motion:reduce){.move,.badge{transition:none}}
+@media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
 </style>
 
 </head>
@@ -57,20 +59,21 @@
     <section class="c-hero" aria-labelledby="consulting-h">
       <h1 id="consulting-h">Adaptive Ventures Consulting</h1>
       <p class="c-sub">Negotiation and decision strategy for organizations working with AI.</p>
-      <p class="lead">Every negotiation turns on who you are, who you’re dealing with, the game that connects you, and the history between you. The right move depends on those conditions, and once AI is part of the work, so does what you delegate to it and what you check.</p>
+      <p class="lead">Every negotiation turns on who you are, who you’re dealing with, the game that connects you, and the history between you. Each of them hides something you don’t know, and once AI is part of the work, so does every answer it gives you. Adaptive Ventures Consulting reduces that uncertainty, then helps you choose the move that pays given what remains.</p>
       <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Adaptive%20Ventures%20Consulting">Start a conversation</a>
     </section>
 
     <section class="picker" aria-labelledby="picker-h">
       <h2 id="picker-h">What are you facing?</h2>
-      <p class="hint">Pick a situation, then drag across the chart. As the condition changes, so does the move that pays.</p>
+      <p class="hint">Every hard call comes down to something you don’t know. Pick a situation, then slide what you know: the right move changes with it.</p>
       <div class="chips" id="chips" role="group" aria-label="Situations"></div>
       <div class="card">
-        <p class="q" id="q"></p>
-        <p class="model" id="model"></p>
+        <p class="sit" id="sit"></p>
+        <h3 class="unknown" id="q"></h3>
         <svg id="chart" viewBox="0 0 720 300" role="img" aria-labelledby="q"></svg>
         <div class="lever"><span id="lo"></span><input id="x" type="range" min="0" max="1" step="0.01"><span id="hi"></span></div>
-        <div class="verdict" aria-live="polite"><span class="badge" id="badge"></span><p class="move" id="move"></p></div>
+        <p class="note">Payoffs are illustrative.</p>
+        <div class="verdict" id="verdict" aria-live="polite"><p class="vh" id="vh"></p><p class="move" id="move"></p></div>
       </div>
     </section>
 
@@ -95,41 +98,33 @@
   </footer>
 </div>
 <script>
-// Each situation is a small expected-value model with illustrative numbers. x runs 0 to 1 along one condition;
-// move a pays at low x, move b at high x; the switch point is where their values cross.
+// Each situation is a small expected-value model with illustrative numbers. x runs 0 to 1 along what the client knows or expects;
+// move a pays at low x, move b at high x; the tipping point is where their values cross.
 const S = [
-  {chip: 'The other side went quiet', q: 'Your counterpart has stopped responding.', x: 'how much one direct question could reveal', lo: 'little', hi: 'a lot',
-   model: 'Value of asking = what the answer reveals − the cost of looking anxious; value of reading their behaviour stays flat.',
-   a: {n: 'read them', f: x => 0.2, m: 'Read their behaviour. What they choose, and when, tells you more than a question would. Act on your best working explanation.'},
-   b: {n: 'ask', f: x => x - 0.25, m: 'Ask the question that separates the explanations: “Is it budget or timing?” One diagnostic answer beats a week of guessing.'}},
-  {chip: 'We keep conceding', q: 'Every round, your side gives a little more.', x: 'how often they match your moves', lo: 'never', hi: 'always',
-   model: 'Value of a concession = (chance they reciprocate × what you gain) − (chance they pocket it × what you lose).',
-   a: {n: 'hold', f: x => -0.1, m: 'Hold. Unmatched concessions teach the other side to wait you out. Make your next move conditional on theirs.'},
-   b: {n: 'trade', f: x => 2 * x - 1, m: 'Trade: give on terms that cost you little, and tie each move to one of theirs. Movement invites movement.'}},
-  {chip: 'Who names a number first?', q: 'Someone has to put the first number on the table.', x: 'how well you know the likely range', lo: 'guessing', hi: 'well',
-   model: 'Value of going first = the pull of your anchor − the cost of anchoring in the wrong place; letting them open is worth a steady amount of information.',
-   a: {n: 'draw them out', f: x => 0.15, m: 'Let them open. Their number tells you where the range sits; yours would tell them where you stand.'},
-   b: {n: 'go first', f: x => 1.1 * x - 0.5, m: 'Go first, ambitiously, and back the number with a benchmark. A justified opening frames everything after it.'}},
-  {chip: 'Stuck on price', q: 'The deal has narrowed to one number, and neither side will move.', x: 'how differently the sides value other terms', lo: 'alike', hi: 'very differently',
-   model: 'Value of widening = gains from trading across differences − the cost of a more complicated deal.',
-   a: {n: 'protect the core', f: x => 0.15, m: 'Keep it simple and protect the term that matters most to you. Extra issues only add noise here.'},
-   b: {n: 'widen the deal', f: x => x - 0.2, m: 'Widen the deal: bring in timing, scope or risk-sharing, and trade what costs you least for what matters most to you.'}},
-  {chip: 'A partner broke a commitment', q: 'A partner failed to deliver what they promised.', x: 'chance it was an honest mistake', lo: '0%', hi: '100%',
-   model: 'Repair = chance of a mistake × value of restored trust − chance of exploitation × further losses; protecting keeps part of the relationship and caps the losses.',
-   a: {n: 'protect', f: x => 0.4 * x, m: 'Treat it as a pattern. Reduce your exposure, add safeguards, and make the consequence of the next failure clear.'},
-   b: {n: 'repair', f: x => 2 * x - 1, m: 'Treat it as a mistake. Clarify expectations, restore what was lost, and rebuild trust through small, testable steps.'}},
-  {chip: 'A key client wants a big discount', q: 'A long-standing client is pushing hard on price.', x: 'chance you will deal again', lo: 'one-off', hi: 'certain',
-   model: 'Repeated-game logic: a hard line pays more today but less in every later round; the future is weighted by the chance it happens.',
-   a: {n: 'take value now', f: x => 1.5 - x, m: 'Protect the value in this deal. Restraint only pays when there is a future to collect it in.'},
-   b: {n: 'invest', f: x => 1, m: 'Give ground where it builds the relationship. A reputation for fair dealing compounds across renewals.'}},
-  {chip: 'AI is drafting our analysis', q: 'Your team uses AI to produce analysis and recommendations.', x: 'cost of acting on an error', lo: 'trivial', hi: 'severe',
-   model: 'Skipping review costs error rate × cost of an error; review costs a fixed amount of time.',
-   a: {n: 'draft fast', f: x => -0.6 * x, m: 'Let it draft. When plausible is good enough, speed is the point.'},
-   b: {n: 'verify', f: x => -0.2, m: 'Check it against sources before anyone acts. Fluent output feels correct whether or not it is.'}},
-  {chip: 'Nobody owns the AI’s call', q: 'An AI tool recommends, a team approves, and no one is clearly accountable.', x: 'consequences of the decision', lo: 'minor', hi: 'major',
-   model: 'Open advice gains reach but loses more as stakes rise, because shared approval spreads responsibility thin; a named owner costs a little coordination.',
-   a: {n: 'let it advise', f: x => 0.4 - 0.8 * x, m: 'Let the system recommend and analyze widely. At low stakes, reach is worth more than ownership.'},
-   b: {n: 'name an owner', f: x => 0.25, m: 'Name the person who decides, and make that authority visible. Approval without an owner means nobody is responsible.'}}];
+  {chip: 'The other side went quiet', sit: 'Your counterpart has stopped responding.', q: 'are they stalling, stuck, or gone?', x: 'what one honest question could tell you', lo: 'not much', hi: 'everything',
+   a: {n: 'watch', f: x => 0.2, h: 'Watch what they do.', m: 'Their next move will tell you more than any answer they’d give.'},
+   b: {n: 'ask', f: x => x - 0.25, h: 'Just ask.', m: '“Is it budget, or timing?” One good question ends a week of guessing.'}},
+  {chip: 'We keep conceding', sit: 'Every round, your side gives a little more.', q: 'will they ever give anything back?', x: 'how often they’ve matched your moves', lo: 'never', hi: 'always',
+   a: {n: 'hold', f: x => -0.1, h: 'Stop giving.', m: 'Every free concession teaches them to wait you out.'},
+   b: {n: 'trade', f: x => 2 * x - 1, h: 'Give to get.', m: 'Trade what’s cheap for you, and tie every move to one of theirs.'}},
+  {chip: 'Who names a number first?', sit: 'Someone has to put a number on the table.', q: 'what is this actually worth to them?', x: 'how sure you are of the range', lo: 'guessing', hi: 'certain',
+   a: {n: 'let them open', f: x => 0.15, h: 'Let them go first.', m: 'Their number shows you where the room is.'},
+   b: {n: 'go first', f: x => 1.1 * x - 0.5, h: 'Name your number.', m: 'A confident, well-backed first offer frames everything that follows.'}},
+  {chip: 'Stuck on price', sit: 'The deal has narrowed to one number, and neither side will move.', q: 'is price really all they care about?', x: 'how differently you each value other terms', lo: 'the same', hi: 'very differently',
+   a: {n: 'hold the core', f: x => 0.15, h: 'Hold what matters.', m: 'Keep it simple. Adding issues now only adds noise.'},
+   b: {n: 'widen', f: x => x - 0.2, h: 'Make the deal bigger.', m: 'Bring in timing, scope or risk, and trade what’s cheap for you for what matters to you.'}},
+  {chip: 'A partner broke a commitment', sit: 'A partner failed to deliver what they promised.', q: 'was it a mistake, or a sign of what’s coming?', x: 'how likely it was an honest mistake', lo: 'unlikely', hi: 'very likely',
+   a: {n: 'protect', f: x => 0.4 * x, h: 'Protect yourself.', m: 'Add safeguards, and make the cost of a second failure clear.'},
+   b: {n: 'repair', f: x => 2 * x - 1, h: 'Repair it.', m: 'Reset expectations, make it right, and rebuild trust in small steps.'}},
+  {chip: 'A key client wants a big discount', sit: 'A long-standing client is pushing hard on price.', q: 'will this relationship last?', x: 'how likely you’ll work together again', lo: 'one-off', hi: 'for years',
+   a: {n: 'take it now', f: x => 1.5 - x, h: 'Take the value now.', m: 'Generosity only pays if there’s a future to collect it in.'},
+   b: {n: 'invest', f: x => 1, h: 'Invest in them.', m: 'Give ground where it counts. Fair dealing compounds across renewals.'}},
+  {chip: 'AI is drafting our analysis', sit: 'Your team relies on AI for analysis and recommendations.', q: 'is the AI right this time?', x: 'how costly a mistake would be', lo: 'trivial', hi: 'severe',
+   a: {n: 'let it run', f: x => -0.6 * x, h: 'Let it run.', m: 'When good enough is good enough, speed wins.'},
+   b: {n: 'check it', f: x => -0.2, h: 'Check before you act.', m: 'AI sounds equally confident when it’s wrong.'}},
+  {chip: 'Nobody owns the AI’s call', sit: 'An AI tool recommends, a team approves, and no one is clearly accountable.', q: 'if this goes wrong, who answers for it?', x: 'how much is riding on the decision', lo: 'little', hi: 'a lot',
+   a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, h: 'Let AI advise.', m: 'At low stakes, more input beats more process.'},
+   b: {n: 'name an owner', f: x => 0.25, h: 'Put a name on it.', m: 'Every consequential call needs one person who owns it.'}}];
 
 const COL = {a: '#B00978', b: '#278D9F', ink: '#25132D', mid: '#6E5C74', line: '#E9DCD3'};
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
@@ -152,9 +147,9 @@ function draw() {
   el('rect', {x: X(sw), y: T, width: X(1) - X(sw), height: ph, fill: COL.b, 'fill-opacity': .07});
   el('line', {x1: X(0), x2: X(1), y1: T + ph, y2: T + ph, stroke: COL.line});
   el('line', {x1: X(sw), x2: X(sw), y1: T, y2: T + ph, stroke: COL.mid, 'stroke-dasharray': '4 4'});
-  const st = el('text', {x: X(sw), y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = 'switch point';
+  const st = el('text', {x: X(sw), y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = 'tipping point';
   const ax = el('text', {x: L + pw / 2, y: H - 8, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, fill: COL.ink}); ax.textContent = s.x + ' →';
-  const yl = el('text', {x: 14, y: T + ph / 2, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid, transform: `rotate(-90 14 ${T + ph / 2})`}); yl.textContent = 'expected value';
+  const yl = el('text', {x: 14, y: T + ph / 2, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid, transform: `rotate(-90 14 ${T + ph / 2})`}); yl.textContent = 'how well it pays off';
   for (const k of ['a', 'b']) {
     let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(s[k].f(x)).toFixed(1); }
     el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
@@ -164,13 +159,13 @@ function draw() {
   el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
   for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(s[k].f(xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
   $('x').value = xv;
-  if (win !== last) { const m = $('move'); m.classList.add('fade');
-    setTimeout(() => { m.textContent = s[win].m; m.classList.remove('fade'); }, last === null ? 0 : 150);
-    $('badge').textContent = s[win].n; $('badge').style.background = COL[win]; last = win; }
+  if (win !== last) { const v = $('verdict'); v.style.background = COL[win];
+    const put = () => { $('vh').textContent = s[win].h; $('move').textContent = s[win].m; v.classList.remove('fade'); };
+    if (last === null) put(); else { v.classList.add('fade'); setTimeout(put, 160); } last = win; }
 }
 function pick(i) { cur = i; xv = 0.2; last = null; const s = S[i];
   document.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
-  $('q').textContent = s.q; $('model').textContent = s.model + ' Numbers are illustrative.';
+  $('sit').textContent = s.sit; $('q').textContent = s.q;
   $('lo').textContent = s.lo; $('hi').textContent = s.hi; $('x').setAttribute('aria-label', s.x); draw(); }
 S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip; b.onclick = () => pick(i); $('chips').appendChild(b); });
 new ResizeObserver(() => draw()).observe(svg);
