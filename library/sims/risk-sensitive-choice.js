@@ -1,0 +1,57 @@
+'use strict';
+// risk-sensitive choice (relative state): safe shifts pay about $1000 (±80); a commission gig pays about $950 (±400).
+// For each month's rent you take whichever has the better chance of covering it; drag the rent above which you gamble;
+// lever: how widely the gig varies
+LIB.sims['risk-sensitive-choice'] = () => {
+  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
+  const MS = 1000, SS = 80, MG = 950, M = 40;
+  const rx = K.lin(600, 1500, 100, 900), py = K.lin(0, 1, 330, 110);
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  function erf(v) { const t = 1 / (1 + 0.3275911 * Math.abs(v)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+    - 0.284496736) * t + 0.254829592) * t * Math.exp(-v * v); return v >= 0 ? y : -y; }
+  const pSafe = need => 1 - Phi((need - MS) / SS), pGig = (need, sg) => 1 - Phi((need - MG) / sg);
+  const r = rng(43), months = []; for (let i = 0; i < M; i++) months.push({need: 650 + 800 * r(), j: r()});
+  const cross = sg => { let lo = 900, hi = 1500; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (pGig(m, sg) > pSafe(m)) hi = m; else lo = m; } return (lo + hi) / 2; };
+  const tally = (c, sg) => { let safeWrong = 0, gigWrong = 0; for (const m of months) { const gig = m.need > c, ps = pSafe(m.need), pg = pGig(m.need, sg);
+    if (!gig && pg > ps + 0.02) safeWrong++; if (gig && ps > pg + 0.02) gigWrong++; } return {safeWrong, gigWrong}; };
+  let E = {};
+  return {
+    counters: [{label: 'played safe when safe couldn\'t cover it', sub: 'months the gig had the better chance', col: COL.BLUE},
+      {label: 'gambled when safe would cover it', sub: 'months the shifts had the better chance', col: COL.CORAL}],
+    lever: {name: 'how widely the gig pays', min: 150, max: 700, step: 25, fmt: v => '±$' + v},
+    init: {x: 1400, lever: 400, show: false, curves: false, line: false, bench: false, slider: false},
+    track: {x0: rx(600), x1: rx(1500), toX: s => rx(s.x), fromX: px => Math.round(clamp(rx.inv(px), 600, 1500) / 10) * 10},
+    beats: [
+      {set: {show: true}, cap: 'Forty months, each with a different rent to cover. Steady shifts pay about $1000; a commission gig pays a little less on average, but swings widely.'},
+      {set: {curves: true}, cap: 'The curves are each option\'s chance of covering a given rent: blue for the shifts, coral for the gig.'},
+      {set: {line: true}, cap: 'Your rule: take the gig when the rent is above this line. Outlined months chose the option with the worse chance.'},
+      {set: {x: 700}, cap: 'Gamble almost always: when rent is low, you throw away a sure thing for a coin flip.'},
+      {set: {bench: true}, cap: 'The best line is where the curves cross: below it the shifts are likelier to cover the rent; above it only the gamble can.'},
+      {set: {x: 'best'}, cap: 'When safe can\'t reach the need, the risky option is the sensible one, though it pays less on average.'},
+      {set: {slider: true}, cap: 'This slider sets how widely the gig swings.'},
+      {set: {lever: 200}, cap: 'A tamer gig rarely reaches beyond the shifts, so the switch moves to higher rents.'},
+      {set: {x: 'best'}, cap: 'Where you switch depends on your need relative to what safe can deliver: your relative state.'},
+      {explore: true, cap: 'Your turn: drag the switch point and the slider.'}],
+    resolve(s) { if (s.x === 'best') s.x = Math.round(cross(s.lever) / 10) * 10; },
+    probe: s => ({...tally(s.x, s.lever), cross: cross(s.lever)}),
+    build(svg) {
+      E.axis = K.axisX(svg, {x0: rx(600), x1: rx(1500), y: 360, ticks: [600, 800, 1000, 1200, 1400].map(v => [rx(v), '$' + v]), title: 'this month\'s rent'});
+      E.cs = K.curve(svg, {col: COL.BLUE, w: 3}); E.cg = K.curve(svg, {col: COL.CORAL, w: 3});
+      E.ls = K.label(svg, rx(640), py(0.97) - 8, 'shifts', {size: 13, fill: COL.BLUE}); E.lg = K.label(svg, rx(1300), 0, 'gig', {size: 13, fill: COL.CORAL});
+      E.dots = K.dots(svg, M, 6);
+      E.bench = K.marker(svg, {y: 386, label: 'curves cross'});
+      E.h = K.handle(svg, {y0: 100, y1: 352, label: 'gig →', knobY: 360});
+    },
+    render(s) {
+      const sg = s.lever, ps = [], pg = []; for (let v = 600; v <= 1500; v += 10) { ps.push([rx(v), py(pSafe(v))]); pg.push([rx(v), py(pGig(v, sg))]); }
+      E.cs.setAttribute('d', K.pathD(ps)); E.cg.setAttribute('d', K.pathD(pg)); K.show([E.cs, E.cg, E.ls, E.lg], s.curves);
+      LIB.moveTo(E.lg, 0, py(pGig(1300, sg)) - 10);
+      months.forEach((m, i) => { const gig = m.need > s.x, p = gig ? pGig(m.need, sg) : pSafe(m.need), q = gig ? pSafe(m.need) : pGig(m.need, sg);
+        LIB.moveTo(E.dots[i], rx(m.need), 340 - m.j * 30);
+        K.paint(E.dots[i], {fill: !s.line ? COL.MID : gig ? COL.CORAL : COL.BLUE, ring: s.line && q > p + 0.02 ? 2 : 0, vis: s.show}); });
+      K.show(E.axis, s.show); LIB.moveTo(E.h, rx(s.x), 0); K.show(E.h, s.line);
+      LIB.moveTo(E.bench, rx(cross(sg)), 0); K.show(E.bench, s.bench);
+      const t = tally(s.x, sg);
+      return {counts: [t.safeWrong, t.gigWrong], show: s.line, total: ''};
+    }};
+};
