@@ -49,7 +49,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
       a.appendChild(LIB.thumb(p));
       a.appendChild(h('div', 'cq' + (formal ? ' formal' : ''), formal ? p.name : p.question));
       a.appendChild(h('div', 'cn', formal ? p.model : p.name));
-      a.appendChild(on ? h('span', 'tag plays', '▶ plays') : h('span', 'tag', 'simulation coming'));
+      if (!on) a.appendChild(h('span', 'tag', 'simulation coming'));
       grid.appendChild(a);
     });
     requestAnimationFrame(() => { LIB.mapSeen = true; });
