@@ -2,7 +2,7 @@
 // base rates: an alarm line over a rare crowd and a common crowd; two mistakes; lever: how common fraud is
 LIB.sims['base-rates'] = () => {
   const {COL, rng, gauss, clamp} = LIB, K = LIB.kit;
-  const N = 120, D = 1.8, CMISS = 8;                       // a missed fraud costs eight needless freezes
+  const N = 120, D = 1.8, CMISS = 4;                       // a missed fraud costs four needless freezes
   const xp = K.lin(-3, 5.2, 70, 950), AX = 330;
   const r = rng(2), dots = [];
   for (let i = 0; i < N; i++) dots.push({e: clamp(gauss(r), -2.8, 2.8), j: r()});
@@ -16,7 +16,7 @@ LIB.sims['base-rates'] = () => {
   let E = {};
   return {
     counters: [{label: 'needless freezes', sub: 'your own payments flagged', col: COL.CYAN},
-      {label: 'fraud missed', sub: 'costs eight freezes each', col: COL.PINK}],
+      {label: 'fraud missed', sub: 'costs four freezes each', col: COL.PINK}],
     lever: {name: 'how common fraud is', min: 0.02, max: 0.4, step: 0.01, fmt: v => Math.round(v * 100) + '% of payments'},
     init: {x: 1, lever: 0.05, show: false, reveal: false, line: false, bench: false, slider: false},
     track: {x0: xp(-3), x1: xp(5.2), toX: s => xp(s.x), fromX: px => xp.inv(px)},
@@ -25,7 +25,7 @@ LIB.sims['base-rates'] = () => {
       {set: {reveal: true}, cap: 'Most are yours. The pink ones are fraud: they tend to look odder, but only one payment in twenty is fraud.'},
       {set: {line: true}, cap: 'Past this line an alert freezes your card. Outlined dots are mistakes.'},
       {set: {x: -0.4}, cap: 'Lower the line: every fraud is caught, and your card is frozen again and again for your own payments.'},
-      {set: {bench: true}, cap: 'If a missed fraud costs eight needless freezes, the fewest costly mistakes come at this line.'},
+      {set: {bench: true}, cap: 'If a missed fraud costs four needless freezes, the fewest costly mistakes come at this line.'},
       {set: {x: 'best'}, cap: 'Even here, most alerts are your own payments. A good test cannot beat a rare thing being rare.'},
       {set: {slider: true}, cap: 'What changes that? This slider sets how common fraud is.'},
       {set: {lever: 0.3}, cap: 'Make fraud common: the same odd payment is now often fraud, and the best line moves left.'},
