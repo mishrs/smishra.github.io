@@ -29,11 +29,10 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
 
   const active = Object.entries(sel);
   const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
-  const n = LIB.principles.filter(matches).length;
-  const status = h('div', 'filterline');
-  status.appendChild(h('span', null, active.length ? `${n} of ${LIB.principles.length} principles match` : `${LIB.principles.length} principles, by family; ${LIB.principles.filter(p => LIB.sims[p.id]).length} simulated so far`));
-  if (active.length) { const c = h('button', 'clear', 'clear'); c.onclick = () => onSelect({}); status.appendChild(c); }
-  root.appendChild(status);
+  if (active.length) {
+    const status = h('div', 'filterline'), c = h('button', 'clear', 'clear');
+    c.onclick = () => onSelect({}); status.appendChild(c); root.appendChild(status);
+  }
 
   LIB.families.forEach(fam => {
     const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
