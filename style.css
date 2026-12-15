@@ -81,6 +81,20 @@ cite{font-style:italic}
 .pl a{margin-right:.75rem}
 .st{color:var(--star);font-family:var(--sans);font-weight:600;font-size:.8em;line-height:0}
 
+/* research filter */
+.pubfilter{display:grid;gap:.55rem;padding:clamp(2rem,5vw,3rem) 0 0;font-family:var(--sans)}
+.pubfilter .chiprow{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.4rem 1.5rem;align-items:baseline}
+.pubfilter .chipset{display:flex;flex-wrap:wrap;gap:.4rem}
+.pubfilter .rowname{font-size:.85rem;color:var(--muted)}
+.pubfilter .chip{font:inherit;font-size:.85rem;color:var(--ink);padding:.2rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.pubfilter .chip:hover{border-color:var(--muted)}
+.pubfilter .chip.on{color:var(--sel-ink);background:var(--sel-bg);border-color:var(--sel-bg);font-weight:600}
+.pubfilter .chip:focus-visible,.pubfilter .clear:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pubfilter .filterline{margin:.2rem 0 0;font-size:.9rem;color:var(--muted);min-height:1.6rem}
+.pubfilter .clear{font:inherit;font-size:.9rem;color:var(--link);background:none;border:0;padding:0;margin-left:.6rem;text-decoration:underline;cursor:pointer}
+.pubfilter + .pubs{padding-top:1.5rem}
+@media (max-width:40rem){.pubfilter .chiprow{grid-template-columns:1fr}}
+
 .pubs-head h2,.personal h2,.project-head h2{display:inline-block;border-bottom:5px solid var(--bar);padding-bottom:3px}
 
 /* personal */
