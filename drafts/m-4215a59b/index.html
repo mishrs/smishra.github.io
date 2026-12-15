@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working model (draft)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:italic;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Serif';font-style:normal;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Serif';font-style:italic;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2')}
+:root{color-scheme:light;--dark:#3D3935;--mid:#7A716A;--light:#D9D4CF;--paper:#F4F2EF;--cyan:#62D6F7;--pink:#C8709A;--blue:#648EE1;--mint:#89F0C4;--apricot:#F5C167;--coral:#CD6F61;--purple:#9E75CD;--yellow:#FBE87D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:#fff;border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 24px 6px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
+h1{font-size:34px;line-height:1.08;margin:0;font-weight:600;letter-spacing:-.3px}
+h1 span{display:block;font:italic 19px/1.3 'IBM Plex Serif',serif;color:var(--mid);letter-spacing:0;margin-top:4px}
+.draft{font-size:13px;color:var(--mid)}
+</style>
+<header>
+  <h1>Who takes the risk, and what audiences make of it<span>a working model of thresholds, mixed motives and audience error</span></h1>
+  <div class="draft">working draft for checking, not for circulation</div>
+</header>
+
+<style>
+main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 0 #E5E1DC;padding:18px 20px}
+.viz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:620px){.viz{grid-template-columns:minmax(0,1fr)}}
+#mapbox{position:relative;transition:opacity .4s}
+#map{width:100%;aspect-ratio:1/1.08;display:block}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mid);margin-top:6px;min-height:20px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid #0001}
+.dim{opacity:.12}
+#types{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;font-size:13px;transition:opacity .4s}
+#types .hd{color:var(--mid);text-align:center;align-self:end;line-height:1.2}
+#types .rh{color:var(--mid);align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px}
+.cell{border:1.5px solid var(--light);border-radius:8px;padding:7px 8px;background:#fff;transition:background .4s,border-color .4s,box-shadow .3s;min-height:84px}
+.cell b{font-size:15px;display:block}
+.cell .v{font-variant-numeric:tabular-nums;color:var(--mid);line-height:1.35}
+.cell .hide{visibility:hidden}
+.cell.takes{background:#89F0C455;border-color:#5fcf9f}
+.cell.tg{box-shadow:0 0 0 3px var(--purple)}
+.cell .act{font-weight:600;color:var(--dark)}
+.tnote{grid-column:1/-1;font-size:12.5px;color:var(--mid);margin-top:2px}
+#cap{font-size:18px;line-height:1.45;min-height:110px;margin:14px 0 10px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mid)}
+.pips{display:flex;flex-wrap:wrap;gap:5px;margin:0 4px}
+.pip{width:11px;height:11px;min-height:0;border-radius:50%;background:var(--light);border:0;padding:0}
+.pip.on{background:var(--dark)}
+#mode{margin-left:auto}
+</style>
+<main>
+<section class="card" id="stage">
+  <div class="viz">
+    <div id="mapbox"><canvas id="map" role="img" aria-label="region map"></canvas><div class="key" id="key"></div></div>
+    <div id="types"></div>
+  </div>
+  <p id="cap" aria-live="polite"></p>
+  <div class="ctl">
+    <button id="back">◀ back</button><button id="play">▶ play</button><button id="next">next ▶</button>
+    <div class="pips" id="pips"></div><span id="mode"></span>
+  </div>
+</section>
+
+<style>
+#math{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:960px){#math{position:static;max-height:none}}
+#math h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.blk{border-left:4px solid var(--light);padding:6px 0 8px 12px;margin:0 0 10px;transition:border-color .4s,opacity .4s}
+.blk.now{border-color:var(--pink)}
+.blk.later{opacity:.38}
+.blk h3{font-size:13px;color:var(--mid);font-weight:400;margin:0 0 2px}
+.blk .eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.blk .note{font-size:13px;color:var(--mid);margin:2px 0 0}
+.katex{font-size:1.04em}
+</style>
+<aside class="card" id="math" aria-label="the model's equations">
+  <h2>The model, with the current values</h2>
+  <div class="blk" data-l="2"><h3>Chance of success</h3><div class="eq" id="m-pi"></div><div class="eq" id="m-pi2"></div></div>
+  <div class="blk" data-l="3"><h3>Who takes the risk (Inequalities 4, 5, 10; f = 1 sets the scale)</h3><div class="eq" id="m-rule"></div><div class="eq" id="m-cG"></div><div class="eq" id="m-cM"></div><div class="eq" id="m-cD"></div><div class="eq" id="m-ord"></div><div class="eq" id="m-ord2"></div>
+    <p class="note">The threshold harm h adds to the loss for Moderate actors and to the gain for Desperate actors, so the cutoffs always fall in the order D &lt; G &lt; M.</p></div>
+  <div class="blk" data-l="5"><h3>Base rates: independence (σ = 0) to the most sorting the shares allow (σ = 1)</h3><div class="eq" id="m-al"></div><div class="eq" id="m-al2"></div></div>
+  <div class="blk" data-l="5"><h3>Audience: grant a group X (risk-takers R, safe S) when</h3><div class="eq" id="m-g"></div><div class="eq" id="m-gv"></div><p class="note" id="m-gt"></p></div>
+  <div class="blk" data-l="5"><h3>Proposition (nested targets)</h3><p class="note" style="color:var(--dark)">If T₁ ⊆ T₂ among the types present and κ₂ ≤ κ₁, the two audiences never give opposite verdicts, whoever takes the risk. Full sorting nests the quality and circumstance targets; Good is always nested in above-threshold.</p></div>
+  <div class="blk" data-l="6"><h3>Equilibrium: b is what the audience pays</h3><div class="eq" id="m-b"></div><div id="m-eq" class="note"></div>
+    <p class="note">If no one, or everyone, takes the risk, the audience never sees the other group, so b = 0.</p></div>
+</aside>
+</main>
+
+<style>
+#knobs{max-width:1240px;margin:18px auto 0;padding:0 24px}
+#knobs .card{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 22px;transition:opacity .4s}
+#knobs.locked .card{opacity:.55}
+#knobs h2{grid-column:1/-1;font-size:15px;margin:0;font-weight:600}
+#knobs h2 small{font-weight:400;color:var(--mid);font-size:13px;margin-left:8px}
+.kn label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mid)}
+.kn label b{color:var(--dark);font-weight:600;font-variant-numeric:tabular-nums}
+.kn input{width:100%;accent-color:var(--dark);height:28px}
+.kn select{width:100%}
+footer{max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--mid)}
+</style>
+<div id="knobs" class="locked"><div class="card" id="kcard"><h2>Controls<small id="lockmsg">live in explore mode, at the end of the walkthrough</small></h2></div></div>
+
+<footer>
+  <span>Builds on Mishra, Barclay &amp; Sparks (2017, <i>Personality and Social Psychology Review</i>), Barclay, Mishra &amp; Sparks (2018, <i>Proceedings B</i>) and Biernaskie, Perry &amp; Grafen (2018, <i>Evolution Letters</i>).</span>
+  <span>sandeepmishra.ca · working draft</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// engine: the model of risk-taking as a signal of relative state, kept apart from the page so it can be tested.
+// Six types: quality H or L, circumstance G, M or D. f = 1 sets the scale.
+'use strict';
+const RS = (() => {
+  const Q = ['H', 'L'], C = ['G', 'M', 'D'];
+  const TYPES = Q.flatMap(q => C.map(c => q + c));            // HG HM HD LG LM LD
+  const TARGETS = {
+    quality: {name: 'quality', set: t => t[0] === 'H', label: 'High quality'},
+    good: {name: 'Good circumstance', set: t => t[1] === 'G', label: 'Good circumstance'},
+    above: {name: 'above threshold', set: t => t[1] !== 'D', label: 'above threshold (G or M)'}};
+
+  // chance of success: p, scaled by q for Low quality and by m or d for Moderate or Desperate circumstance
+  const pi = (P, t) => P.p * (t[0] === 'L' ? P.q : 1) * ({G: 1, M: P.m, D: P.d})[t[1]];
+  // cutoffs on the chance of success, from Inequalities 4, 5 and 10 (f = 1)
+  const cutoff = (P, c, b) => { const x = P.s + b, f = 1, h = P.h;
+    return c === 'G' ? f / (x + f) : c === 'M' ? (f + h) / (x + f + h) : f / (x + f + h); };
+  const takes = (P, t, b) => pi(P, t) > cutoff(P, t[1], b) + 1e-12;
+  const riskSet = (P, b) => TYPES.filter(t => takes(P, t, b));
+
+  // base rates: shares of High quality and of each circumstance, mixed between independence (sigma 0)
+  // and the most sorting those shares allow (sigma 1: Low quality fills D, then M, then G)
+  const shares = P => ({G: P.aG, M: P.aM, D: Math.max(0, 1 - P.aG - P.aM)});
+  const joint = P => { const sh = shares(P), aH = P.aH, ind = {}, com = {};
+    for (const t of TYPES) ind[t] = (t[0] === 'H' ? aH : 1 - aH) * sh[t[1]];
+    let rem = 1 - aH;
+    for (const c of ['D', 'M', 'G']) { const take = Math.min(rem, sh[c]); com['L' + c] = take; com['H' + c] = sh[c] - take; rem -= take; }
+    const out = {}; for (const t of TYPES) out[t] = (1 - P.sigma) * ind[t] + P.sigma * com[t];
+    return out; };
+
+  // the audience grants a group when, within it, target mass exceeds kappa times non-target mass
+  const g = (al, X, T, kappa) => X.reduce((a, t) => a + (T(t) ? al[t] : -kappa * al[t]), 0);
+  const verdict = (P, R, target) => {
+    const T = TARGETS[target].set, al = joint(P), S = TYPES.filter(t => !R.includes(t));
+    const live = X => X.filter(t => al[t] > 1e-12);
+    const gR = g(al, R, T, P.kappa), gS = g(al, S, T, P.kappa);
+    const grantR = gR > 1e-12, grantS = gS > 1e-12;
+    let kind;
+    if (!live(R).length || !live(S).length) kind = 'uninformative';
+    else if (grantR && !grantS) kind = 'rewards risk';
+    else if (!grantR && grantS) kind = 'rewards safety';
+    else kind = grantR ? 'grants everyone' : 'grants no one';
+    return {gR, gS, grantR, grantS, kind, al};
+  };
+
+  // structure of the risk-takers relative to a target, with no base rates: what the actor side alone fixes
+  const structure = (R, target) => {
+    const T = TARGETS[target].set, S = TYPES.filter(t => !R.includes(t));
+    if (!R.length) return 'no one';
+    if (!S.length) return 'everyone';
+    const rIn = R.every(T), rOut = R.every(t => !T(t)), sOut = S.every(t => !T(t));
+    if (rIn && sOut) return 'separating';
+    if (rIn) return 'honest, partial';
+    if (rOut) return 'non-targets only';
+    return 'mixed';
+  };
+
+  // b is the audience's response: +B if it rewards risk-takers only, -B if it rewards the safe only, else 0.
+  // An equilibrium is a b that, once actors respond to it, the audience's verdict reproduces.
+  // When no one (or everyone) takes the risk, the audience never sees the other group, so it treats both alike: b = 0.
+  const effB = (v, B) => v.kind === 'uninformative' ? 0 : B * ((v.grantR ? 1 : 0) - (v.grantS ? 1 : 0));
+  const equilibria = (P, target) => [-P.B, 0, P.B].filter((b, i, a) => a.indexOf(b) === i && P.s + b > 0)
+    .map(b => { const R = riskSet(P, b), v = verdict(P, R, target); return {b, R, v, implied: effB(v, P.B)}; })
+    .map(e => Object.assign(e, {ok: Math.abs(e.implied - e.b) < 1e-9}));
+
+  return {TYPES, TARGETS, pi, cutoff, takes, riskSet, joint, shares, verdict, structure, equilibria, effB};
+})();
+if (typeof module !== 'undefined') module.exports = RS;
+
+// the walkthrough: every step changes exactly one thing; the last opens explore mode and changes nothing
+'use strict';
+const INIT = {layer: 0, p: .6, q: 1, m: 1, d: 1, s: 1, h: 1, b: 0, B: .5, aH: .5, aG: .4, aM: .3, sigma: 0, kappa: 1,
+  target: 'quality', target2: 'good', mapY: 'q', color: 'structure'};
+const BEATS = [
+  {set: {layer: 1}, cap: 'Six kinds of actor. Quality is High or Low. Circumstance places each actor against a need threshold: Good actors can absorb a failure, Moderate actors sit just above the threshold so a failure drops them below it, and Desperate actors are already below it.'},
+  {set: {layer: 2}, cap: 'Each type has a chance of success, π. With q, m and d all at 1, every type succeeds with the same chance, p = 0.60.'},
+  {set: {q: .5}, cap: 'Low quality scales the chance of success by q. At q = 0.5, Low-quality actors succeed half as often: 0.30.'},
+  {set: {layer: 3}, cap: 'Each circumstance has its own cutoff. With s + b = f = h = 1, Good actors take the risk above 1/2, Moderate above 2/3 and Desperate above 1/3. Here only the two High-quality types outside Moderate take it.'},
+  {set: {layer: 4}, cap: 'The map shows every p and q at once, with m = d = 1: this reproduces the 27 November figure. Each line marks where one type starts taking the risk; the dot is the current values. Colour says who takes the risk, relative to quality.'},
+  {set: {h: 3}, cap: 'Raise the harm of falling below the threshold to h = 3. The Moderate lines move right and the Desperate lines move left. The area where only High quality takes the risk shrinks from 13.5% to 4.5% of the map, and the mixed area nearly doubles.'},
+  {set: {h: 1}, cap: 'Back to h = 1.'},
+  {set: {q: 1}, cap: 'Set q = 1, so quality no longer changes the chance of success.'},
+  {set: {mapY: 'md'}, cap: 'Swap the vertical axis for m = d: how much Moderate and Desperate circumstance lower everyone’s chance of success. With q = 1, High and Low quality behave alike, so relative to quality every region is mixed or uniform.'},
+  {set: {target: 'good'}, cap: 'Colour relative to Good circumstance instead. This reproduces the 6 November figure (h = 1): green where only Good actors take the risk, red where only Moderate and Desperate actors do.'},
+  {set: {layer: 5}, cap: 'An audience has to decide what risk-taking tells it. It needs base rates for the six types (here independent: σ = 0) and κ, the cost of wrongly rewarding a non-target relative to wrongly denying a target.'},
+  {set: {color: 'verdict'}, cap: 'Colour by what an audience seeking Good circumstance does. It rewards risk-takers over 43.7% of the map and rewards the safe over 3.2%. Elsewhere no one, or everyone, takes the risk.'},
+  {set: {target: 'quality'}, cap: 'The same actors, watched by an audience seeking quality. With q = 1 the two qualities take the same risks, so it learns nothing and rewards no one wherever risk-taking varies.'},
+  {set: {mapY: 'q'}, cap: 'Back to p against q, with m = d = 1. Now quality changes the chance of success, and the quality audience rewards risk-takers over 54.9% of the map.'},
+  {set: {color: 'compare'}, cap: 'Compare the quality audience with the Good-circumstance audience. Purple marks opposite verdicts: one rewards risk-takers, the other rewards the safe. They cover 6.7% of the map, where everyone but Low-quality Good and Moderate actors takes the risk.'},
+  {set: {sigma: 1}, cap: 'Sort the population fully (σ = 1): Low quality fills the worst circumstances first. The purple disappears. With equal κ, nested targets never give opposite verdicts.'},
+  {set: {q: .5}, cap: 'Move to q = 0.5. Risk-taking is still rewarded by the quality audience here.'},
+  {set: {layer: 6}, cap: 'b is not free: it is what the audience pays. Starting from b = 0, the audience rewards risk, so b = +0.5. That draws in High-quality Moderate and Low-quality Desperate actors, and the audience still rewards risk, so b = +0.5 reproduces itself: the only equilibrium here.'},
+  {explore: true, cap: 'Your turn. Every control is live, and every number in the math updates with it.'}];
+if (typeof module !== 'undefined') module.exports = {INIT, BEATS};
+
+{
+const COL = {CYAN:'#62D6F7',PINK:'#C8709A',BLUE:'#648EE1',MINT:'#89F0C4',APRICOT:'#F5C167',CORAL:'#CD6F61',PURPLE:'#9E75CD',YELLOW:'#FBE87D',DARK:'#3D3935',MID:'#7A716A',LIGHT:'#D9D4CF'};
+const $ = s => document.querySelector(s);
+const f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3);
+const CNAME = {G: 'Good', M: 'Moderate', D: 'Desperate'}, QNAME = {H: 'High', L: 'Low'};
+const SAY = {'rewards risk': 'rewards risk-takers', 'rewards safety': 'rewards the safe', 'grants everyone': 'grants everyone', 'grants no one': 'grants no one', 'uninformative': 'sees no contrast'};
+const AUD = {quality: 'quality', good: 'Good circumstance', above: 'above threshold'};
+
+// fills for each colouring
+const FILL = {
+  structure: {'separating': ['#89F0C4', 'only targets take it, every target does'], 'honest, partial': ['#C9F8E3', 'only targets take it'],
+    'non-targets only': ['#E3A79E', 'only non-targets take it'], 'mixed': ['#FBE87D', 'targets and non-targets take it'],
+    'everyone': ['#A9A19A', 'everyone takes it'], 'no one': ['#FFFFFF', 'no one takes it']},
+  verdict: {'rewards risk': ['#89F0C4', 'rewards risk-takers'], 'rewards safety': ['#E3A79E', 'rewards the safe'],
+    'grants everyone': ['#E9E5E1', 'ignores risk (grants all)'], 'grants no one': ['#D9D4CF', 'ignores risk (grants none)'],
+    'uninformative': ['#FFFFFF', 'no one, or everyone, takes it']},
+  compare: {'opposite': ['#9E75CD', 'opposite verdicts'], 'differ': ['#F8DDA9', 'different, not opposite'], 'agree': ['#FFFFFF', 'same verdict']}};
+const LINE = {G: COL.BLUE, M: COL.DARK, D: COL.PINK};
+
+// ---- state and the one-change rule
+let st, beat = 0, explore = false, timer = null;
+const stateAt = i => { const s = Object.assign({}, INIT); for (let k = 0; k <= i; k++) Object.assign(s, BEATS[k].set || {}); return s; };
+const problems = (() => { const bad = [], last = BEATS.length - 1;
+  BEATS.forEach((b, i) => { const keys = Object.keys(b.set || {});
+    if (b.explore && i !== last) bad.push(`step ${i + 1}: explore must be last`);
+    if (i === last && !b.explore) bad.push('the last step must open explore mode');
+    if (!b.explore && keys.length !== 1) bad.push(`step ${i + 1} changes ${keys.length} things`);
+    if (!b.explore && keys.length === 1 && i > 0 && stateAt(i - 1)[keys[0]] === stateAt(i)[keys[0]]) bad.push(`step ${i + 1}: ${keys[0]} does not change`); });
+  return bad; })();
+if (problems.length) console.error('one-change rule:', problems);
+
+// ---- verdict at a point, for each colouring
+const kindAt = (P, color) => {
+  const R = RS.riskSet(P, P.b);
+  if (color === 'structure') return RS.structure(R, P.target);
+  const v = RS.verdict(P, R, P.target).kind;
+  if (color === 'verdict') return v;
+  const w = RS.verdict(P, R, P.target2).kind;
+  if (v === w) return 'agree';
+  return (v === 'rewards risk' && w === 'rewards safety') || (v === 'rewards safety' && w === 'rewards risk') ? 'opposite' : 'differ';
+};
+
+// ---- the map
+const cv = $('#map'), ctx = cv.getContext('2d');
+function drawMap() {
+  const W = cv.clientWidth, H = cv.clientHeight, r = window.devicePixelRatio || 1;
+  if (!W) return;
+  cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, W, H);
+  const ml = 46, mr = 10, mt = 10, mb = 44, pw = W - ml - mr, ph = H - mt - mb;
+  const X = p => ml + p * pw, Y = y => mt + (1 - y) * ph;
+  const N = 140, fill = FILL[st.color];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const P = Object.assign({}, st, {p: (i + .5) / N}); const y = (j + .5) / N;
+    if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; }
+    ctx.fillStyle = fill[kindAt(P, st.color)][0];
+    ctx.fillRect(X(i / N), Y((j + 1) / N), pw / N + .6, ph / N + .6);
+  }
+  // each type's boundary: pi = p * k(y) = cutoff, so p = cutoff / k(y)
+  for (const t of RS.TYPES) {
+    const cut = RS.cutoff(st, t[1], st.b);
+    ctx.strokeStyle = LINE[t[1]]; ctx.lineWidth = 2; ctx.setLineDash(t[0] === 'L' ? [5, 4] : []);
+    ctx.beginPath(); let on = false, end = null;
+    for (let j = 0; j <= 200; j++) { const y = j / 200;
+      const P = Object.assign({}, st, {p: 1}); if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; }
+      const k = RS.pi(P, t), p = k > 0 ? cut / k : Infinity;
+      if (p >= 0 && p <= 1) { if (!on) ctx.moveTo(X(p), Y(y)); else ctx.lineTo(X(p), Y(y)); on = true; end = [p, y]; } else on = false; }
+    ctx.stroke(); ctx.setLineDash([]);
+    if (end) { ctx.font = '600 11px IBM Plex Sans'; ctx.fillStyle = LINE[t[1]];
+      const lx = Math.min(X(end[0]) + 3, W - 22), ly = t[0] === 'H' ? Y(end[1]) + 12 : Y(end[1]) + 24;
+      ctx.fillText(t, lx, Math.min(ly, mt + ph - 4)); }
+  }
+  ctx.strokeStyle = COL.MID; ctx.lineWidth = 1; ctx.strokeRect(ml, mt, pw, ph);
+  ctx.fillStyle = COL.MID; ctx.font = '12px IBM Plex Sans'; ctx.textAlign = 'center';
+  for (const v of [0, .25, .5, .75, 1]) { ctx.fillText(v, X(v), mt + ph + 15); ctx.textAlign = 'right'; ctx.fillText(v, ml - 6, Y(v) + 4); ctx.textAlign = 'center'; }
+  ctx.font = '13px IBM Plex Sans'; ctx.fillStyle = COL.DARK;
+  ctx.fillText('p, High quality’s chance of success in Good circumstance', ml + pw / 2, H - 8);
+  ctx.save(); ctx.translate(13, mt + ph / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillText(st.mapY === 'q' ? 'q, Low quality’s relative chance' : 'm = d, relative chance in Moderate or Desperate', 0, 0); ctx.restore();
+  // the current values
+  const yv = st.mapY === 'q' ? st.q : st.m;
+  ctx.beginPath(); ctx.arc(X(st.p), Y(yv), 7, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.DARK; ctx.stroke();
+  // key
+  const seen = new Set(); for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const P = Object.assign({}, st, {p: (i + .5) / 40}), y = (j + .5) / 40;
+    if (st.mapY === 'q') P.q = y; else { P.m = y; P.d = y; } seen.add(kindAt(P, st.color)); }
+  const head = st.color === 'structure' ? `relative to ${AUD[st.target]}: ` : st.color === 'verdict' ? `an audience seeking ${AUD[st.target]}: ` : `${AUD[st.target]} vs ${AUD[st.target2]} audiences: `;
+  $('#key').innerHTML = `<span>${head}</span>` + Object.entries(fill).filter(([k]) => seen.has(k))
+    .map(([, [c, l]]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')
+    + `<span>lines: where each type starts; solid High, dashed Low; <b style="color:${COL.BLUE}">G</b> <b>M</b> <b style="color:${COL.PINK}">D</b></span>`;
+}
+new ResizeObserver(() => drawMap()).observe(cv);
+
+// ---- the six types
+function drawTypes() {
+  const al = RS.joint(st), T = RS.TARGETS[st.target].set;
+  let html = '<span></span>' + ['H', 'L'].map(q => `<div class="hd">${QNAME[q]} quality</div>`).join('');
+  for (const c of ['G', 'M', 'D']) {
+    html += `<div class="rh">${CNAME[c]}</div>`;
+    for (const q of ['H', 'L']) { const t = q + c, pi = RS.pi(st, t), cut = RS.cutoff(st, c, st.b), tk = pi > cut + 1e-12;
+      html += `<div class="cell ${st.layer >= 3 && tk ? 'takes' : ''} ${st.layer >= 5 && T(t) ? 'tg' : ''}"><b>${t}</b>
+        <div class="v ${st.layer >= 2 ? '' : 'hide'}">π ${f3(pi)} · cutoff <span class="${st.layer >= 3 ? '' : 'hide'}">${f3(cut)}</span></div>
+        <div class="v act ${st.layer >= 3 ? '' : 'hide'}">${tk ? 'takes the risk' : 'stays safe'}</div>
+        <div class="v ${st.layer >= 5 ? '' : 'hide'}">share ${f3(al[t])}</div></div>`; } }
+  html += `<div class="tnote">${st.layer >= 5 ? `Purple ring: the ${AUD[st.target]} audience's target.` : ''}</div>`;
+  $('#types').innerHTML = html;
+}
+
+// ---- the math, with live values
+const K = (id, tex) => katex.render(tex, $(id), {throwOnError: false, displayMode: false});
+function drawMath() {
+  const P = st, x = (P.s + P.b).toFixed(2), h = f2(P.h);
+  K('#m-pi', String.raw`\pi_{QC} = p\; q^{[Q=L]}\; c_C,\qquad c_G = 1,\; c_M = m,\; c_D = d`);
+  K('#m-pi2', String.raw`p=${f2(P.p)},\; q=${f2(P.q)},\; m=${f2(P.m)},\; d=${f2(P.d)}`);
+  K('#m-rule', String.raw`\text{take the risk when}\;\; \frac{\pi}{1-\pi} > \frac{\text{loss on failure}}{\text{gain on success}}`);
+  K('#m-cG', String.raw`\text{Good: }\pi^*_G=\frac{f}{s+b+f}=${f3(RS.cutoff(P, 'G', P.b))}`);
+  K('#m-cM', String.raw`\text{Moderate: }\pi^*_M=\frac{f+h}{s+b+f+h}=${f3(RS.cutoff(P, 'M', P.b))}`);
+  K('#m-cD', String.raw`\text{Desperate: }\pi^*_D=\frac{f}{s+b+f+h}=${f3(RS.cutoff(P, 'D', P.b))}`);
+  K('#m-ord', String.raw`s=${f2(P.s)},\; b=${f2(P.b)},\; h=${h},\; f=1`);
+  K('#m-ord2', String.raw`\pi^*_M-\pi^*_G=\tfrac{h(s+b)}{(s+b+f)(s+b+f+h)}>0,\quad \pi^*_G-\pi^*_D=\tfrac{fh}{(s+b+f)(s+b+f+h)}>0`);
+  const sh = RS.shares(P);
+  K('#m-al', String.raw`\alpha_{QC} = (1-\sigma)\,\alpha_Q\,\alpha_C + \sigma\,\alpha^{\uparrow}_{QC}`);
+  K('#m-al2', String.raw`\sigma=${f2(P.sigma)},\; \alpha_H=${f2(P.aH)},\; \alpha_G=${f2(sh.G)},\; \alpha_M=${f2(sh.M)},\; \alpha_D=${f2(sh.D)}`);
+  const R = RS.riskSet(P, P.b), v = RS.verdict(P, R, P.target);
+  K('#m-g', String.raw`g_X=\sum_{X\cap T}\alpha \;-\; \kappa\!\!\sum_{X\setminus T}\alpha \;>\; 0`);
+  K('#m-gv', String.raw`\kappa=${f2(P.kappa)}:\quad g_R=${f3(v.gR)},\;\; g_S=${f3(v.gS)}`);
+  $('#m-gt').textContent = `Target: ${AUD[P.target]}. Risk-takers: ${R.length ? R.join(', ') : 'none'}. Verdict: ${SAY[v.kind]}.`;
+  K('#m-b', String.raw`b = B\,\big([\text{grant } R]-[\text{grant } S]\big),\qquad B=${f2(P.B)}`);
+  const eq = RS.equilibria(P, P.target);
+  $('#m-eq').innerHTML = eq.map(e => `<div>b = ${e.b >= 0 ? '+' : ''}${f2(e.b)}: risk-takers ${e.R.length ? e.R.join(', ') : 'none'}; the audience ${SAY[e.v.kind]}, so b = ${e.implied >= 0 ? '+' : ''}${f2(e.implied)} <b style="color:${e.ok ? '#2f9e6e' : COL.CORAL}">${e.ok ? '✓ equilibrium' : '✗'}</b></div>`).join('')
+    + (eq.some(e => e.ok) ? '' : '<div><b>No pure equilibrium: the audience must mix.</b></div>');
+  document.querySelectorAll('.blk').forEach(b => { const l = +b.dataset.l;
+    b.classList.toggle('later', !explore && st.layer < l); b.classList.toggle('now', !explore && st.layer === l); });
+  // keep the block that the current step is about in view inside the math panel
+  const box = $('#math'), now = box.querySelector('.blk.now');
+  if (now && box.scrollHeight > box.clientHeight + 4) { const r = now.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (r.top < br.top || r.bottom > br.bottom) box.scrollTop += r.top - br.top - 48; }
+}
+
+// ---- controls
+const KNOBS = [
+  ['p', 'p, success for High-Good', 0, 1, .01], ['q', 'q, Low quality multiplier', 0, 1, .01], ['m', 'm, Moderate multiplier', 0, 1, .01],
+  ['d', 'd, Desperate multiplier', 0, 1, .01], ['s', 's, direct gain', .05, 3, .05], ['h', 'h, threshold harm', 0, 10, .05],
+  ['b', 'b, audience payoff now', -1, 1, .05], ['B', 'B, value of being granted', 0, 1, .05], ['aH', 'αH, share High quality', .01, .99, .01],
+  ['aG', 'αG, share Good', .01, .98, .01], ['aM', 'αM, share Moderate', .01, .98, .01], ['sigma', 'σ, sorting', 0, 1, .01], ['kappa', 'κ, error ratio', .1, 5, .05]];
+const SELECTS = [['target', 'audience seeks', AUD], ['target2', 'compare with', AUD], ['mapY', 'map’s vertical axis', {q: 'q', md: 'm = d'}],
+  ['color', 'colour the map by', {structure: 'who takes it', verdict: 'audience verdict', compare: 'two audiences'}]];
+$('#kcard').insertAdjacentHTML('beforeend',
+  KNOBS.map(([k, l, a, b, s]) => `<div class="kn"><label for="k-${k}">${l} <b id="v-${k}"></b></label><input id="k-${k}" type="range" min="${a}" max="${b}" step="${s}"></div>`).join('')
+  + SELECTS.map(([k, l, o]) => `<div class="kn"><label for="k-${k}">${l}</label><select id="k-${k}">${Object.entries(o).map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></div>`).join(''));
+const onKnob = (k, val) => { st[k] = val;
+  if (k === 'aG' && st.aG + st.aM > .99) st.aM = +(.99 - st.aG).toFixed(2);
+  if (k === 'aM' && st.aG + st.aM > .99) st.aG = +(.99 - st.aM).toFixed(2);
+  draw(); };
+KNOBS.forEach(([k]) => $('#k-' + k).addEventListener('input', e => onKnob(k, +e.target.value)));
+SELECTS.forEach(([k]) => $('#k-' + k).addEventListener('change', e => onKnob(k, e.target.value)));
+function drawKnobs() {
+  KNOBS.forEach(([k]) => { const el = $('#k-' + k); el.value = st[k]; el.disabled = !explore; $('#v-' + k).textContent = f2(st[k]); });
+  SELECTS.forEach(([k]) => { const el = $('#k-' + k); el.value = st[k]; el.disabled = !explore; });
+  $('#knobs').classList.toggle('locked', !explore);
+  $('#lockmsg').textContent = explore ? 'every control is live' : 'live in explore mode, at the end of the walkthrough';
+}
+
+// ---- the player
+BEATS.forEach((b, i) => { const p = document.createElement('button'); p.className = 'pip'; p.setAttribute('aria-label', 'step ' + (i + 1));
+  p.onclick = () => { stop(); go(i); }; $('#pips').appendChild(p); });
+function draw() {
+  $('#mapbox').classList.toggle('dim', !explore && st.layer < 4);
+  $('#types').classList.toggle('dim', !explore && st.layer < 1);
+  drawMap(); drawTypes(); drawMath(); drawKnobs();
+  $('#cap').textContent = problems.length ? 'This walkthrough breaks the one-change rule: ' + problems.join('; ') : BEATS[beat].cap;
+  document.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
+  $('#back').disabled = beat === 0; $('#next').disabled = beat === BEATS.length - 1;
+  $('#mode').textContent = explore ? 'explore' : `${beat + 1} / ${BEATS.length}`;
+}
+function go(i) { beat = Math.max(0, Math.min(BEATS.length - 1, i)); st = stateAt(beat); explore = !!BEATS[beat].explore; if (explore) st.layer = 6; draw(); }
+const dwell = () => 1600 + 50 * BEATS[beat].cap.length;
+function stop() { clearTimeout(timer); timer = null; $('#play').textContent = '▶ play'; }
+function play() { if (timer) return stop(); if (beat === BEATS.length - 1) go(0); $('#play').textContent = '❚❚ pause';
+  const tick = () => { if (beat >= BEATS.length - 1) return stop(); go(beat + 1); timer = setTimeout(tick, dwell()); };
+  timer = setTimeout(tick, dwell()); }
+$('#back').onclick = () => { stop(); go(beat - 1); };
+$('#next').onclick = () => { stop(); go(beat + 1); };
+$('#play').onclick = play;
+document.addEventListener('keydown', e => { if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });
+if (document.fonts) document.fonts.ready.then(() => drawMap());
+window.__rs = {go, get st() { return st; }, problems};
+go(0);
+}
+</script>
+</body>
+</html>
