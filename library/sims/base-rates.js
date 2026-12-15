@@ -4,7 +4,7 @@ LIB.sims['base-rates'] = () => {
   const {COL, rng, gauss, clamp} = LIB, K = LIB.kit;
   const N = 120, D = 1.8, CMISS = 4;                       // a missed fraud costs four needless freezes
   const xp = K.lin(-3, 5.2, 70, 950), AX = 330;
-  const r = rng(2), dots = [];
+  const r = rng(32), dots = [];
   for (let i = 0; i < N; i++) dots.push({e: clamp(gauss(r), -2.8, 2.8), j: r()});
   const nF = s => Math.round(s.lever * N);
   const fraud = (i, s) => i < nF(s);
@@ -32,6 +32,7 @@ LIB.sims['base-rates'] = () => {
       {set: {x: 'best'}, cap: 'Move to the new best line. The same alert means more when the thing it warns of is common.'},
       {explore: true, cap: 'Your turn: drag the line and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s); },
+    probe: s => ({...tally(s.x, s), best: best(s)}),          // for tests: the counts behind a state
     build(svg) {
       E.shade = LIB.el('rect', {class: 'mv', x: 0, y: 92, width: 0, height: AX - 92, fill: '#F7F1F4'}, svg);
       E.rowA = K.label(svg, 60, 108, 'your payments', {size: 13}); E.rowB = K.label(svg, 60, 262, 'fraud', {size: 13});
