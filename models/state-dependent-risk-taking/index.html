@@ -18,7 +18,7 @@
 :root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--pink:var(--chart-a);--blue:var(--focus)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a{color:inherit;text-decoration-color:var(--link-ul);text-decoration-thickness:1.5px;text-underline-offset:3px}
 button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -31,7 +31,7 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 .sitehead header.top{max-width:none;margin:0;padding:1.1rem 0 0;text-align:left}
 .home a{color:var(--mid);text-decoration:none}.home a:hover{color:var(--dark)}
 header{max-width:900px;margin:0 auto;padding:22px 24px 20px;text-align:center}
-h1{font:400 36px/1.15 'IBM Plex Serif',serif;margin:0;letter-spacing:-.2px}
+h1{font:400 36px/1.15 'IBM Plex Serif',serif;width:fit-content;max-width:100%;border-bottom:5px solid var(--bar);padding-bottom:3px;margin:0 auto;letter-spacing:-.2px}
 h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--mid);margin-top:6px}
 .authors{font:400 18px/1.4 'IBM Plex Serif',serif;margin:18px 0 6px}
 .authors sup,.affil sup{font-size:.62em;margin-left:1px}
