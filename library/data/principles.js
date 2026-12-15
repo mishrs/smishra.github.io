@@ -50,7 +50,7 @@ LIB.principles = [
  {
   "name": "reciprocity (repeated give-and-take)",
   "question": "will they return the favour?",
-  "status": "admit",
+  "status": "simulated",
   "note": "repeated play: what sustains it is the chance you'll deal again; one-shot trust moved to the trust game",
   "claim": "normative",
   "model": "repeated prisoner's dilemma (continuation probability)",
@@ -95,7 +95,7 @@ LIB.principles = [
  {
   "name": "change detection",
   "question": "has something changed?",
-  "status": "admit",
+  "status": "simulated",
   "note": "scored on how early versus how late you notice the change",
   "claim": "normative",
   "model": "Bayesian online change-point detection; CUSUM",
@@ -137,7 +137,7 @@ LIB.principles = [
  {
   "name": "value of information",
   "question": "would seeing it in person change your mind?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the second counter is a cost of looking, not a mistake",
   "claim": "normative",
   "model": "expected value of sample information",
@@ -182,7 +182,7 @@ LIB.principles = [
  {
   "name": "learning from feedback (delta rule)",
   "question": "can you learn to tell?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the drag is the learning rate",
   "claim": "descriptive",
   "model": "Rescorla–Wagner (delta-rule) learning",
@@ -220,7 +220,7 @@ LIB.principles = [
  {
   "name": "wisdom of crowds",
   "question": "should you trust your read, or the group's?",
-  "status": "admit",
+  "status": "simulated",
   "note": "two variants: majority vote (Condorcet) and averaged estimates (diversity prediction); needs a target that can be checked",
   "claim": "normative",
   "model": "Condorcet jury theorem; diversity prediction theorem",
@@ -264,7 +264,7 @@ LIB.principles = [
  {
   "name": "calibration (coverage and sharpness)",
   "question": "how wide should your guess be?",
-  "status": "admit",
+  "status": "simulated",
   "note": "scored over many trips: how often the window holds and how wide it is",
   "claim": "normative",
   "model": "interval scoring rule; calibration curve",
@@ -308,7 +308,7 @@ LIB.principles = [
  {
   "name": "explore and exploit",
   "question": "try something new, or stick with what you know?",
-  "status": "admit",
+  "status": "simulated",
   "note": "twelve nights is a finite horizon, solved by backward induction; the Gittins index covers only the discounted, open-ended case",
   "claim": "normative",
   "model": "finite-horizon bandit (Bellman recursion); Gittins index",
@@ -350,7 +350,7 @@ LIB.principles = [
  {
   "name": "risk-sensitive choice (relative state)",
   "question": "is the safe option enough?",
-  "status": "admit",
+  "status": "simulated",
   "note": "vary both the shortfall and your chance of success",
   "claim": "normative",
   "model": "risk-sensitive foraging (z-score rule); relative state model",
@@ -392,7 +392,7 @@ LIB.principles = [
  {
   "name": "intertemporal choice (hazard discounting)",
   "question": "will the bigger payoff still come?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the bus queue needed an arrival process; replaced by a promise exposed to a failure hazard",
   "claim": "normative",
   "model": "hazard-based discounting",
@@ -430,7 +430,7 @@ LIB.principles = [
  {
   "name": "causal inference (confounding)",
   "question": "did it cause that, or did something else?",
-  "status": "admit",
+  "status": "simulated",
   "note": "randomizing seats identifies the effect of being assigned a seat, not every effect of sitting up front",
   "claim": "normative",
   "model": "potential outcomes; structural causal models",
@@ -515,7 +515,7 @@ LIB.principles = [
  {
   "name": "coordination (threshold cascades)",
   "question": "will anyone else get up?",
-  "status": "admit",
+  "status": "simulated",
   "note": "a family: two friends is a stag hunt; a room with varied thresholds is Granovetter's model; battle of the sexes adds conflict over which outcome",
   "claim": "normative",
   "model": "stag hunt; threshold model of collective behavior",
@@ -558,7 +558,7 @@ LIB.principles = [
  {
   "name": "bargaining (splitting the surplus)",
   "question": "how much of the gap should you get?",
-  "status": "admit",
+  "status": "simulated",
   "note": "whether a deal exists is BATNA and ZOPA; this entry is how it is split; Nash is an axiomatic solution, Rubinstein the alternating-offers game",
   "claim": "normative",
   "model": "Nash bargaining solution; Rubinstein alternating offers",
@@ -602,7 +602,7 @@ LIB.principles = [
  {
   "name": "hawk–dove",
   "question": "stand your ground, or let it go?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the stable strategy is a mix across encounters, not the right move in each one",
   "claim": "normative",
   "model": "evolutionarily stable strategy (hawk–dove)",
@@ -642,7 +642,7 @@ LIB.principles = [
  {
   "name": "war of attrition",
   "question": "who blinks first?",
-  "status": "admit",
+  "status": "simulated",
   "note": "in equilibrium how long you hold out is random; no fixed deadline is right",
   "claim": "normative",
   "model": "war of attrition (mixed ESS)",
@@ -681,7 +681,7 @@ LIB.principles = [
  {
   "name": "ultimatum game (inequity aversion)",
   "question": "take the offer, or hold out for better?",
-  "status": "admit",
+  "status": "simulated",
   "note": "a strategic game with a descriptive preference model: solid line is the money-maximizing rule, dashed is the Fehr–Schmidt threshold; the gap is a preference, not a bias; dictator game is a variant",
   "claim": "descriptive",
   "model": "ultimatum game; inequity aversion (Fehr–Schmidt)",
@@ -762,7 +762,7 @@ LIB.principles = [
  {
   "name": "El Farol (minority game)",
   "question": "go where everyone else might go?",
-  "status": "admit",
+  "status": "simulated",
   "note": "El Farol uses a capacity; the minority game, which rewards the smaller side, is a variant",
   "claim": "normative",
   "model": "El Farol bar problem; minority game",
@@ -806,7 +806,7 @@ LIB.principles = [
  {
   "name": "beauty contest (level-k reasoning)",
   "question": "can you guess what everyone else will guess?",
-  "status": "admit",
+  "status": "simulated",
   "note": "solid line is the best guess against the actual mix of reasoning levels; the full-rationality equilibrium is zero",
   "claim": "descriptive",
   "model": "level-k and cognitive hierarchy",
@@ -848,7 +848,7 @@ LIB.principles = [
  {
   "name": "winner's curse",
   "question": "is winning good news?",
-  "status": "admit",
+  "status": "simulated",
   "note": "winning tells you your estimate was likely the highest; the equilibrium bid shades for that",
   "claim": "normative",
   "model": "common-value auction equilibrium",
@@ -892,7 +892,7 @@ LIB.principles = [
  {
   "name": "Hamilton's rule",
   "question": "should you help them?",
-  "status": "admit",
+  "status": "simulated",
   "note": "B and C are fitness; the money stands in for them, and nothing is repaid",
   "claim": "normative",
   "model": "inclusive fitness (rB > C)",
@@ -928,7 +928,7 @@ LIB.principles = [
  {
   "name": "costly signaling (handicap principle)",
   "question": "can they afford to fake it?",
-  "status": "admit",
+  "status": "simulated",
   "note": "honesty needs faking to cost more than it pays; the honest signal itself need not be wasteful",
   "claim": "normative",
   "model": "costly signaling equilibrium (differential cost of faking)",
@@ -977,7 +977,7 @@ LIB.principles = [
  {
   "name": "marginal value theorem",
   "question": "when do you move on?",
-  "status": "admit",
+  "status": "simulated",
   "note": "leave when your picking rate falls to the path's average rate, travel included",
   "claim": "normative",
   "model": "marginal value theorem",
@@ -1015,7 +1015,7 @@ LIB.principles = [
  {
   "name": "volunteer's dilemma (bystander effect)",
   "question": "will someone else step up?",
-  "status": "admit",
+  "status": "simulated",
   "note": "show your chance of reporting and the group's chance that anyone reports, separately",
   "claim": "normative",
   "model": "volunteer's dilemma (mixed equilibrium)",
@@ -1054,7 +1054,7 @@ LIB.principles = [
  {
   "name": "BATNA and ZOPA",
   "question": "is there a deal to be had?",
-  "status": "admit",
+  "status": "simulated",
   "note": "whether a deal exists; how it is split is bargaining",
   "claim": "normative",
   "model": "reservation values; zone of possible agreement",
@@ -1096,7 +1096,7 @@ LIB.principles = [
  {
   "name": "logrolling (Pareto frontier)",
   "question": "can you both come out ahead?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the Pareto set is a frontier, not one deal, and says nothing about fairness; fixed-pie bias is the descriptive layer",
   "claim": "normative",
   "model": "Pareto efficiency (Edgeworth box)",
@@ -1139,7 +1139,7 @@ LIB.principles = [
  {
   "name": "anchoring",
   "question": "where did your number come from?",
-  "status": "admit",
+  "status": "simulated",
   "note": "an asking price carries information; the bias is the pull beyond what it tells you",
   "claim": "descriptive",
   "model": "resource-rational anchoring and adjustment",
@@ -1184,7 +1184,7 @@ LIB.principles = [
  {
   "name": "adverse selection (lemons)",
   "question": "why are the good ones leaving?",
-  "status": "admit",
+  "status": "simulated",
   "note": "played in rounds: the price falls and good sellers drop out",
   "claim": "normative",
   "model": "adverse selection equilibrium",
@@ -1225,7 +1225,7 @@ LIB.principles = [
  {
   "name": "base rates (Bayes' theorem)",
   "question": "how common is it to begin with?",
-  "status": "admit",
+  "status": "simulated",
   "note": "absorbs positive predictive value; the dashed line needs a prior-underweighting model",
   "claim": "normative",
   "model": "Bayes' theorem; prior underweighting (descriptive)",
@@ -1270,7 +1270,7 @@ LIB.principles = [
  {
   "name": "regression to the mean",
   "question": "did your feedback do that?",
-  "status": "admit",
+  "status": "simulated",
   "note": "a property of conditional expectation: show the whole next-round distribution",
   "claim": "formal result",
   "model": "regression toward the mean",
@@ -1311,7 +1311,7 @@ LIB.principles = [
  {
   "name": "survivorship bias",
   "question": "what happened to the ones you can't see?",
-  "status": "admit",
+  "status": "simulated",
   "note": "same-age buildings, weaker ones torn down sooner: compare everything built with what survives",
   "claim": "formal result",
   "model": "selection on the outcome (truncation)",
@@ -1352,7 +1352,7 @@ LIB.principles = [
  {
   "name": "optimal stopping (secretary problem)",
   "question": "when do you stop looking?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the 37% rule needs a known number of options, random order, no going back and best-only scoring; otherwise use a reservation value",
   "claim": "normative",
   "model": "secretary problem (1/e rule); reservation-value search",
@@ -1393,7 +1393,7 @@ LIB.principles = [
  {
   "name": "reference dependence and loss aversion",
   "question": "is it a gain or a loss?",
-  "status": "admit",
+  "status": "simulated",
   "note": "reference point, loss aversion and curvature are separate levers; gambling to escape a loss needs curvature, not loss aversion alone; endowment effect is a variant",
   "claim": "descriptive",
   "model": "prospect theory value function",
@@ -1438,7 +1438,7 @@ LIB.principles = [
  {
   "name": "probability weighting",
   "question": "how much is \"almost certain\" worth?",
-  "status": "admit",
+  "status": "simulated",
   "note": "prices, payouts and odds on screen; buying insurance is not irrational in itself",
   "claim": "descriptive",
   "model": "probability weighting function",
@@ -1480,7 +1480,7 @@ LIB.principles = [
  {
   "name": "streaks: hot hand and gambler's fallacy",
   "question": "is the streak real?",
-  "status": "admit",
+  "status": "simulated",
   "note": "40 friends, 20 throws each: half throw at chance (50%) throughout, half change form partway (50% to 80%); call someone hot once they hit k in a row; fewest mistakes at k = 5. Streak-selection bias split into its own entry (15 Dec)",
   "claim": "normative",
   "model": "longest-run statistic as a signal-detection cutoff",
@@ -1517,7 +1517,7 @@ LIB.principles = [
  {
   "name": "ambiguity aversion",
   "question": "known odds or unknown odds?",
-  "status": "admit",
+  "status": "simulated",
   "note": "a preference, not a mistake: the counters are what it costs",
   "claim": "descriptive",
   "model": "maxmin expected utility",
@@ -1557,7 +1557,7 @@ LIB.principles = [
  {
   "name": "advertising goodwill (Nerlove–Arrow)",
   "question": "how much should you keep reminding them?",
-  "status": "admit",
+  "status": "simulated",
   "note": "a stock of goodwill builds with spending and decays; mere exposure split out",
   "claim": "normative",
   "model": "Nerlove–Arrow goodwill model",
@@ -1595,7 +1595,7 @@ LIB.principles = [
  {
   "name": "Hotelling's law",
   "question": "where do you stand against a rival?",
-  "status": "admit",
+  "status": "simulated",
   "note": "clustering in the middle holds with fixed, equal prices; price competition pushes sellers apart (a second mode)",
   "claim": "normative",
   "model": "spatial competition equilibrium",
@@ -1637,7 +1637,7 @@ LIB.principles = [
  {
   "name": "multiple comparisons",
   "question": "how many things did you try?",
-  "status": "admit",
+  "status": "simulated",
   "note": "1 − (1 − α)^m assumes independent tests that are all null; real effects are added separately",
   "claim": "formal result",
   "model": "familywise error rate (Holm); false discovery rate",
@@ -1678,7 +1678,7 @@ LIB.principles = [
  {
   "name": "noise and bias",
   "question": "off by luck, or off by habit?",
-  "status": "admit",
+  "status": "simulated",
   "note": "an identity, MSE = bias² + variance; the counters are its two parts; reliability folds in, validity split out",
   "claim": "formal result",
   "model": "error decomposition (bias squared + variance)",
@@ -1718,7 +1718,7 @@ LIB.principles = [
  {
   "name": "overfitting (bias and variance)",
   "question": "is the pattern too good to be true?",
-  "status": "admit",
+  "status": "simulated",
   "note": "fit on some days, test on other days from the same weather; a change in the weather is a separate mode",
   "claim": "normative",
   "model": "bias–variance trade-off",
@@ -1755,7 +1755,7 @@ LIB.principles = [
  {
   "name": "law of small numbers (sampling variance)",
   "question": "how much can a few cases tell you?",
-  "status": "admit",
+  "status": "simulated",
   "note": "the maths is the standard error; the psychology is expecting small samples to look like the population",
   "claim": "formal result",
   "model": "sampling variance (standard error)",
@@ -1796,7 +1796,7 @@ LIB.principles = [
  {
   "name": "expected utility and risk premiums",
   "question": "what is certainty worth to you?",
-  "status": "admit",
+  "status": "simulated",
   "note": "new: the normative baseline that prospect theory and ambiguity aversion depart from",
   "claim": "normative",
   "model": "expected utility; Arrow–Pratt risk aversion",
@@ -1841,7 +1841,7 @@ LIB.principles = [
  {
   "name": "informational cascades",
   "question": "is the crowd a sign it's good?",
-  "status": "admit",
+  "status": "simulated",
   "note": "new: once the line outweighs any one person's own information, everyone copies and the line stops carrying news",
   "claim": "normative",
   "model": "sequential Bayesian inference from others' actions",
@@ -1883,7 +1883,7 @@ LIB.principles = [
  {
   "name": "bet hedging (multiplicative growth)",
   "question": "how much should you stake each round?",
-  "status": "admit",
+  "status": "simulated",
   "note": "new: growth multiplies, so one wipeout outweighs many good rounds; maximize the long-run growth rate",
   "claim": "normative",
   "model": "geometric-mean fitness; Kelly criterion",
@@ -1924,7 +1924,7 @@ LIB.principles = [
  {
   "name": "indirect reciprocity (reputation)",
   "question": "does helping pay when someone's watching?",
-  "status": "admit",
+  "status": "simulated",
   "note": "new: you're repaid by people who saw you help, not by the person you helped",
   "claim": "normative",
   "model": "image scoring",
@@ -1964,7 +1964,7 @@ LIB.principles = [
  {
   "name": "equivalence and meaningful effects",
   "question": "is the difference big enough to matter?",
-  "status": "admit",
+  "status": "simulated",
   "note": "new: set the smallest difference that matters first, then test for it; 'not significant' doesn't mean 'the same'",
   "claim": "formal result",
   "model": "two one-sided tests (TOST)",
@@ -2004,7 +2004,7 @@ LIB.principles = [
  {
   "name": "Bayesian updating",
   "question": "how much should one new fact move you?",
-  "status": "admit",
+  "status": "simulated",
   "note": "stationary updating, split back out: the foundation under change detection and base rates; conservatism is the descriptive layer",
   "claim": "normative",
   "model": "Bayes' rule (prior to posterior)",
@@ -2047,7 +2047,7 @@ LIB.principles = [
  {
   "name": "trust game",
   "question": "how much should you trust a stranger?",
-  "status": "admit",
+  "status": "simulated",
   "note": "one-shot, split from reciprocity: with no future dealings, any return is reciprocity, not reputation; gift exchange is a variant",
   "claim": "descriptive",
   "model": "trust (investment) game",
@@ -2086,7 +2086,7 @@ LIB.principles = [
  {
   "name": "centipede game",
   "question": "take it now, or let it grow?",
-  "status": "admit",
+  "status": "simulated",
   "note": "split from war of attrition: passing grows the pot, waiting in attrition burns it; backward induction says take at once, people pass",
   "claim": "normative",
   "model": "centipede game (backward induction)",
@@ -2124,7 +2124,7 @@ LIB.principles = [
  {
   "name": "screening",
   "question": "can a choice make them reveal themselves?",
-  "status": "admit",
+  "status": "simulated",
   "note": "split from costly signaling: here the uninformed side designs the test",
   "claim": "normative",
   "model": "screening equilibrium (self-selection)",
@@ -2165,7 +2165,7 @@ LIB.principles = [
  {
   "name": "present bias",
   "question": "will future you follow through?",
-  "status": "admit",
+  "status": "simulated",
   "note": "split from hazard discounting: the jump toward now flips plans when the day arrives and creates a commitment problem",
   "claim": "descriptive",
   "model": "quasi-hyperbolic (β–δ) discounting",
@@ -2207,7 +2207,7 @@ LIB.principles = [
  {
   "name": "mental accounting (transaction utility)",
   "question": "is it a good deal, or just a good price?",
-  "status": "admit",
+  "status": "simulated",
   "note": "readmitted: a formal model exists; the same item is worth more where its price feels fair",
   "claim": "descriptive",
   "model": "transaction utility model",
@@ -2248,7 +2248,7 @@ LIB.principles = [
  {
   "name": "defaults (active choice)",
   "question": "should the default choose for you?",
-  "status": "admit",
+  "status": "simulated",
   "note": "readmitted: when people differ widely and deciding is cheap, make everyone choose; when they're alike and put things off, set a good default",
   "claim": "normative",
   "model": "optimal defaults and active decisions",
@@ -2290,7 +2290,7 @@ LIB.principles = [
  {
   "name": "availability (utility-weighted sampling)",
   "question": "how often does it really happen?",
-  "status": "admit",
+  "status": "simulated",
   "note": "readmitted: extreme outcomes are over-sampled from memory because they matter more; the distortion is the price of a cheap mind",
   "claim": "descriptive",
   "model": "utility-weighted sampling",
@@ -2327,7 +2327,7 @@ LIB.principles = [
  {
   "name": "streak-selection bias",
   "question": "what should follow a streak?",
-  "status": "admit",
+  "status": "simulated",
   "note": "drafted 15 Dec from the streaks split; in a finite run of fair throws, the hit rate measured right after 3 hits averages well below 50% (about 36% at 20 throws), which biased the original test against a hot hand",
   "claim": "formal result",
   "model": "finite-sample selection bias in conditional frequencies",
