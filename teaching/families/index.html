@@ -2,60 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decision families</title>
-<meta name="claude:search" content="A presenter for animated decision families, each told through an everyday scenario drawn as dots around a threshold. Step through each family with the arrow keys: confirmations get rings, mistakes pop in yellow, and the line moves to show cautious and trigger-happy choices. Works like a lecture slide deck of signal detection animations.">
-<style>
-  @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'IBM Plex Serif'; font-style: normal; src: url(fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'IBM Plex Serif'; font-style: italic; src: url(fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2'); }
-  html, body { margin: 0; background: #F4F2EF; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #3D3935; }
-  #wrap { max-width: 1280px; margin: 0 auto; padding: 14px 16px 24px; }
-  #fams { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  #fams button.on { background: #3D3935; color: #fff; border-color: #3D3935; }
-  #stage { background: #fff; border-radius: 10px; box-shadow: 0 1px 0 #E5E1DC; overflow: hidden; }
-  svg { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; }
-  .d { transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .6s; }
-  .d circle { transition: fill .6s, stroke .6s, opacity .6s; }
-  .ln { transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .5s; }
-  .fade { animation: fade .45s ease both; }
-  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
-  #bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 13px; color: #7A716A; }
-  #pips { display: flex; gap: 6px; }
-  #top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
-  #home { color: #7A716A; text-decoration: none; } #home:hover { color: #3D3935; }
-  button { font: 13px 'IBM Plex Sans', sans-serif; color: #3D3935; background: #fff; border: 1px solid #D9D4CF; border-radius: 20px; padding: 5px 12px; cursor: pointer; }
-  button:hover { border-color: #7A716A; } button:focus-visible { outline: 2px solid #648EE1; outline-offset: 2px; }
-  #bowtie { display: flex; align-items: center; gap: 7px; }
-  #bowtie svg { width: 22px; height: 13px; fill: none; stroke: #3D3935; stroke-width: 1.6; stroke-linejoin: round; }
-  #bowtie[aria-pressed="true"] svg { fill: #3D3935; }
-  #nav, #left { display: flex; gap: 8px; align-items: center; }
-  #stage:fullscreen { display: flex; align-items: center; justify-content: center; border-radius: 0; background: #fff; }
-  #stage:fullscreen svg { width: 100%; height: 100%; }
-  .pip { width: 9px; height: 9px; border-radius: 50%; background: #D9D4CF; cursor: pointer; }
-  .pip.on { background: #3D3935; }
-  @media (prefers-reduced-motion: reduce) { .d, .ln { transition: none; } .fade { animation: none; } }
-</style>
+<title>Moved to the concept library</title>
+<meta http-equiv="refresh" content="0; url=/library/">
+<link rel="canonical" href="https://sandeepmishra.ca/library/">
 </head>
-<body>
-<div id="wrap">
-  <div id="top">
-    <a id="home" href="/teaching/">← teaching</a>
-    <button id="bowtie" aria-pressed="false" title="switch between casual questions and formal theory names">
-      <svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 2 L12 6.5 L12 9.5 L2 14 Z M26 2 L16 6.5 L16 9.5 L26 14 Z"/><rect x="11.5" y="5.5" width="5" height="5" rx="1.2"/></svg>
-      <span>casual</span>
-    </button>
-  </div>
-  <div id="fams"></div>
-  <div id="stage"><svg id="s" viewBox="0 0 1280 720" role="img" aria-label="decision family animation"></svg></div>
-  <div id="bar">
-    <span id="left"><button id="full" title="full screen">⛶ full screen</button><span id="where"></span></span><span id="pips"></span>
-    <span id="nav"><button id="back">← back</button><button id="next">next →</button><button id="nextfam">next family ↓</button></span>
-  </div>
-</div>
-<script src="data.js"></script>
-<script src="engine.js"></script>
-<script src="render.js"></script>
-</body>
+<body><p>The decision families are now part of the <a href="/library/">concept library</a>.</p></body>
 </html>
