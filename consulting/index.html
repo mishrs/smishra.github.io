@@ -68,10 +68,14 @@
 .clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
 .clients h2{color:var(--title);margin-bottom:1rem}
 .wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
-.wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:5.5rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:12px;font:600 .95rem/1.3 var(--sans);color:var(--muted);letter-spacing:.01em;transition:color .2s,border-color .2s}
+.wall li{position:relative;overflow:hidden;display:flex;align-items:flex-start;min-height:6.75rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);font:600 .95rem/1.3 var(--sans);color:var(--muted);transition:color .2s,border-color .2s}
+.wall li span{position:relative;z-index:1;max-width:80%}
+/* decorative watermark: the client's initials (or logo, as <img class="mark">) cropped into the bottom-right corner */
+.wall li::after{content:attr(data-mark);position:absolute;right:-.08em;bottom:-.3em;font:700 var(--mk,4.75rem)/1 var(--sans);letter-spacing:-.05em;color:var(--muted);opacity:.13;pointer-events:none;transition:opacity .25s,transform .35s;transform-origin:100% 100%}
 .wall li:hover{color:var(--ink);border-color:var(--muted)}
-.wall img{max-width:100%;max-height:3.5rem;filter:grayscale(1);opacity:.75}
-.wall li:hover img{filter:none;opacity:1}
+.wall li:hover::after{opacity:.22;transform:scale(1.06)}
+.wall li .mark{position:absolute;right:-12%;bottom:-18%;height:110%;filter:grayscale(1);opacity:.13;pointer-events:none}
+.wall li.has-logo::after{content:none}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
 .contact .cta{margin-top:0}
 @media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
@@ -152,19 +156,19 @@
 
     <section class="clients" aria-labelledby="clients-h">
       <h2 id="clients-h">Clients and partners</h2>
-      <!-- Each tile shows the name as a wordmark. To use a logo, add an <img src="/consulting/logos/FILE.svg" alt="NAME"> inside the tile in place of the text. -->
+      <!-- Each tile watermarks the client's initials. To use a logo instead, add class="has-logo" to the <li> and put <img class="mark" src="/consulting/logos/FILE.svg" alt=""> inside it. -->
       <ul class="wall">
-        <li>Crown Attorneys of Ontario</li>
-        <li>Crown Investments Corporation of Saskatchewan</li>
-        <li>International Brotherhood of Electrical Workers</li>
-        <li>Responsible Gambling Council</li>
-        <li>Boundless Accelerator</li>
-        <li>Alberta Gambling Research Institute</li>
-        <li>Ontario Problem Gambling Research Centre</li>
-        <li>Regina Community Health Clinic</li>
-        <li>YMCA Regina</li>
-        <li>University of Regina</li>
-        <li>University of Guelph</li>
+        <li data-mark="CAO" style="--mk:4.75rem"><span>Crown Attorneys of Ontario</span></li>
+        <li data-mark="CIC" style="--mk:4.75rem"><span>Crown Investments Corporation of Saskatchewan</span></li>
+        <li data-mark="IBEW" style="--mk:3.9rem"><span>International Brotherhood of Electrical Workers</span></li>
+        <li data-mark="RGC" style="--mk:4.75rem"><span>Responsible Gambling Council</span></li>
+        <li data-mark="BA" style="--mk:5.6rem"><span>Boundless Accelerator</span></li>
+        <li data-mark="AGRI" style="--mk:3.9rem"><span>Alberta Gambling Research Institute</span></li>
+        <li data-mark="OPGRC" style="--mk:3.2rem"><span>Ontario Problem Gambling Research Centre</span></li>
+        <li data-mark="RCHC" style="--mk:3.9rem"><span>Regina Community Health Clinic</span></li>
+        <li data-mark="YMCA" style="--mk:3.9rem"><span>YMCA Regina</span></li>
+        <li data-mark="UR" style="--mk:5.6rem"><span>University of Regina</span></li>
+        <li data-mark="UG" style="--mk:5.6rem"><span>University of Guelph</span></li>
       </ul>
     </section>
 
