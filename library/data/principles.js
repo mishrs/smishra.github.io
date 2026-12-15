@@ -506,7 +506,6 @@ LIB.principles = [
   "strategic": "yes",
   "links": [
    "BATNA and ZOPA",
-   "limits to efficient trade (Myerson–Satterthwaite)",
    "ultimatum game (inequity aversion)",
    "logrolling (Pareto frontier)"
   ],
@@ -544,7 +543,8 @@ LIB.principles = [
   "strategic": "yes",
   "links": [
    "war of attrition",
-   "El Farol (minority game)"
+   "El Farol (minority game)",
+   "inspection game"
   ],
   "family": "interacting",
   "time": "no",
@@ -650,7 +650,7 @@ LIB.principles = [
   "benchmark": "point",
   "strategic": "yes",
   "links": [
-   "moral hazard (incentive pay)"
+   "hawk–dove"
   ],
   "family": "interacting",
   "time": "no",
@@ -833,10 +833,8 @@ LIB.principles = [
   "benchmark": "equilibrium set",
   "strategic": "yes",
   "links": [
-   "signaling (cheap talk)",
    "screening",
    "advertising goodwill (Nerlove–Arrow)",
-   "Bayesian persuasion (information design)",
    "indirect reciprocity (reputation)"
   ],
   "family": "interacting",
@@ -943,8 +941,7 @@ LIB.principles = [
   "strategic": "no",
   "links": [
    "bargaining (splitting the surplus)",
-   "logrolling (Pareto frontier)",
-   "limits to efficient trade (Myerson–Satterthwaite)"
+   "logrolling (Pareto frontier)"
   ],
   "family": "interacting",
   "time": "no",
@@ -1017,7 +1014,8 @@ LIB.principles = [
   "strategic": "no",
   "links": [
    "Bayesian updating",
-   "mental accounting (transaction utility)"
+   "mental accounting (transaction utility)",
+   "availability (utility-weighted sampling)"
   ],
   "family": "believing",
   "time": "no",
@@ -1867,8 +1865,7 @@ LIB.principles = [
   "strategic": "yes",
   "links": [
    "costly signaling (handicap principle)",
-   "adverse selection (lemons)",
-   "moral hazard (incentive pay)"
+   "adverse selection (lemons)"
   ],
   "family": "interacting",
   "time": "no",
@@ -2008,7 +2005,7 @@ LIB.principles = [
   "benchmark": "point",
   "strategic": "no",
   "links": [
-   "rational inattention"
+   "anchoring"
   ],
   "family": "believing",
   "time": "no",
