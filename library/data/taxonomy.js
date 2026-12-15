@@ -6,8 +6,8 @@
   const C = LIB.COL;
   LIB.families = [
     {id: 'believing', q: "what's true?", col: C.BLUE},
-    {id: 'choosing', q: "what's it worth to me?", col: C.MINT},
-    {id: 'interacting', q: 'what will others do?', col: C.CORAL}];
+    {id: 'choosing', q: "what's it worth to me?", col: C.CORAL},
+    {id: 'interacting', q: 'what will others do?', col: C.PINK}];
   LIB.family = id => LIB.families.find(f => f.id === id) || LIB.families[0];
 
   // chip rows read the sheet's disciplines, applications and courses columns (one level each: see the key tab)
