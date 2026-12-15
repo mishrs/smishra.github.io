@@ -4,8 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adaptive Ventures Consulting | Sandeep Mishra</title>
-<meta name="description" content="Adaptive Ventures Consulting: negotiation, conflict, and decisions made with AI, built on game theory, behavioural decision research, and evolutionary biology.">
+<meta name="description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
 <link rel="stylesheet" href="/style.css">
+<style>
+.c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
+.c-hero h1{color:var(--blue);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5rem}
+.c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--muted);margin:0 0 1.25rem}
+.c-hero p.lead{margin:0;font-size:1.08rem}
+.cta{display:inline-block;margin-top:1.4rem;font:600 .98rem/1 var(--sans);color:#fff;background:var(--blue);padding:.8rem 1.25rem;border-radius:999px;text-decoration:none}
+.cta:hover{background:var(--ink)}
+
+.picker{padding:2rem 0 1rem;border-top:1px solid var(--line)}
+.picker h2{margin-bottom:.3rem}
+.hint{font-family:var(--sans);color:var(--muted);margin:0 0 1rem;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1.1rem,3vw,1.75rem);background:#fff;max-width:46rem}
+.q{font:600 1.15rem/1.35 var(--sans);margin:0 0 1rem}
+.switch{display:flex;align-items:center;gap:.75rem;font-family:var(--sans);margin-bottom:1.4rem;flex-wrap:wrap}
+.switch .ask{font-size:1rem}
+.tog{position:relative;width:3.6rem;height:2rem;border-radius:999px;border:0;background:var(--line);cursor:pointer;flex:none;transition:background .25s}
+.tog::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s}
+.tog[aria-checked="true"]{background:var(--blue)}
+.tog[aria-checked="true"]::after{transform:translateX(1.6rem)}
+.yn{font:600 .95rem/1 var(--sans);color:var(--muted);min-width:2rem}
+
+.poles{display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:10px;background:#F4F2EF;font-family:var(--sans);margin-bottom:1.1rem}
+.poles span{position:relative;z-index:1;text-align:center;padding:.7rem .5rem;font-weight:600;font-size:1rem;color:var(--muted);transition:color .3s}
+.poles span.on{color:#fff}
+.slide{position:absolute;top:0;bottom:0;width:50%;border-radius:10px;background:var(--pink);transition:transform .35s ease,background .35s}
+.poles.right .slide{transform:translateX(100%);background:var(--blue)}
+.move{font:400 1.05rem/1.55 var(--serif);margin:0;min-height:3.2em;transition:opacity .2s}
+.move.fade{opacity:0}
+
+.formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
+.fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
+.fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
+.proof{font-family:var(--sans);font-size:.95rem;color:var(--muted);padding:1.5rem 0 2.5rem;border-top:1px solid var(--rule);margin-top:1.5rem;display:grid;gap:.4rem}
+.proof b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.slide,.tog,.tog::after,.move{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -22,74 +63,37 @@
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="consulting-h">
-      <p class="kicker"><a href="/">Sandeep Mishra</a></p>
+    <section class="c-hero" aria-labelledby="consulting-h">
       <h1 id="consulting-h">Adaptive Ventures Consulting</h1>
-      <p>Outcomes in a negotiation depend on who you are, who you are dealing with, the game that connects you, and the history between you. When AI enters the work, they also depend on what you delegate, retain, and verify. Good negotiation therefore runs on conditional rules: anchor when you know the range, elicit when you don’t; delegate to AI when it reduces error, verify when truth matters more than a good story. Adaptive Ventures Consulting helps people and organizations diagnose that structure, then choose among strategies by the conditions that favour each.</p>
-      <p class="links"><a href="mailto:sandeep.mishra@uoguelph.ca">sandeep.mishra@uoguelph.ca</a></p>
+      <p class="c-sub">Negotiation and decision strategy for organizations working with AI.</p>
+      <p class="lead">Every negotiation turns on who you are, who you’re dealing with, the game that connects you, and the history between you. The right move depends on those conditions, and once AI is part of the work, so does what you delegate to it and what you check.</p>
+      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Adaptive%20Ventures%20Consulting">Start a conversation</a>
     </section>
 
-    <section class="project" id="method" aria-labelledby="method-h">
-      <div class="project-head">
-        <h2 id="method-h">How a session works</h2>
-        <p>Every session is built from units of the same shape. Each unit starts from a question your people already face. We unpack a case, then the theory that explains it, drawing on game theory, behavioural decision research, and evolutionary biology. We finish with a simulation in which the conditions change and the best strategy changes with them. The <a href="/library/">concept library</a> is the guide to these simulations.</p>
+    <section class="picker" aria-labelledby="picker-h">
+      <h2 id="picker-h">What are you facing?</h2>
+      <p class="hint">Pick a situation, then change the condition and watch the move change.</p>
+      <div class="chips" id="chips" role="group" aria-label="Situations"></div>
+      <div class="card" aria-live="polite">
+        <p class="q" id="q"></p>
+        <div class="switch"><span class="ask" id="ask"></span><button class="tog" id="tog" role="switch" aria-checked="false" aria-labelledby="ask"></button><span class="yn" id="yn">No</span></div>
+        <div class="poles" id="poles"><i class="slide"></i><span id="p0"></span><span id="p1"></span></div>
+        <p class="move" id="move"></p>
       </div>
     </section>
 
-    <section class="project" id="questions" aria-labelledby="questions-h">
-      <div class="project-head">
-        <h2 id="questions-h">Questions clients bring</h2>
-        <p>Questions are grouped by role. A session draws on whichever questions fit the problem at hand.</p>
-      </div>
-      <h3 class="group">Negotiation and influence</h3>
-      <div class="roles">
-      <div class="role"><h3>the gamer <span>How should I read the game?</span></h3><ul><li>What makes a decision strategic?</li><li>How are our outcomes connected?</li><li>How can we change the game?</li><li>Must we play the game we were given?</li></ul></div>
-      <div class="role"><h3>the agent <span>How should knowing yourself change behaviour?</span></h3><ul><li>What do I tend to do?</li><li>How accurate is my self-model?</li><li>When does my default help or hurt?</li><li>What can I control?</li></ul></div>
-      <div class="role"><h3>the other <span>How should I model my counterpart?</span></h3><ul><li>What can I know without asking?</li><li>When should I infer, and when should I ask?</li><li>Should I believe words or actions?</li><li>What should change my model of the other side?</li></ul></div>
-      <div class="role"><h3>the bargainer <span>How much should I try to get for myself?</span></h3><ul><li>What decides who gets what?</li><li>Should I move first?</li><li>When should I concede?</li><li>What should they know?</li></ul></div>
-      <div class="role"><h3>the mutualist <span>How can differences create joint value?</span></h3><ul><li>Where can differences pay?</li><li>Is the problem too narrow?</li><li>How do differences become gains?</li><li>Does cooperating mean surrendering?</li></ul></div>
-      <div class="role"><h3>the influencer <span>How do I make value legible?</span></h3><ul><li>What makes value visible?</li><li>How much thinking will they do?</li><li>Why should they believe it?</li><li>When does pushing backfire?</li></ul></div>
-      <div class="role"><h3>the defector <span>How should I respond to harmful behaviour?</span></h3><ul><li>Was it a mistake or exploitation?</li><li>Can cooperation recover?</li><li>When do consequences help?</li><li>When should I leave?</li></ul></div>
-      <div class="role"><h3>the strategist <span>How should history change what I do?</span></h3><ul><li>Why should the past matter?</li><li>How much is the future worth?</li><li>How should I answer their behaviour?</li><li>Where should I invest?</li></ul></div>
-      </div>
-      <h3 class="group">Judgment with AI</h3>
-      <div class="roles">
-      <div class="role"><h3>the analyst <span>When should we expect AI prediction to work?</span></h3><ul><li>When can the past predict the future?</li><li>Which past cases should count?</li><li>Does what we learned still apply here?</li><li>What can the model not see?</li></ul></div>
-      <div class="role"><h3>the judge <span>How do we know if an answer is good?</span></h3><ul><li>What does “good” mean?</li><li>What happens when the measure becomes the target?</li><li>Why does a good answer feel good?</li><li>When does persuasion change judgment?</li></ul></div>
-      <div class="role"><h3>the forecaster <span>How certain should we be about what happens next?</span></h3><ul><li>Where should a forecast begin?</li><li>How much should new evidence move us?</li><li>When is a pattern just noise?</li><li>How sure should a forecast sound?</li></ul></div>
-      <div class="role"><h3>the critic <span>What makes judgment discerning?</span></h3><ul><li>How does experience become discernment?</li><li>What can experts know without explaining?</li><li>Is quality easier to recognize than describe?</li><li>What happens when AI enters expertise?</li></ul></div>
-      <div class="role"><h3>the self-regulator <span>How does AI change how we act on our goals?</span></h3><ul><li>Why do future goals lose to the present?</li><li>How can AI turn intentions into action?</li><li>When does AI become part of a habit loop?</li><li>When does assistance increase agency?</li></ul></div>
-      <div class="role"><h3>the generator <span>How does AI change human creativity?</span></h3><ul><li>Where do ideas come from?</li><li>What makes an idea creative?</li><li>Does AI expand creativity or anchor it?</li><li>Does AI make us more creative?</li></ul></div>
-      <div class="role"><h3>the integrator <span>How does AI change negotiation and conflict?</span></h3><ul><li>Why do agents disagree?</li><li>Can AI understand the other side?</li><li>When is conflict useful?</li><li>Can AI help integrate conflicting agents?</li></ul></div>
-      <div class="role"><h3>the director <span>How does AI change leadership?</span></h3><ul><li>Why do groups need leaders?</li><li>What should leaders delegate?</li><li>Who tells the leader they are wrong?</li><li>Who owns a human–AI decision?</li></ul></div>
-      </div>
+    <section class="formats-row" aria-label="Formats">
+      <div class="fmt"><b>Keynotes</b><span>Conferences and leadership events</span></div>
+      <div class="fmt"><b>Workshops</b><span>Live games, replayed with AI</span></div>
+      <div class="fmt"><b>Leadership programs</b><span>Multi-session, for teams</span></div>
+      <div class="fmt"><b>Executive coaching</b><span>Before a high-stakes negotiation</span></div>
+      <div class="fmt"><b>AI integration</b><span>What to delegate, and who owns it</span></div>
     </section>
 
-    <section class="project" id="formats" aria-labelledby="formats-h">
-      <div class="project-head"><h2 id="formats-h">Formats</h2></div>
-      <dl class="formats">
-        <dt>Keynote</dt><dd>One or two questions for a conference or leadership event.</dd>
-        <dt>Workshop</dt><dd>Three or four questions, with a game lab: groups play a problem without AI and diagnose it, then replay it with AI and decide what to delegate, retain, and verify.</dd>
-        <dt>Program</dt><dd>A full sequence of roles across several sessions.</dd>
-        <dt>Coaching</dt><dd>One-to-one preparation for a specific negotiation, and calibration of your own defaults under pressure.</dd>
-        <dt>AI integration</dt><dd>Advice on what an organization delegates to AI, what it keeps in human hands, and who owns each decision.</dd>
-      </dl>
-    </section>
-
-    <section class="project" id="recent" aria-labelledby="recent-h">
-      <div class="project-head"><h2 id="recent-h">Recent engagements</h2></div>
-      <ul class="plain">
-        <li><i>Negotiation in the AI era: Co-operation, judgment, and strategic advantage under intelligence abundance.</i> Lang Leadership Conference, University of Guelph, 2026.</li>
-        <li><i>Negotiation and leadership: From the courtroom to the boardroom.</i> Crown attorneys, 2026.</li>
-      </ul>
-    </section>
-
-    <section class="project" id="about" aria-labelledby="about-h">
-      <div class="project-head">
-        <h2 id="about-h">Background</h2>
-        <p>I am an Associate Professor of Marketing and Consumer Studies at the Lang School of Business and Economics, University of Guelph, and Director of the Adaptive Ventures Lab, where we study how economic and social circumstances shape decisions under risk and uncertainty. I have taught more than seventy undergraduate, graduate, MBA, and executive classes in marketing, sales, and management.</p>
-        <p class="links"><a href="mailto:sandeep.mishra@uoguelph.ca">Get in touch</a><a href="/#articles">Publications</a></p>
-      </div>
+    <section class="proof" aria-label="Background">
+      <span><b>Recent:</b> Lang Leadership Conference 2026 · Crown attorneys leadership session 2026</span>
+      <span><b>Sandeep Mishra</b>, Associate Professor, Lang School of Business and Economics, University of Guelph · 70+ MBA, executive and university courses taught · 4,000+ research citations</span>
+      <span><a href="mailto:sandeep.mishra@uoguelph.ca">sandeep.mishra@uoguelph.ca</a></span>
     </section>
   </main>
 
@@ -98,5 +102,51 @@
     <a href="#">Back to top</a>
   </footer>
 </div>
+<script>
+// each situation: one condition, two poles; "no" shows the left pole, "yes" the right
+const S = [
+  {chip: 'The other side went quiet', q: 'Your counterpart has stopped responding.', ask: 'Could one direct question tell you why?',
+   poles: ['read', 'ask'], moves: ['Read their behaviour: what they choose, and when, says more than what they say. Act on your best working explanation.',
+     'Ask a question that separates the explanations: “Is it budget or timing?” One good answer beats a week of guessing.']},
+  {chip: 'We keep conceding', q: 'Every round, your side gives a little more.', ask: 'Is the other side moving too?',
+   poles: ['hold', 'trade'], moves: ['Hold. One-sided concessions teach the other side to wait you out. Make your next move conditional on theirs.',
+     'Trade: give on terms that cost you little, and tie each move to one they make. Movement invites movement.']},
+  {chip: 'Who names a number first?', q: 'Someone has to put the first number on the table.', ask: 'Do you know the likely range?',
+   poles: ['draw them out', 'go first'], moves: ['Let them open. Their number tells you where the range sits; yours would tell them where you stand.',
+     'Go first, ambitiously, and back it with a benchmark. A justified first number sets the frame for everything after.']},
+  {chip: 'Stuck on price', q: 'The deal has narrowed to one number, and neither side will move.', ask: 'Do the two sides value other terms differently?',
+   poles: ['protect the core', 'widen the deal'], moves: ['Keep it simple and protect the term that matters most to you. Adding issues here only adds noise.',
+     'Widen the deal: add timing, scope or risk-sharing, and trade what costs you least for what matters most to you.']},
+  {chip: 'A partner broke a commitment', q: 'A partner failed to deliver what they promised.', ask: 'Has this happened before?',
+   poles: ['repair', 'protect'], moves: ['Treat it as a likely mistake. Clarify expectations, restore what was lost, and rebuild trust with small tests.',
+     'Treat it as a pattern. Reduce your exposure, add safeguards, and make the consequences of the next failure clear.']},
+  {chip: 'A key client wants a big discount', q: 'A long-standing client is pushing hard on price.', ask: 'Will you work together again?',
+   poles: ['take value now', 'invest in the future'], moves: ['Protect the value in this deal. Restraint pays only when there is a future to collect it in.',
+     'Consider giving ground where it builds the relationship. A reputation for fair dealing compounds across renewals.']},
+  {chip: 'AI is drafting our analysis', q: 'Your team is using AI to produce analysis and recommendations.', ask: 'Would an error be costly?',
+   poles: ['draft fast', 'verify'], moves: ['Let it draft. When plausible is good enough, speed is the point.',
+     'Check it against sources before anyone acts. Fluent output feels correct, whether or not it is.']},
+  {chip: 'Nobody owns the AI’s call', q: 'An AI tool recommends, a team approves, and no one is clearly accountable.', ask: 'Does the outcome carry real consequences?',
+   poles: ['let it advise', 'name an owner'], moves: ['Let the system recommend and analyze broadly. Low stakes reward reach.',
+     'Name the person who decides, and make that authority visible. Shared approval without an owner means nobody is responsible.']}];
+const $ = id => document.getElementById(id);
+let cur = 0, on = false;
+S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip;
+  b.onclick = () => { cur = i; on = false; render(); }; $('chips').appendChild(b); });
+$('tog').onclick = () => { on = !on; render(true); };
+function render(fade) {
+  const s = S[cur];
+  document.querySelectorAll('.chip').forEach((c, i) => c.setAttribute('aria-pressed', i === cur));
+  $('q').textContent = s.q; $('ask').textContent = s.ask; $('yn').textContent = on ? 'Yes' : 'No';
+  $('tog').setAttribute('aria-checked', on);
+  $('p0').textContent = s.poles[0]; $('p1').textContent = s.poles[1];
+  $('p0').classList.toggle('on', !on); $('p1').classList.toggle('on', on);
+  $('poles').classList.toggle('right', on);
+  const m = $('move');
+  if (fade) { m.classList.add('fade'); setTimeout(() => { m.textContent = s.moves[+on]; m.classList.remove('fade'); }, 160); }
+  else m.textContent = s.moves[+on];
+}
+render();
+</script>
 </body>
 </html>
