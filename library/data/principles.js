@@ -7,9 +7,6 @@ LIB.principles = [
   "note": "each dot is one occasion, not a fixed type of roommate; base rate and error costs are levers beside see better",
   "claim": "normative",
   "model": "signal detection theory; error management theory",
-  "shelf": "state",
-  "engine": "two crowds",
-  "lever": "see better",
   "sources": [
    "Green & Swets 1966",
    "Haselton & Buss 2000",
@@ -29,7 +26,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "base rates (Bayes' theorem)",
    "equivalence and meaningful effects"
@@ -46,9 +42,6 @@ LIB.principles = [
   "note": "repeated play: what sustains it is the chance you'll deal again; one-shot trust moved to the trust game",
   "claim": "normative",
   "model": "repeated prisoner's dilemma (continuation probability)",
-  "shelf": "social",
-  "engine": "sequence",
-  "lever": "cost of mistakes (chance you'll deal again)",
   "sources": [
    "Trivers 1971",
    "Axelrod & Hamilton 1981",
@@ -67,7 +60,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "trust game",
    "indirect reciprocity (reputation)",
@@ -87,9 +79,6 @@ LIB.principles = [
   "note": "scored on how early versus how late you notice the change",
   "claim": "normative",
   "model": "Bayesian online change-point detection; CUSUM",
-  "shelf": "state",
-  "engine": "sequence",
-  "lever": "see better",
   "sources": [
    "Page 1954 (CUSUM)",
    "Adams & MacKay 2007 (Bayesian, preprint)"
@@ -106,7 +95,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "Bayesian updating"
   ],
@@ -122,9 +110,6 @@ LIB.principles = [
   "note": "the second counter is a cost of looking, not a mistake",
   "claim": "normative",
   "model": "expected value of sample information",
-  "shelf": "evidence",
-  "engine": "two crowds",
-  "lever": "information (cost of looking)",
   "sources": [
    "Stigler 1961",
    "Howard 1966"
@@ -141,7 +126,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "optimal stopping (secretary problem)",
    "law of small numbers (sampling variance)"
@@ -158,9 +142,6 @@ LIB.principles = [
   "note": "the drag is the learning rate",
   "claim": "descriptive",
   "model": "Rescorla–Wagner (delta-rule) learning",
-  "shelf": "evidence",
-  "engine": "sequence",
-  "lever": "information (feedback)",
   "sources": [
    "Rescorla & Wagner 1972",
    "Sutton & Barto 1998 (wider framework)"
@@ -176,7 +157,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "explore and exploit"
   ],
@@ -192,9 +172,6 @@ LIB.principles = [
   "note": "two variants: majority vote (Condorcet) and averaged estimates (diversity prediction); needs a target that can be checked",
   "claim": "normative",
   "model": "Condorcet jury theorem; diversity prediction theorem",
-  "shelf": "evidence",
-  "engine": "two crowds",
-  "lever": "information (independent judges)",
   "sources": [
    "Condorcet 1785",
    "Galton 1907",
@@ -213,7 +190,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "informational cascades"
   ],
@@ -229,9 +205,6 @@ LIB.principles = [
   "note": "scored over many trips: how often the window holds and how wide it is",
   "claim": "normative",
   "model": "interval scoring rule; calibration curve",
-  "shelf": "judge",
-  "engine": "one crowd and window",
-  "lever": "information (window width)",
   "sources": [
    "Lichtenstein, Fischhoff & Phillips 1982",
    "Moore & Healy 2008",
@@ -249,7 +222,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "noise and bias"
   ],
@@ -265,9 +237,6 @@ LIB.principles = [
   "note": "twelve nights is a finite horizon, solved by backward induction; the Gittins index covers only the discounted, open-ended case",
   "claim": "normative",
   "model": "finite-horizon bandit (Bellman recursion); Gittins index",
-  "shelf": "stakes",
-  "engine": "columns over time",
-  "lever": "information (nights left)",
   "sources": [
    "March 1991",
    "Bellman 1957",
@@ -285,7 +254,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "learning from feedback (delta rule)"
   ],
@@ -301,9 +269,6 @@ LIB.principles = [
   "note": "vary both the shortfall and your chance of success",
   "claim": "normative",
   "model": "risk-sensitive foraging (z-score rule); relative state model",
-  "shelf": "stakes",
-  "engine": "two rows and a need line",
-  "lever": "cost of mistakes (need)",
   "sources": [
    "Stephens 1981",
    "Mishra 2014",
@@ -322,7 +287,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "expected utility and risk premiums",
    "bet hedging (multiplicative growth)"
@@ -339,9 +303,6 @@ LIB.principles = [
   "note": "the bus queue needed an arrival process; replaced by a promise exposed to a failure hazard",
   "claim": "normative",
   "model": "hazard-based discounting",
-  "shelf": "timing",
-  "engine": "two crowds",
-  "lever": "cost of mistakes",
   "sources": [
    "Sozou 1998",
    "Frederick, Loewenstein & O'Donoghue 2002"
@@ -357,7 +318,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "present bias"
   ],
@@ -373,9 +333,6 @@ LIB.principles = [
   "note": "randomizing seats identifies the effect of being assigned a seat, not every effect of sitting up front",
   "claim": "normative",
   "model": "potential outcomes; structural causal models",
-  "shelf": "model",
-  "engine": "two crowds, split by a third factor",
-  "lever": "see better (randomize)",
   "sources": [
    "Rubin 1974",
    "Simpson 1951",
@@ -393,7 +350,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "regression to the mean"
   ],
@@ -409,9 +365,6 @@ LIB.principles = [
   "note": "counters are costs, since contributing is not a mistake; benchmark shows both the equilibrium and the group optimum; conditional cooperation is the dashed descriptive line",
   "claim": "normative",
   "model": "linear public goods game; conditional cooperation (descriptive)",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "crowd",
   "sources": [
    "Ledyard 1995",
    "Fehr & Gächter 2000",
@@ -429,7 +382,6 @@ LIB.principles = [
   "drag": "allocation",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "volunteer's dilemma (bystander effect)",
    "reciprocity (repeated give-and-take)"
@@ -446,9 +398,6 @@ LIB.principles = [
   "note": "a family: two friends is a stag hunt; a room with varied thresholds is Granovetter's model; battle of the sexes adds conflict over which outcome",
   "claim": "normative",
   "model": "stag hunt; threshold model of collective behavior",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "crowd",
   "sources": [
    "Schelling 1960",
    "Granovetter 1978",
@@ -466,7 +415,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "informational cascades",
    "beauty contest (level-k reasoning)"
@@ -483,9 +431,6 @@ LIB.principles = [
   "note": "whether a deal exists is BATNA and ZOPA; this entry is how it is split; Nash is an axiomatic solution, Rubinstein the alternating-offers game",
   "claim": "normative",
   "model": "Nash bargaining solution; Rubinstein alternating offers",
-  "shelf": "social",
-  "engine": "two crowds",
-  "lever": "cost of mistakes",
   "sources": [
    "Nash 1950",
    "Rubinstein 1982",
@@ -503,7 +448,6 @@ LIB.principles = [
   "drag": "allocation",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "BATNA and ZOPA",
    "ultimatum game (inequity aversion)",
@@ -521,9 +465,6 @@ LIB.principles = [
   "note": "the stable strategy is a mix across encounters, not the right move in each one",
   "claim": "normative",
   "model": "evolutionarily stable strategy (hawk–dove)",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "cost of mistakes",
   "sources": [
    "Maynard Smith & Price 1973",
    "Parker 1974"
@@ -540,7 +481,6 @@ LIB.principles = [
   "drag": "mix",
   "counters": "costs",
   "benchmark": "mixed equilibrium",
-  "strategic": "yes",
   "links": [
    "war of attrition",
    "El Farol (minority game)",
@@ -558,9 +498,6 @@ LIB.principles = [
   "note": "in equilibrium how long you hold out is random; no fixed deadline is right",
   "claim": "normative",
   "model": "war of attrition (mixed ESS)",
-  "shelf": "social",
-  "engine": "sequence",
-  "lever": "cost of mistakes",
   "sources": [
    "Maynard Smith 1974",
    "Bishop & Cannings 1978"
@@ -577,7 +514,6 @@ LIB.principles = [
   "drag": "mix",
   "counters": "costs",
   "benchmark": "mixed equilibrium",
-  "strategic": "yes",
   "links": [
    "hawk–dove",
    "centipede game"
@@ -594,9 +530,6 @@ LIB.principles = [
   "note": "a strategic game with a descriptive preference model: solid line is the money-maximizing rule, dashed is the Fehr–Schmidt threshold; the gap is a preference, not a bias; dictator game is a variant",
   "claim": "descriptive",
   "model": "ultimatum game; inequity aversion (Fehr–Schmidt)",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "cost of mistakes",
   "sources": [
    "Güth, Schmittberger & Schwarze 1982",
    "Fehr & Schmidt 1999"
@@ -613,7 +546,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "bargaining (splitting the surplus)",
    "trust game"
@@ -630,9 +562,6 @@ LIB.principles = [
   "note": "checking an honest claim is a cost of deterrence, not a mistake; the prototype uses the version where you announce a checking rate (inspector leadership), so the benchmark is a point; the simultaneous version has a mixed equilibrium",
   "claim": "normative",
   "model": "inspection game (mixed-strategy equilibrium)",
-  "shelf": "social",
-  "engine": "two crowds, truth responds",
-  "lever": "cost of mistakes",
   "sources": [
    "Avenhaus, von Stengel & Zamir 2002"
   ],
@@ -648,7 +577,6 @@ LIB.principles = [
   "drag": "mix",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "hawk–dove"
   ],
@@ -664,9 +592,6 @@ LIB.principles = [
   "note": "El Farol uses a capacity; the minority game, which rewards the smaller side, is a variant",
   "claim": "normative",
   "model": "El Farol bar problem; minority game",
-  "shelf": "crowd",
-  "engine": "two crowds, truth responds",
-  "lever": "crowd",
   "sources": [
    "Arthur 1994",
    "Challet & Zhang 1997"
@@ -683,7 +608,6 @@ LIB.principles = [
   "drag": "mix",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "hawk–dove",
    "beauty contest (level-k reasoning)",
@@ -701,9 +625,6 @@ LIB.principles = [
   "note": "solid line is the best guess against the actual mix of reasoning levels; the full-rationality equilibrium is zero",
   "claim": "descriptive",
   "model": "level-k and cognitive hierarchy",
-  "shelf": "crowd",
-  "engine": "target set by the crowd",
-  "lever": "crowd",
   "sources": [
    "Nagel 1995",
    "Camerer, Ho & Chong 2004",
@@ -721,7 +642,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "El Farol (minority game)",
    "coordination (threshold cascades)"
@@ -738,9 +658,6 @@ LIB.principles = [
   "note": "winning tells you your estimate was likely the highest; the equilibrium bid shades for that",
   "claim": "normative",
   "model": "common-value auction equilibrium",
-  "shelf": "crowd",
-  "engine": "two crowds",
-  "lever": "cost of mistakes",
   "sources": [
    "Capen, Clapp & Campbell 1971",
    "Milgrom & Weber 1982",
@@ -758,12 +675,11 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "survivorship bias",
    "adverse selection (lemons)"
   ],
-  "family": "choosing",
+  "family": "interacting",
   "time": "no",
   "scale": "yes",
   "id": "winners-curse"
@@ -775,9 +691,6 @@ LIB.principles = [
   "note": "B and C are fitness; the money stands in for them, and nothing is repaid",
   "claim": "normative",
   "model": "inclusive fitness (rB > C)",
-  "shelf": "stakes",
-  "engine": "two-axis map",
-  "lever": "relatedness",
   "sources": [
    "Hamilton 1964"
   ],
@@ -792,11 +705,10 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "reciprocity (repeated give-and-take)"
   ],
-  "family": "interacting",
+  "family": "choosing",
   "time": "no",
   "scale": "no",
   "id": "hamiltons-rule"
@@ -808,9 +720,6 @@ LIB.principles = [
   "note": "honesty needs faking to cost more than it pays; the honest signal itself need not be wasteful",
   "claim": "normative",
   "model": "costly signaling equilibrium (differential cost of faking)",
-  "shelf": "social",
-  "engine": "two crowds",
-  "lever": "cost (of faking)",
   "sources": [
    "Zahavi 1975",
    "Spence 1973",
@@ -831,7 +740,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "screening",
    "advertising goodwill (Nerlove–Arrow)",
@@ -849,9 +757,6 @@ LIB.principles = [
   "note": "leave when your picking rate falls to the path's average rate, travel included",
   "claim": "normative",
   "model": "marginal value theorem",
-  "shelf": "timing",
-  "engine": "sequence",
-  "lever": "cost (of travel)",
   "sources": [
    "Charnov 1976"
   ],
@@ -868,7 +773,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "optimal stopping (secretary problem)"
   ],
@@ -884,9 +788,6 @@ LIB.principles = [
   "note": "show your chance of reporting and the group's chance that anyone reports, separately",
   "claim": "normative",
   "model": "volunteer's dilemma (mixed equilibrium)",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "crowd (group size)",
   "sources": [
    "Diekmann 1985",
    "Darley & Latané 1968 (behavioural link)"
@@ -903,7 +804,6 @@ LIB.principles = [
   "drag": "mix",
   "counters": "costs",
   "benchmark": "mixed equilibrium",
-  "strategic": "yes",
   "links": [
    "public goods"
   ],
@@ -919,9 +819,6 @@ LIB.principles = [
   "note": "whether a deal exists; how it is split is bargaining",
   "claim": "normative",
   "model": "reservation values; zone of possible agreement",
-  "shelf": "social",
-  "engine": "two crowds overlapping",
-  "lever": "information (your alternative)",
   "sources": [
    "Fisher & Ury 1981",
    "Raiffa 1982"
@@ -938,7 +835,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "bargaining (splitting the surplus)",
    "logrolling (Pareto frontier)"
@@ -955,9 +851,6 @@ LIB.principles = [
   "note": "the Pareto set is a frontier, not one deal, and says nothing about fairness; fixed-pie bias is the descriptive layer",
   "claim": "normative",
   "model": "Pareto efficiency (Edgeworth box)",
-  "shelf": "social",
-  "engine": "two-axis map",
-  "lever": "information (priorities)",
   "sources": [
    "Raiffa 1982",
    "Pruitt 1981"
@@ -974,7 +867,6 @@ LIB.principles = [
   "drag": "allocation",
   "counters": "mistakes",
   "benchmark": "frontier",
-  "strategic": "no",
   "links": [
    "bargaining (splitting the surplus)",
    "BATNA and ZOPA"
@@ -991,9 +883,6 @@ LIB.principles = [
   "note": "an asking price carries information; the bias is the pull beyond what it tells you",
   "claim": "descriptive",
   "model": "resource-rational anchoring and adjustment",
-  "shelf": "evidence",
-  "engine": "two crowds, estimates shift",
-  "lever": "information",
   "sources": [
    "Tversky & Kahneman 1974",
    "Lieder et al. 2018"
@@ -1011,7 +900,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "Bayesian updating",
    "mental accounting (transaction utility)",
@@ -1029,9 +917,6 @@ LIB.principles = [
   "note": "played in rounds: the price falls and good sellers drop out",
   "claim": "normative",
   "model": "adverse selection equilibrium",
-  "shelf": "crowd",
-  "engine": "sequence",
-  "lever": "crowd (who can tell quality)",
   "sources": [
    "Akerlof 1970"
   ],
@@ -1047,7 +932,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "winner's curse",
    "screening"
@@ -1064,9 +948,6 @@ LIB.principles = [
   "note": "absorbs positive predictive value; the dashed line needs a prior-underweighting model",
   "claim": "normative",
   "model": "Bayes' theorem; prior underweighting (descriptive)",
-  "shelf": "state",
-  "engine": "two crowds of unequal size",
-  "lever": "information (base rate)",
   "sources": [
    "Kahneman & Tversky 1973",
    "Bar-Hillel 1980",
@@ -1084,7 +965,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "Bayesian updating",
    "error management (attribution)"
@@ -1101,9 +981,6 @@ LIB.principles = [
   "note": "a property of conditional expectation: show the whole next-round distribution",
   "claim": "formal result",
   "model": "regression toward the mean",
-  "shelf": "model",
-  "engine": "two crowds, extremes drift back",
-  "lever": "see better (more measurements)",
   "sources": [
    "Galton 1886",
    "Kahneman 2011"
@@ -1120,7 +997,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "causal inference (confounding)"
   ],
@@ -1136,9 +1012,6 @@ LIB.principles = [
   "note": "same-age buildings, weaker ones torn down sooner: compare everything built with what survives",
   "claim": "formal result",
   "model": "selection on the outcome (truncation)",
-  "shelf": "model",
-  "engine": "two crowds, some vanish",
-  "lever": "information",
   "sources": [
    "Mangel & Samaniego 1984"
   ],
@@ -1155,7 +1028,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "winner's curse"
   ],
@@ -1171,9 +1043,6 @@ LIB.principles = [
   "note": "the 37% rule needs a known number of options, random order, no going back and best-only scoring; otherwise use a reservation value",
   "claim": "normative",
   "model": "secretary problem (1/e rule); reservation-value search",
-  "shelf": "timing",
-  "engine": "sequence",
-  "lever": "information (how many options)",
   "sources": [
    "Ferguson 1989",
    "McCall 1970"
@@ -1190,7 +1059,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "marginal value theorem",
    "value of information"
@@ -1207,9 +1075,6 @@ LIB.principles = [
   "note": "reference point, loss aversion and curvature are separate levers; gambling to escape a loss needs curvature, not loss aversion alone; endowment effect is a variant",
   "claim": "descriptive",
   "model": "prospect theory value function",
-  "shelf": "stakes",
-  "engine": "curve",
-  "lever": "reference point",
   "sources": [
    "Kahneman & Tversky 1979",
    "Tversky & Kahneman 1992"
@@ -1227,7 +1092,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "expected utility and risk premiums",
    "mental accounting (transaction utility)"
@@ -1244,9 +1108,6 @@ LIB.principles = [
   "note": "prices, payouts and odds on screen; buying insurance is not irrational in itself",
   "claim": "descriptive",
   "model": "probability weighting function",
-  "shelf": "stakes",
-  "engine": "curve",
-  "lever": "weighting distortion",
   "sources": [
    "Allais 1953 (background)",
    "Tversky & Kahneman 1992",
@@ -1264,7 +1125,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "expected utility and risk premiums"
   ],
@@ -1280,9 +1140,6 @@ LIB.principles = [
   "note": "three generators: independent tosses, draws without replacement, changing skill; belief in a hot hand is not automatically wrong",
   "claim": "formal result",
   "model": "streak statistics; streak-selection bias",
-  "shelf": "state",
-  "engine": "sequence",
-  "lever": "see better (more history)",
   "sources": [
    "Gilovich, Vallone & Tversky 1985",
    "Miller & Sanjurjo 2018"
@@ -1298,7 +1155,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "law of small numbers (sampling variance)"
   ],
@@ -1314,9 +1170,6 @@ LIB.principles = [
   "note": "a preference, not a mistake: the counters are what it costs",
   "claim": "descriptive",
   "model": "maxmin expected utility",
-  "shelf": "evidence",
-  "engine": "urns with a lever",
-  "lever": "information",
   "sources": [
    "Ellsberg 1961",
    "Gilboa & Schmeidler 1989"
@@ -1333,7 +1186,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "expected utility and risk premiums"
   ],
@@ -1349,9 +1201,6 @@ LIB.principles = [
   "note": "a stock of goodwill builds with spending and decays; mere exposure split out",
   "claim": "normative",
   "model": "Nerlove–Arrow goodwill model",
-  "shelf": "stakes",
-  "engine": "curve",
-  "lever": "cost (of advertising)",
   "sources": [
    "Nerlove & Arrow 1962"
   ],
@@ -1366,7 +1215,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "costly signaling (handicap principle)"
   ],
@@ -1382,9 +1230,6 @@ LIB.principles = [
   "note": "clustering in the middle holds with fixed, equal prices; price competition pushes sellers apart (a second mode)",
   "claim": "normative",
   "model": "spatial competition equilibrium",
-  "shelf": "crowd",
-  "engine": "one crowd on a line",
-  "lever": "crowd (rival's position)",
   "sources": [
    "Hotelling 1929",
    "d'Aspremont, Gabszewicz & Thisse 1979"
@@ -1401,7 +1246,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "El Farol (minority game)"
   ],
@@ -1417,9 +1261,6 @@ LIB.principles = [
   "note": "1 − (1 − α)^m assumes independent tests that are all null; real effects are added separately",
   "claim": "formal result",
   "model": "familywise error rate (Holm); false discovery rate",
-  "shelf": "model",
-  "engine": "one crowd and a line",
-  "lever": "information (number of tests)",
   "sources": [
    "Holm 1979",
    "Benjamini & Hochberg 1995",
@@ -1437,7 +1278,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "equivalence and meaningful effects"
   ],
@@ -1453,9 +1293,6 @@ LIB.principles = [
   "note": "an identity, MSE = bias² + variance; the counters are its two parts; reliability folds in, validity split out",
   "claim": "formal result",
   "model": "error decomposition (bias squared + variance)",
-  "shelf": "evidence",
-  "engine": "two crowds, shift vs spread",
-  "lever": "see better",
   "sources": [
    "Kahneman, Sibony & Sunstein 2021 (synthesis)"
   ],
@@ -1470,7 +1307,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "calibration (coverage and sharpness)",
    "overfitting (bias and variance)"
@@ -1487,9 +1323,6 @@ LIB.principles = [
   "note": "fit on some days, test on other days from the same weather; a change in the weather is a separate mode",
   "claim": "normative",
   "model": "bias–variance trade-off",
-  "shelf": "model",
-  "engine": "curve",
-  "lever": "model complexity",
   "sources": [
    "Geman, Bienenstock & Doursat 1992"
   ],
@@ -1504,7 +1337,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "noise and bias"
   ],
@@ -1520,9 +1352,6 @@ LIB.principles = [
   "note": "the maths is the standard error; the psychology is expecting small samples to look like the population",
   "claim": "formal result",
   "model": "sampling variance (standard error)",
-  "shelf": "evidence",
-  "engine": "two crowds, sample averages scatter",
-  "lever": "information (sample size)",
   "sources": [
    "Tversky & Kahneman 1971"
   ],
@@ -1538,7 +1367,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "value of information",
    "streaks: hot hand and gambler's fallacy"
@@ -1555,9 +1383,6 @@ LIB.principles = [
   "note": "new: the normative baseline that prospect theory and ambiguity aversion depart from",
   "claim": "normative",
   "model": "expected utility; Arrow–Pratt risk aversion",
-  "shelf": "stakes",
-  "engine": "curve",
-  "lever": "utility curvature (wealth)",
   "sources": [
    "von Neumann & Morgenstern 1944",
    "Pratt 1964",
@@ -1575,7 +1400,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "reference dependence and loss aversion",
    "probability weighting",
@@ -1595,9 +1419,6 @@ LIB.principles = [
   "note": "new: once the line outweighs any one person's own information, everyone copies and the line stops carrying news",
   "claim": "normative",
   "model": "sequential Bayesian inference from others' actions",
-  "shelf": "crowd",
-  "engine": "sequence",
-  "lever": "crowd (whether private signals are shown)",
   "sources": [
    "Bikhchandani, Hirshleifer & Welch 1992",
    "Banerjee 1992"
@@ -1614,12 +1435,11 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "wisdom of crowds",
    "coordination (threshold cascades)"
   ],
-  "family": "choosing",
+  "family": "interacting",
   "time": "yes",
   "scale": "yes",
   "id": "informational-cascades"
@@ -1631,9 +1451,6 @@ LIB.principles = [
   "note": "new: growth multiplies, so one wipeout outweighs many good rounds; maximize the long-run growth rate",
   "claim": "normative",
   "model": "geometric-mean fitness; Kelly criterion",
-  "shelf": "timing",
-  "engine": "sequence",
-  "lever": "stake fraction",
   "sources": [
    "Lewontin & Cohen 1969",
    "Kelly 1956"
@@ -1650,7 +1467,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "risk-sensitive choice (relative state)",
    "expected utility and risk premiums"
@@ -1667,9 +1483,6 @@ LIB.principles = [
   "note": "new: you're repaid by people who saw you help, not by the person you helped",
   "claim": "normative",
   "model": "image scoring",
-  "shelf": "social",
-  "engine": "sequence",
-  "lever": "crowd (who sees it)",
   "sources": [
    "Nowak & Sigmund 1998"
   ],
@@ -1686,7 +1499,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "reciprocity (repeated give-and-take)",
    "costly signaling (handicap principle)"
@@ -1703,9 +1515,6 @@ LIB.principles = [
   "note": "new: set the smallest difference that matters first, then test for it; 'not significant' doesn't mean 'the same'",
   "claim": "formal result",
   "model": "two one-sided tests (TOST)",
-  "shelf": "model",
-  "engine": "one crowd and window",
-  "lever": "information (smallest effect that matters)",
   "sources": [
    "Schuirmann 1987",
    "Lakens 2017"
@@ -1721,7 +1530,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "multiple comparisons",
    "error management (attribution)"
@@ -1738,9 +1546,6 @@ LIB.principles = [
   "note": "stationary updating, split back out: the foundation under change detection and base rates; conservatism is the descriptive layer",
   "claim": "normative",
   "model": "Bayes' rule (prior to posterior)",
-  "shelf": "state",
-  "engine": "two crowds",
-  "lever": "information (strength of evidence)",
   "sources": [
    "Bayes 1763",
    "Edwards 1968 (conservatism)"
@@ -1756,7 +1561,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "base rates (Bayes' theorem)",
    "change detection",
@@ -1774,9 +1578,6 @@ LIB.principles = [
   "note": "one-shot, split from reciprocity: with no future dealings, any return is reciprocity, not reputation; gift exchange is a variant",
   "claim": "descriptive",
   "model": "trust (investment) game",
-  "shelf": "social",
-  "engine": "two crowds, crowd responds",
-  "lever": "cost of mistakes",
   "sources": [
    "Berg, Dickhaut & McCabe 1995"
   ],
@@ -1792,7 +1593,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "reciprocity (repeated give-and-take)",
    "ultimatum game (inequity aversion)"
@@ -1809,9 +1609,6 @@ LIB.principles = [
   "note": "split from war of attrition: passing grows the pot, waiting in attrition burns it; backward induction says take at once, people pass",
   "claim": "normative",
   "model": "centipede game (backward induction)",
-  "shelf": "social",
-  "engine": "sequence",
-  "lever": "cost of mistakes",
   "sources": [
    "Rosenthal 1981",
    "McKelvey & Palfrey 1992"
@@ -1827,7 +1624,6 @@ LIB.principles = [
   "drag": "cutoff",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "yes",
   "links": [
    "war of attrition",
    "reciprocity (repeated give-and-take)"
@@ -1844,9 +1640,6 @@ LIB.principles = [
   "note": "split from costly signaling: here the uninformed side designs the test",
   "claim": "normative",
   "model": "screening equilibrium (self-selection)",
-  "shelf": "social",
-  "engine": "two crowds",
-  "lever": "information (menu design)",
   "sources": [
    "Rothschild & Stiglitz 1976"
   ],
@@ -1862,7 +1655,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "equilibrium set",
-  "strategic": "yes",
   "links": [
    "costly signaling (handicap principle)",
    "adverse selection (lemons)"
@@ -1879,9 +1671,6 @@ LIB.principles = [
   "note": "split from hazard discounting: the jump toward now flips plans when the day arrives and creates a commitment problem",
   "claim": "descriptive",
   "model": "quasi-hyperbolic (β–δ) discounting",
-  "shelf": "timing",
-  "engine": "curve",
-  "lever": "commitment",
   "sources": [
    "Laibson 1997",
    "O'Donoghue & Rabin 1999"
@@ -1898,7 +1687,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "intertemporal choice (hazard discounting)",
    "defaults (active choice)"
@@ -1915,9 +1703,6 @@ LIB.principles = [
   "note": "readmitted: a formal model exists; the same item is worth more where its price feels fair",
   "claim": "descriptive",
   "model": "transaction utility model",
-  "shelf": "stakes",
-  "engine": "curve",
-  "lever": "reference price",
   "sources": [
    "Thaler 1985"
   ],
@@ -1933,7 +1718,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "reference dependence and loss aversion",
    "anchoring"
@@ -1950,9 +1734,6 @@ LIB.principles = [
   "note": "readmitted: when people differ widely and deciding is cheap, make everyone choose; when they're alike and put things off, set a good default",
   "claim": "normative",
   "model": "optimal defaults and active decisions",
-  "shelf": "stakes",
-  "engine": "two-axis map",
-  "lever": "cost of mistakes (deciding is costly)",
   "sources": [
    "Carroll, Choi, Laibson, Madrian & Metrick 2009",
    "Johnson & Goldstein 2003"
@@ -1969,7 +1750,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "costs",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "present bias"
   ],
@@ -1985,9 +1765,6 @@ LIB.principles = [
   "note": "readmitted: extreme outcomes are over-sampled from memory because they matter more; the distortion is the price of a cheap mind",
   "claim": "descriptive",
   "model": "utility-weighted sampling",
-  "shelf": "evidence",
-  "engine": "two crowds, dot size by vividness",
-  "lever": "information",
   "sources": [
    "Tversky & Kahneman 1973",
    "Lieder, Griffiths & Hsu 2018"
@@ -2003,7 +1780,6 @@ LIB.principles = [
   "drag": "parameter",
   "counters": "mistakes",
   "benchmark": "point",
-  "strategic": "no",
   "links": [
    "anchoring"
   ],
