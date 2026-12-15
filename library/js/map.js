@@ -63,14 +63,16 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     const sec = h('section', 'family'), t = h('h2');
     t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; sec.appendChild(t);
     const grid = h('div', 'cards');
-    items.forEach(p => {
-      const i = LIB.principles.indexOf(p), a = h('a', 'card'); a.href = '#/p/' + p.id;
+    const live = p => !!LIB.sims[p.id];                                     // simulated principles first; the rest are greyed until they come online
+    [...items.filter(live), ...items.filter(p => !live(p))].forEach(p => {
+      const i = LIB.principles.indexOf(p), on = live(p), a = h(on ? 'a' : 'div', on ? 'card' : 'card soon');
+      if (on) a.href = '#/p/' + p.id; else a.setAttribute('aria-disabled', 'true');
       const hit = matches(p);
       if (active.length) { a.classList.toggle('dim', !hit); a.classList.toggle('hit', hit); }
       a.appendChild(LIB.thumb(p, i));
       a.appendChild(h('div', 'cq' + (formal ? ' formal' : ''), formal ? p.name : p.question));
       a.appendChild(h('div', 'cn', formal ? p.model : p.name));
-      if (LIB.sims[p.id]) a.appendChild(h('span', 'tag plays', '▶ plays'));
+      a.appendChild(on ? h('span', 'tag plays', '▶ plays') : h('span', 'tag', 'coming'));
       grid.appendChild(a);
     });
     sec.appendChild(grid); root.appendChild(sec);
