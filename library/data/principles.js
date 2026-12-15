@@ -600,6 +600,48 @@ LIB.principles = [
   "id": "bargaining"
  },
  {
+  "name": "signaling (cheap talk)",
+  "question": "how much should you claim?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: drag the conflict of interest; the partition of credible claims is the picture (Crawford & Sobel: fewer distinguishable bins as interests diverge). For MCS*4880 07 tell | ask",
+  "claim": "normative",
+  "model": "cheap-talk equilibrium",
+  "sources": [
+   "Crawford & Sobel 1982"
+  ],
+  "evo": "honest signaling",
+  "scenario": "a job interview: claims the employer can't check",
+  "one": "overclaiming and losing credibility",
+  "two": "underselling real strengths",
+  "domains": [
+   "evo",
+   "IMC",
+   "sales",
+   "games"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "equilibrium set",
+  "links": [
+   "costly signaling (handicap principle)",
+   "Bayesian persuasion (information design)"
+  ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "economics",
+   "biology"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
+  "id": "signaling"
+ },
+ {
   "name": "hawk–dove",
   "question": "stand your ground, or let it go?",
   "status": "simulated",
@@ -1593,6 +1635,54 @@ LIB.principles = [
   "id": "advertising-goodwill"
  },
  {
+  "name": "lens model (cue validity)",
+  "question": "which cue actually predicts?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: two cues and one weight, with restaurants as countable cases, in place of the correlation decomposition. For MCS*4870 03 impression | evidence",
+  "claim": "normative",
+  "model": "lens model equation",
+  "sources": [
+   "Brunswik 1956",
+   "Hammond 1955",
+   "Hursch, Hammond & Hursch 1964",
+   "Tucker 1964",
+   "Goldberg 1970",
+   "Dawes 1979"
+  ],
+  "evo": "",
+  "scenario": "guessing a restaurant's health-inspection grade from its sign and its kitchen",
+  "one": "leaning on a cue that looks informative but isn't",
+  "two": "ignoring the cue that actually predicts",
+  "domains": [
+   "IMC",
+   "JDM",
+   "sales",
+   "methods"
+  ],
+  "drag": "allocation",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "rational inattention",
+   "multiattribute utility"
+  ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "research methods",
+   "artificial intelligence"
+  ],
+  "id": "lens-model"
+ },
+ {
   "name": "Hotelling's law",
   "question": "where do you stand against a rival?",
   "status": "simulated",
@@ -2002,6 +2092,46 @@ LIB.principles = [
   "id": "equivalence-and-meaningful-effects"
  },
  {
+  "name": "rational inattention",
+  "question": "what's worth reading on the label?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: lines read is the drag, with wrong picks and reading as the two costs. For MCS*4880 07 simplify | elaborate",
+  "claim": "normative",
+  "model": "rational inattention (information-capacity constraint)",
+  "sources": [
+   "Sims 2003"
+  ],
+  "evo": "",
+  "scenario": "choosing a cereal from a shelf of labels",
+  "one": "reading labels that can't change what you buy",
+  "two": "skipping the line that would have",
+  "domains": [
+   "JDM",
+   "IMC",
+   "sales"
+  ],
+  "drag": "parameter",
+  "counters": "costs",
+  "benchmark": "point",
+  "links": [
+   "lens model (cue validity)",
+   "availability (utility-weighted sampling)"
+  ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "artificial intelligence"
+  ],
+  "id": "rational-inattention"
+ },
+ {
   "name": "Bayesian updating",
   "question": "how much should one new fact move you?",
   "status": "simulated",
@@ -2362,5 +2492,211 @@ LIB.principles = [
    "research methods"
   ],
   "id": "streak-selection-bias"
+ },
+ {
+  "name": "fixed-pie and incompatibility bias",
+  "question": "do you really want opposite things?",
+  "status": "simulated",
+  "note": "un-merged and admitted 15 Dec: a belief error about the other side's valuations, separate from the trade itself (logrolling). For MCS*4880 02 zero-sum | variable-sum",
+  "claim": "normative",
+  "model": "Pareto efficiency (integrative potential)",
+  "sources": [
+   "Thompson & Hastie 1990"
+  ],
+  "evo": "",
+  "scenario": "roommates negotiating a shared lease",
+  "one": "fighting over issues where you already agree",
+  "two": "giving ground on issues where you truly differ",
+  "domains": [
+   "conflict",
+   "sales"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "logrolling (Pareto frontier)"
+  ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "psychology"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "negotiation",
+   "conflict management"
+  ],
+  "id": "fixed-pie-and-incompatibility-bias"
+ },
+ {
+  "name": "comparative advantage",
+  "question": "who should do which job?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: specialization by opportunity cost, a different mechanism from trading across priorities (logrolling). For MCS*4880 06 similarity | difference",
+  "claim": "normative",
+  "model": "Ricardian comparative advantage (opportunity cost)",
+  "sources": [
+   "Ricardo 1817"
+  ],
+  "evo": "",
+  "scenario": "two roommates splitting the cooking and the cleaning",
+  "one": "keeping a chore because you're faster at it",
+  "two": "handing off a chore your partner does at a higher relative cost",
+  "domains": [
+   "conflict",
+   "sales",
+   "games"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "logrolling (Pareto frontier)",
+   "bargaining (splitting the surplus)"
+  ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "economics"
+  ],
+  "applications": [
+   "management"
+  ],
+  "courses": [
+   "negotiation"
+  ],
+  "id": "comparative-advantage"
+ },
+ {
+  "name": "comparative judgment (decision by sampling)",
+  "question": "is it good, or just better than the last one?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: judging against a remembered standard is noisier than judging side by side. For MCS*4870 05 absolute | comparative",
+  "claim": "descriptive",
+  "model": "law of comparative judgment; decision by sampling",
+  "sources": [
+   "Thurstone 1927",
+   "Stewart, Chater & Brown 2006"
+  ],
+  "evo": "",
+  "scenario": "rating a wine on its own, or tasting two side by side",
+  "one": "rating against a standard that drifts",
+  "two": "letting the comparison set decide the value",
+  "domains": [
+   "JDM",
+   "IMC",
+   "sales"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "anchoring",
+   "reference dependence and loss aversion"
+  ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "psychology",
+   "statistics"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "artificial intelligence"
+  ],
+  "id": "comparative-judgment"
+ },
+ {
+  "name": "contingency learning (learned helplessness)",
+  "question": "did you do that, or would it have happened anyway?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: control is learnable only when outcomes depend on action; at zero contingency, success teaches nothing. For MCS*4870 06 support | agency",
+  "claim": "normative",
+  "model": "contingency (delta P); Rescorla–Wagner learning",
+  "sources": [
+   "Rescorla & Wagner 1972",
+   "Seligman & Maier 1967",
+   "Allan 1980",
+   "Rescorla 1968",
+   "Alloy & Abramson 1979"
+  ],
+  "evo": "",
+  "scenario": "a plant that thrives whether or not you water it",
+  "one": "crediting yourself for outcomes that would have happened anyway",
+  "two": "giving up on actions that do matter",
+  "domains": [
+   "JDM",
+   "methods"
+  ],
+  "drag": "parameter",
+  "counters": "mistakes",
+  "benchmark": "point",
+  "links": [
+   "learning from feedback (delta rule)",
+   "causal inference (confounding)"
+  ],
+  "family": "believing",
+  "time": "yes",
+  "scale": "no",
+  "disciplines": [
+   "psychology",
+   "biology"
+  ],
+  "applications": [
+   "medicine"
+  ],
+  "courses": [
+   "artificial intelligence"
+  ],
+  "id": "contingency-learning"
+ },
+ {
+  "name": "multiattribute utility",
+  "question": "which matters more to you?",
+  "status": "simulated",
+  "note": "admitted 15 Dec: weights express goals, where the lens model's weights track validity. For MCS*4880 07 feature | benefit",
+  "claim": "normative",
+  "model": "multiattribute utility theory",
+  "sources": [
+   "Keeney & Raiffa 1976"
+  ],
+  "evo": "",
+  "scenario": "choosing an apartment on price and commute",
+  "one": "letting the most vivid attribute decide",
+  "two": "ignoring the attribute that serves your goal",
+  "domains": [
+   "JDM",
+   "IMC",
+   "sales"
+  ],
+  "drag": "allocation",
+  "counters": "mistakes",
+  "benchmark": "frontier",
+  "links": [
+   "lens model (cue validity)",
+   "mental accounting (transaction utility)"
+  ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
+  "disciplines": [
+   "economics",
+   "psychology"
+  ],
+  "applications": [
+   "marketing"
+  ],
+  "courses": [
+   "negotiation"
+  ],
+  "id": "multiattribute-utility"
  }
 ];
