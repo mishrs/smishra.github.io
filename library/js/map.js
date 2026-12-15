@@ -30,10 +30,6 @@ LIB.thumb = (p, i) => {
 LIB.renderMap = (root, sel, formal, onSelect) => {
   const {h} = LIB;
   root.innerHTML = '';
-  const head = h('header', 'maphead');
-  head.appendChild(h('h1', null, 'Concept library'));
-  head.appendChild(h('p', 'lede', `${LIB.principles.length} principles. Pick chips to light up what they cover.`));
-  root.appendChild(head);
 
   const chipbox = h('div', 'chiprows');
   for (const row of LIB.chipRows) {
@@ -53,7 +49,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
   const n = LIB.principles.filter(matches).length;
   const status = h('div', 'filterline');
-  status.appendChild(h('span', null, active.length ? `${n} of ${LIB.principles.length} principles match` : 'every principle, by family'));
+  status.appendChild(h('span', null, active.length ? `${n} of ${LIB.principles.length} principles match` : `${LIB.principles.length} principles, by family; ${LIB.principles.filter(p => LIB.sims[p.id]).length} simulated so far`));
   if (active.length) { const c = h('button', 'clear', 'clear'); c.onclick = () => onSelect({}); status.appendChild(c); }
   root.appendChild(status);
 
@@ -63,16 +59,15 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     const sec = h('section', 'family'), t = h('h2');
     t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; sec.appendChild(t);
     const grid = h('div', 'cards');
-    const live = p => !!LIB.sims[p.id];                                     // simulated principles first; the rest are greyed until they come online
+    const live = p => !!LIB.sims[p.id];                                     // simulated principles first; an unbuilt simulation's sketch is greyed
     [...items.filter(live), ...items.filter(p => !live(p))].forEach(p => {
-      const i = LIB.principles.indexOf(p), on = live(p), a = h(on ? 'a' : 'div', on ? 'card' : 'card soon');
-      if (on) a.href = '#/p/' + p.id; else a.setAttribute('aria-disabled', 'true');
+      const i = LIB.principles.indexOf(p), on = live(p), a = h('a', on ? 'card' : 'card soon'); a.href = '#/p/' + p.id;
       const hit = matches(p);
       if (active.length) { a.classList.toggle('dim', !hit); a.classList.toggle('hit', hit); }
       a.appendChild(LIB.thumb(p, i));
       a.appendChild(h('div', 'cq' + (formal ? ' formal' : ''), formal ? p.name : p.question));
       a.appendChild(h('div', 'cn', formal ? p.model : p.name));
-      a.appendChild(on ? h('span', 'tag plays', '▶ plays') : h('span', 'tag', 'coming'));
+      a.appendChild(on ? h('span', 'tag plays', '▶ plays') : h('span', 'tag', 'simulation coming'));
       grid.appendChild(a);
     });
     sec.appendChild(grid); root.appendChild(sec);

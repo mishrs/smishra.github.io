@@ -11,9 +11,10 @@
     if (cleanup) { cleanup(); cleanup = null; }
     const m = location.hash.match(/^#\/p\/([\w-]+)/);
     const p = m && LIB.principles.find(x => x.id === m[1]);
-    if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' · library'; }
+    document.body.classList.toggle('onpage', !!p);                          // a principle page keeps the intro's title and drops its description
+    if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' | Concept library | Sandeep Mishra'; }
     else { const sel = decode((location.hash.split('?')[1]) || ''); LIB.renderMap(root, sel, formal, next => go('#/?' + encode(next)));
-      document.title = 'Concept library'; }
+      document.title = 'Concept library | Sandeep Mishra'; }
     window.scrollTo(0, 0);
   }
   function setBow() { bow.setAttribute('aria-pressed', formal); bow.querySelector('span').textContent = formal ? 'formal' : 'casual'; }

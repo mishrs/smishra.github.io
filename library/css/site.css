@@ -4,8 +4,13 @@
 @font-face { font-family: 'IBM Plex Serif'; font-style: italic; src: url(../fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2'); }
 /* colours come from the site's theme (/style.css): light and dark */
 :root { --dark: var(--ink); --mid: var(--muted); --light: var(--line); }
-.wrap.wide { max-width: 1120px; }
-#libbar { display: flex; justify-content: flex-end; margin: 6px 0 0; }
+.libintro { max-width: none; padding-bottom: .5rem; }
+.libintro h1 a { color: inherit; text-decoration: none; }
+.libintro > p { max-width: var(--measure); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.65; }
+.onpage .libintro > p { display: none; }
+.onpage .libintro { padding-bottom: 0; }
+.kickrow { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.kickrow .kicker { margin: 0; }
 footer.sitefoot { margin-top: 0; padding: 1.25rem 0 2.5rem; font-size: .9rem; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--dark); }
@@ -42,10 +47,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   transition: opacity .3s, box-shadow .3s, transform .15s; background: var(--card); }
 .card:hover { transform: translateY(-1px); border-color: var(--light); }
 .card.dim { opacity: .18; }
-.card.soon { filter: grayscale(1); opacity: .42; cursor: default; }
-.card.soon:hover { transform: none; border-color: var(--rule); }
-.card.soon.dim { opacity: .12; }
-.rel.soon { filter: grayscale(1); opacity: .5; cursor: default; }
+/* a simulation that is not built yet: only its picture is greyed */
+.card.soon .thumb, .placeholder .thumb { filter: grayscale(1); opacity: .45; }
 .card.hit { box-shadow: 0 0 0 2px var(--dark); }
 .thumb { width: 100%; height: auto; display: block; margin-bottom: 6px; }
 .cq { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
