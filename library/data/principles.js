@@ -516,42 +516,6 @@ LIB.principles = [
   "id": "bargaining"
  },
  {
-  "name": "signaling (cheap talk)",
-  "question": "how much should you claim?",
-  "status": "admit",
-  "note": "free claims are credible only as far as interests line up; costly signals are their own entry",
-  "claim": "normative",
-  "model": "cheap-talk equilibrium",
-  "shelf": "social",
-  "engine": "two crowds, their line moves",
-  "lever": "crowd",
-  "sources": [
-   "Crawford & Sobel 1982"
-  ],
-  "evo": "honest signaling",
-  "scenario": "a job interview: claims the employer can't check",
-  "one": "overclaiming and losing credibility",
-  "two": "underselling real strengths",
-  "domains": [
-   "evo",
-   "IMC",
-   "sales",
-   "games"
-  ],
-  "drag": "cutoff",
-  "counters": "mistakes",
-  "benchmark": "equilibrium set",
-  "strategic": "yes",
-  "links": [
-   "costly signaling (handicap principle)",
-   "Bayesian persuasion (information design)"
-  ],
-  "family": "interacting",
-  "time": "no",
-  "scale": "no",
-  "id": "signaling"
- },
- {
   "name": "hawk–dove",
   "question": "stand your ground, or let it go?",
   "status": "admit",
@@ -1414,46 +1378,6 @@ LIB.principles = [
   "id": "advertising-goodwill"
  },
  {
-  "name": "lens model (cue validity)",
-  "question": "which cue actually predicts?",
-  "status": "admit",
-  "note": "splits accuracy into cue validity and cue use; an optimal weighting needs an extra objective; delegation moved to moral hazard; judgmental bootstrapping is a variant",
-  "claim": "normative",
-  "model": "lens model equation",
-  "shelf": "evidence",
-  "engine": "two crowds, axis swaps",
-  "lever": "information",
-  "sources": [
-   "Brunswik 1956",
-   "Hammond 1955",
-   "Hursch, Hammond & Hursch 1964",
-   "Tucker 1964",
-   "Goldberg 1970",
-   "Dawes 1979"
-  ],
-  "evo": "",
-  "scenario": "guessing a restaurant's health-inspection grade from its sign, its reviews and its kitchen",
-  "one": "leaning on a cue that looks informative but isn't",
-  "two": "ignoring the cue that actually predicts",
-  "domains": [
-   "IMC",
-   "JDM",
-   "sales",
-   "methods"
-  ],
-  "drag": "allocation",
-  "counters": "mistakes",
-  "benchmark": "point",
-  "strategic": "no",
-  "links": [
-   "rational inattention"
-  ],
-  "family": "believing",
-  "time": "no",
-  "scale": "no",
-  "id": "lens-model"
- },
- {
   "name": "Hotelling's law",
   "question": "where do you set up shop?",
   "status": "admit",
@@ -1667,76 +1591,6 @@ LIB.principles = [
   "id": "expected-utility-and-risk-premiums"
  },
  {
-  "name": "moral hazard (incentive pay)",
-  "question": "how should you pay for work you can't watch?",
-  "status": "admit",
-  "note": "new; absorbs delegation: pay tied to results motivates effort but loads luck onto the worker",
-  "claim": "normative",
-  "model": "principal–agent model (hidden action)",
-  "shelf": "social",
-  "engine": "two-axis map",
-  "lever": "information (how well pay tracks effort)",
-  "sources": [
-   "Holmström 1979"
-  ],
-  "evo": "",
-  "scenario": "paying a house painter by the hour or by the job",
-  "one": "weak reasons to work hard",
-  "two": "luck loaded onto the worker, or pay for the wrong thing",
-  "domains": [
-   "sales",
-   "conflict",
-   "games"
-  ],
-  "drag": "allocation",
-  "counters": "costs",
-  "benchmark": "point",
-  "strategic": "yes",
-  "links": [
-   "inspection game",
-   "screening"
-  ],
-  "family": "interacting",
-  "time": "no",
-  "scale": "no",
-  "id": "moral-hazard"
- },
- {
-  "name": "Bayesian persuasion (information design)",
-  "question": "what should you let them find out?",
-  "status": "admit",
-  "note": "new: the sender picks the test before seeing the result; the receiver updates correctly",
-  "claim": "normative",
-  "model": "Bayesian persuasion",
-  "shelf": "evidence",
-  "engine": "two crowds",
-  "lever": "information (test design)",
-  "sources": [
-   "Kamenica & Gentzkow 2011"
-  ],
-  "evo": "",
-  "scenario": "a used-car seller decides what an independent inspection will check",
-  "one": "revealing so much that good matches are lost",
-  "two": "hiding so much that buyers stop believing",
-  "domains": [
-   "IMC",
-   "sales",
-   "games"
-  ],
-  "drag": "parameter",
-  "counters": "costs",
-  "benchmark": "point",
-  "strategic": "yes",
-  "links": [
-   "signaling (cheap talk)",
-   "costly signaling (handicap principle)"
-  ],
-  "family": "interacting",
-  "time": "no",
-  "scale": "no",
-  "id": "bayesian-persuasion"
- },
- {
   "name": "informational cascades",
   "question": "is the line outside a sign it's good?",
   "status": "admit",
@@ -1771,41 +1625,6 @@ LIB.principles = [
   "time": "yes",
   "scale": "yes",
   "id": "informational-cascades"
- },
- {
-  "name": "limits to efficient trade (Myerson–Satterthwaite)",
-  "question": "can any rule make every good deal happen?",
-  "status": "admit",
-  "note": "new: with private values and overlapping ranges, no voluntary, honest, unsubsidized rule makes every beneficial trade",
-  "claim": "normative",
-  "model": "mechanism design impossibility",
-  "shelf": "social",
-  "engine": "two-axis map",
-  "lever": "information (what each side knows)",
-  "sources": [
-   "Myerson & Satterthwaite 1983"
-  ],
-  "evo": "",
-  "scenario": "selling a used desk when neither of you knows the other's price",
-  "one": "good trades that fall through",
-  "two": "rules that need someone to lie or someone to pay in",
-  "domains": [
-   "sales",
-   "conflict",
-   "games"
-  ],
-  "drag": "parameter",
-  "counters": "costs",
-  "benchmark": "frontier",
-  "strategic": "yes",
-  "links": [
-   "bargaining (splitting the surplus)",
-   "BATNA and ZOPA"
-  ],
-  "family": "interacting",
-  "time": "no",
-  "scale": "no",
-  "id": "limits-to-efficient-trade"
  },
  {
   "name": "bet hedging (multiplicative growth)",
@@ -1913,41 +1732,6 @@ LIB.principles = [
   "time": "no",
   "scale": "no",
   "id": "equivalence-and-meaningful-effects"
- },
- {
-  "name": "rational inattention",
-  "question": "what's worth reading on the label?",
-  "status": "admit",
-  "note": "new: attention is a budget; spend it where it could change your choice",
-  "claim": "normative",
-  "model": "rational inattention (information-capacity constraint)",
-  "shelf": "judge",
-  "engine": "curve",
-  "lever": "attention budget",
-  "sources": [
-   "Sims 2003"
-  ],
-  "evo": "",
-  "scenario": "choosing a cereal from a shelf of labels",
-  "one": "reading labels that can't change what you buy",
-  "two": "skipping the line that would have",
-  "domains": [
-   "JDM",
-   "IMC",
-   "sales"
-  ],
-  "drag": "allocation",
-  "counters": "costs",
-  "benchmark": "point",
-  "strategic": "no",
-  "links": [
-   "lens model (cue validity)",
-   "availability (utility-weighted sampling)"
-  ],
-  "family": "believing",
-  "time": "no",
-  "scale": "no",
-  "id": "rational-inattention"
  },
  {
   "name": "Bayesian updating",
