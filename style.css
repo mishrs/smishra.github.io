@@ -61,6 +61,8 @@ h2{color:var(--blue);font:600 1.4rem/1.2 var(--sans);letter-spacing:-.01em;margi
 .year li{padding-left:1.25rem;text-indent:-1.25rem;margin:0 0 .8rem;font-size:1rem;line-height:1.6}
 .year li:last-child{margin-bottom:0}
 cite{font-style:italic}
+.pl{font-family:var(--sans);font-size:.85rem;white-space:nowrap;margin-left:.35rem}
+.pl a{margin-right:.75rem}
 .st{color:var(--pink);font-family:var(--sans);font-weight:600;font-size:.8em;line-height:0}
 
 /* personal */
