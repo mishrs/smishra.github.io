@@ -14,7 +14,7 @@ Open `index.html` (live at sandeepmishra.ca/library). This folder in the website
 |---|---|
 | `data/library.csv` | the sheet's library tab (source of truth is the sheet) |
 | `data/principles.js` | generated from the CSV: never edit by hand |
-| `data/taxonomy.js` | shelves, the four chip rows, and how a principle is sorted into each |
+| `data/taxonomy.js` | the three families, the chip rows, and how a principle is sorted into each |
 | `js/core.js` | namespace, palette, helpers |
 | `js/stage.js` | the player: beats, play and explore, drag, lever, counters; scales as one picture |
 | `sims/<id>.js` | one simulation each, keyed by the principle's id |

@@ -34,6 +34,9 @@ LIB.principles = [
    "base rates (Bayes' theorem)",
    "equivalence and meaningful effects"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "error-management"
  },
  {
@@ -72,6 +75,9 @@ LIB.principles = [
    "Hamilton's rule",
    "centipede game"
   ],
+  "family": "interacting",
+  "time": "yes",
+  "scale": "no",
   "id": "reciprocity"
  },
  {
@@ -104,6 +110,9 @@ LIB.principles = [
   "links": [
    "Bayesian updating"
   ],
+  "family": "believing",
+  "time": "yes",
+  "scale": "no",
   "id": "change-detection"
  },
  {
@@ -137,6 +146,9 @@ LIB.principles = [
    "optimal stopping (secretary problem)",
    "law of small numbers (sampling variance)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "value-of-information"
  },
  {
@@ -168,6 +180,9 @@ LIB.principles = [
   "links": [
    "explore and exploit"
   ],
+  "family": "believing",
+  "time": "yes",
+  "scale": "no",
   "id": "learning-from-feedback"
  },
  {
@@ -202,6 +217,9 @@ LIB.principles = [
   "links": [
    "informational cascades"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "yes",
   "id": "wisdom-of-crowds"
  },
  {
@@ -235,6 +253,9 @@ LIB.principles = [
   "links": [
    "noise and bias"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "calibration"
  },
  {
@@ -268,6 +289,9 @@ LIB.principles = [
   "links": [
    "learning from feedback (delta rule)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "explore-and-exploit"
  },
  {
@@ -303,6 +327,9 @@ LIB.principles = [
    "expected utility and risk premiums",
    "bet hedging (multiplicative growth)"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "risk-sensitive-choice"
  },
  {
@@ -334,6 +361,9 @@ LIB.principles = [
   "links": [
    "present bias"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "intertemporal-choice"
  },
  {
@@ -367,6 +397,9 @@ LIB.principles = [
   "links": [
    "regression to the mean"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "causal-inference"
  },
  {
@@ -401,6 +434,9 @@ LIB.principles = [
    "volunteer's dilemma (bystander effect)",
    "reciprocity (repeated give-and-take)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "yes",
   "id": "public-goods"
  },
  {
@@ -435,6 +471,9 @@ LIB.principles = [
    "informational cascades",
    "beauty contest (level-k reasoning)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "yes",
   "id": "coordination"
  },
  {
@@ -471,6 +510,9 @@ LIB.principles = [
    "ultimatum game (inequity aversion)",
    "logrolling (Pareto frontier)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "bargaining"
  },
  {
@@ -504,6 +546,9 @@ LIB.principles = [
    "costly signaling (handicap principle)",
    "Bayesian persuasion (information design)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "signaling"
  },
  {
@@ -537,6 +582,9 @@ LIB.principles = [
    "war of attrition",
    "El Farol (minority game)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "hawk-dove"
  },
  {
@@ -570,6 +618,9 @@ LIB.principles = [
    "hawk–dove",
    "centipede game"
   ],
+  "family": "interacting",
+  "time": "yes",
+  "scale": "no",
   "id": "war-of-attrition"
  },
  {
@@ -603,6 +654,9 @@ LIB.principles = [
    "bargaining (splitting the surplus)",
    "trust game"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "ultimatum-game"
  },
  {
@@ -634,6 +688,9 @@ LIB.principles = [
   "links": [
    "moral hazard (incentive pay)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "inspection-game"
  },
  {
@@ -668,6 +725,9 @@ LIB.principles = [
    "beauty contest (level-k reasoning)",
    "Hotelling's law"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "yes",
   "id": "el-farol"
  },
  {
@@ -702,6 +762,9 @@ LIB.principles = [
    "El Farol (minority game)",
    "coordination (threshold cascades)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "yes",
   "id": "beauty-contest"
  },
  {
@@ -736,6 +799,9 @@ LIB.principles = [
    "survivorship bias",
    "adverse selection (lemons)"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "yes",
   "id": "winners-curse"
  },
  {
@@ -766,6 +832,9 @@ LIB.principles = [
   "links": [
    "reciprocity (repeated give-and-take)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "hamiltons-rule"
  },
  {
@@ -806,6 +875,9 @@ LIB.principles = [
    "Bayesian persuasion (information design)",
    "indirect reciprocity (reputation)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "costly-signaling"
  },
  {
@@ -838,6 +910,9 @@ LIB.principles = [
   "links": [
    "optimal stopping (secretary problem)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "marginal-value-theorem"
  },
  {
@@ -870,6 +945,9 @@ LIB.principles = [
   "links": [
    "public goods"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "yes",
   "id": "volunteers-dilemma"
  },
  {
@@ -904,6 +982,9 @@ LIB.principles = [
    "logrolling (Pareto frontier)",
    "limits to efficient trade (Myerson–Satterthwaite)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "batna-and-zopa"
  },
  {
@@ -937,6 +1018,9 @@ LIB.principles = [
    "bargaining (splitting the surplus)",
    "BATNA and ZOPA"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "logrolling"
  },
  {
@@ -971,6 +1055,9 @@ LIB.principles = [
    "Bayesian updating",
    "mental accounting (transaction utility)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "anchoring"
  },
  {
@@ -1003,6 +1090,9 @@ LIB.principles = [
    "winner's curse",
    "screening"
   ],
+  "family": "interacting",
+  "time": "yes",
+  "scale": "yes",
   "id": "adverse-selection"
  },
  {
@@ -1037,6 +1127,9 @@ LIB.principles = [
    "Bayesian updating",
    "error management (attribution)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "base-rates"
  },
  {
@@ -1069,6 +1162,9 @@ LIB.principles = [
   "links": [
    "causal inference (confounding)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "regression-to-the-mean"
  },
  {
@@ -1101,6 +1197,9 @@ LIB.principles = [
   "links": [
    "winner's curse"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "survivorship-bias"
  },
  {
@@ -1134,6 +1233,9 @@ LIB.principles = [
    "marginal value theorem",
    "value of information"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "optimal-stopping"
  },
  {
@@ -1168,6 +1270,9 @@ LIB.principles = [
    "expected utility and risk premiums",
    "mental accounting (transaction utility)"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "reference-dependence-and-loss-aversion"
  },
  {
@@ -1201,6 +1306,9 @@ LIB.principles = [
   "links": [
    "expected utility and risk premiums"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "probability-weighting"
  },
  {
@@ -1232,6 +1340,9 @@ LIB.principles = [
   "links": [
    "law of small numbers (sampling variance)"
   ],
+  "family": "believing",
+  "time": "yes",
+  "scale": "no",
   "id": "streaks-hot-hand-and-gamblers-fallacy"
  },
  {
@@ -1264,6 +1375,9 @@ LIB.principles = [
   "links": [
    "expected utility and risk premiums"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "ambiguity-aversion"
  },
  {
@@ -1294,6 +1408,9 @@ LIB.principles = [
   "links": [
    "costly signaling (handicap principle)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "advertising-goodwill"
  },
  {
@@ -1331,6 +1448,9 @@ LIB.principles = [
   "links": [
    "rational inattention"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "lens-model"
  },
  {
@@ -1363,6 +1483,9 @@ LIB.principles = [
   "links": [
    "El Farol (minority game)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "hotellings-law"
  },
  {
@@ -1396,6 +1519,9 @@ LIB.principles = [
   "links": [
    "equivalence and meaningful effects"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "multiple-comparisons"
  },
  {
@@ -1427,6 +1553,9 @@ LIB.principles = [
    "calibration (coverage and sharpness)",
    "overfitting (bias and variance)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "noise-and-bias"
  },
  {
@@ -1457,6 +1586,9 @@ LIB.principles = [
   "links": [
    "noise and bias"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "overfitting"
  },
  {
@@ -1489,6 +1621,9 @@ LIB.principles = [
    "value of information",
    "streaks: hot hand and gambler's fallacy"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "law-of-small-numbers"
  },
  {
@@ -1526,6 +1661,9 @@ LIB.principles = [
    "risk-sensitive choice (relative state)",
    "bet hedging (multiplicative growth)"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "expected-utility-and-risk-premiums"
  },
  {
@@ -1558,6 +1696,9 @@ LIB.principles = [
    "inspection game",
    "screening"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "moral-hazard"
  },
  {
@@ -1590,6 +1731,9 @@ LIB.principles = [
    "signaling (cheap talk)",
    "costly signaling (handicap principle)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "bayesian-persuasion"
  },
  {
@@ -1623,6 +1767,9 @@ LIB.principles = [
    "wisdom of crowds",
    "coordination (threshold cascades)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "yes",
   "id": "informational-cascades"
  },
  {
@@ -1655,6 +1802,9 @@ LIB.principles = [
    "bargaining (splitting the surplus)",
    "BATNA and ZOPA"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "limits-to-efficient-trade"
  },
  {
@@ -1688,6 +1838,9 @@ LIB.principles = [
    "risk-sensitive choice (relative state)",
    "expected utility and risk premiums"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "bet-hedging"
  },
  {
@@ -1721,6 +1874,9 @@ LIB.principles = [
    "reciprocity (repeated give-and-take)",
    "costly signaling (handicap principle)"
   ],
+  "family": "interacting",
+  "time": "yes",
+  "scale": "yes",
   "id": "indirect-reciprocity"
  },
  {
@@ -1753,6 +1909,9 @@ LIB.principles = [
    "multiple comparisons",
    "error management (attribution)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "equivalence-and-meaningful-effects"
  },
  {
@@ -1785,6 +1944,9 @@ LIB.principles = [
    "lens model (cue validity)",
    "availability (utility-weighted sampling)"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "rational-inattention"
  },
  {
@@ -1818,6 +1980,9 @@ LIB.principles = [
    "change detection",
    "anchoring"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "bayesian-updating"
  },
  {
@@ -1850,6 +2015,9 @@ LIB.principles = [
    "reciprocity (repeated give-and-take)",
    "ultimatum game (inequity aversion)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "trust-game"
  },
  {
@@ -1882,6 +2050,9 @@ LIB.principles = [
    "war of attrition",
    "reciprocity (repeated give-and-take)"
   ],
+  "family": "interacting",
+  "time": "yes",
+  "scale": "no",
   "id": "centipede-game"
  },
  {
@@ -1915,6 +2086,9 @@ LIB.principles = [
    "adverse selection (lemons)",
    "moral hazard (incentive pay)"
   ],
+  "family": "interacting",
+  "time": "no",
+  "scale": "no",
   "id": "screening"
  },
  {
@@ -1948,6 +2122,9 @@ LIB.principles = [
    "intertemporal choice (hazard discounting)",
    "defaults (active choice)"
   ],
+  "family": "choosing",
+  "time": "yes",
+  "scale": "no",
   "id": "present-bias"
  },
  {
@@ -1980,6 +2157,9 @@ LIB.principles = [
    "reference dependence and loss aversion",
    "anchoring"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "mental-accounting"
  },
  {
@@ -2012,6 +2192,9 @@ LIB.principles = [
   "links": [
    "present bias"
   ],
+  "family": "choosing",
+  "time": "no",
+  "scale": "no",
   "id": "defaults"
  },
  {
@@ -2043,6 +2226,9 @@ LIB.principles = [
   "links": [
    "rational inattention"
   ],
+  "family": "believing",
+  "time": "no",
+  "scale": "no",
   "id": "availability"
  }
 ];

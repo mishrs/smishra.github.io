@@ -1,9 +1,9 @@
-// map: the home page. Every live principle as a card with a dot thumbnail, grouped by shelf,
+// map: the home page. Every live principle as a card with a dot thumbnail, grouped by family,
 // with four rows of chips that light up the principles they match (several rows combine).
-// Colour means shelf and nothing else: chips are neutral, a match is ringed in dark.
+// Colour means family and nothing else: chips are neutral, a match is ringed in dark.
 'use strict';
 LIB.thumb = (p, i) => {
-  const {el, rng, gauss, clamp} = LIB, col = LIB.shelf(p.shelf).col, r = rng(i * 97 + 13);
+  const {el, rng, gauss, clamp} = LIB, col = LIB.family(p.family).col, r = rng(i * 97 + 13);
   const s = el('svg', {viewBox: '0 0 140 60', class: 'thumb', 'aria-hidden': 'true'});
   const dot = (x, y, f, o = 1) => el('circle', {cx: x.toFixed(1), cy: y.toFixed(1), r: 3.4, fill: f, opacity: o}, s);
   const e = p.engine;
@@ -52,15 +52,15 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
   const n = LIB.principles.filter(matches).length;
   const status = h('div', 'filterline');
-  status.appendChild(h('span', null, active.length ? `${n} of ${LIB.principles.length} principles match` : 'every principle, by shelf'));
+  status.appendChild(h('span', null, active.length ? `${n} of ${LIB.principles.length} principles match` : 'every principle, by family'));
   if (active.length) { const c = h('button', 'clear', 'clear'); c.onclick = () => onSelect({}); status.appendChild(c); }
   root.appendChild(status);
 
-  LIB.shelves.forEach(shelf => {
-    const items = LIB.principles.filter(p => p.shelf === shelf.id); if (!items.length) return;
-    if (active.length && !items.some(matches)) return;                     // a shelf with no match folds away
-    const sec = h('section', 'shelf'), t = h('h2');
-    t.innerHTML = `<i style="background:${shelf.col}"></i>${shelf.id}<small>${shelf.q}</small>`; sec.appendChild(t);
+  LIB.families.forEach(fam => {
+    const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
+    if (active.length && !items.some(matches)) return;                     // a family with no match folds away
+    const sec = h('section', 'family'), t = h('h2');
+    t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; sec.appendChild(t);
     const grid = h('div', 'cards');
     items.forEach(p => {
       const i = LIB.principles.indexOf(p), a = h('a', 'card'); a.href = '#/p/' + p.id;

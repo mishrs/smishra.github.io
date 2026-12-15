@@ -6,12 +6,12 @@ LIB.findByName = name => { const k = name.toLowerCase().replace(/\s*\(.*?\)/g, '
     || LIB.principles.find(p => p.name.toLowerCase().replace(/\s*\(.*?\)/g, '').trim() === k); };
 
 LIB.renderPage = (root, p, formal, openChip) => {
-  const {h} = LIB, shelf = LIB.shelf(p.shelf);
+  const {h} = LIB, fam = LIB.family(p.family);
   root.innerHTML = '';
   const back = h('a', 'back', '← library map'); back.href = '#/'; root.appendChild(back);
 
   const chips = h('div', 'chips');
-  const sh = h('a', 'chip shelfchip', 'shelf: ' + p.shelf); sh.href = '#/'; sh.style.borderColor = shelf.col; sh.style.background = shelf.col + '40';
+  const sh = h('a', 'chip famchip', `${p.family}: ${fam.q}`); sh.href = '#/'; sh.style.borderColor = fam.col; sh.style.background = fam.col + '40';
   chips.appendChild(sh);
   for (const {row, vals} of LIB.chipsOf(p)) for (const v of vals) {
     const b = h('button', 'chip', v); b.title = `show every principle tagged ${v}`;
@@ -33,7 +33,7 @@ LIB.renderPage = (root, p, formal, openChip) => {
   const rel = h('div', 'related'); rel.appendChild(h('span', 'rowname', 'related'));
   const seen = new Set([p.id]);
   const add = (q, label) => { if (!q || seen.has(q.id)) return; seen.add(q.id); const a = h('a', 'rel', label || q.name); a.href = '#/p/' + q.id;
-    a.style.borderColor = LIB.shelf(q.shelf).col; rel.appendChild(a); };
+    a.style.borderColor = LIB.family(q.family).col; rel.appendChild(a); };
   p.links.forEach(n => add(LIB.findByName(n)));                          // links come only from the sheet, and run both ways
   root.appendChild(rel);
 
