@@ -8,15 +8,15 @@
 @font-face{font-family:"IBM Plex Serif";font-weight:600;font-style:italic;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-600-italic.woff2) format("woff2")}
 
 /* palette: the lecture decks' pastels, with one job per colour in both themes (toggle: /theme.js).
-   Yellow: bar under page titles and section headings. Pink: years and labels. Blue: links.
-   Green: what is selected or marked (current page, filter pills, student stars).
+   Green: page titles and section headings. Blue: links. Pink: years and labels.
+   Yellow: highlights and navigation (current page, selected pills, student stars).
    Light: the colours are fills and marks and all text is warm grey. Dark: they also colour text. */
 :root{
   color-scheme:light;
   --paper:#FFFFFF;--ink:#3D3935;--muted:#7A716A;--line:#D9D4CF;--rule:#EEEAE6;--card:#FFFFFF;
-  --title:#3D3935;--bar:#FBE87D;--label:#1F1C1A;--label-bg:#C8709A;--label-pad:0 .55em;--star:#3D3935;--star-bg:#89F0C4;
+  --title:#3D3935;--bar:#89F0C4;--label:#1F1C1A;--label-bg:#C8709A;--label-pad:0 .55em;--star:#3D3935;--star-bg:#FBE87D;
   --link:#3D3935;--link-ul:#62D6F7;--ul-w:4px;--link-hover:#648EE1;
-  --sel-bg:#89F0C4;--sel-ink:#3D3935;--focus:#648EE1;
+  --sel-bg:#FBE87D;--sel-ink:#3D3935;--focus:#648EE1;
   --cta-bg:#3D3935;--cta-ink:#FFFFFF;--tog:#648EE1;--pole-bg:#F4F2EF;--pole-a:#FBE87D;--pole-b:#62D6F7;--pole-ink:#3D3935;
   --bulb:#FBE87D;
   --chart-a:#C8709A;--chart-b:#648EE1;--verdict-bg:#3D3935;--verdict-ink:#FFFFFF;--verdict-rule:#FFFFFF55;
@@ -28,9 +28,9 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#1F1C1A;--ink:#F4F2EF;--muted:#B8B0A9;--line:#3D3935;--rule:#2C2826;--card:#262220;
-  --title:#FBE87D;--bar:#FBE87D;--label:#C8709A;--label-bg:transparent;--label-pad:0;--star:#89F0C4;--star-bg:transparent;
+  --title:#89F0C4;--bar:#89F0C4;--label:#C8709A;--label-bg:transparent;--label-pad:0;--star:#FBE87D;--star-bg:transparent;
   --link:#62D6F7;--link-ul:#62D6F7;--ul-w:1.5px;--link-hover:#C8709A;
-  --sel-bg:#89F0C4;--sel-ink:#1F1C1A;--focus:#62D6F7;
+  --sel-bg:#FBE87D;--sel-ink:#1F1C1A;--focus:#62D6F7;
   --cta-bg:#F4F2EF;--cta-ink:#1F1C1A;--tog:#62D6F7;--pole-bg:#2C2826;--pole-a:#FBE87D;--pole-b:#62D6F7;--pole-ink:#1F1C1A;
   --chart-a:#C8709A;--chart-b:#62D6F7;--verdict-bg:#2C2826;--verdict-ink:#F4F2EF;--verdict-rule:#F4F2EF40;
 }
@@ -97,7 +97,7 @@ cite{font-style:italic}
 .pubfilter + .pubs{padding-top:1.5rem}
 @media (max-width:40rem){.pubfilter .chiprow{grid-template-columns:1fr}}
 
-/* every page title and section heading carries the yellow bar */
+/* every page title and section heading carries the green bar */
 main h1,main h2,.libintro h1{width:fit-content;max-width:100%;border-bottom:5px solid var(--bar);padding-bottom:3px}
 .libintro h1 a{text-decoration:none}
 
