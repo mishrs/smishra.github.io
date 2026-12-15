@@ -25,7 +25,7 @@ LIB.renderPage = (root, p, formal, openChip) => {
   let mounted = null;
   if (LIB.sims[p.id]) mounted = LIB.mountStage(stage, LIB.sims[p.id]());
   else {
-    const ph = h('div', 'placeholder'); ph.appendChild(LIB.thumb(p, LIB.principles.indexOf(p)));
+    const ph = h('div', 'placeholder'); ph.appendChild(LIB.thumb(p));
     const msg = h('div'); msg.appendChild(h('div', 'case', p.scenario)); msg.appendChild(h('div', 'soon', 'simulation coming'));
     ph.appendChild(msg); stage.appendChild(ph);
   }
