@@ -29,9 +29,11 @@
 .lever input{width:100%;accent-color:var(--ink)}
 .note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
 .verdict{border-radius:12px;padding:1.1rem 1.3rem;color:#fff;transition:background .35s}
-.vh{font:600 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
+.vh{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
 .move{font:400 1.08rem/1.5 var(--sans);margin:0;opacity:.95;transition:opacity .2s}
-.fade .vh,.fade .move{opacity:0}.fade .vh{transform:translateY(6px)}
+.find{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid #ffffff55;font:400 .98rem/1.45 var(--sans)}
+.find span:first-child{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:.15rem}
+.fade .vh,.fade .move,.fade .find{opacity:0}.fade .vh{transform:translateY(6px)}
 .formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
 .fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
@@ -73,7 +75,7 @@
         <svg id="chart" viewBox="0 0 720 300" role="img" aria-labelledby="q"></svg>
         <div class="lever"><span id="lo"></span><input id="x" type="range" min="0" max="1" step="0.01"><span id="hi"></span></div>
         <p class="note">Payoffs are illustrative.</p>
-        <div class="verdict" id="verdict" aria-live="polite"><p class="vh" id="vh"></p><p class="move" id="move"></p></div>
+        <div class="verdict" id="verdict" aria-live="polite"><p class="vh" id="vh"></p><p class="move" id="move"></p><p class="find"><span>Worth finding out</span><span id="find"></span></p></div>
       </div>
     </section>
 
@@ -102,29 +104,37 @@
 // move a pays at low x, move b at high x; the tipping point is where their values cross.
 const S = [
   {chip: 'The other side went quiet', sit: 'Your counterpart has stopped responding.', q: 'are they stalling, stuck, or gone?', x: 'what one honest question could tell you', lo: 'not much', hi: 'everything',
-   a: {n: 'watch', f: x => 0.2, h: 'Watch what they do.', m: 'Their next move will tell you more than any answer they’d give.'},
-   b: {n: 'ask', f: x => x - 0.25, h: 'Just ask.', m: '“Is it budget, or timing?” One good question ends a week of guessing.'}},
+   find: 'What has changed on their side: a new decision-maker, a budget cycle, a competing offer?',
+   a: {n: 'watch', f: x => 0.2, l: 'Their behaviour is probably more informative than anything they would say right now; a direct question risks a polite non-answer and signals urgency.'},
+   b: {n: 'ask', f: x => x - 0.25, l: 'A well-chosen question could separate the explanations quickly, and the cost of asking is small relative to what you would learn.'}},
   {chip: 'We keep conceding', sit: 'Every round, your side gives a little more.', q: 'will they ever give anything back?', x: 'how often they’ve matched your moves', lo: 'never', hi: 'always',
-   a: {n: 'hold', f: x => -0.1, h: 'Stop giving.', m: 'Every free concession teaches them to wait you out.'},
-   b: {n: 'trade', f: x => 2 * x - 1, h: 'Give to get.', m: 'Trade what’s cheap for you, and tie every move to one of theirs.'}},
+   find: 'Are their moves real concessions, or cosmetic ones that cost them nothing?',
+   a: {n: 'hold', f: x => -0.1, l: 'Without reciprocity, further concessions mostly teach them to wait. Holding has its own cost, though: it can stall a deal you need.'},
+   b: {n: 'trade', f: x => 2 * x - 1, l: 'They have been moving with you, so linked trades can keep the deal advancing without giving value away.'}},
   {chip: 'Who names a number first?', sit: 'Someone has to put a number on the table.', q: 'what is this actually worth to them?', x: 'how sure you are of the range', lo: 'guessing', hi: 'certain',
-   a: {n: 'let them open', f: x => 0.15, h: 'Let them go first.', m: 'Their number shows you where the room is.'},
-   b: {n: 'go first', f: x => 1.1 * x - 0.5, h: 'Name your number.', m: 'A confident, well-backed first offer frames everything that follows.'}},
+   find: 'Which benchmarks, precedents or alternatives define what they would consider reasonable?',
+   a: {n: 'let them open', f: x => 0.15, l: 'With little sense of the range, your number risks anchoring in the wrong place. Their opening shows you where the room is, at the cost of letting them set the frame.'},
+   b: {n: 'go first', f: x => 1.1 * x - 0.5, l: 'Knowing the range lets a well-justified first offer shape the bargaining, though an overly aggressive one can end the conversation.'}},
   {chip: 'Stuck on price', sit: 'The deal has narrowed to one number, and neither side will move.', q: 'is price really all they care about?', x: 'how differently you each value other terms', lo: 'the same', hi: 'very differently',
-   a: {n: 'hold the core', f: x => 0.15, h: 'Hold what matters.', m: 'Keep it simple. Adding issues now only adds noise.'},
-   b: {n: 'widen', f: x => x - 0.2, h: 'Make the deal bigger.', m: 'Bring in timing, scope or risk, and trade what’s cheap for you for what matters to you.'}},
+   find: 'Which terms are cheap for you and valuable to them, and which are the reverse?',
+   a: {n: 'hold the core', f: x => 0.15, l: 'If both sides value the other terms similarly, adding issues mostly adds complexity; the work is in the price itself.'},
+   b: {n: 'widen', f: x => x - 0.2, l: 'Differences in what each side values create room for trades, though every added issue is one more thing to agree on.'}},
   {chip: 'A partner broke a commitment', sit: 'A partner failed to deliver what they promised.', q: 'was it a mistake, or a sign of what’s coming?', x: 'how likely it was an honest mistake', lo: 'unlikely', hi: 'very likely',
-   a: {n: 'protect', f: x => 0.4 * x, h: 'Protect yourself.', m: 'Add safeguards, and make the cost of a second failure clear.'},
-   b: {n: 'repair', f: x => 2 * x - 1, h: 'Repair it.', m: 'Reset expectations, make it right, and rebuild trust in small steps.'}},
+   find: 'Has this happened before, and how did they respond when it was raised?',
+   a: {n: 'protect', f: x => 0.4 * x, l: 'If the failure looks deliberate or likely to recur, safeguards protect you, though they also signal distrust and can cost you the relationship.'},
+   b: {n: 'repair', f: x => 2 * x - 1, l: 'If it was likely an honest mistake, repair preserves what the relationship is worth, provided expectations are reset and trust is rebuilt in stages.'}},
   {chip: 'A key client wants a big discount', sit: 'A long-standing client is pushing hard on price.', q: 'will this relationship last?', x: 'how likely you’ll work together again', lo: 'one-off', hi: 'for years',
-   a: {n: 'take it now', f: x => 1.5 - x, h: 'Take the value now.', m: 'Generosity only pays if there’s a future to collect it in.'},
-   b: {n: 'invest', f: x => 1, h: 'Invest in them.', m: 'Give ground where it counts. Fair dealing compounds across renewals.'}},
+   find: 'How likely is renewal, and what does this client’s goodwill mean for others?',
+   a: {n: 'take it now', f: x => 1.5 - x, l: 'With little future at stake, there is less reason to give ground, though how you handle this still travels to others who are watching.'},
+   b: {n: 'invest', f: x => 1, l: 'A long horizon makes restraint worthwhile, as long as your concessions are reciprocated rather than simply expected.'}},
   {chip: 'AI is drafting our analysis', sit: 'Your team relies on AI for analysis and recommendations.', q: 'is the AI right this time?', x: 'how costly a mistake would be', lo: 'trivial', hi: 'severe',
-   a: {n: 'let it run', f: x => -0.6 * x, h: 'Let it run.', m: 'When good enough is good enough, speed wins.'},
-   b: {n: 'check it', f: x => -0.2, h: 'Check before you act.', m: 'AI sounds equally confident when it’s wrong.'}},
+   find: 'What does an error actually cost here, and how often has the tool been wrong on this kind of task?',
+   a: {n: 'let it run', f: x => -0.6 * x, l: 'When mistakes are cheap, the time saved probably outweighs the errors, though small errors compound if no one ever checks.'},
+   b: {n: 'check it', f: x => -0.2, l: 'When mistakes are costly, verification is worth the time, because confident output is hard to tell from correct output.'}},
   {chip: 'Nobody owns the AI’s call', sit: 'An AI tool recommends, a team approves, and no one is clearly accountable.', q: 'if this goes wrong, who answers for it?', x: 'how much is riding on the decision', lo: 'little', hi: 'a lot',
-   a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, h: 'Let AI advise.', m: 'At low stakes, more input beats more process.'},
-   b: {n: 'name an owner', f: x => 0.25, h: 'Put a name on it.', m: 'Every consequential call needs one person who owns it.'}}];
+   find: 'Who would be asked to explain this decision if it went wrong?',
+   a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, l: 'At low stakes, broad AI input adds value without much risk, though habits formed now carry into higher-stakes decisions.'},
+   b: {n: 'name an owner', f: x => 0.25, l: 'When much is riding on it, someone has to own the decision, or accountability spreads thin across the people and the tool.'}}];
 
 const COL = {a: '#B00978', b: '#278D9F', ink: '#25132D', mid: '#6E5C74', line: '#E9DCD3'};
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
@@ -155,13 +165,20 @@ function draw() {
     el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
     const t = el('text', {x: X(1) + 8 * ks, y: Y(s[k].f(1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL[k]}); t.textContent = s[k].n;
   }
-  const win = s.b.f(xv) > s.a.f(xv) ? 'b' : 'a';
+  const da = s.a.f(xv), db = s.b.f(xv), win = db > da ? 'b' : 'a';
+  const span = Math.max(...ys) - Math.min(...ys), gap = Math.abs(db - da) / span;
+  const level = gap < 0.07 ? 'close' : gap < 0.3 ? 'lean' : 'clear';
   el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
   for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(s[k].f(xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
   $('x').value = xv;
-  if (win !== last) { const v = $('verdict'); v.style.background = COL[win];
-    const put = () => { $('vh').textContent = s[win].h; $('move').textContent = s[win].m; v.classList.remove('fade'); };
-    if (last === null) put(); else { v.classList.add('fade'); setTimeout(put, 160); } last = win; }
+  const key = win + level;
+  if (key !== last) { const v = $('verdict'); v.style.background = level === 'close' ? COL.ink : COL[win];
+    const other = win === 'a' ? 'b' : 'a';
+    const put = () => {
+      $('vh').textContent = level === 'close' ? `A close call between ${s.a.n} and ${s.b.n}` : level === 'lean' ? `Leaning toward: ${s[win].n}` : `On balance: ${s[win].n}`;
+      $('move').textContent = level === 'close' ? 'On what you know now, neither move clearly pays better. This is where finding out more is worth the most.' : s[win].l;
+      $('find').textContent = s.find; v.classList.remove('fade'); };
+    if (last === null) put(); else { v.classList.add('fade'); setTimeout(put, 160); } last = key; }
 }
 function pick(i) { cur = i; xv = 0.2; last = null; const s = S[i];
   document.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
