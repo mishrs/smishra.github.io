@@ -34,6 +34,7 @@ LIB.sims['survivorship-bias'] = () => {
       E.up = K.hline(svg, {x0: 84, x1: bx(N), label: 'still standing', col: COL.PINK});
       E.yaxis = K.axisX(svg, {x0: yx(0), x1: yx(YMAX), y: RY, ticks: [[yx(0), 'built'], [yx(YMAX), YMAX + ' years']], title: 'years that pass'});
       E.knob = K.knob(svg, {y: RY, label: ''});
+      svg.appendChild(E.all); svg.appendChild(E.up);                       // the reference lines and their names sit above the bars
     },
     render(s) {
       bs.forEach((b, i) => { const R = E.bars[i], up = standing(b, s.x, s.lever);

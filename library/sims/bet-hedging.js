@@ -4,7 +4,7 @@
 LIB.sims['bet-hedging'] = () => {
   const {COL, rng, clamp, el} = LIB, K = LIB.kit;
   const P = 30, Y = 40, RUIN = 0.1;                        // thirty savers, forty years; below a tenth of the start counts as wiped out
-  const tx = K.lin(0, Y, 90, 600), ly = K.lin(-2, 3, 370, 100), RX0 = 680, RX1 = 950, RY = 300, fx = K.lin(0, 1, RX0, RX1);
+  const tx = K.lin(0, Y, 112, 600), ly = K.lin(-2, 3, 370, 112), RX0 = 680, RX1 = 950, RY = 300, fx = K.lin(0, 1, RX0, RX1);
   const r = rng(71), luck = []; for (let i = 0; i < P; i++) { const u = []; for (let t = 0; t < Y; t++) u.push(r()); luck.push(u); }
   const path = (u, f, p) => { const w = [1]; for (let t = 0; t < Y; t++) w.push(w[t] * (u[t] < p ? 1 + f : 1 - f)); return w; };
   const growth = (f, p) => p * Math.log(1 + f) + (1 - p) * Math.log(Math.max(1e-9, 1 - f));   // long-run log growth a year

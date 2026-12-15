@@ -42,6 +42,14 @@ LIB.sims['availability'] = () => {
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
+      // each name goes right, left, above or below its dot, whichever first clears the dots and the names already placed
+      const at = R.map(r => [lx(r[1]), ly(clamp(judged(r, s.x, s.lever), -4, 1.5))]), boxes = at.map(([x, y]) => [x - 8, y - 8, x + 8, y + 8]);
+      const hit = b => boxes.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
+      R.forEach((r, i) => { const [x, y] = at[i], w = r[0].length * 6.6 + 4, t = E.pts[i].t;
+        const opts = [[10, 4, 'start', x + 9, y - 8, x + 10 + w, y + 6], [-10, 4, 'end', x - 10 - w, y - 8, x - 9, y + 6],
+          [0, -12, 'middle', x - w / 2, y - 25, x + w / 2, y - 10], [0, 22, 'middle', x - w / 2, y + 9, x + w / 2, y + 25]];
+        const o = opts.find(o => !hit(o.slice(3))) || opts[0]; boxes.push(o.slice(3));
+        t.setAttribute('x', o[0]); t.setAttribute('y', o[1]); t.setAttribute('text-anchor', o[2]); });
       R.forEach((r, i) => { const j = judged(r, s.x, s.lever), d = j - r[1];
         LIB.moveTo(E.pts[i], lx(r[1]), ly(clamp(j, -4, 1.5)));
         E.pts[i].firstChild.setAttribute('fill', d >= Math.log10(2) ? COL.PINK : d <= -Math.log10(2) ? COL.CYAN : COL.MID);

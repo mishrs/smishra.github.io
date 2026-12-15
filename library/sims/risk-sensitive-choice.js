@@ -35,7 +35,8 @@ LIB.sims['risk-sensitive-choice'] = () => {
     resolve(s) { if (s.x === 'best') s.x = Math.round(cross(s.lever) / 10) * 10; },
     probe: s => ({...tally(s.x, s.lever), cross: cross(s.lever)}),
     build(svg) {
-      E.axis = K.axisX(svg, {x0: rx(600), x1: rx(1500), y: 360, ticks: [600, 800, 1000, 1200, 1400].map(v => [rx(v), '$' + v]), title: 'this month\'s rent'});
+      E.axis = K.axisX(svg, {x0: rx(600), x1: rx(1500), y: 360, ticks: [600, 800, 1000, 1200, 1400].map(v => [rx(v), '$' + v]), title: ''});
+      LIB.txt(E.axis, rx(1500), 402, 'this month\'s rent →', {size: 12.5, anchor: 'end'});
       E.cs = K.curve(svg, {col: COL.BLUE, w: 3}); E.cg = K.curve(svg, {col: COL.CORAL, w: 3});
       E.ls = K.label(svg, rx(640), py(0.97) - 8, 'shifts', {size: 13, fill: COL.BLUE}); E.lg = K.label(svg, rx(1300), 0, 'gig', {size: 13, fill: COL.CORAL});
       E.dots = K.dots(svg, M, 6);

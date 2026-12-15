@@ -11,7 +11,7 @@ LIB.sims['ultimatum-game'] = () => {
   const tally = (m, a) => { let lost = 0, unfair = 0; for (const f of offers) { if (f.o < m) lost += f.o; else if (f.o < fs(a)) unfair++; } return {lost, unfair}; };
   let E = {};
   return {
-    counters: [{label: 'money turned down', sub: '$, offers below your minimum', col: COL.CORAL},
+    counters: [{label: 'money turned down', sub: 'dollars, from offers below your minimum', col: COL.CORAL},
       {label: 'splits taken that felt unfair', sub: 'below what inequity aversion accepts', col: COL.BLUE}],
     lever: {name: 'how much being behind hurts', min: 0, max: 2, step: 0.1, fmt: v => 'α = ' + v.toFixed(1)},
     init: {x: 1, lever: 0.5, show: false, ctl: false, money: false, fair: false, slider: false},

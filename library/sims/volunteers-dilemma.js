@@ -20,9 +20,9 @@ LIB.sims['volunteers-dilemma'] = () => {
     track: {x0: px(0), x1: px(1), toX: s => px(s.x), fromX: p2 => Math.round(clamp(px.inv(p2), 0, 1) * 100) / 100},
     beats: [
       {set: {show: true}, cap: 'Forty times the elevator breaks, and four neighbours notice. Reporting costs whoever does it a little time; a working elevator is worth far more to all of them.'},
-      {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. The purple ring is you; mint means someone reported.'},
-      {set: {bench: true}, cap: 'In the stable mix, each reports when no one else surely will: here, about four times in ten.'},
-      {set: {x: 'best'}, cap: 'At that chance, reporting and waiting pay you the same.'},
+      {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. A purple outline means you reported; mint means someone did.'},
+      {set: {bench: true}, cap: 'In the stable mix, each neighbour reports just often enough that reporting and waiting pay the same: here, about four times in ten.'},
+      {set: {x: 'best'}, cap: 'At that chance, no one gains by reporting more often or less.'},
       {set: {group: true}, cap: 'Your chance is one number; the building\'s chance that anyone reports is another. Here it is high.'},
       {set: {slider: true}, cap: 'This slider sets how many neighbours notice.'},
       {set: {lever: 30}, cap: 'With thirty watching, each one\'s best chance of reporting drops to a few percent.'},
@@ -32,8 +32,8 @@ LIB.sims['volunteers-dilemma'] = () => {
     probe: s => ({...tally(s.x, s.lever), pStar: pStar(s.lever), anyone: anyone(s.x, s.lever)}),
     build(svg) {
       E.cells = U.map((_, i) => { const g = K.group(svg); LIB.moveTo(g, gx(i), gy(i));
-        const sq = el('rect', {x: -4, y: -20, width: 54, height: 40, rx: 4}, g), you = el('circle', {cx: 8, cy: 0, r: 7, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 2.5}, g);
-        const n = LIB.txt(g, 34, 5, '', {size: 13, anchor: 'middle'}); return {g, sq, you, n}; });
+        const sq = el('rect', {x: -4, y: -20, width: 54, height: 40, rx: 4}, g), you = el('rect', {x: -4, y: -20, width: 54, height: 40, rx: 4, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 3}, g);
+        const n = LIB.txt(g, 23, 5, '', {size: 13, anchor: 'middle'}); n.style.stroke = 'none'; return {g, sq, you, n}; });
       E.grp = K.label(svg, RX0, 160, '', {size: 15}); E.yours = K.label(svg, RX0, 136, '', {size: 15, fill: COL.PURPLE});
       E.paxis = K.axisX(svg, {x0: px(0), x1: px(1), y: RY, ticks: [[px(0), 'never'], [px(0.5), 'half the time'], [px(1), 'always']], title: 'chance each reports'});
       E.bench = K.marker(svg, {y: RY - 30, label: 'stable mix', up: false});

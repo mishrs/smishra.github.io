@@ -38,7 +38,7 @@ LIB.sims['centipede-game'] = () => {
     build(svg) {
       E.top = K.group(svg); for (let n = 1; n <= NIGHTS; n++) { const h = pot(n) * 0.22;
         el('rect', {x: nx(n), y: 100 - h, width: 40, height: h, rx: 2, fill: COL.LIGHT}, E.top); LIB.txt(E.top, nx(n) + 20, 114, 'n' + n, {size: 11, anchor: 'middle'}); }
-      LIB.txt(E.top, nx(1), 70, 'the jar each night', {size: 12.5});
+      LIB.txt(E.top, nx(1), 80, 'the jar each night', {size: 12.5});
       E.rows = mates.map(() => { const g = K.group(svg); const cells = []; for (let n = 1; n <= NIGHTS; n++) cells.push(el('rect', {x: nx(n), y: 0, width: 40, height: 5, rx: 1}, g)); return {g, cells}; });
       E.kaxis = K.axisX(svg, {x0: kx(1), x1: kx(NIGHTS + 1), y: RY, ticks: [[kx(1), '1'], [kx(5), '5'], [kx(9), '9'], [kx(11), 'never']], title: 'night you take it'});
       E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});

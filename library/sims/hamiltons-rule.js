@@ -34,7 +34,7 @@ LIB.sims['hamiltons-rule'] = () => {
       E.shade = el('path', {class: 'mv', fill: '#F1F6EF'}, svg);
       E.dots = K.dots(svg, N, 6.5);
       E.best = el('line', {class: 'mv', stroke: COL.DARK, 'stroke-width': 1.5, 'stroke-dasharray': '6 5'}, svg);
-      E.bestlab = K.label(svg, 0, 0, 'r × benefit = cost', {size: 12.5, fill: COL.DARK});
+      E.bestlab = K.label(svg, 0, 0, 'r × benefit = cost', {size: 12.5, fill: COL.DARK, anchor: 'end'});
       E.line = el('line', {class: 'mv', stroke: COL.PURPLE, 'stroke-width': 3.5}, svg);
       E.saxis = K.axisX(svg, {x0: sx(1), x1: sx(16), y: RY, ticks: [1, 2, 4, 8, 16].map(v => [sx(v), v + '×'])}, svg);
       E.stitle = K.label(svg, (RX0 + RX1) / 2, RY - 40, 'help when benefit ≥ this × cost', {size: 13, anchor: 'middle'});
@@ -47,7 +47,7 @@ LIB.sims['hamiltons-rule'] = () => {
       E.line.setAttribute('x1', cx(0)); E.line.setAttribute('y1', by(0)); E.line.setAttribute('x2', ex); E.line.setAttribute('y2', ey);
       const top = by(1000), right = cx(100); E.shade.setAttribute('d', ex >= right - 0.5 ? `M${cx(0)},${by(0)} L${ex},${ey} L${right},${top} L${cx(0)},${top} Z` : `M${cx(0)},${by(0)} L${ex},${top} L${cx(0)},${top} Z`);
       const [bx2, by2] = end(1 / s.lever); E.best.setAttribute('x1', cx(0)); E.best.setAttribute('y1', by(0)); E.best.setAttribute('x2', bx2); E.best.setAttribute('y2', by2);
-      LIB.moveTo(E.bestlab, bx2 + 6, by2 + 14);
+      LIB.moveTo(E.bestlab, bx2 - 4, by2 - 10);
       req.forEach((q, i) => { const help = q.b > s.x * q.c, ought = s.lever * q.b > q.c, wrong = s.line && help !== ought;
         LIB.moveTo(E.dots[i], cx(q.c), by(q.b)); K.paint(E.dots[i], {fill: s.line ? (help ? COL.MINT : COL.MID) : COL.MID, ring: wrong ? 2.5 : 0,
           op: s.line && !wrong ? 0.45 : 1, vis: s.show}); });

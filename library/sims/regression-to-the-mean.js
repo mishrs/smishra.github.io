@@ -33,7 +33,7 @@ LIB.sims['regression-to-the-mean'] = () => {
       el('line', {x1: px(-3.2), x2: px(3.2), y1: py(-3.2), y2: py(-3.2), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
       el('line', {x1: px(-3.2), x2: px(-3.2), y1: py(-3.2), y2: py(3.2), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
       LIB.txt(E.axes, px(3.2), py(-3.2) - 8, 'first round →', {size: 12.5, anchor: 'end'});
-      LIB.txt(E.axes, px(-3.2) + 8, py(3.2) + 6, '↑ next round', {size: 12.5});
+      LIB.txt(E.axes, px(-3.2) - 6, py(3.2) - 12, '↑ next round', {size: 12.5});
       E.diag = el('line', {class: 'mv', x1: px(-3.2), y1: py(-3.2), x2: px(3.2), y2: py(3.2), stroke: COL.LIGHT, 'stroke-width': 2, 'stroke-dasharray': '6 5'}, svg);
       E.reg = el('line', {class: 'mv', stroke: COL.DARK, 'stroke-width': 2}, svg);
       E.reglab = K.label(svg, px(3.2) + 8, 0, 'expected', {size: 12.5, fill: COL.DARK});

@@ -53,7 +53,7 @@ LIB.sims['reference-dependence-and-loss-aversion'] = () => {
         c.setAttribute('fill', t ? (ev(o) > 0 ? COL.BLUE : COL.CORAL) : '#FFFFFF'); c.setAttribute('stroke', wrong ? COL.DARK : COL.LIGHT); c.setAttribute('stroke-width', wrong ? 2 : 1); });
       K.show([...E.list, E.l1, E.l2], s.offers);
       K.show([E.raxis, E.knob], s.offers); LIB.moveTo(E.knob, rx(s.x), 0); K.set(E.knob, String(s.x));
-      K.set(E.bench, 'filled = taken; outlined = a mistake by expected points'); K.show(E.bench, s.bench);
+      K.set(E.bench, 'filled: taken · outlined: a mistake'); K.show(E.bench, s.bench);
       const t = tally(s.x, s.lever);
       return {counts: [t.turned, t.chased], show: s.offers, total: ''};
     }};

@@ -36,7 +36,8 @@ LIB.sims['base-rates'] = () => {
     build(svg) {
       E.shade = LIB.el('rect', {class: 'mv', x: 0, y: 92, width: 0, height: AX - 92, fill: '#F7F1F4'}, svg);
       E.rowA = K.label(svg, 60, 108, 'your payments', {size: 13}); E.rowB = K.label(svg, 60, 262, 'fraud', {size: 13});
-      E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(5.2), y: AX, ticks: [[xp(-3), 'looks ordinary'], [xp(5.2), 'looks odd']]});
+      E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(5.2), y: AX, ticks: [[xp(-3), ''], [xp(5.2), '']]});
+      LIB.txt(E.axis, xp(-3), AX + 20, 'looks ordinary', {size: 12.5}); LIB.txt(E.axis, xp(5.2), AX + 20, 'looks odd', {size: 12.5, anchor: 'end'});
       E.dots = K.dots(svg, N, 6.5);
       E.bench = K.marker(svg, {y: AX + 30, label: 'fewest costly mistakes'});
       E.line = K.handle(svg, {y0: 96, y1: AX + 6, label: 'alert →', knobY: AX + 6});

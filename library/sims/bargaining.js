@@ -14,7 +14,7 @@ LIB.sims['bargaining'] = () => {
   const best = cost => K.argbest(d => -tally(d, cost).got, K.range(0, 1, 0.01));
   let E = {};
   return {
-    counters: [{label: 'surplus you gave away', sub: '$: buyers would have paid more', col: COL.CORAL},
+    counters: [{label: 'surplus you gave away', sub: 'dollars buyers would have paid on top', col: COL.CORAL},
       {label: 'deals lost by holding out', sub: 'buyers who walked', col: COL.BLUE}],
     lever: {name: 'cost of waiting for the buyer', min: 0.05, max: 0.5, step: 0.01, fmt: v => Math.round(v * 100) + '% a round (yours: 10%)'},
     init: {x: 0.1, lever: 0.1, show: false, ctl: false, bench: false, slider: false},

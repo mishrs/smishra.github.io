@@ -19,7 +19,7 @@ LIB.sims['change-detection'] = () => {
   return {
     counters: [{label: 'false alarms', sub: 'decided they changed, too soon or wrongly', col: COL.CYAN},
       {label: 'nights before you noticed', sub: 'after a real change', col: COL.PINK}],
-    lever: {name: 'how kept their plans are after a change', min: 0.45, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '% kept'},
+    lever: {name: 'how reliable a changed friend becomes', min: 0.45, max: 0.95, step: 0.05, fmt: v => 'keeps ' + Math.round(v * 100) + '% of plans'},
     init: {x: 2, lever: 0.8, one: false, all: false, line: false, reveal: false, bench: false, slider: false},
     track: {x0: kx(1), x1: kx(W), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 1, W))},
     beats: [
@@ -30,7 +30,7 @@ LIB.sims['change-detection'] = () => {
       {set: {x: 6}, cap: 'Demand all six: false alarms all but vanish, and you notice real change many plans late, or never.'},
       {set: {bench: true}, cap: 'If a false alarm costs as much as four nights of delay, the best alarm sits here.'},
       {set: {x: 'best'}, cap: 'Every alarm trades noticing early against crying wolf. Waiting for proof is itself a choice to notice late.'},
-      {set: {slider: true}, cap: 'This slider sets how big the change is.'},
+      {set: {slider: true}, cap: 'This slider sets how reliable a changed friend becomes.'},
       {set: {lever: 0.95}, cap: 'A bigger change shows sooner, so the same alarm catches it faster.'},
       {explore: true, cap: 'Your turn: drag the alarm and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },

@@ -33,7 +33,7 @@ LIB.sims['screening'] = () => {
       {explore: true, cap: 'Your turn: drag the deductible and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
-      E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, opacity: 0.25, class: 'mv'}, svg);
+      E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
       E.axis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: 380, ticks: [0, 1000, 2000, 3000].map(v => [dx(v), '$' + v.toLocaleString('en-US')]), title: 'deductible'});
       E.dots = K.dots(svg, N, 7);
       E.h = K.handle(svg, {y0: 136, y1: 372, label: 'cheap plan →', knobY: 380});
