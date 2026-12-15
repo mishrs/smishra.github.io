@@ -12,14 +12,13 @@
 @font-face{font-family:'IBM Plex Sans';font-style:italic;src:url(/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:normal;src:url(/fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Serif';font-style:italic;src:url(/fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2')}
-/* Jewel / Sunset / Acid (15 Dec 2026): same key-to-colour mapping as the concept library (library/js/core.js) */
-:root{color-scheme:light;--dark:#25132D;--mid:#6E5C74;--light:#E9DCD3;--paper:#FFF8F0;--cyan:#278D9F;--pink:#B00978;--blue:#278D9F;--mint:#FFB703;--apricot:#FFD8B5;--coral:#FF7B00;--purple:#6942A6;--yellow:#FFB703;--violet:#6942A6}
+:root{color-scheme:light;--dark:#3D3935;--mid:#7A716A;--light:#D9D4CF;--paper:#F4F2EF;--cyan:#62D6F7;--pink:#C8709A;--blue:#648EE1;--mint:#89F0C4;--apricot:#F5C167;--coral:#CD6F61;--purple:#9E75CD;--yellow:#FBE87D}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--violet);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px}
 button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:#fff;border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -46,7 +45,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 <style>
 main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:#fff;border-radius:10px;box-shadow:0 1px 0 #E9DCD3;padding:18px 20px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 0 #E5E1DC;padding:18px 20px}
 .viz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:620px){.viz{grid-template-columns:minmax(0,1fr)}}
 #chartbox{position:relative;transition:opacity .4s}
@@ -210,7 +209,7 @@ if (typeof module !== 'undefined') Object.assign(module.exports, {INIT, BEATS, P
 </script>
 <script>
 {
-const COL = {PINK:'#B00978',BLUE:'#278D9F',MINT:'#FFB703',CORAL:'#FF7B00',PURPLE:'#6942A6',DARK:'#25132D',MID:'#6E5C74',LIGHT:'#E9DCD3'};
+const COL = {PINK:'#C8709A',BLUE:'#648EE1',MINT:'#89F0C4',CORAL:'#CD6F61',PURPLE:'#9E75CD',DARK:'#3D3935',MID:'#7A716A',LIGHT:'#D9D4CF'};
 const LN = {s: [COL.DARK, 2, [2, 4]], f: [COL.PURPLE, 2.5, [7, 5]], wr: [COL.CORAL, 4, []], n: [COL.BLUE, 4, []]};
 const $ = s => document.querySelector(s);
 const f2 = v => (Math.abs(v) < 5e-3 ? 0 : +v).toFixed(2), sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
@@ -249,10 +248,10 @@ function drawChart() {
   // shading: where taking the risk pays, and where avoiding it pays
   if (st.layer >= 3) { const N = 400;
     for (let i = 0; i < N; i++) { const x = (i + .5) / N;
-      ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.MINT + '66' : '#F4EEEA';
+      ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.MINT + '66' : '#EFECE8';
       ctx.fillRect(X(i / N), mt, pw / N + .6, ph); } }
   // gridlines
-  ctx.strokeStyle = '#F4EEEA'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#E9E5E1'; ctx.lineWidth = 1;
   for (let v = y0; v <= y1; v++) { ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(ml + pw, Y(v)); ctx.stroke(); }
   const line = (fn, [c, w, dash]) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath();
     for (let i = 0; i <= 200; i++) { const x = i / 200; if (i) ctx.lineTo(X(x), Y(fn(st, x))); else ctx.moveTo(X(x), Y(fn(st, x))); }
@@ -282,7 +281,7 @@ function drawChart() {
   if (st.layer >= 3) k.push(['n', 'payoff for avoiding it']);
   $('#key').innerHTML = k.map(([id, l]) => { const [c, w, d] = LN[id];
       return `<span><i style="border-top-color:${c};border-top-style:${d.length ? (d[0] < 3 ? 'dotted' : 'dashed') : 'solid'};border-top-width:${Math.max(2, w - 1)}px"></i>${l}</span>`; }).join('')
-    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.MINT}66"></i>taking the risk pays</span><span><i class="sw" style="background:#F4EEEA"></i>avoiding it pays</span>` : '');
+    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.MINT}66"></i>taking the risk pays</span><span><i class="sw" style="background:#EFECE8"></i>avoiding it pays</span>` : '');
 }
 new ResizeObserver(() => drawChart()).observe(cv);
 

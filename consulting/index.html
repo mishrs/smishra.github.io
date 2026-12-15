@@ -5,60 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adaptive Ventures Consulting | Sandeep Mishra</title>
 <meta name="description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 <style>
 .c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
-.c-hero h1{color:var(--teal);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5rem}
-.c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--magenta);margin:0 0 1.25rem}
+.c-hero h1{color:var(--title);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5rem}
+.c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--label);margin:0 0 1.25rem}
 .c-hero p.lead{margin:0;font-size:1.08rem}
-.cta{display:inline-block;margin-top:1.4rem;font:600 .98rem/1 var(--sans);color:#fff;background:var(--violet);padding:.8rem 1.25rem;border-radius:999px;text-decoration:none}
+.cta{display:inline-block;margin-top:1.4rem;font:600 .98rem/1 var(--sans);color:var(--cta-ink);background:var(--cta-bg);padding:.8rem 1.25rem;border-radius:999px;text-decoration:none}
 .cta:hover{background:var(--ink)}
 .picker{padding:2rem 0 1rem;border-top:1px solid var(--line)}
-.picker h2{color:var(--teal);margin-bottom:.3rem}
+.picker h2{color:var(--title);margin-bottom:.3rem}
 .hint{font-family:var(--sans);color:var(--muted);margin:0 0 1rem;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
+.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
 .chip:hover{border-color:var(--muted)}
-.chip[aria-pressed="true"]{background:var(--chartreuse);border-color:var(--chartreuse);font-weight:600}
-.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);background:#fff}
+.chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink);font-weight:600}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);background:var(--card)}
 .sit{font:400 .95rem/1.45 var(--sans);color:var(--muted);margin:0 0 .2rem}
 .unknown{font:600 clamp(1.3rem,2.6vw,1.6rem)/1.25 var(--sans);color:var(--ink);margin:0 0 .6rem;letter-spacing:-.01em}
-.unknown::before{content:"The unknown: ";color:var(--magenta);font-weight:600}
+.unknown::before{content:"The unknown: ";color:var(--label);font-weight:600}
 #chart{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize;user-select:none}
 .lever{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;font:400 .92rem/1.3 var(--sans);color:var(--muted);margin:.4rem 0 1rem}
 .lever input{width:100%;accent-color:var(--ink)}
 .togrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:.1rem 0 .4rem;font:400 .9rem/1.3 var(--sans);color:var(--muted)}
 .togs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px dashed var(--muted);border-radius:999px;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
+.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px dashed var(--muted);border-radius:999px;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
 .tg::before{content:"+ ";color:var(--muted)}
-.tg[aria-pressed="true"]{background:var(--violet);border:1px solid var(--violet);color:#fff}
-.tg[aria-pressed="true"]::before{content:"✓ ";color:#fff}
+.tg[aria-pressed="true"]{background:var(--cta-bg);border:1px solid var(--cta-bg);color:var(--cta-ink)}
+.tg[aria-pressed="true"]::before{content:"✓ ";color:var(--cta-ink)}
 .note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
-.verdict{border-radius:12px;padding:1.1rem 1.3rem;color:#fff;transition:background .35s}
+.verdict{border-radius:12px;padding:1.4rem 1.3rem 1.1rem;color:var(--verdict-ink);background:var(--verdict-bg);transition:box-shadow .35s}
 .vh{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
 .move{font:400 1.08rem/1.5 var(--sans);margin:0;opacity:.95;transition:opacity .2s}
-.find{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid #ffffff55;font:400 .98rem/1.45 var(--sans)}
+.find{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid var(--verdict-rule);font:400 .98rem/1.45 var(--sans)}
 .find span:first-child{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:.15rem}
 .fade .vh,.fade .move,.fade .find{opacity:0}.fade .vh{transform:translateY(6px)}
 .formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
 .fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
 .method{padding:2.5rem 0 .5rem;border-top:1px solid var(--line);margin-top:2.5rem}
-.method h2{color:var(--teal);margin-bottom:.75rem}
+.method h2{color:var(--title);margin-bottom:.75rem}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
 .mcard{border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem}
-.mcard b{font:600 1.1rem/1.3 var(--sans);color:var(--magenta)}
+.mcard b{font:600 1.1rem/1.3 var(--sans);color:var(--label)}
 .mcard p{margin:.4rem 0 0;font:400 .98rem/1.5 var(--sans)}
 .mcard .mlinks{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;font-weight:600}
 .expert{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
-.expert h2{color:var(--teal);margin-bottom:.75rem}
+.expert h2{color:var(--title);margin-bottom:.75rem}
 .lead2{max-width:46rem;margin:0 0 1.5rem;font-size:1.05rem}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.25rem}
-.stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--magenta);letter-spacing:-.01em}
+.stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
 .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
 .creds{font:400 .93rem/1.5 var(--sans);color:var(--muted);margin:.3rem 0;max-width:46rem}
 .clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
-.clients h2{color:var(--teal);margin-bottom:1rem}
+.clients h2{color:var(--title);margin-bottom:1rem}
 .wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
 .wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:5.5rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:12px;font:600 .95rem/1.3 var(--sans);color:var(--muted);letter-spacing:.01em;transition:color .2s,border-color .2s}
 .wall li:hover{color:var(--ink);border-color:var(--muted)}
@@ -82,6 +83,9 @@
         <li><a href="https://drive.google.com/file/d/1swhuSBe1nIX6GwRmDmi4-2cvIyozk9Iu/view">CV</a></li>
       </ul>
     </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
   </header>
 
   <main>
@@ -213,7 +217,10 @@ const S = [
    a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, l: 'At low stakes, broad AI input adds value without much risk, though habits formed now carry into higher-stakes decisions.'},
    b: {n: 'name an owner', f: x => 0.25, l: 'When much is riding on it, someone has to own the decision, or accountability spreads thin across the people and the tool.'}}];
 
-const COL = {a: '#B00978', b: '#278D9F', ink: '#25132D', mid: '#6E5C74', line: '#E9DCD3'};
+// chart colours come from the light/dark theme in /style.css, read afresh on every draw
+function readCol() { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
+  return {a: g('--chart-a'), b: g('--chart-b'), ink: g('--ink'), mid: g('--muted'), line: g('--line'), card: g('--card')}; }
+let COL = readCol();
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const W = 720, H = 300, T = 18;
 let L, R, B, pw, ph, ks;
@@ -225,6 +232,7 @@ const svg = $('chart');
 const cross = s => { let lo = 0, hi = 1; const d = x => val(s, 'b', x) - val(s, 'a', x); for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (d(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; };
 
 function draw() {
+  COL = readCol();
   ks = Math.min(1.9, Math.max(1, 560 / (svg.clientWidth || 720)));
   L = 30 + 16 * ks; R = 132 * ks; B = 34 + 18 * ks; pw = W - L - R; ph = H - T - B;
   const s = S[cur], sw = cross(s);
@@ -248,16 +256,16 @@ function draw() {
   for (const k of ['a', 'b']) {
     let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(val(s, k, x)).toFixed(1); }
     el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
-    const t = el('text', {x: X(1) + 8 * ks, y: Y(val(s, k, 1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL[k]}); t.textContent = s[k].n;
+    const t = el('text', {x: X(1) + 8 * ks, y: Y(val(s, k, 1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL.ink}); t.textContent = s[k].n;
   }
   const da = val(s, 'a', xv), db = val(s, 'b', xv), win = db > da ? 'b' : 'a';
   const span = Math.max(...ys) - Math.min(...ys), gap = Math.abs(db - da) / span;
   const level = gap < 0.07 ? 'close' : gap < 0.3 ? 'lean' : 'clear';
   el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
-  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(val(s, k, xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
+  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(val(s, k, xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : COL.card, stroke: COL[k], 'stroke-width': 3});
   $('x').value = xv; $('ghost').hidden = !any;
   const key = win + level;
-  if (key !== last) { const v = $('verdict'); v.style.background = level === 'close' ? COL.ink : COL[win];
+  if (key !== last) { const v = $('verdict'); v.style.boxShadow = 'inset 0 6px 0 ' + (level === 'close' ? COL.mid : COL[win]);
     const other = win === 'a' ? 'b' : 'a';
     const put = () => {
       $('vh').textContent = level === 'close' ? `A close call between ${s.a.n} and ${s.b.n}` : level === 'lean' ? `Leaning toward: ${s[win].n}` : `On balance: ${s[win].n}`;
@@ -281,8 +289,10 @@ const toX = e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.le
 let drag = false;
 svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); xv = toX(e); draw(); });
 svg.addEventListener('pointermove', e => { if (drag) { xv = toX(e); draw(); } });
+document.addEventListener('themechange', () => { last = null; draw(); });
 svg.addEventListener('pointerup', () => { drag = false; });
 pick(0);
 </script>
+<script src="/theme.js"></script>
 </body>
 </html>
