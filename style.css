@@ -82,6 +82,19 @@ cite{font-style:italic}
 .covers a:hover img{outline:2px solid var(--blue);outline-offset:2px}
 .covers span{display:block;margin-top:.45rem;font-family:var(--sans);font-size:.92rem}
 
+/* consulting */
+.group{font:600 1.05rem/1.3 var(--sans);color:var(--pink);margin:1.75rem 0 .75rem}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.role h3{font:600 1rem/1.35 var(--sans);margin:0 0 .3rem}
+.role h3 span{display:block;font:italic 400 1rem/1.4 var(--serif);color:var(--muted)}
+.role ul{margin:0;padding-left:1.1rem;font-size:.96rem;line-height:1.55}
+.formats{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.6rem 1.5rem;margin:0;max-width:46rem}
+.formats dt{font:600 .98rem/1.6 var(--sans)}
+.formats dd{margin:0}
+.plain{list-style:none;margin:0;padding:0;max-width:46rem}
+.plain li{margin:0 0 .7rem}
+@media (max-width:760px){.roles,.formats{grid-template-columns:1fr}.formats{gap:.2rem}.formats dd{margin-bottom:.6rem}}
+
 footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var(--sans);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 
 @media (max-width:760px){
