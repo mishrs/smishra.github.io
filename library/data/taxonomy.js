@@ -18,7 +18,7 @@
   const uniq = a => [...new Set(a.filter(Boolean))];
   const DISC = {evo: 'biology', JDM: 'psychology', IMC: 'psychology', games: 'economics', sales: 'economics',
     methods: 'statistics', conflict: 'sociology'};
-  const COURSE = {JDM: 'MCS*4870', sales: 'MCS*4880', games: 'MGMT*3200DE', conflict: 'MGMT*3200DE', IMC: 'IMC', methods: 'methods'};
+  const COURSE = {JDM: 'MCS*4870', sales: 'MCS*4880', games: 'MGMT*3200DE', conflict: 'MGMT*3200DE', IMC: 'MCS*3620', methods: 'MCS*6050'};
   const SHELF_PROBLEM = {state: 'see better', evidence: 'get information', judge: 'get information', stakes: 'weigh costs',
     timing: 'weigh costs', model: 'see better', social: 'read the crowd', crowd: 'read the crowd'};
   const problemOf = p => { const l = p.lever.toLowerCase();
@@ -33,7 +33,7 @@
       of: p => uniq([p.claim, p.strategic === 'yes' && 'strategic'])},
     {id: 'problem', values: ['see better', 'weigh costs', 'get information', 'read the crowd'],
       of: p => [problemOf(p)]},
-    {id: 'course', values: ['MCS*4870', 'MCS*4880', 'MGMT*3200DE', 'IMC', 'methods'],
+    {id: 'course', values: ['MCS*4870', 'MCS*4880', 'MGMT*3200DE', 'MCS*3620', 'MCS*6050'],
       of: p => uniq(p.domains.map(d => COURSE[d]))}];
   LIB.chipsOf = p => LIB.chipRows.map(r => ({row: r.id, vals: r.of(p)}));
 })();
