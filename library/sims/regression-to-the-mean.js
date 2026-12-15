@@ -23,9 +23,9 @@ LIB.sims['regression-to-the-mean'] = () => {
       {set: {diag: true}, cap: 'On this diagonal, the next round matches the first. Few friends sit on it.'},
       {set: {ctl: true}, cap: 'Call a first round bad if it lands left of this line.'},
       {set: {means: true}, cap: 'Their average next round (the bar) sits well above their average first round: they bounced back, with no pep talk.'},
-      {set: {bench: true}, cap: 'This line is what to expect next round for any first score: halfway back to the average, because half of a round is luck.'},
+      {set: {bench: true}, cap: 'This line is what to expect next round for any first score: halfway back to the average, because half of a round is luck. That pull is regression to the mean.'},
       {set: {x: -2}, cap: 'Pick only the very worst rounds: they bounce back even further. The worse the round, the more of it was bad luck.'},
-      {set: {slider: true}, cap: 'This slider sets how much of a round is luck.'},
+      {set: {slider: true}, cap: 'What if a round were less about luck? Try the slider.'},
       {set: {lever: 0.15}, cap: 'Make rounds mostly skill: a bad round now predicts a bad next round, and the bounce shrinks.'},
       {explore: true, cap: 'Your turn: drag the line and the slider.'}],
     build(svg) {

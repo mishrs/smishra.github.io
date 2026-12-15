@@ -20,11 +20,11 @@ LIB.sims['trust-game'] = () => {
     track: {x0: xx(0), x1: xx(M), toX: s => xx(s.x), fromX: px => Math.round(clamp(xx.inv(px), 0, M))},
     beats: [
       {set: {show: true}, cap: 'Forty friends each run a market stall. Money you put in triples, and the friend decides how much comes back. Each dot is the share one friend would return.'},
-      {set: {ctl: true}, cap: 'This is what you hand each friend, out of $10. Mint friends return more than a third, so you come out ahead with them.'},
+      {set: {ctl: true}, cap: 'This is what you hand each friend in the trust game, out of $10. Mint friends return more than a third, so you come out ahead with them.'},
       {set: {money: true}, cap: 'Game theory says a selfish friend returns nothing, so you should hand over nothing. That is the solid line.'},
       {set: {x: 0}, cap: 'Hand over nothing and you lose nothing, but you forgo the gains from every friend who would have paid you back.'},
       {set: {x: M}, cap: 'Most people send something, and most friends return something. Against these friends, trusting fully pays, though not by much.'},
-      {set: {slider: true}, cap: 'This slider sets how many friends keep everything.'},
+      {set: {slider: true}, cap: 'What if more friends kept everything? Try the slider.'},
       {set: {lever: 0.6}, cap: 'When most keep everything, full trust loses money.'},
       {set: {x: 0}, cap: 'Whether trust pays is a fact about who you deal with, not a rule of the game.'},
       {explore: true, cap: 'Your turn: drag what you hand over, and the slider.'}],

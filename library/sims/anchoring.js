@@ -26,7 +26,7 @@ LIB.sims['anchoring'] = () => {
       {set: {x: 1}, cap: 'Adjust all the way and ignore the asking price: you throw away what it tells you.'},
       {set: {bench: true}, cap: 'The best adjustment weighs the asking price and your read by how reliable each is.'},
       {set: {x: 'best'}, cap: 'Here the asking price is worth listening to. Anchoring is the pull beyond this point.'},
-      {set: {slider: true}, cap: 'This slider sets how far asking prices stray from value.'},
+      {set: {slider: true}, cap: 'What if asking prices strayed further from value? Try the slider.'},
       {set: {lever: 110}, cap: 'When asking prices stray far, they deserve less weight, and the same small adjustment now leaves you badly anchored.'},
       {explore: true, cap: 'Your turn: drag the adjustment and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(kStar(s.lever) * 20) / 20; },

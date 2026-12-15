@@ -28,7 +28,7 @@ LIB.sims['risk-sensitive-choice'] = () => {
       {set: {x: 700}, cap: 'Gamble almost always: when rent is low, you throw away a sure thing for a coin flip.'},
       {set: {bench: true}, cap: 'The best line is where the curves cross: below it the shifts are likelier to cover the rent; above it only the gamble can.'},
       {set: {x: 'best'}, cap: 'When safe can\'t reach the need, the risky option is the sensible one, though it pays less on average.'},
-      {set: {slider: true}, cap: 'This slider sets how widely the gig swings.'},
+      {set: {slider: true}, cap: 'What if the gig swung less widely? Try the slider.'},
       {set: {lever: 200}, cap: 'A tamer gig rarely reaches beyond the shifts, so the switch moves to higher rents.'},
       {set: {x: 'best'}, cap: 'Where you switch depends on your need relative to what safe can deliver: your relative state.'},
       {explore: true, cap: 'Your turn: drag the switch point and the slider.'}],

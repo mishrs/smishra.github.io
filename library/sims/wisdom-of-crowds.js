@@ -26,7 +26,7 @@ LIB.sims['wisdom-of-crowds'] = () => {
       {set: {x: 0}, cap: 'Use only their average: three independent guesses cancel each other\'s errors, and the dots tighten.'},
       {set: {bench: true}, cap: 'The best blend counts your guess as one voice among four.'},
       {set: {x: 'best'}, cap: 'Averaging works because independent errors point in different directions.'},
-      {set: {slider: true}, cap: 'This slider sets how much your friends copy each other before they guess.'},
+      {set: {slider: true}, cap: 'What if your friends copied each other before guessing? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When they copy, their errors move together, three guesses act like one, and your own guess deserves more weight.'},
       {set: {x: 'best'}, cap: 'The crowd is wise only when its members err independently.'},
       {explore: true, cap: 'Your turn: drag your weight and the slider.'}],

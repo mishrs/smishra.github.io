@@ -24,11 +24,11 @@ LIB.sims['logrolling'] = () => {
     beats: [
       {set: {show: true}, cap: 'Four hours of dishes and four of vacuuming a week. You hate dishes; your roommate hates vacuuming. The dot is how miserable each of you is.'},
       {set: {ctl: true}, cap: 'Splitting every chore down the middle feels fair. It leaves each of you doing two hours of the chore you hate.'},
-      {set: {x: 0.5}, cap: 'Trade: you take more vacuuming, they take more dishes. Both of you are better off.'},
+      {set: {x: 0.5}, cap: 'Trade, or logroll: you take more vacuuming, they take more dishes, and both of you are better off.'},
       {set: {x: 1}, cap: 'You do all the vacuuming, they do all the dishes. Neither can gain now without the other losing.'},
       {set: {front: true}, cap: 'The line is every such deal, the frontier. Any point on it beats the even split for someone; which one is fair, the frontier doesn\'t say.'},
       {set: {x: -0.6}, cap: 'Trade the other way, taking on dishes to look generous, and you give away what matters most to you for little.'},
-      {set: {slider: true}, cap: 'This slider sets how much your roommate minds vacuuming.'},
+      {set: {slider: true}, cap: 'What if your roommate minded vacuuming less? Try the slider.'},
       {set: {lever: 1}, cap: 'If they mind both chores equally, trading helps only you: the gains come from caring about different things.'},
       {explore: true, cap: 'Your turn: drag the deal and the slider.'}],
     probe: s => tally(s.x, s.lever),
