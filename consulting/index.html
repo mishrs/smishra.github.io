@@ -9,44 +9,35 @@
 <style>
 .c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
 .c-hero h1{color:var(--teal);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5rem}
-.c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--muted);margin:0 0 1.25rem}
+.c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--magenta);margin:0 0 1.25rem}
 .c-hero p.lead{margin:0;font-size:1.08rem}
 .cta{display:inline-block;margin-top:1.4rem;font:600 .98rem/1 var(--sans);color:#fff;background:var(--violet);padding:.8rem 1.25rem;border-radius:999px;text-decoration:none}
 .cta:hover{background:var(--ink)}
-
 .picker{padding:2rem 0 1rem;border-top:1px solid var(--line)}
-.picker h2{margin-bottom:.3rem}
+.picker h2{color:var(--teal);margin-bottom:.3rem}
 .hint{font-family:var(--sans);color:var(--muted);margin:0 0 1rem;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
 .chip:hover{border-color:var(--muted)}
-.chip[aria-pressed="true"]{background:var(--chartreuse);border-color:var(--chartreuse);color:var(--ink);font-weight:600}
-
-.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1.1rem,3vw,1.75rem);background:#fff;max-width:46rem}
-.q{font:600 1.15rem/1.35 var(--sans);margin:0 0 1rem}
-.switch{display:flex;align-items:center;gap:.75rem;font-family:var(--sans);margin-bottom:1.4rem;flex-wrap:wrap}
-.switch .ask{font-size:1rem}
-.tog{position:relative;width:3.6rem;height:2rem;border-radius:999px;border:0;background:var(--line);cursor:pointer;flex:none;transition:background .25s}
-.tog::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s}
-.tog[aria-checked="true"]{background:var(--teal)}
-.tog[aria-checked="true"]::after{transform:translateX(1.6rem)}
-.yn{font:600 .95rem/1 var(--sans);color:var(--muted);min-width:2rem}
-
-.poles{display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:10px;background:var(--rule);font-family:var(--sans);margin-bottom:1.1rem}
-.poles span{position:relative;z-index:1;text-align:center;padding:.7rem .5rem;font-weight:600;font-size:1rem;color:var(--muted);transition:color .3s}
-.poles span.on{color:#fff}
-.slide{position:absolute;top:0;bottom:0;width:50%;border-radius:10px;background:var(--magenta);transition:transform .35s ease,background .35s}
-.poles.right .slide{transform:translateX(100%);background:var(--violet)}
-.move{font:400 1.05rem/1.55 var(--serif);margin:0;min-height:3.2em;transition:opacity .2s}
+.chip[aria-pressed="true"]{background:var(--chartreuse);border-color:var(--chartreuse);font-weight:600}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);background:#fff}
+.q{font:600 1.12rem/1.4 var(--sans);margin:0 0 .25rem}
+.model{font:400 .88rem/1.45 var(--sans);color:var(--muted);margin:0 0 .75rem}
+#chart{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize;user-select:none}
+.lever{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;font:400 .92rem/1.3 var(--sans);color:var(--muted);margin:.4rem 0 1rem}
+.lever input{width:100%;accent-color:var(--ink)}
+.verdict{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--rule);padding-top:1rem}
+.badge{flex:none;font:600 .92rem/1 var(--sans);color:#fff;border-radius:999px;padding:.5rem .85rem;transition:background .3s}
+.move{font:400 1.05rem/1.55 var(--serif);margin:0;transition:opacity .2s}
 .move.fade{opacity:0}
-
 .formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
 .fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
 .proof{font-family:var(--sans);font-size:.95rem;color:var(--muted);padding:1.5rem 0 2.5rem;border-top:1px solid var(--rule);margin-top:1.5rem;display:grid;gap:.4rem}
 .proof b{color:var(--ink);font-weight:600}
-@media (prefers-reduced-motion:reduce){.slide,.tog,.tog::after,.move{transition:none}}
+@media (prefers-reduced-motion:reduce){.move,.badge{transition:none}}
 </style>
+
 </head>
 <body>
 <div class="wrap">
@@ -72,13 +63,14 @@
 
     <section class="picker" aria-labelledby="picker-h">
       <h2 id="picker-h">What are you facing?</h2>
-      <p class="hint">Pick a situation, then change the condition and watch the move change.</p>
+      <p class="hint">Pick a situation, then drag across the chart. As the condition changes, so does the move that pays.</p>
       <div class="chips" id="chips" role="group" aria-label="Situations"></div>
-      <div class="card" aria-live="polite">
+      <div class="card">
         <p class="q" id="q"></p>
-        <div class="switch"><span class="ask" id="ask"></span><button class="tog" id="tog" role="switch" aria-checked="false" aria-labelledby="ask"></button><span class="yn" id="yn">No</span></div>
-        <div class="poles" id="poles"><i class="slide"></i><span id="p0"></span><span id="p1"></span></div>
-        <p class="move" id="move"></p>
+        <p class="model" id="model"></p>
+        <svg id="chart" viewBox="0 0 720 300" role="img" aria-labelledby="q"></svg>
+        <div class="lever"><span id="lo"></span><input id="x" type="range" min="0" max="1" step="0.01"><span id="hi"></span></div>
+        <div class="verdict" aria-live="polite"><span class="badge" id="badge"></span><p class="move" id="move"></p></div>
       </div>
     </section>
 
@@ -103,50 +95,92 @@
   </footer>
 </div>
 <script>
-// each situation: one condition, two poles; "no" shows the left pole, "yes" the right
+// Each situation is a small expected-value model with illustrative numbers. x runs 0 to 1 along one condition;
+// move a pays at low x, move b at high x; the switch point is where their values cross.
 const S = [
-  {chip: 'The other side went quiet', q: 'Your counterpart has stopped responding.', ask: 'Could one direct question tell you why?',
-   poles: ['read', 'ask'], moves: ['Read their behaviour: what they choose, and when, says more than what they say. Act on your best working explanation.',
-     'Ask a question that separates the explanations: “Is it budget or timing?” One good answer beats a week of guessing.']},
-  {chip: 'We keep conceding', q: 'Every round, your side gives a little more.', ask: 'Is the other side moving too?',
-   poles: ['hold', 'trade'], moves: ['Hold. One-sided concessions teach the other side to wait you out. Make your next move conditional on theirs.',
-     'Trade: give on terms that cost you little, and tie each move to one they make. Movement invites movement.']},
-  {chip: 'Who names a number first?', q: 'Someone has to put the first number on the table.', ask: 'Do you know the likely range?',
-   poles: ['draw them out', 'go first'], moves: ['Let them open. Their number tells you where the range sits; yours would tell them where you stand.',
-     'Go first, ambitiously, and back it with a benchmark. A justified first number sets the frame for everything after.']},
-  {chip: 'Stuck on price', q: 'The deal has narrowed to one number, and neither side will move.', ask: 'Do the two sides value other terms differently?',
-   poles: ['protect the core', 'widen the deal'], moves: ['Keep it simple and protect the term that matters most to you. Adding issues here only adds noise.',
-     'Widen the deal: add timing, scope or risk-sharing, and trade what costs you least for what matters most to you.']},
-  {chip: 'A partner broke a commitment', q: 'A partner failed to deliver what they promised.', ask: 'Has this happened before?',
-   poles: ['repair', 'protect'], moves: ['Treat it as a likely mistake. Clarify expectations, restore what was lost, and rebuild trust with small tests.',
-     'Treat it as a pattern. Reduce your exposure, add safeguards, and make the consequences of the next failure clear.']},
-  {chip: 'A key client wants a big discount', q: 'A long-standing client is pushing hard on price.', ask: 'Will you work together again?',
-   poles: ['take value now', 'invest in the future'], moves: ['Protect the value in this deal. Restraint pays only when there is a future to collect it in.',
-     'Consider giving ground where it builds the relationship. A reputation for fair dealing compounds across renewals.']},
-  {chip: 'AI is drafting our analysis', q: 'Your team is using AI to produce analysis and recommendations.', ask: 'Would an error be costly?',
-   poles: ['draft fast', 'verify'], moves: ['Let it draft. When plausible is good enough, speed is the point.',
-     'Check it against sources before anyone acts. Fluent output feels correct, whether or not it is.']},
-  {chip: 'Nobody owns the AI’s call', q: 'An AI tool recommends, a team approves, and no one is clearly accountable.', ask: 'Does the outcome carry real consequences?',
-   poles: ['let it advise', 'name an owner'], moves: ['Let the system recommend and analyze broadly. Low stakes reward reach.',
-     'Name the person who decides, and make that authority visible. Shared approval without an owner means nobody is responsible.']}];
-const $ = id => document.getElementById(id);
-let cur = 0, on = false;
-S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip;
-  b.onclick = () => { cur = i; on = false; render(); }; $('chips').appendChild(b); });
-$('tog').onclick = () => { on = !on; render(true); };
-function render(fade) {
-  const s = S[cur];
-  document.querySelectorAll('.chip').forEach((c, i) => c.setAttribute('aria-pressed', i === cur));
-  $('q').textContent = s.q; $('ask').textContent = s.ask; $('yn').textContent = on ? 'Yes' : 'No';
-  $('tog').setAttribute('aria-checked', on);
-  $('p0').textContent = s.poles[0]; $('p1').textContent = s.poles[1];
-  $('p0').classList.toggle('on', !on); $('p1').classList.toggle('on', on);
-  $('poles').classList.toggle('right', on);
-  const m = $('move');
-  if (fade) { m.classList.add('fade'); setTimeout(() => { m.textContent = s.moves[+on]; m.classList.remove('fade'); }, 160); }
-  else m.textContent = s.moves[+on];
+  {chip: 'The other side went quiet', q: 'Your counterpart has stopped responding.', x: 'how much one direct question could reveal', lo: 'little', hi: 'a lot',
+   model: 'Value of asking = what the answer reveals − the cost of looking anxious; value of reading their behaviour stays flat.',
+   a: {n: 'read them', f: x => 0.2, m: 'Read their behaviour. What they choose, and when, tells you more than a question would. Act on your best working explanation.'},
+   b: {n: 'ask', f: x => x - 0.25, m: 'Ask the question that separates the explanations: “Is it budget or timing?” One diagnostic answer beats a week of guessing.'}},
+  {chip: 'We keep conceding', q: 'Every round, your side gives a little more.', x: 'how often they match your moves', lo: 'never', hi: 'always',
+   model: 'Value of a concession = (chance they reciprocate × what you gain) − (chance they pocket it × what you lose).',
+   a: {n: 'hold', f: x => -0.1, m: 'Hold. Unmatched concessions teach the other side to wait you out. Make your next move conditional on theirs.'},
+   b: {n: 'trade', f: x => 2 * x - 1, m: 'Trade: give on terms that cost you little, and tie each move to one of theirs. Movement invites movement.'}},
+  {chip: 'Who names a number first?', q: 'Someone has to put the first number on the table.', x: 'how well you know the likely range', lo: 'guessing', hi: 'well',
+   model: 'Value of going first = the pull of your anchor − the cost of anchoring in the wrong place; letting them open is worth a steady amount of information.',
+   a: {n: 'draw them out', f: x => 0.15, m: 'Let them open. Their number tells you where the range sits; yours would tell them where you stand.'},
+   b: {n: 'go first', f: x => 1.1 * x - 0.5, m: 'Go first, ambitiously, and back the number with a benchmark. A justified opening frames everything after it.'}},
+  {chip: 'Stuck on price', q: 'The deal has narrowed to one number, and neither side will move.', x: 'how differently the sides value other terms', lo: 'alike', hi: 'very differently',
+   model: 'Value of widening = gains from trading across differences − the cost of a more complicated deal.',
+   a: {n: 'protect the core', f: x => 0.15, m: 'Keep it simple and protect the term that matters most to you. Extra issues only add noise here.'},
+   b: {n: 'widen the deal', f: x => x - 0.2, m: 'Widen the deal: bring in timing, scope or risk-sharing, and trade what costs you least for what matters most to you.'}},
+  {chip: 'A partner broke a commitment', q: 'A partner failed to deliver what they promised.', x: 'chance it was an honest mistake', lo: '0%', hi: '100%',
+   model: 'Repair = chance of a mistake × value of restored trust − chance of exploitation × further losses; protecting keeps part of the relationship and caps the losses.',
+   a: {n: 'protect', f: x => 0.4 * x, m: 'Treat it as a pattern. Reduce your exposure, add safeguards, and make the consequence of the next failure clear.'},
+   b: {n: 'repair', f: x => 2 * x - 1, m: 'Treat it as a mistake. Clarify expectations, restore what was lost, and rebuild trust through small, testable steps.'}},
+  {chip: 'A key client wants a big discount', q: 'A long-standing client is pushing hard on price.', x: 'chance you will deal again', lo: 'one-off', hi: 'certain',
+   model: 'Repeated-game logic: a hard line pays more today but less in every later round; the future is weighted by the chance it happens.',
+   a: {n: 'take value now', f: x => 1.5 - x, m: 'Protect the value in this deal. Restraint only pays when there is a future to collect it in.'},
+   b: {n: 'invest', f: x => 1, m: 'Give ground where it builds the relationship. A reputation for fair dealing compounds across renewals.'}},
+  {chip: 'AI is drafting our analysis', q: 'Your team uses AI to produce analysis and recommendations.', x: 'cost of acting on an error', lo: 'trivial', hi: 'severe',
+   model: 'Skipping review costs error rate × cost of an error; review costs a fixed amount of time.',
+   a: {n: 'draft fast', f: x => -0.6 * x, m: 'Let it draft. When plausible is good enough, speed is the point.'},
+   b: {n: 'verify', f: x => -0.2, m: 'Check it against sources before anyone acts. Fluent output feels correct whether or not it is.'}},
+  {chip: 'Nobody owns the AI’s call', q: 'An AI tool recommends, a team approves, and no one is clearly accountable.', x: 'consequences of the decision', lo: 'minor', hi: 'major',
+   model: 'Open advice gains reach but loses more as stakes rise, because shared approval spreads responsibility thin; a named owner costs a little coordination.',
+   a: {n: 'let it advise', f: x => 0.4 - 0.8 * x, m: 'Let the system recommend and analyze widely. At low stakes, reach is worth more than ownership.'},
+   b: {n: 'name an owner', f: x => 0.25, m: 'Name the person who decides, and make that authority visible. Approval without an owner means nobody is responsible.'}}];
+
+const COL = {a: '#B00978', b: '#278D9F', ink: '#25132D', mid: '#6E5C74', line: '#E9DCD3'};
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const W = 720, H = 300, T = 18;
+let L, R, B, pw, ph, ks;
+let cur = 0, xv = 0.2, last = null;
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+const svg = $('chart');
+const cross = s => { let lo = 0, hi = 1; const d = x => s.b.f(x) - s.a.f(x); for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (d(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; };
+
+function draw() {
+  ks = Math.min(1.9, Math.max(1, 560 / (svg.clientWidth || 720)));
+  L = 30 + 16 * ks; R = 132 * ks; B = 34 + 18 * ks; pw = W - L - R; ph = H - T - B;
+  const s = S[cur], sw = cross(s);
+  let ys = []; for (let i = 0; i <= 50; i++) { ys.push(s.a.f(i / 50), s.b.f(i / 50)); }
+  const y0 = Math.min(...ys), y1 = Math.max(...ys), pad = (y1 - y0) * 0.12 || 0.1;
+  const X = x => L + x * pw, Y = v => T + (1 - (v - (y0 - pad)) / (y1 - y0 + 2 * pad)) * ph;
+  svg.innerHTML = '';
+  el('rect', {x: X(0), y: T, width: X(sw) - X(0), height: ph, fill: COL.a, 'fill-opacity': .07});
+  el('rect', {x: X(sw), y: T, width: X(1) - X(sw), height: ph, fill: COL.b, 'fill-opacity': .07});
+  el('line', {x1: X(0), x2: X(1), y1: T + ph, y2: T + ph, stroke: COL.line});
+  el('line', {x1: X(sw), x2: X(sw), y1: T, y2: T + ph, stroke: COL.mid, 'stroke-dasharray': '4 4'});
+  const st = el('text', {x: X(sw), y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = 'switch point';
+  const ax = el('text', {x: L + pw / 2, y: H - 8, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, fill: COL.ink}); ax.textContent = s.x + ' →';
+  const yl = el('text', {x: 14, y: T + ph / 2, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid, transform: `rotate(-90 14 ${T + ph / 2})`}); yl.textContent = 'expected value';
+  for (const k of ['a', 'b']) {
+    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(s[k].f(x)).toFixed(1); }
+    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
+    const t = el('text', {x: X(1) + 8 * ks, y: Y(s[k].f(1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL[k]}); t.textContent = s[k].n;
+  }
+  const win = s.b.f(xv) > s.a.f(xv) ? 'b' : 'a';
+  el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
+  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(s[k].f(xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : '#fff', stroke: COL[k], 'stroke-width': 3});
+  $('x').value = xv;
+  if (win !== last) { const m = $('move'); m.classList.add('fade');
+    setTimeout(() => { m.textContent = s[win].m; m.classList.remove('fade'); }, last === null ? 0 : 150);
+    $('badge').textContent = s[win].n; $('badge').style.background = COL[win]; last = win; }
 }
-render();
+function pick(i) { cur = i; xv = 0.2; last = null; const s = S[i];
+  document.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
+  $('q').textContent = s.q; $('model').textContent = s.model + ' Numbers are illustrative.';
+  $('lo').textContent = s.lo; $('hi').textContent = s.hi; $('x').setAttribute('aria-label', s.x); draw(); }
+S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip; b.onclick = () => pick(i); $('chips').appendChild(b); });
+new ResizeObserver(() => draw()).observe(svg);
+$('x').addEventListener('input', e => { xv = +e.target.value; draw(); });
+const toX = e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(1, (sx - L) / pw)); };
+let drag = false;
+svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); xv = toX(e); draw(); });
+svg.addEventListener('pointermove', e => { if (drag) { xv = toX(e); draw(); } });
+svg.addEventListener('pointerup', () => { drag = false; });
+pick(0);
 </script>
 </body>
 </html>
