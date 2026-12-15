@@ -24,7 +24,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     }
     chipbox.appendChild(line);
   }
-  const jumps = h('nav', 'chiprow'); jumps.setAttribute('aria-label', 'Jump to a family'); jumps.appendChild(h('span', 'rowname', 'jump to'));   // buttons, because the hash belongs to the router
+  const jumps = h('nav', 'chiprow jumprow'); jumps.setAttribute('aria-label', 'Jump to a family'); jumps.appendChild(h('span', 'rowname', 'jump to'));   // buttons, because the hash belongs to the router
   chipbox.prepend(jumps);
   root.appendChild(chipbox);
 
