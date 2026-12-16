@@ -25,7 +25,7 @@ LIB.sims['beauty-contest'] = () => {
       {set: {target: true}, cap: 'The line is the winning number: two-thirds of their average.'},
       {set: {ctl: true}, cap: 'You reason in steps: "they\'ll guess about 50, so I\'ll say 33; but they\'ll think that too, so 22…". This sets how many steps. At zero steps you guess 50.'},
       {set: {x: KMAX}, cap: 'Reason all the way down and you head toward zero, the game-theory answer. Against real co-workers, that is far too low.'},
-      {set: {bench: true}, cap: 'In level-k terms, the winning level is one or two steps beyond the typical co-worker\'s.'},
+      {set: {bench: true}, cap: 'The winning guess comes from reasoning one or two steps beyond the typical co-worker. Economists call this level-k reasoning.'},
       {set: {x: 'best'}, cap: 'Win by outthinking others by just one step, not by thinking infinitely.'},
       {set: {slider: true}, cap: 'What if your co-workers reasoned more deeply? Try the slider.'},
       {set: {lever: 3.5}, cap: 'Among deeper thinkers, the target drops, and the winning level rises.'},

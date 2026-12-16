@@ -24,7 +24,7 @@ LIB.sims['contingency-learning'] = () => {
     beats: [
       {set: {show: true}, cap: 'Forty days of watering a plant or not, and the plant thriving or not. Each square is a day, sorted into the four combinations.'},
       {set: {ctl: true}, cap: 'This sets how much watering really raises the chance the plant thrives. The counters compare the control you learn with the control you have.'},
-      {set: {bench: true}, cap: 'Real control is the difference between the two columns\' rates of thriving (ΔP), the contingency Rescorla showed animals learn.'},
+      {set: {bench: true}, cap: 'Real control is how much more often the plant thrives when watered than when not: the gap between the two columns. Animals and people learn this gap, called contingency.'},
       {set: {x: 0}, cap: 'Make watering useless: both columns thrive at about the same rate, yet after forty days you have still learned a little control that isn\'t there.'},
       {set: {slider: true}, cap: 'What if the plant thrived most days anyway? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When thriving is common, useless watering is followed by many good days, and learning credits it with control it lacks.'},

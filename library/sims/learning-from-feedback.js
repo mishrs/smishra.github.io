@@ -24,7 +24,7 @@ LIB.sims['learning-from-feedback'] = () => {
       {set: {truth: true}, cap: 'They take four days on average. Each cut-open avocado tells you how wrong your last guess was.'},
       {set: {ctl: true}, cap: 'After each one you move your guess part of the way toward what happened. This sets how far: your learning rate.'},
       {set: {x: 0.9}, cap: 'Move nearly all the way: you learn fast, then chase every odd avocado up and down.'},
-      {set: {bench: true}, cap: 'Counting days off across all forty, the best learning rate for this delta rule sits here.'},
+      {set: {bench: true}, cap: 'Counting days off across all forty, the best learning rate sits here. Psychologists call this way of learning from errors the delta rule.'},
       {set: {x: 'best'}, cap: 'Fast enough to leave a wrong start behind, slow enough not to chase noise.'},
       {set: {slider: true}, cap: 'What if avocados varied less? Try the slider.'},
       {set: {lever: 0.4}, cap: 'With steady avocados each one tells you more, and the best rate rises.'},

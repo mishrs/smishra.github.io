@@ -27,7 +27,7 @@ LIB.sims['intertemporal-choice'] = () => {
       {set: {x: 'best'}, cap: 'Impatience here is not weakness: a later reward really is less certain.'},
       {set: {slider: true}, cap: 'What if promises lapsed faster? Try the slider.'},
       {set: {lever: 0.03}, cap: 'With a forgetful friend, promises fade fast, and the best wait gets much shorter.'},
-      {set: {x: 'best'}, cap: 'When you are unsure how reliable someone is, this discounting turns hyperbolic: steep at first, then flatter.'},
+      {set: {x: 'best'}, cap: 'When you are unsure how reliable someone is, the right discount is steep for short waits and flatter for long ones: the hyperbolic shape people show.'},
       {explore: true, cap: 'Your turn: drag how long you\'ll wait and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(clamp(dStar(s.lever), 0, DMAX)); },
     probe: s => ({...tally(s.x, s.lever), dStar: dStar(s.lever), got: offers.reduce((a, o) => a + (o.d <= s.x ? (kept(o, s.lever) ? LATER : 0) : NOW), 0)}),

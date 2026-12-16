@@ -25,7 +25,7 @@ LIB.sims['costly-signaling'] = () => {
       {set: {kind: true}, cap: 'Mint shops sell phones that rarely break; coral ones break often. You can\'t see this; you can see the promise.'},
       {set: {ctl: true}, cap: 'You trust promises at least this long. A short promise costs any shop little, so unreliable shops make it too.'},
       {set: {bench: true}, cap: 'This is the handicap principle: a long promise costs a shop whose phones break far more than one whose phones don\'t, so past a point only reliable shops can afford it.'},
-      {set: {x: 2}, cap: 'Trust promises in the shaded range and the promise is honest: no one can fake it.'},
+      {set: {x: 2}, cap: 'Require a promise in the shaded range, and every promise you trust is honest: no unreliable shop can afford to make it.'},
       {set: {slider: true}, cap: 'What if being trusted were worth more to a shop? Try the slider.'},
       {set: {lever: 26}, cap: 'When trust pays more, unreliable shops can afford longer promises, and the old cutoff gets fooled.'},
       {set: {x: 4}, cap: 'The honest range moves up. What keeps a signal honest is that faking it costs more than it pays.'},

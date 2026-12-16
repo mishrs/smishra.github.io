@@ -23,7 +23,7 @@ LIB.sims['bargaining'] = () => {
       {set: {show: true}, cap: 'You\'d sell your old couch for $100; forty buyers would each pay up to $200. The $100 between is the surplus. Each dot is the most of it a buyer will concede.'},
       {set: {ctl: true}, cap: 'This is the share of the surplus you demand. Ask for little and every buyer agrees, but you leave money with them.'},
       {set: {x: 0.9}, cap: 'Demand almost everything and most buyers walk.'},
-      {set: {bench: true}, cap: 'If you each lose 10% a round by haggling on, Rubinstein\'s alternating-offers solution gives you just over half: you get the edge of moving first.'},
+      {set: {bench: true}, cap: 'If each round of haggling costs you both 10%, the classic answer for back-and-forth offers (Rubinstein\'s) gives you just over half: moving first is an edge.'},
       {set: {x: 'best'}, cap: 'Against these buyers, the demand that brings in the most money sits a little under that split, since some concede less.'},
       {set: {slider: true}, cap: 'What if waiting cost the buyer more than it costs you? Try the slider.'},
       {set: {lever: 0.35}, cap: 'A buyer who can\'t wait, moving next week, concedes more. Patience is bargaining power.'},

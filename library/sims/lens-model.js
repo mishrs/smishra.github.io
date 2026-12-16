@@ -26,7 +26,7 @@ LIB.sims['lens-model'] = () => {
       {set: {ctl: true}, cap: 'This sets how much you lean on the sign rather than the kitchen. The sign is vivid and easy to read, so you lean on it heavily.'},
       {set: {x: 0}, cap: 'Go by the kitchen alone: most grades come out right, because the kitchen tracks quality closely.'},
       {set: {bench: true}, cap: 'The lens model: good judgment weighs each cue by how well it tracks what you want to know. The sign adds a little; the kitchen carries the weight.'},
-      {set: {x: 'best'}, cap: 'At these weights, judgment matches the cues\' validities, and the mistakes are only what the cues cannot tell.'},
+      {set: {x: 'best'}, cap: 'At these weights each cue counts as much as it predicts, and the mistakes left are what neither cue can tell.'},
       {set: {slider: true}, cap: 'What if the sign tracked quality better? Try the slider.'},
       {set: {lever: 0.75}, cap: 'A sign that tracks quality deserves more weight: it now tells you something the kitchen doesn\'t.'},
       {set: {x: 'best'}, cap: 'The right weight on a cue is a fact about the world, not about how vivid the cue is.'},

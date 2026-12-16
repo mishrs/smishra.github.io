@@ -23,7 +23,7 @@ LIB.sims['war-of-attrition'] = () => {
       {set: {show: true}, cap: 'Forty weeks of a messy kitchen. Each bar is how long your roommate would hold out before cleaning; it varies from week to week.'},
       {set: {ctl: true}, cap: 'Your rule: clean after this many days if they haven\'t. Pink bars end with you cleaning; blue with them.'},
       {set: {x: 20}, cap: 'Hold out twenty days: they usually crack first, and you both live with a lot of mess.'},
-      {set: {avg: true}, cap: 'What you get, on average: not cleaning is worth six days of mess, minus the mess you sat through.'},
+      {set: {avg: true}, cap: 'Your score each week: not being the one who cleans is worth six days of mess, minus the days of mess you sat through. The number is your average.'},
       {set: {x: 5}, cap: 'Hold out five days: you clean more often and live with less mess. The average comes out about the same.'},
       {set: {x: 12}, cap: 'Twelve days: still close to zero. Against someone who holds out a random time, the mess you wait through uses up what winning is worth, whatever your deadline.'},
       {set: {slider: true}, cap: 'What if winning were worth more? Try the slider.'},

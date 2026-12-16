@@ -19,7 +19,7 @@ LIB.sims['indirect-reciprocity'] = () => {
     beats: [
       {set: {show: true}, cap: 'Forty neighbours ask to borrow your tools. Each dot is a request, placed by how likely the neighbourhood group is to hear about it.'},
       {set: {seen: true}, cap: 'Ringed requests were seen. The neighbour you help rarely repays you; others who saw it do, later.'},
-      {set: {ctl: true}, cap: 'Lend to everyone, and many loans go unseen: no one will ever repay them.'},
+      {set: {ctl: true}, cap: 'This sets how likely a loan must be to be seen before you lend. Lend to everyone, and many loans go unseen: no one will ever repay them.'},
       {set: {x: 1}, cap: 'Lend to no one, and you pass up loans that would have built your name.'},
       {set: {bench: true}, cap: 'Under indirect reciprocity, lending pays when the chance it is seen, times what a good name brings back, beats its cost: here, from a one-in-three chance up.'},
       {set: {x: 0.35}, cap: 'Lend where you\'re likely to be seen. Who is watching decides whether helping pays.'},
