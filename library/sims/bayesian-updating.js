@@ -20,8 +20,8 @@ LIB.sims['bayesian-updating'] = () => {
     init: {show: false, review: false, belief: false, count: false, lever: 1, slider: false},
     track: {x0: sx(1), x1: sx(5), toX: s => sx(land(s)), fromX: px => px},
     beats: [
-      {set: {show: true}, cap: 'imagine you\'d heard a new restaurant was 3★'},
-      {set: {review: true}, cap: 'a friend who went says it\'s 5★'},
+      {set: {show: true}, cap: 'you\'d heard the new taco place was about 3★'},
+      {set: {review: true}, cap: 'your friend says it\'s easily 5★'},
       {set: {belief: true}, cap: 'if you believe your friend completely, you move to 5★'},
       {set: {lever: 0}, cap: 'if you ignore your friend, you stay at 3★'},
       {set: {lever: 0.5}, cap: 'if you weigh both equally, you land at 4★'},

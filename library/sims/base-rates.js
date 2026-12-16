@@ -25,7 +25,7 @@ LIB.sims['base-rates'] = () => {
     init: {x: 6, lever: 2, show: false, fraud: false, line: false, ring: false, count: false, miss: false, slider: false},
     track: {x0: xp(0), x1: xp(10), toX: s => xp(s.x), fromX: px => xp.inv(px)},
     beats: [
-      {set: {show: true}, cap: 'imagine 40 of your card payments, from normal to odd'},
+      {set: {show: true}, cap: 'each dot is one of your card payments, from normal to odd'},
       {set: {fraud: true}, cap: 'two of the 40 payments are fraud'},
       {set: {line: true}, cap: 'the bank\'s alert goes off for any payment right of the line'},
       {set: {ring: true}, cap: 'seven payments set off the alert'},

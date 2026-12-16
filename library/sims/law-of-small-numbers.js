@@ -21,7 +21,7 @@ LIB.sims['law-of-small-numbers'] = () => {
     init: {truth: false, show: false, sized: false, ring: false, same: false, lever: 50, slider: false},
     track: {x0: sx(1), x1: sx(5), toX: () => sx(TRUE), fromX: px => px},
     beats: [
-      {set: {truth: true}, cap: 'imagine 30 restaurants that are all equally good, 4★'},
+      {set: {truth: true}, cap: 'suppose 30 restaurants are all equally good: 4★'},
       {set: {show: true}, cap: 'each dot is one restaurant\'s average google rating'},
       {set: {sized: true}, cap: 'bigger dots have more reviews behind them'},
       {set: {ring: true}, cap: 'the best and worst ratings all come from very few reviews'},
