@@ -1,9 +1,17 @@
-import asyncio
+# Serves the site locally and drives it in a browser. Needs: pip install playwright && playwright install chromium
+import asyncio, functools, http.server, pathlib, tempfile, threading
 from playwright.async_api import async_playwright
-B='file:///home/claude/smishra.github.io/library/index.html'; O='/tmp/shots/'
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+O=tempfile.mkdtemp(prefix='shots-')+'/'
+def serve():
+    h=functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    h.func.log_message=lambda *a: None
+    s=http.server.ThreadingHTTPServer(('127.0.0.1',0),h); threading.Thread(target=s.serve_forever,daemon=True).start()
+    return f'http://127.0.0.1:{s.server_port}/library/index.html'
+B=serve()
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome'); errs=[]
+        b=await p.chromium.launch(); errs=[]
         pg=await b.new_page(viewport={'width':1200,'height':900})
         pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
         await pg.goto(B); await pg.wait_for_timeout(600); await pg.screenshot(path=O+'map.png',full_page=True)

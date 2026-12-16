@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research · Sandeep Mishra</title>
+<title>Research | Sandeep Mishra</title>
 <meta name="description" content="Publications by Sandeep Mishra on relative state, risk-taking, and decision-making under uncertainty, filterable by topic and application.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=3">
@@ -194,30 +194,6 @@
     <a href="#">Back to top</a>
   </footer>
 </div>
-<script>
-(function(){
-  var box=document.getElementById("pubfilter"); if(!box) return;
-  var items=[].slice.call(document.querySelectorAll(".pubs li[data-t]"));
-  var on={t:null,a:null};
-  function has(li,row,v){return (" "+li.getAttribute("data-"+row)+" ").indexOf(" "+v+" ")>-1}
-  function apply(){
-    var n=0;
-    items.forEach(function(li){var ok=(!on.t||has(li,"t",on.t))&&(!on.a||has(li,"a",on.a));li.hidden=!ok;if(ok)n++});
-    document.querySelectorAll(".pubs .year").forEach(function(y){y.hidden=!y.querySelector("li:not([hidden])")});
-    document.querySelectorAll(".pubs").forEach(function(p){p.hidden=!p.querySelector("li:not([hidden])")});
-    box.querySelectorAll(".chip").forEach(function(c){var r=c.closest(".chiprow").getAttribute("data-row"),a=on[r]===c.getAttribute("data-v");c.classList.toggle("on",a);c.setAttribute("aria-pressed",a)});
-    var any=on.t||on.a;
-    document.getElementById("pubcount").textContent=any?"Showing "+n+" of "+items.length:items.length+" entries";
-    document.getElementById("pubclear").hidden=!any;
-  }
-  box.addEventListener("click",function(e){
-    var c=e.target.closest(".chip");
-    if(c){var r=c.closest(".chiprow").getAttribute("data-row"),v=c.getAttribute("data-v");on[r]=on[r]===v?null:v;apply();return}
-    if(e.target.id==="pubclear"){on={t:null,a:null};apply()}
-  });
-  box.hidden=false; apply();
-})();
-</script>
 <script>
 (function(){
   var box=document.getElementById("pubfilter"); if(!box) return;

@@ -1,6 +1,6 @@
 // core: the shared namespace, palette and small helpers every other module uses
 'use strict';
-window.LIB = {sims: {}, principles: [], shelves: [], chipRows: []};
+window.LIB = {sims: {}, principles: [], chipRows: []};
 LIB.NS = 'http://www.w3.org/2000/svg';
 LIB.COL = {CYAN: '#62D6F7', PINK: '#C8709A', BLUE: '#648EE1', MINT: '#89F0C4', APRICOT: '#F5C167', CORAL: '#CD6F61',
   PURPLE: '#9E75CD', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};

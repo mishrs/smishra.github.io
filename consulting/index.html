@@ -8,13 +8,11 @@
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=3">
 <style>
-/* COLOURS (15 Dec 2026): the site is back on the lecture-deck pastels with a light/dark toggle (/theme.js).
-   Use only the role variables from /style.css, never hex values or the retired Jewel names (--teal, --violet,
-   --magenta, --chartreuse, --orange, --gold): --title (headings), --label (eyebrows, small coloured labels),
-   --ink / --muted (text), --card / --line / --rule (surfaces, hairlines), --sel-bg + --sel-ink (selected chips),
-   --cta-bg + --cta-ink (buttons, pressed toggles), --verdict-bg / --verdict-ink / --verdict-rule,
-   --chart-a / --chart-b (chart lines; the chart reads them in readCol() and redraws on 'themechange').
-   Every text pairing must stay >= 4.5:1 in BOTH themes; pastels are fills, never text, in the light theme. */
+/* Colours: use only the role variables from /style.css, never hex values: --title (headings), --label (eyebrows),
+   --ink / --muted (text), --card / --line / --rule (surfaces), --sel-bg + --sel-ink (selected chips),
+   --cta-bg + --cta-ink (buttons, pressed toggles), --verdict-* (verdict panel),
+   --chart-a / --chart-b (chart lines, read in readCol() and redrawn on 'themechange').
+   Every text pairing must stay >= 4.5:1 in both themes; pastels are fills, never text, in the light theme. */
 .c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
 .c-hero h1{color:var(--title);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 .5rem}
 .c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--label);margin:0 0 1.25rem}
