@@ -5,7 +5,6 @@
 .cv-item,.cv-entry p{margin:0 0 .65rem;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
 .cv-entry{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem}
 .cv-number{font:400 .9rem/1.8 var(--sans);color:var(--muted);text-align:right}
-@media print{.cv-toc,.cv .links,footer,.top{display:none!important}body{color:#222!important;background:#fff!important;font-size:10pt}.wrap{max-width:none;padding:0}.cv-section{padding:1rem 0}.cv-section h2{color:#222!important;border-color:#aaa;break-after:avoid}.cv-entry,.cv-item{break-inside:avoid}.cv-entry p,.cv-item{font-size:10pt}.cv-number{color:#444}.intro{padding:0}.intro h1,.roles{color:#222!important}}
 
 .cv-section h3{font:600 1rem/1.5 var(--sans);margin:1.3rem 0 .6rem;color:var(--ink)}
 .cv-bullet{padding-left:1rem;position:relative}.cv-bullet:before{content:'•';position:absolute;left:0;color:var(--muted)}
