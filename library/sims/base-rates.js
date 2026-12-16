@@ -26,13 +26,13 @@ LIB.sims['base-rates'] = () => {
     track: {x0: xp(0), x1: xp(10), toX: s => xp(s.x), fromX: px => xp.inv(px)},
     beats: [
       {set: {show: true}, cap: 'imagine 40 of your card payments, from normal to odd'},
-      {set: {fraud: true}, cap: '2 of the 40 are fraud: fraud tends to look odd'},
-      {set: {line: true}, cap: 'the alert: any payment right of the line'},
-      {set: {ring: true}, cap: '7 payments set off the alert'},
-      {set: {count: true}, cap: 'only 1 of the 7 alerts is fraud'},
-      {set: {miss: true}, cap: '1 fraud looks normal, so the alert misses it'},
-      {set: {x: 5}, cap: 'move the line left: now 2 of 15 alerts are fraud'},
-      {set: {lever: 12}, cap: 'make fraud common: 11 of 15 alerts are fraud, 1 missed'},
+      {set: {fraud: true}, cap: 'two of the 40 payments are fraud'},
+      {set: {line: true}, cap: 'the bank\'s alert goes off for any payment right of the line'},
+      {set: {ring: true}, cap: 'seven payments set off the alert'},
+      {set: {count: true}, cap: 'only 1 of the 7 alerts is really fraud'},
+      {set: {miss: true}, cap: 'one fraud looks normal, so the alert misses it'},
+      {set: {x: 5}, cap: 'with the line further left, 2 of 15 alerts are fraud'},
+      {set: {lever: 12}, cap: 'when fraud is common, 11 of 15 alerts are fraud and 1 is missed'},
       {explore: true, cap: 'an alert means more when fraud is common'}],
     probe: s => tally(s),                                                    // for tests: the counts behind a state
     build(svg) {

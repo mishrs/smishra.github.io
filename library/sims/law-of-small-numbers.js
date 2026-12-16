@@ -1,55 +1,50 @@
 'use strict';
-// law of small numbers: the number of visits before you judge; wrong verdicts against visits spent; lever: how much one visit varies
+// law of small numbers, the plain version: 30 restaurants, all truly 4 stars, each shown at its average rating.
+// Few reviews scatter far from 4; many reviews sit close to it. Every step changes one thing, its caption is one
+// sentence, and the legend names every mark on screen. The ratings are fixed, so the captions match the screen.
 LIB.sims['law-of-small-numbers'] = () => {
-  const {COL, rng, gauss, clamp} = LIB, K = LIB.kit;
-  const N = 30, MAXV = 12, GOOD = 3.5, WCOST = 4;          // a wrong verdict costs as much as four visits
-  const xs = K.lin(1, 5, 110, 890), vx = K.lin(1, MAXV, 300, 700), AX = 300, VY = 372;
-  const r = rng(357), rs = [];
-  for (let i = 0; i < N; i++) { const q = 1.6 + 3 * r(); const e = []; for (let v = 0; v < MAXV; v++) e.push(gauss(r));
-    rs.push({q, e, j: r()}); }
-  const avg = (d, n, sd) => { let t = 0; for (let v = 0; v < n; v++) t += d.q + sd * d.e[v]; return clamp(t / n, 1, 5); };
-  const wrong = (n, sd) => rs.filter(d => (avg(d, n, sd) >= GOOD) !== (d.q >= GOOD)).length;
-  const cost = (n, sd) => WCOST * wrong(n, sd) + n * N / 10;
-  const best = sd => K.argbest(n => cost(n, sd), K.range(1, MAXV, 1));
+  const {COL, el, clamp} = LIB, K = LIB.kit;
+  const N = 30, TRUE = 4, SD = 0.9;
+  const sx = K.lin(1, 5, 110, 930), AX = 350;
+  // number of reviews behind each restaurant, and a fixed luck for each (in standard deviations)
+  const REV = [1, 1, 2, 2, 3, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 180, 200, 250, 300, 400, 500, 600];
+  const Z = [1.4, -2.3, -1.7, 1.2, 0.9, -1.1, 0.6, -0.8, 0.9, -0.5, 0.4, -1.3, 0.8, -0.3, 1.0, -0.9, 0.2, -0.6, 0.7, -0.2, 0.5, -1.0, 0.3, -0.4, 0.9, -0.7, 0.1, -0.1, 0.6, -0.5];
+  const r = LIB.rng(11), ys = REV.map(() => 110 + r() * 200);
+  const avg = (i, n) => clamp(TRUE + Z[i] * SD / Math.sqrt(n), 1, 5);
+  const order = [...Array(N).keys()].sort((a, b) => avg(a, REV[a]) - avg(b, REV[b]));
+  const EDGE = new Set([...order.slice(0, 3), ...order.slice(-3)]);     // the three lowest and three highest ratings
+  const size = n => 7 + 3.5 * Math.log10(n + 1);   // 8 px for one review, 17 px for 600: big enough to see a ring
   let E = {};
   return {
-    counters: [{label: 'wrong verdicts', sub: 'good places dropped, poor ones kept', col: COL.PINK},
-      {label: 'visits spent', sub: 'across all thirty places', col: COL.BLUE}],
-    lever: {name: 'how much one visit varies', min: 0.3, max: 2, step: 0.1, fmt: v => '±' + v.toFixed(1) + ' stars'},
-    init: {x: 1, lever: 1.2, show: false, truth: false, ctl: false, bench: false, slider: false},
-    track: {x0: vx(1), x1: vx(MAXV), toX: s => vx(s.x), fromX: px => Math.round(clamp(vx.inv(px), 1, MAXV))},
+    counters: [],
+    lever: {name: 'reviews behind every restaurant', min: 1, max: 100, step: 1, fmt: v => v + (v === 1 ? ' review' : ' reviews')},
+    init: {truth: false, show: false, sized: false, ring: false, same: false, lever: 50, slider: false},
+    track: {x0: sx(1), x1: sx(5), toX: () => sx(TRUE), fromX: px => px},
     beats: [
-      {set: {show: true}, cap: 'Thirty new restaurants, one visit each. Each dot is how good a place seemed, in stars.'},
-      {set: {truth: true}, cap: 'Rings show how good each place really is. One visit scatters far from it: a good night or a bad one.'},
-      {set: {ctl: true}, cap: 'You go back to places that average three and a half stars or more. This sets how many visits you judge from.'},
-      {set: {x: 6}, cap: 'Judge from six visits: the dots close in on the rings, and fewer verdicts are wrong.'},
-      {set: {x: 12}, cap: 'Twelve visits: barely more right, at twice the cost in dinners.'},
-      {set: {bench: true}, cap: 'If a wrong verdict costs four dinners, the best number of visits sits here, well above the single visit the law of small numbers tempts you to trust.'},
-      {set: {x: 'best'}, cap: 'A few visits tell you most of what many would. One visit tells you much less than it feels like.'},
-      {set: {slider: true}, cap: 'What if one visit varied less from a place\'s real standard? Try the slider.'},
-      {set: {lever: 0.4}, cap: 'Make visits steady: now one or two are nearly enough.'},
-      {explore: true, cap: 'Drag the visits and the slider.'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
+      {set: {truth: true}, cap: 'imagine 30 restaurants that are all equally good, 4★'},
+      {set: {show: true}, cap: 'each dot is one restaurant\'s average google rating'},
+      {set: {sized: true}, cap: 'bigger dots have more reviews behind them'},
+      {set: {ring: true}, cap: 'the best and worst ratings all come from very few reviews'},
+      {set: {same: true}, cap: 'with 50 reviews each, every restaurant lands near 4★'},
+      {explore: true, cap: 'a rating deserves as much trust as its number of reviews'}],
+    probe: s => ({edgeReviews: [...EDGE].map(i => REV[i])}),           // for tests: the reviews behind the ringed dots
     build(svg) {
-      E.goodzone = LIB.el('rect', {class: 'mv', x: xs(GOOD), y: 96, width: xs(5) - xs(GOOD) + 14, height: AX - 100, fill: '#F1F6EF'}, svg);
-      E.goodlab = K.label(svg, xs(GOOD) + 8, 110, 'worth going back', {size: 12.5});
-      E.axis = K.axisX(svg, {x0: xs(1), x1: xs(5), y: AX, ticks: [1, 2, 3, 4, 5].map(v => [xs(v), v + '★'])});
-      E.links = rs.map(() => LIB.el('line', {class: 'mv', stroke: COL.LIGHT, 'stroke-width': 1.5}, svg));
-      E.rings = rs.map(() => { const g = K.group(svg); LIB.el('circle', {r: 7, fill: 'none', stroke: COL.DARK, 'stroke-width': 1.5}, g); return g; });
-      E.dots = K.dots(svg, N, 6.5);
-      E.vaxis = K.axisX(svg, {x0: vx(1), x1: vx(MAXV), y: VY, ticks: [[vx(1), '1 visit'], [vx(MAXV), MAXV + ' visits']]});
-      E.bench = K.marker(svg, {y: VY - 30, label: 'best', up: false});
-      E.knob = K.knob(svg, {y: VY, label: ''});
+      E.axis = K.axisX(svg, {x0: sx(1), x1: sx(5), y: AX, ticks: [1, 2, 3, 4, 5].map(v => [sx(v), v + '★']), size: 17});
+      E.truth = K.group(svg); el('line', {x1: 0, x2: 0, y1: 84, y2: AX, stroke: COL.DARK, 'stroke-width': 2.5, 'stroke-dasharray': '7 6'}, E.truth);
+      E.dots = K.dots(svg, N, 9);
     },
     render(s) {
-      rs.forEach((d, i) => { const y = 124 + d.j * 160, a = avg(d, s.x, s.lever), w = s.truth && (a >= GOOD) !== (d.q >= GOOD);
-        LIB.moveTo(E.dots[i], xs(a), y); K.paint(E.dots[i], {fill: d.q >= GOOD && s.truth ? COL.MINT : COL.MID, ring: w ? 2.5 : 0, vis: s.show});
-        LIB.moveTo(E.rings[i], xs(d.q), y); K.show(E.rings[i], s.truth);
-        E.links[i].setAttribute('x1', xs(a)); E.links[i].setAttribute('x2', xs(d.q)); E.links[i].setAttribute('y1', y); E.links[i].setAttribute('y2', y);
-        K.show(E.links[i], s.truth); });
-      K.show([E.axis, E.goodzone, E.goodlab], s.show); K.show([E.vaxis, E.knob], s.ctl);
-      LIB.moveTo(E.knob, vx(s.x), 0); K.set(E.knob, s.x + (s.x > 1 ? ' visits' : ' visit'));
-      LIB.moveTo(E.bench, vx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      return {counts: [wrong(s.x, s.lever), s.x * N], show: s.ctl, total: ''};
+      LIB.moveTo(E.truth, sx(TRUE), 0); K.show(E.truth, s.truth);
+      for (let i = 0; i < N; i++) {
+        const n = s.same ? s.lever : REV[i], c = E.dots[i].firstChild;
+        LIB.moveTo(E.dots[i], sx(avg(i, n)), ys[i]);
+        c.setAttribute('r', s.sized ? size(n) : 9);
+        K.paint(E.dots[i], {fill: COL.BLUE, ring: s.ring && EDGE.has(i) ? 3 : 0, vis: s.show});
+      }
+      const legend = [];
+      if (s.truth) legend.push({mark: 'line', col: COL.DARK, label: 'how good they all really are'});
+      if (s.show) legend.push({mark: 'dot', col: COL.BLUE, label: s.sized ? 'one restaurant: bigger = more reviews' : 'one restaurant\'s average rating'});
+      if (s.ring) legend.push({mark: 'ring', col: COL.DARK, label: 'highest and lowest ratings'});
+      return {counts: [], show: false, legend};
     }};
 };
