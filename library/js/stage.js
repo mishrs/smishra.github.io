@@ -4,7 +4,7 @@
 // THE RULE: every step changes exactly one thing (one key of the state, to a new value). A simulation has as many steps
 // as its explanation needs; the last one opens explore mode and changes nothing. checkSteps() enforces this on load.
 'use strict';
-LIB.mountStage = (host, sim) => {
+LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page that hosts the player handles the arrow keys
   const {h, clamp} = LIB;
   host.innerHTML = '';
   const wrap = h('div', 'stagewrap'), box = h('div', 'stagebox');
@@ -116,12 +116,14 @@ LIB.mountStage = (host, sim) => {
   const onKey = e => { if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); }
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(); } };
-  document.addEventListener('keydown', onKey);
+  if (opts.keys !== false) document.addEventListener('keydown', onKey);
 
 
   function loop(t) { if (!alive) return; const dt = Math.min(0.1, (t - last) / 1000); last = t;
     if (sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
   go(0); requestAnimationFrame(loop);
-  return {destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); }};
+  return {destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); },
+    next() { stop(); go(beat + 1); }, back() { stop(); go(beat - 1); },
+    atEnd: () => beat === sim.beats.length - 1, atStart: () => beat === 0};
 };
