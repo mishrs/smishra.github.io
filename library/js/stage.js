@@ -96,7 +96,7 @@ LIB.mountStage = (host, sim) => {
     const b = sim.beats[beat], out = sim.render(st);
     q('.caption').textContent = b.cap;
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
-    q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !explore; inp.value = st.lever;
+    q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
     q('.levval').textContent = sim.lever.fmt(st.lever);
     const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
@@ -121,7 +121,7 @@ LIB.mountStage = (host, sim) => {
     st.x = sim.track.fromX(clamp(p.x, sim.track.x0, sim.track.x1)); draw(); });
   const endDrag = () => { dragging = false; svg.classList.remove('dragging'); };
   svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
-  inp.addEventListener('input', () => { st.lever = +inp.value; draw(); });
+  inp.addEventListener('input', () => { stop(); explore = true; st.lever = +inp.value; draw(); });   // touching the slider, like dragging, hands control to the reader
   q('.back').onclick = () => { stop(); go(beat - 1); };
   q('.next').onclick = () => { stop(); go(beat + 1); };
   q('.play').onclick = play;
