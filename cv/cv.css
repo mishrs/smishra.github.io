@@ -1,0 +1,8 @@
+/* CV-specific layout; shared design tokens live in /style.css. */
+.cv-toc{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font:400 .9rem/1.5 var(--sans);border-block:1px solid var(--line);padding:1rem 0}
+.cv-section{padding:2rem 0;scroll-margin-top:1rem}
+.cv-section h2{margin-bottom:1rem}
+.cv-item,.cv-entry p{margin:0 0 .65rem;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.cv-entry{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem}
+.cv-number{font:400 .9rem/1.8 var(--sans);color:var(--muted);text-align:right}
+@media print{.cv-toc,.cv .links,footer,.top{display:none!important}body{color:#222!important;background:#fff!important;font-size:10pt}.wrap{max-width:none;padding:0}.cv-section{padding:1rem 0}.cv-section h2{color:#222!important;border-color:#aaa;break-after:avoid}.cv-entry,.cv-item{break-inside:avoid}.cv-entry p,.cv-item{font-size:10pt}.cv-number{color:#444}.intro{padding:0}.intro h1,.roles{color:#222!important}}
