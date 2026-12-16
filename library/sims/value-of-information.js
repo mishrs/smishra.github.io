@@ -32,7 +32,7 @@ LIB.sims['value-of-information'] = () => {
       {set: {slider: true}, cap: 'What if a dud cost you more? Try the slider.'},
       {set: {lever: 12}, cap: 'When a dud is costly, more listings are worth a look.'},
       {set: {x: 'best'}, cap: 'Move to the new best band: higher stakes buy more looking.'},
-      {explore: true, cap: 'Your turn: drag the band and the slider.'}],
+      {explore: true, cap: 'Drag the band and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

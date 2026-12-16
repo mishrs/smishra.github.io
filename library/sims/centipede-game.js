@@ -32,7 +32,7 @@ LIB.sims['centipede-game'] = () => {
       {set: {slider: true}, cap: 'What if taking first earned less of the jar? Try the slider.'},
       {set: {lever: 0.55}, cap: 'When taking first earns little more than being taken from, waiting costs less.'},
       {set: {x: 'best'}, cap: 'So you can let it grow to the end.'},
-      {explore: true, cap: 'Your turn: drag the night you take it, and the slider.'}],
+      {explore: true, cap: 'Drag the night you take it, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

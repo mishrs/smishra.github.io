@@ -38,7 +38,7 @@ LIB.sims['overfitting'] = () => {
       {set: {x: 'best'}, cap: 'Fitting the past better is not predicting the future better. Past a point, extra detail learns the noise.'},
       {set: {slider: true}, cap: 'What if each day were noisier? Try the slider.'},
       {set: {lever: 0.75}, cap: 'With noisier days there is more noise to learn, and an even simpler rule does best.'},
-      {explore: true, cap: 'Your turn: drag the bends and the slider.'}],
+      {explore: true, cap: 'Drag the bends and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...errs(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

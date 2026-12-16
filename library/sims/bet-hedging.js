@@ -27,7 +27,7 @@ LIB.sims['bet-hedging'] = () => {
       {set: {slider: true}, cap: 'What if the bet went well more often? Try the slider.'},
       {set: {lever: 0.75}, cap: 'A better bet deserves a bigger stake, still well short of everything.'},
       {set: {x: 'best'}, cap: 'The same logic is why organisms hedge their bets: lineages are judged by growth over generations, not one good year.'},
-      {explore: true, cap: 'Your turn: drag the stake and the slider.'}],
+      {explore: true, cap: 'Drag the stake and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(fStar(s.lever) * 100) / 100; },
     probe: s => ({...tally(s.x, s.lever), g: growth(s.x, s.lever), gStar: growth(fStar(s.lever), s.lever)}),
     build(svg) {

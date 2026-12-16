@@ -27,7 +27,7 @@ LIB.sims['hotellings-law'] = () => {
       {set: {lever: 0.5}, cap: 'Your rival reasons the same way and moves to the middle.'},
       {set: {x: 'best'}, cap: 'So do you. Now neither can gain by moving.'},
       {set: {bench: true}, cap: 'Both carts in the middle is Hotelling\'s equilibrium: the two sell the same thing from the same spot, and sunbathers at the ends walk twice as far.'},
-      {explore: true, cap: 'Your turn: drag your cart and the slider.'}],
+      {explore: true, cap: 'Drag your cart and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

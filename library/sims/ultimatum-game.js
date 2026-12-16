@@ -24,7 +24,7 @@ LIB.sims['ultimatum-game'] = () => {
       {set: {fair: true}, cap: 'Inequity aversion explains it: being far behind hurts. With this much aversion, offers below $5 feel worse than nothing.'},
       {set: {slider: true}, cap: 'What if being behind hurt more? Try the slider.'},
       {set: {lever: 1.5}, cap: 'With stronger aversion, only near-even splits are worth taking. The gap between the two lines is a preference, not a miscalculation.'},
-      {explore: true, cap: 'Your turn: drag your minimum and the slider.'}],
+      {explore: true, cap: 'Drag your minimum and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), fs: fs(s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: ox(0), x1: ox(10), y: RY, ticks: [0, 2, 4, 6, 8, 10].map(v => [ox(v), '$' + v]), title: 'offer to you (of $20)'});

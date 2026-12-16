@@ -35,7 +35,7 @@ LIB.sims['reciprocity'] = () => {
       {set: {slider: true}, cap: 'What if you were less likely to share the flat next week? Try the slider.'},
       {set: {lever: 0.6}, cap: 'When the partnership will likely end soon, a freeloader costs as much but a good partner is worth less.'},
       {set: {x: 'best'}, cap: 'Then the best rule forgives less: reciprocity is worth defending only when you\'ll deal again.'},
-      {explore: true, cap: 'Your turn: drag how much you forgive, and the slider.'}],
+      {explore: true, cap: 'Drag how much you forgive, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

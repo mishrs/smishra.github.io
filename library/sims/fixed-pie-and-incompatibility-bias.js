@@ -32,7 +32,7 @@ LIB.sims['fixed-pie-and-incompatibility-bias'] = () => {
       {set: {x: 0.3}, cap: 'Even partly mirroring their priorities hides trades and turns some shared interests into fights.'},
       {set: {slider: true}, cap: 'What if their priorities differed more from yours? Try the slider.'},
       {set: {lever: 0.55}, cap: 'When priorities really differ more, there are more trades to find, and seeing their priorities as they are is worth more.'},
-      {explore: true, cap: 'Your turn: drag how far you assume they mirror you, and the slider.'}],
+      {explore: true, cap: 'Drag how far you assume they mirror you, and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.zones = K.group(svg);

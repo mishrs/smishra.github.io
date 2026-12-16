@@ -31,7 +31,7 @@ LIB.sims['risk-sensitive-choice'] = () => {
       {set: {slider: true}, cap: 'What if the gig swung less widely? Try the slider.'},
       {set: {lever: 200}, cap: 'A tamer gig rarely reaches beyond the shifts, so the switch moves to higher rents.'},
       {set: {x: 'best'}, cap: 'Where you switch depends on your need relative to what safe can deliver: your relative state.'},
-      {explore: true, cap: 'Your turn: drag the switch point and the slider.'}],
+      {explore: true, cap: 'Drag the switch point and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(cross(s.lever) / 10) * 10; },
     probe: s => ({...tally(s.x, s.lever), cross: cross(s.lever)}),
     build(svg) {

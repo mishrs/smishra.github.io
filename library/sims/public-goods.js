@@ -24,7 +24,7 @@ LIB.sims['public-goods'] = () => {
       {set: {slider: true}, cap: 'What would change that? What if the others matched what you give? Try the slider.'},
       {set: {lever: 0.8}, cap: 'Turn it up: since you give nothing, they now give almost nothing too.'},
       {set: {x: 10}, cap: 'Give ten and they follow, so giving everything is now best for you too. When others respond to what you give, cooperation pays the giver.'},
-      {explore: true, cap: 'Your turn: drag your hours and the slider.'}],
+      {explore: true, cap: 'Drag your hours and the slider.'}],
     build(svg) {
       E.labels = NAMES.map((n, i) => txt(svg, PX[i], 112, n, {size: 14, anchor: 'middle', fill: i ? COL.MID : COL.BLUE, weight: i ? 400 : 600}));
       E.ends = PX.map(x => txt(svg, x, 300, '', {size: 13, anchor: 'middle'}));

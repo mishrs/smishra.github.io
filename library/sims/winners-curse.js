@@ -29,7 +29,7 @@ LIB.sims['winners-curse'] = () => {
       {set: {slider: true}, cap: 'What if everyone\'s estimates strayed further? Try the slider.'},
       {set: {lever: 30}, cap: 'The noisier the estimates, the more the highest one overshoots, and the bigger the shade you need.'},
       {set: {x: 'best'}, cap: 'Move to the new best shade.'},
-      {explore: true, cap: 'Your turn: drag your shade and the slider.'}],
+      {explore: true, cap: 'Drag your shade and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

@@ -25,7 +25,7 @@ LIB.sims['present-bias'] = () => {
       {set: {slider: true}, cap: 'What if the workout were worth more to you? Try the slider.'},
       {set: {lever: 10}, cap: 'A workout worth more survives more Mondays, but the gap between plan and action stays.'},
       {set: {x: 0.4}, cap: 'A strong pull of now: many plans fold. Committing ahead (a prepaid class, a friend waiting) helps only on the Mondays that would fold, and costs on the rest.'},
-      {explore: true, cap: 'Your turn: drag the pull of now and the slider.'}],
+      {explore: true, cap: 'Drag the pull of now and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: cx(0), x1: cx(12), y: 330, ticks: [[cx(0), 'easy'], [cx(12), 'awful']], title: 'how hard the workout feels'});

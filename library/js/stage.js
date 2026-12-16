@@ -84,6 +84,9 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
     q('.caption').textContent = b.cap;
+    if (b.explore) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
+      + '<svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true"><line x1="2" y1="7" x2="26" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      + '<circle cx="17" cy="7" r="5" fill="var(--pink, #C8709A)"/></svg></span>');   // the explore step: a slider mark, no words
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
     q('.levval').textContent = sim.lever.fmt(st.lever);

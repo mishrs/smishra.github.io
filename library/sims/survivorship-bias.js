@@ -25,7 +25,7 @@ LIB.sims['survivorship-bias'] = () => {
       {set: {up: true}, cap: 'The survivors (solid line) are far better built than the decade\'s average. "They don\'t build them like they used to" is survivorship bias: they never did; the rest fell down.'},
       {set: {slider: true}, cap: 'What if weak and strong houses came down at closer rates? Try the slider.'},
       {set: {lever: 0.01}, cap: 'When weak and strong fall at closer rates, survivors are a fairer sample, and the gap shrinks.'},
-      {explore: true, cap: 'Your turn: drag the years and the slider.'}],
+      {explore: true, cap: 'Drag the years and the slider.'}],
     probe: s => stats(s),
     build(svg) {
       E.base = el('line', {x1: 84, x2: bx(N), y1: by(0), y2: by(0), stroke: COL.LIGHT, 'stroke-width': 2}, svg);

@@ -31,7 +31,7 @@ LIB.sims['rational-inattention'] = () => {
       {set: {slider: true}, cap: 'What if a worse cereal cost you more? Try the slider.'},
       {set: {lever: 500}, cap: 'With more at stake, each line saves more than it costs, and attention is worth spending.'},
       {set: {x: 'best'}, cap: 'Read more when more rides on the choice. Inattention is a sensible budget, not a lapse.'},
-      {explore: true, cap: 'Your turn: drag the lines you read, and the slider.'}],
+      {explore: true, cap: 'Drag the lines you read, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

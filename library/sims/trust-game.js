@@ -27,7 +27,7 @@ LIB.sims['trust-game'] = () => {
       {set: {slider: true}, cap: 'What if more friends kept everything? Try the slider.'},
       {set: {lever: 0.6}, cap: 'When most keep everything, full trust loses money.'},
       {set: {x: 0}, cap: 'Whether trust pays is a fact about who you deal with, not a rule of the game.'},
-      {explore: true, cap: 'Your turn: drag what you hand over, and the slider.'}],
+      {explore: true, cap: 'Drag what you hand over, and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: rx(0), x1: rx(0.75), y: 380, ticks: [[rx(0), 'keeps it all'], [rx(1 / 3), 'a third: break even'], [rx(0.7), '70%']], title: 'share sent back'});

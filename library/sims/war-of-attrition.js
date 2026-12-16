@@ -28,7 +28,7 @@ LIB.sims['war-of-attrition'] = () => {
       {set: {x: 12}, cap: 'Twelve days: still close to zero. Against someone who holds out a random time, the mess you wait through uses up what winning is worth, whatever your deadline.'},
       {set: {slider: true}, cap: 'What if winning were worth more? Try the slider.'},
       {set: {lever: 11}, cap: 'The more winning is worth, the longer both hold out on average. In a war of attrition, the stable strategy is a random holding time, not a fixed one.'},
-      {explore: true, cap: 'Your turn: drag your deadline and the slider.'}],
+      {explore: true, cap: 'Drag your deadline and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: tx(0), x1: tx(TMAX), y: 390, ticks: [0, 5, 10, 15, 20, 25].map(v => [tx(v), v + ' d']), title: ''});

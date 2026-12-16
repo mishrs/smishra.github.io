@@ -27,7 +27,7 @@ LIB.sims['hawk-dove'] = () => {
       {set: {slider: true}, cap: 'What if a crash did more damage? Try the slider.'},
       {set: {lever: 20}, cap: 'With costlier crashes, insisting must be rarer to pay its way.'},
       {set: {x: 'best'}, cap: 'The stable mix is the value of the spot over the cost of the fight.'},
-      {explore: true, cap: 'Your turn: drag how often drivers insist, and the slider.'}],
+      {explore: true, cap: 'Drag how often drivers insist, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(qStar(s.lever) * 20) / 20; },
     probe: s => ({...tally(s.x, s.lever), qStar: qStar(s.lever), H: payH(s.x, s.lever), D: payD(s.x)}),
     build(svg) {

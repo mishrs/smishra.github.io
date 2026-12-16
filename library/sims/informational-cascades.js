@@ -31,7 +31,7 @@ LIB.sims['informational-cascades'] = () => {
       {set: {x: 1}, cap: 'Copy any lead at all, and the first chooser decides the evening, right or wrong.'},
       {set: {slider: true}, cap: 'What if each person\'s hint were better? Try the slider.'},
       {set: {lever: 0.85}, cap: 'With better hints, lines go wrong less often, but they still stop carrying news once they freeze.'},
-      {explore: true, cap: 'Your turn: drag the lead people copy, and the slider.'}],
+      {explore: true, cap: 'Drag the lead people copy, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
       E.rows = eve.map(() => { const g = K.group(svg); const cells = []; for (let j = 0; j < Q; j++) cells.push(el('rect', {x: cx(j), y: 0, width: 21, height: 5, rx: 1}, g)); return {g, cells}; });

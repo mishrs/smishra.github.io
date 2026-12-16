@@ -25,7 +25,7 @@ LIB.sims['calibration'] = () => {
       {set: {slider: true}, cap: 'What if your trips were steadier? Try the slider.'},
       {set: {lever: 4}, cap: 'With steadier trips, the same eight-in-ten promise can be much narrower.'},
       {set: {x: 'best'}, cap: 'Only less variable trips buy a narrower honest window.'},
-      {explore: true, cap: 'Your turn: drag the window and the slider.'}],
+      {explore: true, cap: 'Drag the window and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({missed: missed(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

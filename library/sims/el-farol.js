@@ -28,7 +28,7 @@ LIB.sims['el-farol'] = () => {
       {set: {slider: true}, cap: 'What if the bar were smaller? Try the slider.'},
       {set: {lever: 45}, cap: 'A smaller bar needs fewer to go.'},
       {set: {x: 'best'}, cap: 'The stable chance sits at about the share of people the bar can hold.'},
-      {explore: true, cap: 'Your turn: drag the chance of going and the slider.'}],
+      {explore: true, cap: 'Drag the chance of going and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(pStar(s.lever) * 100) / 100; },
     probe: s => ({...tally(s.x, s.lever), pStar: pStar(s.lever)}),
     build(svg) {

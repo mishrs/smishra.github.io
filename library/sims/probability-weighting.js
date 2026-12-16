@@ -22,7 +22,7 @@ LIB.sims['probability-weighting'] = () => {
       {set: {bench: true}, cap: 'Where the probability-weighting curve crosses the diagonal, at about one in three, chances are weighted as they are.'},
       {set: {slider: true}, cap: 'What if odds were bent less? Try the slider.'},
       {set: {lever: 1}, cap: 'Without the bend, every chance counts for what it is, and both overpayments vanish. Buying insurance can still be sensible: it protects against a loss you cannot afford.'},
-      {explore: true, cap: 'Your turn: drag the odds and the slider.'}],
+      {explore: true, cap: 'Drag the odds and the slider.'}],
     probe: s => { const p = Math.pow(10, s.x), ww = w(p, s.lever); return {p, w: ww, over: Math.max(0, ww - p) * PRIZE, under: Math.max(0, p - ww) * PRIZE, cross: cross(s.lever)}; },
     build(svg) {
       E.axes = K.group(svg);

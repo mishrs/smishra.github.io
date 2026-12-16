@@ -33,7 +33,7 @@ LIB.sims['multiattribute-utility'] = () => {
       {set: {x: 0.6}, cap: 'Weights state your goals; the model only makes choosing consistent with them. The counters show the trade you accept.'},
       {set: {slider: true}, cap: 'What if cheap apartments were reliably far away? Try the slider.'},
       {set: {lever: 0.95}, cap: 'When rent and commute trade off tightly, more apartments sit on the frontier, and your weights decide more of the choice.'},
-      {explore: true, cap: 'Your turn: drag your weight on rent, and the slider.'}],
+      {explore: true, cap: 'Drag your weight on rent, and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.ax = K.axisX(svg, {x0: rentX(900), x1: rentX(2100), y: comY(0), ticks: [1000, 1500, 2000].map(v => [rentX(v), '$' + v.toLocaleString('en-US')]), title: 'rent a month'});

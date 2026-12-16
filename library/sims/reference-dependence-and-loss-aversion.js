@@ -29,7 +29,7 @@ LIB.sims['reference-dependence-and-loss-aversion'] = () => {
       {set: {bench: true}, cap: 'Judged by expected points, the good flips are worth taking and the losing ones are not, whatever you expected. Reference dependence makes the expectation matter.'},
       {set: {slider: true}, cap: 'What if a loss hurt no more than a gain pleases? Try the slider.'},
       {set: {lever: 1}, cap: 'With no loss aversion, the pull to gamble back to 90 remains: it comes from the curve\'s bend in losses, not from loss aversion.'},
-      {explore: true, cap: 'Your turn: drag what you expected and the slider.'}],
+      {explore: true, cap: 'Drag what you expected and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);

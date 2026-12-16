@@ -28,7 +28,7 @@ LIB.sims['learning-from-feedback'] = () => {
       {set: {x: 'best'}, cap: 'Fast enough to leave a wrong start behind, slow enough not to chase noise.'},
       {set: {slider: true}, cap: 'What if avocados varied less? Try the slider.'},
       {set: {lever: 0.4}, cap: 'With steady avocados each one tells you more, and the best rate rises.'},
-      {explore: true, cap: 'Your turn: drag the learning rate and the slider.'}],
+      {explore: true, cap: 'Drag the learning rate and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...errs(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

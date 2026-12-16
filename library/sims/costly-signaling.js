@@ -29,7 +29,7 @@ LIB.sims['costly-signaling'] = () => {
       {set: {slider: true}, cap: 'What if being trusted were worth more to a shop? Try the slider.'},
       {set: {lever: 26}, cap: 'When trust pays more, unreliable shops can afford longer promises, and the old cutoff gets fooled.'},
       {set: {x: 4}, cap: 'The honest range moves up. What keeps a signal honest is that faking it costs more than it pays.'},
-      {explore: true, cap: 'Your turn: drag the promise you require, and the slider.'}],
+      {explore: true, cap: 'Drag the promise you require, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
       E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);

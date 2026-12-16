@@ -30,7 +30,7 @@ LIB.sims['lens-model'] = () => {
       {set: {slider: true}, cap: 'What if the sign tracked quality better? Try the slider.'},
       {set: {lever: 0.75}, cap: 'A sign that tracks quality deserves more weight: it now tells you something the kitchen doesn\'t.'},
       {set: {x: 'best'}, cap: 'The right weight on a cue is a fact about the world, not about how vivid the cue is.'},
-      {explore: true, cap: 'Your turn: drag your weight on the sign, and the slider.'}],
+      {explore: true, cap: 'Drag your weight on the sign, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({...tally(s.x, s.lever), wStar: wStar(s.lever)}),
     build(svg) {

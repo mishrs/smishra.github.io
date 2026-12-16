@@ -25,7 +25,7 @@ LIB.sims['marginal-value-theorem'] = () => {
       {set: {slider: true}, cap: 'What if the walk to the next bush were longer? Try the slider.'},
       {set: {lever: 9}, cap: 'A longer walk makes leaving costly, so it pays to stay longer at each bush.'},
       {set: {x: 'best'}, cap: 'The further apart the bushes, the more you take from each one.'},
-      {explore: true, cap: 'Your turn: drag when you move on and the slider.'}],
+      {explore: true, cap: 'Drag when you move on and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({rate: rate(s.x, s.lever) * 60, best: best(s.lever), lost: lost(s.x, s.lever)}),
     build(svg) {

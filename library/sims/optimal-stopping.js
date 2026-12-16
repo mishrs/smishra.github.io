@@ -31,7 +31,7 @@ LIB.sims['optimal-stopping'] = () => {
       {set: {slider: true}, cap: 'What if you had more apartments to see? Try the slider.'},
       {set: {lever: 20}, cap: 'With twenty to see, look at about seven first. The share stays near 37%.'},
       {set: {x: 'best'}, cap: 'Move to the new best. The rule assumes a known number of options, random order, no going back, and only the very best counts.'},
-      {explore: true, cap: 'Your turn: drag how many you only look at, and the slider.'}],
+      {explore: true, cap: 'Drag how many you only look at, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); s.x = clamp(s.x, 0, s.lever - 1); },
     probe: s => ({...tally(s.lever, s.x), best: best(s.lever), p: pBest(s.lever, s.x)}),
     build(svg) {

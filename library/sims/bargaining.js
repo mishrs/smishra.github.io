@@ -28,7 +28,7 @@ LIB.sims['bargaining'] = () => {
       {set: {slider: true}, cap: 'What if waiting cost the buyer more than it costs you? Try the slider.'},
       {set: {lever: 0.35}, cap: 'A buyer who can\'t wait, moving next week, concedes more. Patience is bargaining power.'},
       {set: {x: 'best'}, cap: 'Move to the new best demand.'},
-      {explore: true, cap: 'Your turn: drag your demand and the slider.'}],
+      {explore: true, cap: 'Drag your demand and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever), rub: share(s.lever)}),
     build(svg) {

@@ -28,7 +28,7 @@ LIB.sims['defaults'] = () => {
       {set: {slider: true}, cap: 'What if people\'s needs differed more? Try the slider.'},
       {set: {lever: 6}, cap: 'When needs differ widely, no default fits many people, and most must decide anyway.'},
       {set: {x: 'best'}, cap: 'Then asking everyone to choose costs little extra. When people are alike and put things off, a good default does more.'},
-      {explore: true, cap: 'Your turn: drag the default and the slider.'}],
+      {explore: true, cap: 'Drag the default and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...costs(s.x, s.lever), best: best(s.lever), activeChoice: N * KEFF}),
     build(svg) {

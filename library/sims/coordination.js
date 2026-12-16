@@ -28,7 +28,7 @@ LIB.sims['coordination'] = () => {
       {set: {x: 'best'}, cap: 'Here you balance dancing alone against letting nights fizzle.'},
       {set: {slider: true}, cap: 'What if guests differed less in what they need to see? Try the slider.'},
       {set: {lever: 1}, cap: 'When everyone needs about the same, nobody goes first and every room stays dead, though the average guest is no shyer than before.'},
-      {explore: true, cap: 'Your turn: drag when you join, and the slider.'}],
+      {explore: true, cap: 'Drag when you join, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

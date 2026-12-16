@@ -28,7 +28,7 @@ LIB.sims['anchoring'] = () => {
       {set: {x: 'best'}, cap: 'Here the asking price is worth listening to. Anchoring is the pull beyond this point.'},
       {set: {slider: true}, cap: 'What if asking prices strayed further from value? Try the slider.'},
       {set: {lever: 110}, cap: 'When asking prices stray far, they deserve less weight, and the same small adjustment now leaves you badly anchored.'},
-      {explore: true, cap: 'Your turn: drag the adjustment and the slider.'}],
+      {explore: true, cap: 'Drag the adjustment and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(kStar(s.lever) * 20) / 20; },
     probe: s => ({miss: miss(s.x, s.lever), best: miss(kStar(s.lever), s.lever), kStar: kStar(s.lever)}),
     build(svg) {

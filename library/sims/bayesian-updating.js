@@ -27,7 +27,7 @@ LIB.sims['bayesian-updating'] = () => {
       {set: {x: 'best'}, cap: 'Move part of the way. One review is evidence, not a verdict.'},
       {set: {slider: true}, cap: 'What if one review were more reliable? Try the slider.'},
       {set: {lever: 0.3}, cap: 'A reliable reviewer deserves more weight: the best move gets bigger.'},
-      {explore: true, cap: 'Your turn: drag how far you move and the slider.'}],
+      {explore: true, cap: 'Drag how far you move and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({miss: miss(s.x, s.lever), best: miss(wStar(s.lever), s.lever), wStar: wStar(s.lever)}),
     build(svg) {

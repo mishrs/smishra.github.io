@@ -32,7 +32,7 @@ LIB.sims['change-detection'] = () => {
       {set: {x: 'best'}, cap: 'Every alarm trades noticing early against crying wolf. Waiting for proof is itself a choice to notice late.'},
       {set: {slider: true}, cap: 'What if a changed friend became more reliable? Try the slider.'},
       {set: {lever: 0.95}, cap: 'A bigger change shows sooner, so the same alarm catches it faster.'},
-      {explore: true, cap: 'Your turn: drag the alarm and the slider.'}],
+      {explore: true, cap: 'Drag the alarm and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

@@ -25,7 +25,7 @@ LIB.sims['equivalence-and-meaningful-effects'] = () => {
       {set: {slider: true}, cap: 'What if each friend timed many more trips? Try the slider.'},
       {set: {lever: 400}, cap: 'Four hundred trips: the bars shrink, most now exclude zero, and the new route is "significantly" slower, by about a minute.'},
       {set: {x: 3}, cap: 'With a three-minute margin, an equivalence test on those same bars shows the routes are the same for every purpose you care about.'},
-      {explore: true, cap: 'Your turn: drag the margin and the slider.'}],
+      {explore: true, cap: 'Drag the margin and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.band = el('rect', {class: 'mv', y: 96, height: 290, fill: '#EEF4FB'}, svg);

@@ -25,7 +25,7 @@ LIB.sims['mental-accounting'] = () => {
       {set: {bench: true}, cap: 'Judged by the drink alone, only what it is worth and its price should matter. Mental accounting adds the feel of the deal.'},
       {set: {slider: true}, cap: 'What if the feel of a deal counted for less? Try the slider.'},
       {set: {lever: 0}, cap: 'When only the drink counts, the setting stops mattering, and the same choices follow wherever you buy it.'},
-      {explore: true, cap: 'Your turn: drag the fair price and the slider.'}],
+      {explore: true, cap: 'Drag the fair price and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: vx(0), x1: vx(8), y: 330, ticks: [0, 2, 4, 6, 8].map(v => [vx(v), '$' + v]), title: 'what the drink is worth to them'});

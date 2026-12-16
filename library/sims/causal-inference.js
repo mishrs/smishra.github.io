@@ -29,7 +29,7 @@ LIB.sims['causal-inference'] = () => {
       {set: {slider: true}, cap: 'What if the front row helped more, or not at all? Try the slider.'},
       {set: {lever: 0}, cap: 'If the seat does nothing, random seats show nothing, while chosen seats still show a gap.'},
       {set: {x: 0}, cap: 'Back to chosen seats: a big gap with no cause in the seat at all. Randomizing is what separates the seat from the student.'},
-      {explore: true, cap: 'Your turn: drag the share of random seats and the slider.'}],
+      {explore: true, cap: 'Drag the share of random seats and the slider.'}],
     probe: s => { const m = means(s); return {gap: m.front - m.back}; },
     build(svg) {
       E.axis = K.axisY(svg, {x: 120, y0: gy(50), y1: gy(100), ticks: [60, 70, 80, 90].map(v => [gy(v), String(v)])});

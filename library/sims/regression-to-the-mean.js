@@ -27,7 +27,7 @@ LIB.sims['regression-to-the-mean'] = () => {
       {set: {x: -2}, cap: 'Pick only the very worst rounds: they bounce back even further. The worse the round, the more of it was bad luck.'},
       {set: {slider: true}, cap: 'What if a round were less about luck? Try the slider.'},
       {set: {lever: 0.15}, cap: 'Make rounds mostly skill: a bad round now predicts a bad next round, and the bounce shrinks.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: 'Drag the line and the slider.'}],
     build(svg) {
       E.axes = K.group(svg);
       el('line', {x1: px(-3.2), x2: px(3.2), y1: py(-3.2), y2: py(-3.2), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);

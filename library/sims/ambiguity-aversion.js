@@ -25,7 +25,7 @@ LIB.sims['ambiguity-aversion'] = () => {
       {set: {bench: true}, cap: 'Someone who goes by the average alone fears nothing: half beats 44%, so they take the unknown jar.'},
       {set: {slider: true}, cap: 'What if the jar you can see held fewer favourites? Try the slider.'},
       {set: {lever: 0.28}, cap: 'Make the known jar poor enough and even a wary chooser takes the unknown one. This is a preference, not an error: the counters are what it costs.'},
-      {explore: true, cap: 'Your turn: drag how much you fear the unknown, and the slider.'}],
+      {explore: true, cap: 'Drag how much you fear the unknown, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), unknown: takeUnknown(s.x, s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: sx(0), x1: sx(1), y: 300, ticks: [0, 0.25, 0.5, 0.75, 1].map(v => [sx(v), Math.round(v * 100) + '%']), title: 'share of favourites'});

@@ -32,7 +32,7 @@ LIB.sims['signaling'] = () => {
       {set: {slider: true}, cap: 'What if candidates\' skills ranged more narrowly? Try the slider.'},
       {set: {lever: 40}, cap: 'The same conflict is larger next to a narrow range: bands merge, and back at a conflict of ten…'},
       {set: {x: 10}, cap: '…only one band survives. What matters is the conflict relative to the differences worth telling apart.'},
-      {explore: true, cap: 'Your turn: drag the conflict, and the slider.'}],
+      {explore: true, cap: 'Drag the conflict, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever)}),
     build(svg) {
       E.bandG = K.group(svg); E.bandRects = Array.from({length: N}, () => el('rect', {y: 120, height: 255, class: 'mv'}, E.bandG));

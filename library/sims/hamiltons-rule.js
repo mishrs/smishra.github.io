@@ -24,7 +24,7 @@ LIB.sims['hamiltons-rule'] = () => {
       {set: {slider: true}, cap: 'What if they were more closely related to you? Try the slider.'},
       {set: {lever: 0.5}, cap: 'A sibling shares one gene in two, so far smaller benefits justify the same cost.'},
       {set: {x: 2}, cap: 'Move the line to twice the cost. Benefit and cost here are in fitness; money only stands in for them.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: 'Drag the line and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);

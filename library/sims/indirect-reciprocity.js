@@ -26,7 +26,7 @@ LIB.sims['indirect-reciprocity'] = () => {
       {set: {slider: true}, cap: 'What if a good name brought back more? Try the slider.'},
       {set: {lever: 7}, cap: 'Where reputation is worth more, even a small chance of being seen pays.'},
       {set: {x: 0.25}, cap: 'Lend more widely.'},
-      {explore: true, cap: 'Your turn: drag your cutoff and the slider.'}],
+      {explore: true, cap: 'Drag your cutoff and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), cut: C / s.lever}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: ox(0), x1: ox(1), y: 380, ticks: [[ox(0), 'nobody hears'], [ox(0.5), 'even odds'], [ox(1), 'everyone hears']], title: ''});

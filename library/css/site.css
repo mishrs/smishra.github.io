@@ -84,6 +84,7 @@ svg.stage .dot { transition: opacity .4s ease, fill .4s ease, stroke-width .3s e
 .handle { cursor: ew-resize; }
 svg.stage text { paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
 .caption { min-height: 3.1em; font-size: 18px; line-height: 1.45; margin: 4px 0 6px; max-width: 46em; }
+.tryit { display: inline-block; margin-left: 4px; vertical-align: -1px; color: var(--mid); }   /* the explore step's slider mark, in place of "your turn" */
 svg.stage + .row, .stagebox .row { margin-top: 10px; }
 .row { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 14px 18px; align-items: start; }
 .counter { border-left: 4px solid; padding: 2px 0 2px 12px; transition: opacity .4s; min-height: 72px; }

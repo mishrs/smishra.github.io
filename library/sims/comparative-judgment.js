@@ -26,7 +26,7 @@ LIB.sims['comparative-judgment'] = () => {
       {set: {bench: true}, cap: 'Every judgment is a comparison (Thurstone\'s law of comparative judgment). Tasting alone, the comparison is with a memory, and memory adds its own noise.'},
       {set: {slider: true}, cap: 'What if the wines differed more? Try the slider.'},
       {set: {lever: 1.5}, cap: 'Large differences survive a fuzzy memory; small ones need the other glass beside you.'},
-      {explore: true, cap: 'Your turn: drag how much your memory drifts, and the slider.'}],
+      {explore: true, cap: 'Drag how much your memory drifts, and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.heads = K.group(svg); LIB.txt(E.heads, ax(0), 96, 'tasted alone', {size: 13.5, anchor: 'middle'}); LIB.txt(E.heads, bx(0), 96, 'side by side', {size: 13.5, anchor: 'middle'});

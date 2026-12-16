@@ -34,7 +34,7 @@ LIB.sims['error-management'] = () => {
       {set: {slider: true}, cap: 'What would help? What if you could see more clearly? Try the slider.'},
       {set: {lever: 2.8}, cap: 'Turn it up: the two crowds pull apart, and both counters fall.'},
       {set: {x: 'best'}, cap: 'Move to the new best line. Moving a line only trades one mistake for the other; seeing better is what cuts both.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: 'Drag the line and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.shade = el('rect', {class: 'mv', x: 0, y: 92, width: 1000, height: AX - 92, fill: '#F7F1F4'}, svg);

@@ -28,7 +28,7 @@ LIB.sims['streak-selection-bias'] = () => {
       {set: {x: 10}, cap: 'With only ten throws, it is stronger still. A test that expects 50% here is tilted against finding a hot hand.'},
       {set: {slider: true}, cap: 'What if you looked after a shorter streak? Try the slider.'},
       {set: {lever: 1}, cap: 'Look after a single hit: the bias shrinks. The longer the streak you condition on, the bigger it gets.'},
-      {explore: true, cap: 'Your turn: drag the throws and the slider.'}],
+      {explore: true, cap: 'Drag the throws and the slider.'}],
     build(svg) {
       E.axis = K.axisX(svg, {x0: xr(0), x1: xr(1), y: AX, ticks: [0, 0.25, 0.5, 0.75, 1].map(v => [xr(v), Math.round(v * 100) + '%'])});
       E.truth = K.vline(svg, {y0: 104, y1: AX, label: 'every thrower\'s real rate', labelY: 96});

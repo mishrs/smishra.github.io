@@ -30,7 +30,7 @@ LIB.sims['logrolling'] = () => {
       {set: {x: -0.6}, cap: 'Trade the other way, taking on dishes to look generous, and you give away what matters most to you for little.'},
       {set: {slider: true}, cap: 'What if your roommate minded vacuuming less? Try the slider.'},
       {set: {lever: 1}, cap: 'If they mind both chores equally, trading helps only you: the gains come from caring about different things.'},
-      {explore: true, cap: 'Your turn: drag the deal and the slider.'}],
+      {explore: true, cap: 'Drag the deal and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.ax = K.axisX(svg, {x0: ux(0), x1: ux(16), y: uy(0), ticks: [0, 8, 16].map(v => [ux(v), String(v)]), title: 'your misery, points a week'});

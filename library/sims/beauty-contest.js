@@ -30,7 +30,7 @@ LIB.sims['beauty-contest'] = () => {
       {set: {slider: true}, cap: 'What if your co-workers reasoned more deeply? Try the slider.'},
       {set: {lever: 3.5}, cap: 'Among deeper thinkers, the target drops, and the winning level rises.'},
       {set: {x: 'best'}, cap: 'The best guess depends on how others think, not on how deeply you can think.'},
-      {explore: true, cap: 'Your turn: drag your steps of reasoning and the slider.'}],
+      {explore: true, cap: 'Drag your steps of reasoning and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({target: target(s.lever), yours: guesses(s.lever)[s.x], best: best(s.lever)}),
     build(svg) {

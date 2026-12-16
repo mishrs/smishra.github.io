@@ -24,7 +24,7 @@ LIB.sims['advertising-goodwill'] = () => {
       {set: {slider: true}, cap: 'What if customers forgot faster? Try the slider.'},
       {set: {lever: 0.35}, cap: 'When people forget fast, goodwill drains away, and holding it high stops paying.'},
       {set: {x: 'best'}, cap: 'Move to the new best spend: faster forgetting means a smaller stock is worth keeping.'},
-      {explore: true, cap: 'Your turn: drag the weekly spend and the slider.'}],
+      {explore: true, cap: 'Drag the weekly spend and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({profit: profit(s.x, s.lever), best: best(s.lever), bestProfit: profit(best(s.lever), s.lever), G: s.x / 100 / s.lever}),
     build(svg) {

@@ -27,7 +27,7 @@ LIB.sims['availability'] = () => {
       {set: {bench: true}, cap: 'For judging how often something happens, vividness should weigh nothing. The availability heuristic lets it weigh in.'},
       {set: {slider: true}, cap: 'What if the vivid risks were more vivid still? Try the slider.'},
       {set: {lever: 3.5}, cap: 'The more vivid the vivid ones, the further judgments stray. Recalling what matters is useful for acting, and costly for counting.'},
-      {explore: true, cap: 'Your turn: drag the vividness weight and the slider.'}],
+      {explore: true, cap: 'Drag the vividness weight and the slider.'}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);

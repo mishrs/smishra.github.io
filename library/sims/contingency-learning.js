@@ -29,7 +29,7 @@ LIB.sims['contingency-learning'] = () => {
       {set: {slider: true}, cap: 'What if the plant thrived most days anyway? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When thriving is common, useless watering is followed by many good days, and learning credits it with control it lacks.'},
       {set: {x: 0.15}, cap: 'With a little real control on a sea of good days, you learn more than you have: an illusion of control. Where good outcomes are rare, the error runs the other way, and real control goes unnoticed.'},
-      {explore: true, cap: 'Your turn: drag the real control, and the slider.'}],
+      {explore: true, cap: 'Drag the real control, and the slider.'}],
     probe: s => ({learned: learn(s.x, s.lever), real: real(s.x, s.lever)}),
     build(svg) {
       E.grid = K.group(svg);

@@ -27,7 +27,7 @@ LIB.sims['volunteers-dilemma'] = () => {
       {set: {slider: true}, cap: 'What if more neighbours noticed? Try the slider.'},
       {set: {lever: 30}, cap: 'With thirty watching, each one\'s best chance of reporting drops to a few percent.'},
       {set: {x: 'best'}, cap: 'And the chance anyone reports falls too: more bystanders, less help. That is the bystander effect.'},
-      {explore: true, cap: 'Your turn: drag the chance of reporting, and the slider.'}],
+      {explore: true, cap: 'Drag the chance of reporting, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(pStar(s.lever) * 100) / 100; },
     probe: s => ({...tally(s.x, s.lever), pStar: pStar(s.lever), anyone: anyone(s.x, s.lever)}),
     build(svg) {

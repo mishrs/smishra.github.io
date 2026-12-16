@@ -30,7 +30,7 @@ LIB.sims['comparative-advantage'] = () => {
       {set: {lever: 1.5}, cap: 'At an hour and a half a meal, a meal costs each of you half a cleaning. With the same trade-off, specializing gains nothing.'},
       {set: {lever: 1}, cap: 'Faster still, and the advantage flips: a meal now costs your roommate only a third of a cleaning.'},
       {set: {x: 'best'}, cap: 'Now your roommate does most of the cooking and you do the cleaning. Who does what follows relative costs, not who is faster.'},
-      {explore: true, cap: 'Your turn: drag how your roommate splits their hours, and the slider.'}],
+      {explore: true, cap: 'Drag how your roommate splits their hours, and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...prod(s.x, s.lever), own: own(s.lever), best: best(s.lever)}),
     build(svg) {

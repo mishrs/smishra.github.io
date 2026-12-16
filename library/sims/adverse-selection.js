@@ -30,7 +30,7 @@ LIB.sims['adverse-selection'] = () => {
       {set: {slider: true}, cap: 'What if a phone were worth much more to buyers than to its seller? Try the slider.'},
       {set: {lever: 2.2}, cap: 'When buyers value phones more than twice as much, the average is worth paying for even at the top.'},
       {set: {x: 100}, cap: 'Then the market holds at $100. Hidden quality unravels a market only when the gains from trade are small.'},
-      {explore: true, cap: 'Your turn: drag the price and the slider.'}],
+      {explore: true, cap: 'Drag the price and the slider.'}],
     resolve(s) { if (typeof s.x === 'string') s.x = round(+s.x.slice(1), s.lever); },
     probe: s => ({...tally(s.x, s.lever), settle: settle(s.lever)}),
     build(svg) {

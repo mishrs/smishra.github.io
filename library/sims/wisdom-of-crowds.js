@@ -29,7 +29,7 @@ LIB.sims['wisdom-of-crowds'] = () => {
       {set: {slider: true}, cap: 'What if your friends copied each other before guessing? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When they copy, their errors move together, three guesses act like one, and your own guess deserves more weight.'},
       {set: {x: 'best'}, cap: 'The crowd is wise only when its members err independently.'},
-      {explore: true, cap: 'Your turn: drag your weight and the slider.'}],
+      {explore: true, cap: 'Drag your weight and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({...stats(s.x, s.lever), wStar: wStar(s.lever)}),
     build(svg) {

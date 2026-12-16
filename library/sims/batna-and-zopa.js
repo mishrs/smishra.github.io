@@ -28,7 +28,7 @@ LIB.sims['batna-and-zopa'] = () => {
       {set: {slider: true}, cap: 'What if the drive to the next sale cost more? Try the slider.'},
       {set: {lever: 25}, cap: 'A worse alternative widens the zone: more deals are worth taking, and sellers can ask more.'},
       {set: {x: 65}, cap: 'Your walk-away price should move with your alternative, and nothing else.'},
-      {explore: true, cap: 'Your turn: drag your walk-away price and the slider.'}],
+      {explore: true, cap: 'Drag your walk-away price and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), batna: batna(s.lever)}),
     build(svg) {
       E.zone = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);

@@ -28,7 +28,7 @@ LIB.sims['law-of-small-numbers'] = () => {
       {set: {x: 'best'}, cap: 'A few visits tell you most of what many would. One visit tells you much less than it feels like.'},
       {set: {slider: true}, cap: 'What if one visit varied less from a place\'s real standard? Try the slider.'},
       {set: {lever: 0.4}, cap: 'Make visits steady: now one or two are nearly enough.'},
-      {explore: true, cap: 'Your turn: drag the visits and the slider.'}],
+      {explore: true, cap: 'Drag the visits and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.goodzone = LIB.el('rect', {class: 'mv', x: xs(GOOD), y: 96, width: xs(5) - xs(GOOD) + 14, height: AX - 100, fill: '#F1F6EF'}, svg);

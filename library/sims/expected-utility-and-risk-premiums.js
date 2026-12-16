@@ -31,7 +31,7 @@ LIB.sims['expected-utility-and-risk-premiums'] = () => {
       {set: {x: 1}, cap: 'Act on your true curve: buy exactly the plans worth their price. Paying above the expected cost is not a mistake when certainty is worth it.'},
       {set: {slider: true}, cap: 'What if you disliked risk more? Try the slider.'},
       {set: {lever: 2.5}, cap: 'The more you dislike risk, the more certainty is worth, and the more plans are worth buying.'},
-      {explore: true, cap: 'Your turn: drag how cautiously you act, and the slider.'}],
+      {explore: true, cap: 'Drag how cautiously you act, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), premium: premium(s.lever), maxPayAct: maxPay(s.x)}),
     build(svg) {
       E.axes = K.group(svg);

@@ -38,7 +38,7 @@ LIB.sims['streaks-hot-hand-and-gamblers-fallacy'] = () => {
       {set: {x: 8}, cap: 'Raise the rule to eight in a row: luck is rarely called hot, and most real changes in form go unnoticed.'},
       {set: {bench: true}, cap: 'No rule removes both mistakes. A fair thrower hits four in a row about half the time in twenty throws, so the fewest mistakes come at five.'},
       {set: {x: 'best'}, cap: 'At five, some luck still looks hot and some real form still slips by. A streak is evidence, never proof.'},
-      {explore: true, cap: 'Your turn: drag the rule, and change how much better the form gets.'}],
+      {explore: true, cap: 'Drag the rule, and change how much better the form gets.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.rows = rows.map((row, i) => { const g = el('g', {class: 'mv'}, svg), p = pos(i);

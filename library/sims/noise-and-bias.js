@@ -25,7 +25,7 @@ LIB.sims['noise-and-bias'] = () => {
       {set: {x: 40}, cap: 'Subtract 40 g: the offset is gone, and the scatter is untouched. No correction can remove it.'},
       {set: {slider: true}, cap: 'Scatter is fixed only by a steadier scale. What if the scale scattered less? Try the slider.'},
       {set: {lever: 6}, cap: 'A steadier scale: now the readings sit close to the truth. Average squared error is offset squared plus scatter squared.'},
-      {explore: true, cap: 'Your turn: drag the correction and the slider.'}],
+      {explore: true, cap: 'Drag the correction and the slider.'}],
     build(svg) {
       E.axis = K.axisX(svg, {x0: xg(880), x1: xg(1120), y: AX, ticks: [900, 950, 1000, 1050, 1100].map(v => [xg(v), v + ' g'])});
       E.target = K.vline(svg, {y0: 104, y1: AX, label: 'the real weight', labelY: 96});

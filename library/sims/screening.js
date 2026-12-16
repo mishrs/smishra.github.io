@@ -30,7 +30,7 @@ LIB.sims['screening'] = () => {
       {set: {slider: true}, cap: 'What if the cheap plan were cheaper still? Try the slider.'},
       {set: {lever: 500}, cap: 'A bigger discount tempts risky drivers at higher deductibles: the screening range moves up.'},
       {set: {x: 1600}, cap: 'The test works because it costs one type more than the other.'},
-      {explore: true, cap: 'Your turn: drag the deductible and the slider.'}],
+      {explore: true, cap: 'Drag the deductible and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
       E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);

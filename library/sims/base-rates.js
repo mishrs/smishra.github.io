@@ -30,7 +30,7 @@ LIB.sims['base-rates'] = () => {
       {set: {slider: true}, cap: 'What if fraud were more common? Try the slider.'},
       {set: {lever: 0.3}, cap: 'Make fraud common: the same odd payment is now often fraud, and the best line moves left.'},
       {set: {x: 'best'}, cap: 'Move to the new best line. The same alert means more when the thing it warns of is common.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: 'Drag the line and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s); },
     probe: s => ({...tally(s.x, s), best: best(s)}),          // for tests: the counts behind a state
     build(svg) {

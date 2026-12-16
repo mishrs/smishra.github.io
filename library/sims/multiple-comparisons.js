@@ -30,7 +30,7 @@ LIB.sims['multiple-comparisons'] = () => {
       {set: {lever: 100}, cap: 'Test a hundred: more useless charms cross the line by chance alone, and the hits fill with flukes.'},
       {set: {bench: true}, cap: 'Counting a fluke and a missed effect alike, the fewest mistakes now sit further out: a correction for multiple comparisons.'},
       {set: {x: 'best'}, cap: 'The more you test, the higher the bar a hit must clear. The cost is that real but modest effects slip below it.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: 'Drag the line and the slider.'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.shade = LIB.el('rect', {class: 'mv', x: 0, y: 92, width: 0, height: AX - 92, fill: '#F7F1F4'}, svg);
