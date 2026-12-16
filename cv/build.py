@@ -34,6 +34,14 @@ def build():
         entries='\n'.join(render(s,e) for e in s['entries'])
         blocks.append(f'<section class="cv-section" id="{esc(s["id"])}"><h2>{esc(s["title"])}</h2>{entries}</section>')
     return (ROOT/'template.html').read_text().replace('{{TOC}}',toc).replace('{{SECTIONS}}','\n'.join(blocks))
+def build_research():
+    data=json.loads((ROOT/'data.json').read_text())
+    result=(ROOT/'research-template.html').read_text()
+    for i, record in enumerate(data['research']['records']):
+        item=f'<li data-t="{esc(record["topics"])}" data-a="{esc(record["applications"])}">{record["html"]}</li>'
+        result=result.replace('{{PUB_'+str(i)+'}}',item)
+    if re.search(r'\{\{PUB_\d+\}\}',result): raise ValueError('Unresolved research record')
+    return result
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
@@ -41,4 +49,7 @@ if __name__=='__main__':
     result=build()
     if args.check:
         if (ROOT/'index.html').read_text()!=result: raise SystemExit('CV HTML is stale; run python3 cv/build.py')
-    else: (ROOT/'index.html').write_text(result)
+        if (ROOT.parent/'research'/'index.html').read_text()!=build_research(): raise SystemExit('Research HTML is stale')
+    else:
+        (ROOT/'index.html').write_text(result)
+        (ROOT.parent/'research'/'index.html').write_text(build_research())
