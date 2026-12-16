@@ -18,7 +18,7 @@ LIB.sims['equivalence-and-meaningful-effects'] = () => {
     init: {x: 3, lever: 10, show: false, zero: false, ctl: false, slider: false},
     track: {x0: gx(0.5), x1: gx(6), toX: s => gx(s.x), fromX: px => Math.round(Math.min(6, Math.max(0.5, gx.inv(px))) * 2) / 2},
     beats: [
-      {set: {show: true}, cap: 'Is the new route to work any slower? Forty friends each time ten trips both ways. Each bar is one friend\'s estimate, with its 95% range.'},
+      {set: {show: true}, cap: 'Is the new route to work any slower? Forty friends each time ten trips both ways. Each bar is one friend\'s estimate, with the range it most likely falls in.'},
       {set: {zero: true}, cap: 'Most bars cross zero: "no significant difference". That does not show the routes are the same.'},
       {set: {ctl: true}, cap: 'Decide first what difference would matter to you. The shaded band is that margin: here, three minutes either way.'},
       {set: {x: 1}, cap: 'Care about one minute: almost no bar fits inside the band, so ten trips cannot show the routes are the same.'},

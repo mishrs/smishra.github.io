@@ -22,7 +22,7 @@ LIB.sims['ambiguity-aversion'] = () => {
       {set: {known: true}, cap: 'Or draw from a jar you can see: 44% favourites. On average the unknown jar is better.'},
       {set: {ctl: true}, cap: 'Ambiguity aversion judges the unknown jar by the worst share you think plausible. This sets how far below half you fear it could be.'},
       {set: {x: 0.2}, cap: 'Fear it could be as low as 30%: you take the known jar every time, paying six cents a draw for certainty, and pass up every richer jar.'},
-      {set: {bench: true}, cap: 'Without ambiguity aversion, an expected-value chooser fears nothing: half beats 44%, so it takes the unknown jar.'},
+      {set: {bench: true}, cap: 'Someone who goes by the average alone fears nothing: half beats 44%, so they take the unknown jar.'},
       {set: {slider: true}, cap: 'What if the jar you can see held fewer favourites? Try the slider.'},
       {set: {lever: 0.28}, cap: 'Make the known jar poor enough and even a wary chooser takes the unknown one. This is a preference, not an error: the counters are what it costs.'},
       {explore: true, cap: 'Your turn: drag how much you fear the unknown, and the slider.'}],

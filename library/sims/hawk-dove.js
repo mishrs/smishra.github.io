@@ -23,7 +23,7 @@ LIB.sims['hawk-dove'] = () => {
       {set: {x: 0.9}, cap: 'When most insist, most meetings end in a dented bumper: damage that costs more than the spot is worth.'},
       {set: {pays: true}, cap: 'The lines show what insisting and yielding pay against the drivers out there. Whichever pays more spreads.'},
       {set: {bench: true}, cap: 'They pay the same where four drivers in ten insist, the spot\'s worth divided by the damage. Away from it the rarer choice does better and grows, so this hawk–dove mix is stable.'},
-      {set: {x: 'best'}, cap: 'At this mix neither choice can do better, so it is stable. Each driver plays a mix, not one right move.'},
+      {set: {x: 'best'}, cap: 'Here no driver gains by switching. There is no single right move: drivers insist some of the time and yield the rest.'},
       {set: {slider: true}, cap: 'What if a crash did more damage? Try the slider.'},
       {set: {lever: 20}, cap: 'With costlier crashes, insisting must be rarer to pay its way.'},
       {set: {x: 'best'}, cap: 'The stable mix is the value of the spot over the cost of the fight.'},

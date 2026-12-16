@@ -23,7 +23,7 @@ LIB.sims['comparative-judgment'] = () => {
       {set: {ctl: true}, cap: 'This sets how much your memory of a wine drifts. Tasting alone, you compare each wine with what you remember, and memory adds noise.'},
       {set: {x: 0}, cap: 'With a perfect memory, tasting alone would be as good as tasting side by side.'},
       {set: {x: MMAX}, cap: 'With a fuzzy memory, many pairs flip when tasted alone. Side by side, nothing changes.'},
-      {set: {bench: true}, cap: 'Thurstone\'s law of comparative judgment: every judgment is a comparison. Decision by sampling adds that, without a second wine, memory supplies the comparison, with its own noise.'},
+      {set: {bench: true}, cap: 'Every judgment is a comparison (Thurstone\'s law of comparative judgment). Tasting alone, the comparison is with a memory, and memory adds its own noise.'},
       {set: {slider: true}, cap: 'What if the wines differed more? Try the slider.'},
       {set: {lever: 1.5}, cap: 'Large differences survive a fuzzy memory; small ones need the other glass beside you.'},
       {explore: true, cap: 'Your turn: drag how much your memory drifts, and the slider.'}],

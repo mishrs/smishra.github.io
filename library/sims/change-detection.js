@@ -26,7 +26,7 @@ LIB.sims['change-detection'] = () => {
       {set: {one: true}, cap: 'A friend who used to cancel on you. Each square is a plan: dark if they showed up, pale if they cancelled.'},
       {set: {all: true}, cap: 'Twenty such friends over twenty-four plans. Some of them have changed partway; the rest still cancel seven times in ten.'},
       {set: {line: true}, cap: 'Your alarm: decide they\'ve changed once they keep this many of their last six plans. The purple tick marks when it goes off.'},
-      {set: {reveal: true}, cap: 'Now the truth. Pink rows changed where the line is; blue rows never did. At two of six, the alarm goes off for almost everyone, often too soon.'},
+      {set: {reveal: true}, cap: 'Now the truth. Pink rows really changed, at the marked plan; blue rows never did. At two of six, the alarm goes off for almost everyone, often too soon.'},
       {set: {x: 6}, cap: 'Demand all six: false alarms all but vanish, and you notice real change many plans late, or never.'},
       {set: {bench: true}, cap: 'If a false alarm costs as much as four nights of delay, the best change-detection alarm sits here.'},
       {set: {x: 'best'}, cap: 'Every alarm trades noticing early against crying wolf. Waiting for proof is itself a choice to notice late.'},

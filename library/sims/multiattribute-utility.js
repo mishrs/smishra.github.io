@@ -26,7 +26,7 @@ LIB.sims['multiattribute-utility'] = () => {
     track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: p => Math.round(clamp(wx.inv(p), 0, 1) * 20) / 20},
     beats: [
       {set: {show: true}, cap: 'Forty apartments for rent. Across, the monthly rent; up, the commute in minutes. Cheaper ones tend to be farther out.'},
-      {set: {ctl: true}, cap: 'This sets how much rent matters to you against commute. Your utility adds the two, each weighted; the ringed apartment ranks first.'},
+      {set: {ctl: true}, cap: 'This sets how much rent matters to you against commute. Each apartment\'s score adds the two, weighted by how much each matters; the ringed apartment scores best.'},
       {set: {x: 1}, cap: 'Care only about rent: the cheapest wins, and with it a long ride.'},
       {set: {x: 0}, cap: 'Care only about commute: the closest wins, at a high rent.'},
       {set: {bench: true}, cap: 'Mint apartments form the frontier: no other is both cheaper and closer. Multiattribute utility says that whatever your weights, the winner is one of them.'},

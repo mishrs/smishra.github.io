@@ -25,13 +25,13 @@ LIB.sims['expected-utility-and-risk-premiums'] = () => {
       {set: {show: true}, cap: 'You have $2000 saved. The curve is how much each amount is worth to you: every extra dollar matters a little less than the one before.'},
       {set: {chord: true}, cap: 'A repair may cost nothing (seven times in ten) or $1000 (three in ten). On average it costs $300, leaving $1700: the dashed point.'},
       {set: {ce: true}, cap: 'But the gamble is worth only what the curve says: the same as a sure amount below $1700. The gap is your risk premium.'},
-      {set: {ctl: true}, cap: 'Ten fixed-price repair plans cost $300 to $480. This sets how cautiously you act. Acting risk-neutral, you buy only the $300 plan.'},
+      {set: {ctl: true}, cap: 'Ten fixed-price repair plans cost $300 to $480. This sets how cautiously you act. Acting as if risk doesn\'t matter to you, you buy only the $300 plan.'},
       {set: {bench: true}, cap: 'Your true curve sets your risk premium: certainty is worth about $75 above the expected cost to you here.'},
       {set: {x: 3}, cap: 'Act far more cautious than you are: you buy plans that charge more for certainty than it is worth to you.'},
       {set: {x: 1}, cap: 'Act on your true curve: buy exactly the plans worth their price. Paying above the expected cost is not a mistake when certainty is worth it.'},
       {set: {slider: true}, cap: 'What if you disliked risk more? Try the slider.'},
       {set: {lever: 2.5}, cap: 'The more you dislike risk, the more certainty is worth, and the more plans are worth buying.'},
-      {explore: true, cap: 'Your turn: drag the curvature you act on, and the slider.'}],
+      {explore: true, cap: 'Your turn: drag how cautiously you act, and the slider.'}],
     probe: s => ({...tally(s.x, s.lever), premium: premium(s.lever), maxPayAct: maxPay(s.x)}),
     build(svg) {
       E.axes = K.group(svg);

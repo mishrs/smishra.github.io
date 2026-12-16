@@ -26,7 +26,7 @@ LIB.sims['optimal-stopping'] = () => {
       {set: {ctl: true}, cap: 'Your rule: look at the first few without taking any, then take the first one better than all of those. Purple marks what you took.'},
       {set: {reveal: true}, cap: 'Pink rings mark the best of each ten. Looking at only one, you jump too soon and usually miss it.'},
       {set: {x: 7}, cap: 'Look at seven: the best one has often already gone by while you were looking.'},
-      {set: {bench: true}, cap: 'The secretary problem\'s answer: look at about 37% of them, then leap. This finds the best more often than any other rule.'},
+      {set: {bench: true}, cap: 'Mathematicians call this the secretary problem, and the answer is to look at about 37% of them, then leap. No rule finds the best more often.'},
       {set: {x: 'best'}, cap: 'Even the best rule finds the very best only about four hunts in ten. It wins by losing in the least bad way.'},
       {set: {slider: true}, cap: 'What if you had more apartments to see? Try the slider.'},
       {set: {lever: 20}, cap: 'With twenty to see, look at about seven first. The share stays near 37%.'},

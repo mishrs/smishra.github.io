@@ -32,19 +32,8 @@ LIB.mountStage = (host, sim) => {
   sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('.clab').textContent = c.label;
     counters[i].querySelector('.csub').textContent = c.sub; });
   q('.levname').textContent = sim.lever.name; inp.setAttribute('aria-label', sim.lever.name); inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
-  // the steps fall into the parts of the argument, named under their dots: the setup, your rule, trying it, the best,
-  // what moves it, your turn. A part never goes backward: once the best is shown, later moves of the drag still belong to it
-  const PARTS = ['the setup', 'your rule', 'trying it', 'the best', 'what moves it', 'your turn'];
-  const SET_RULE = ['ctl', 'line', 'win', 'known'];
-  let part = 0; const partOf = sim.beats.map((b, i) => { const k = Object.keys(b.set || {})[0], v = (b.set || {})[k];
-    const want = b.explore ? 5 : (k === 'slider' || k === 'lever') ? 4 : (k === 'bench' || v === 'best') ? 3
-      : SET_RULE.includes(k) ? 1 : (k === 'x' && part >= 1) ? 2 : part;
-    part = Math.max(part, want); return part; });
-  let grp = null;
-  sim.beats.forEach((b, i) => { if (!i || partOf[i] !== partOf[i - 1]) { grp = h('div', 'pgrp'); grp.appendChild(h('div', 'pdots'));
-      grp.appendChild(h('span', 'plab', PARTS[partOf[i]])); q('.pips').appendChild(grp); }
-    const p = h('button', 'pip'); p.setAttribute('aria-label', `step ${i + 1}, ${PARTS[partOf[i]]}`);
-    p.onclick = () => { stop(); go(i); }; grp.firstChild.appendChild(p); });
+  sim.beats.forEach((b, i) => { const p = h('button', 'pip'); p.setAttribute('aria-label', 'step ' + (i + 1));
+    p.onclick = () => { stop(); go(i); }; q('.pips').appendChild(p); });
 
   function checkSteps() {
     const bad = [], last = sim.beats.length - 1;
@@ -100,7 +89,6 @@ LIB.mountStage = (host, sim) => {
     q('.levval').textContent = sim.lever.fmt(st.lever);
     const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
-    box.querySelectorAll('.pgrp').forEach(g => g.classList.toggle('here', g.contains(box.querySelectorAll('.pip')[beat])));
     q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
