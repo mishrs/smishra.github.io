@@ -87,8 +87,10 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     const b = sim.beats[beat], out = sim.render(st);
     q('.caption').textContent = b.cap;
     if (b.explore) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
-      + '<svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true"><line x1="2" y1="7" x2="26" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
-      + '<circle cx="17" cy="7" r="5" fill="var(--pink, #C8709A)"/></svg></span>');   // the explore step: a slider mark, no words
+      + '<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">'
+      + '<line x1="3" y1="8" x2="31" y2="8" stroke="#D9D4CF" stroke-width="4" stroke-linecap="round"/>'
+      + '<line x1="3" y1="8" x2="20" y2="8" stroke="#3D3935" stroke-width="4" stroke-linecap="round"/>'
+      + '<circle cx="20" cy="8" r="6" fill="#3D3935"/></svg></span>');   // the explore step: a small copy of the slider below (dark fill, pale track), no words
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     legend(out.legend);
     q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
