@@ -1,5 +1,5 @@
 // Light/dark toggle: the bulb in the header. Lit bulb (aria-pressed="true") = light theme.
-// The theme is first set by the inline script in each page's <head> (saved choice, else the system setting),
+// The theme is first set by the inline script in each page's <head> (saved choice, else light),
 // so the page never flashes the wrong colours. Printing always uses the light theme.
 (function () {
   var root = document.documentElement;
