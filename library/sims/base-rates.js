@@ -25,15 +25,15 @@ LIB.sims['base-rates'] = () => {
     init: {x: 6, lever: 2, show: false, fraud: false, line: false, ring: false, count: false, miss: false, slider: false},
     track: {x0: xp(0), x1: xp(10), toX: s => xp(s.x), fromX: px => xp.inv(px)},
     beats: [
-      {set: {show: true}, cap: 'Imagine your bank checks 40 of your card payments. Each dot is one payment. The further right, the odder it looks.'},
-      {set: {fraud: true}, cap: 'Two of the 40 are fraud, in pink. Fraud tends to look odder, but not always.'},
-      {set: {line: true}, cap: 'The purple line is the bank\'s alert. A payment to its right freezes your card.'},
-      {set: {ring: true}, cap: 'Seven payments are to the right of the line, so seven alerts go off. Each now has a dark ring.'},
-      {set: {count: true}, cap: 'Count the pink ones inside the rings: only 1 of the 7 alerts is really fraud. The other 6 are your own payments.'},
-      {set: {miss: true}, cap: 'The other fraud is left of the line, so no alert goes off. The dashed ring marks the fraud the bank missed.'},
-      {set: {x: 5}, cap: 'Move the line left. Now both frauds set off an alert, but so do more of your own payments: 2 of 15 alerts are fraud.'},
-      {set: {lever: 12}, cap: 'Now imagine fraud were common: 12 of the 40 payments. Same line: now 11 of the 15 alerts are fraud, and one fraud is missed.'},
-      {explore: true, cap: 'An alert means more when fraud is common. Drag the line, or change how many payments are fraud.'}],
+      {set: {show: true}, cap: 'imagine 40 of your card payments, from normal to odd'},
+      {set: {fraud: true}, cap: '2 of the 40 are fraud: fraud tends to look odd'},
+      {set: {line: true}, cap: 'the alert: any payment right of the line'},
+      {set: {ring: true}, cap: '7 payments set off the alert'},
+      {set: {count: true}, cap: 'only 1 of the 7 alerts is fraud'},
+      {set: {miss: true}, cap: '1 fraud looks normal, so the alert misses it'},
+      {set: {x: 5}, cap: 'move the line left: now 2 of 15 alerts are fraud'},
+      {set: {lever: 12}, cap: 'make fraud common: 11 of 15 alerts are fraud, 1 missed'},
+      {explore: true, cap: 'an alert means more when fraud is common'}],
     probe: s => tally(s),                                                    // for tests: the counts behind a state
     build(svg) {
       E.axis = K.axisX(svg, {x0: xp(0), x1: xp(10), y: AX, ticks: [[xp(0), ''], [xp(10), '']]});
