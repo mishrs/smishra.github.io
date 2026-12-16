@@ -45,6 +45,6 @@ LIB.sims['law-of-small-numbers'] = () => {
       if (s.truth) legend.push({mark: 'line', col: COL.DARK, label: 'how good they all really are'});
       if (s.show) legend.push({mark: 'dot', col: COL.BLUE, label: s.sized ? 'one restaurant: bigger = more reviews' : 'one restaurant\'s average rating'});
       if (s.ring) legend.push({mark: 'ring', col: COL.DARK, label: 'highest and lowest ratings'});
-      return {counts: [], show: false, legend};
+      return {counts: [], show: false, legend, slider: s.same};
     }};
 };

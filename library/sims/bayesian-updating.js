@@ -51,6 +51,6 @@ LIB.sims['bayesian-updating'] = () => {
       if (s.show) legend.push({mark: 'dot', col: '#BDB6AF', label: 'what you\'d heard'});
       if (s.review) legend.push({mark: 'line', col: COL.PINK, label: 'your friend\'s review'});
       if (s.belief) legend.push({mark: 'dot', col: COL.DARK, label: 'what you believe now'});
-      return {counts: [miss(s.lever).toFixed(1) + '★'], show: s.count, legend};
+      return {counts: [miss(s.lever).toFixed(1) + '★'], show: s.count, legend, slider: s.belief};
     }};
 };

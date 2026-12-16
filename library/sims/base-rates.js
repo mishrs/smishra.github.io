@@ -54,6 +54,6 @@ LIB.sims['base-rates'] = () => {
       if (s.line) legend.push({mark: 'line', col: COL.PURPLE, label: 'alert line: right of it, your card freezes'});
       if (s.ring && s.line) legend.push({mark: 'ring', col: COL.DARK, label: 'set off an alert'});
       if (s.miss && t.missed) legend.push({mark: 'dashring', col: COL.DARK, label: 'fraud the alert missed'});
-      return {counts: [`${t.real} of ${t.alerts}`], show: s.count, legend};
+      return {counts: [`${t.real} of ${t.alerts}`], show: s.count, legend, slider: s.fraud};
     }};
 };

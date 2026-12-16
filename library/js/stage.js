@@ -93,7 +93,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
       + '<circle cx="20" cy="8" r="6" fill="#3D3935"/></svg></span>');   // the explore step: a small copy of the slider below (dark fill, pale track), no words
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     legend(out.legend);
-    q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
+    const lev = st.slider || explore || !!out.slider;   // a simulation may show its slider from the step where its value first matters
+    q('.lever').classList.toggle('off', !lev); inp.disabled = !lev; inp.value = st.lever;
     q('.levval').textContent = sim.lever.fmt(st.lever);
     const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
