@@ -77,6 +77,15 @@ footer a { color: var(--mid); } .mark { letter-spacing: .3px; }
 /* stage: the drawing scales with the column; text underneath stays full size */
 .stagewrap { margin: 10px 0 4px; }
 .stagebox { width: 100%; }
+/* the legend: beside the drawing, in the pale grey box of the lecture examples; empty until a mark appears */
+.stagemain { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.stagebox.haslegend .stagemain { grid-template-columns: 1fr 210px; }
+.legend { list-style: none; margin: 8px 0 0; padding: 0; display: none; }
+.stagebox.haslegend .legend { display: block; }
+.legend li { display: flex; align-items: center; gap: 10px; background: #EEEAE6; border-radius: 6px; padding: 6px 10px; margin-bottom: 8px;
+  font: 400 15px/1.3 'IBM Plex Sans', sans-serif; color: var(--ink); }
+.legend li svg { flex: none; }
+@media (max-width: 700px) { .stagebox.haslegend .stagemain { grid-template-columns: 1fr; } }
 svg.stage { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 svg.stage .mv { transition: transform .6s ease, opacity .45s ease; }
 svg.stage.dragging .mv { transition: none; }

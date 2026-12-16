@@ -11,7 +11,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   wrap.appendChild(box); host.appendChild(wrap);
   box.innerHTML = `
     <div class="caption" aria-live="polite"></div>
-    <svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg>
+    <div class="stagemain"><svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg><ul class="legend" aria-label="what the marks mean"></ul></div>
     <div class="row">
       <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
       <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
@@ -29,6 +29,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   let st, beat = 0, explore = false, timer = null, dragging = false, alive = true, last = performance.now();
 
   sim.build(svg);
+  counters.forEach((c, i) => { if (i >= sim.counters.length) c.remove(); });   // a simulation may use fewer than two
+  counters.length = sim.counters.length;
   sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('.clab').textContent = c.label;
     counters[i].querySelector('.csub').textContent = c.sub; });
   q('.levname').textContent = sim.lever.name; inp.setAttribute('aria-label', sim.lever.name); inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
@@ -88,6 +90,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
       + '<svg viewBox="0 0 28 14" width="28" height="14" aria-hidden="true"><line x1="2" y1="7" x2="26" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
       + '<circle cx="17" cy="7" r="5" fill="var(--pink, #C8709A)"/></svg></span>');   // the explore step: a slider mark, no words
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
+    legend(out.legend);
     q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
     q('.levval').textContent = sim.lever.fmt(st.lever);
     const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
@@ -96,6 +99,15 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
     if (!dragging) reveal(before);
+  }
+  // the legend: one entry per kind of mark on screen, in the order the marks appeared; it stays while its mark is visible
+  const sw = {dot: c => `<circle cx="10" cy="10" r="7" fill="${c}"/>`,
+    ring: c => `<circle cx="10" cy="10" r="7" fill="#fff" stroke="${c}" stroke-width="2.5"/>`,
+    dashring: c => `<circle cx="10" cy="10" r="7" fill="#fff" stroke="${c}" stroke-width="2.5" stroke-dasharray="3 2.5"/>`,
+    line: c => `<line x1="10" y1="1" x2="10" y2="19" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`};
+  function legend(items) {
+    const ul = q('.legend'); box.classList.toggle('haslegend', !!(items && items.length));
+    ul.innerHTML = (items || []).map(it => `<li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">${sw[it.mark](it.col)}</svg><span>${it.label}</span></li>`).join('');
   }
   // autoplay waits for the motion to settle, then for the caption to be read
   const dwell = () => 1400 + 55 * sim.beats[beat].cap.length;
