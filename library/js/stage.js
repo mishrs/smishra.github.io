@@ -141,6 +141,6 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
   go(0); requestAnimationFrame(loop);
   return {destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); },
-    next() { stop(); go(beat + 1); }, back() { stop(); go(beat - 1); },
+    next() { stop(); go(beat + 1); }, back() { stop(); go(beat - 1); }, end() { stop(); go(sim.beats.length - 1); },
     atEnd: () => beat === sim.beats.length - 1, atStart: () => beat === 0};
 };
