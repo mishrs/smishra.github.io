@@ -8,7 +8,7 @@
 @font-face{font-family:"IBM Plex Serif";font-weight:600;font-style:italic;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-600-italic.woff2) format("woff2")}
 
 /* palette: the lecture decks' pastels, with one job per colour in both themes (toggle: /theme.js).
-   Green: page titles and section headings. Blue: links. Pink: years and labels.
+   Green: page titles, section headings and years. Blue: links. Pink: labels.
    Yellow: highlights and navigation (current page, selected pills, student stars).
    Light: the colours are fills and marks and all text is warm grey. Dark: they also colour text. */
 :root{
@@ -85,7 +85,8 @@ strong,b{font-weight:600}
 h2{color:var(--title);font:600 1.4rem/1.2 var(--sans);letter-spacing:-.01em;margin:0}
 .count{margin:0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
 .year{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.5rem;border-bottom:1px solid var(--rule);padding:1.1rem 0}
-.yr{margin:0;font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums;position:sticky;top:1rem;align-self:start;justify-self:start;width:fit-content;color:var(--label);background:var(--label-bg);padding:var(--label-pad);border-radius:999px}
+.yr{margin:0;font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums;position:sticky;top:1rem;align-self:start;justify-self:start;width:fit-content;color:#1F1C1A;background:var(--bar);padding:var(--label-pad);border-radius:999px}
+:root[data-theme="dark"] .yr{color:var(--bar);background:transparent}
 .year ol{list-style:none;margin:0;padding:0;max-width:46rem}
 .year li{padding-left:1.25rem;text-indent:-1.25rem;margin:0 0 .8rem;font-size:1rem;line-height:1.6}
 .year li:last-child{margin-bottom:0}
