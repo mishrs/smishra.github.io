@@ -6,7 +6,7 @@
 <title>Working model (draft)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 @font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
@@ -29,10 +29,13 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 <body>
 <div class="sitehead">
   <header class="top">
+    <a class="house" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M1.6 8.8 9.5 1.9l7.9 6.9M3.8 7.4v9.7h11.4V7.4M7.6 17.1v-5h3.8v5"/></svg>
+    </a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li><a href="/teaching/">Teaching</a></li>
+        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept library</a><a href="/teaching/#mcs4870">Behavioural Science and Technology in Sales (MCS*4870)</a><a href="/teaching/#mcs4880">Sales and Negotiation (MCS*4880)</a><a href="/teaching/#mgmt3200de">Negotiation and Conflict Management (MGMT*3200DE)</a><a href="/teaching/#mcs3620">Integrated Marketing Communications (MCS*3620)</a><a href="/teaching/#mcs6050">Research Methods in Marketing and Consumer Studies (MCS*6050)</a></div></div></li>
         <li><a href="/consulting/">Consulting</a></li>
         <li><a href="/personal/">Personal</a></li>
         <li><a href="https://drive.google.com/file/d/1swhuSBe1nIX6GwRmDmi4-2cvIyozk9Iu/view">CV</a></li>

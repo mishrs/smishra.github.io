@@ -49,6 +49,17 @@ a:hover{text-decoration-color:var(--link-hover)}
 .top nav a{color:var(--muted);text-decoration:none;padding:.15em .7em;border-radius:999px}
 .top nav a:hover{color:var(--ink)}
 .top nav a[aria-current="page"]{color:var(--sel-ink);background:var(--sel-bg)}
+.house{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-right:auto;flex:none;color:var(--muted);border-radius:999px}
+.house:hover{color:var(--ink)}
+.house svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+/* Teaching drop-down: opens on mouse-over or keyboard focus; touch screens go straight to the Teaching page */
+.top .menu{position:relative}
+.top .sub{display:none;position:absolute;z-index:30;top:100%;left:50%;transform:translateX(-50%);padding-top:.5rem;width:max-content;max-width:min(30rem,90vw)}
+.top .sub>div{display:grid;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.35rem;box-shadow:0 8px 24px #0000001f}
+.top nav .sub a{border-radius:6px;padding:.45em .75em;line-height:1.35}
+.top nav .sub a:hover{background:var(--rule)}
+.top .menu:hover .sub,.top .menu:focus-within .sub{display:block}
+@media (hover:none){.top .menu:hover .sub,.top .menu:focus-within .sub{display:none}}
 .theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:999px}
 .theme:hover{color:var(--ink)}
 .theme svg{width:15px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -129,6 +140,6 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
-  .top nav,.theme{display:none}
+  .top nav,.theme,.house{display:none}
   body{background:#fff}
 }
