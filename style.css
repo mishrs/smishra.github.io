@@ -144,3 +144,6 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
   .top nav,.theme,.house{display:none}
   body{background:#fff}
 }
+.funding .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.25rem}
+.funding .stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
+.funding .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
