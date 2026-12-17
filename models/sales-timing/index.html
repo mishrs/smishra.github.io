@@ -53,7 +53,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 </div>
 <header>
   <h1>The ecology of sales performance<span>An interactive, state-dependent model of selling</span></h1>
-<div class="authors">Sandeep Mishra</div><div class="affil">University of Guelph · Working model · User-supplied inputs</div>
+<div class="authors">Sandeep Mishra</div><div class="affil">University of Guelph · Working model · Editable assumptions</div>
 <div class="cite">I thank <strong>Loren Padelford</strong> and <strong>Mark Bergen</strong> for the insights into sales practice that helped shape this model.</div>
 </header>
 <style>
@@ -109,11 +109,24 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 #rateLabel{font-size:13px}#rateChoice{padding:3px 5px;min-height:30px}
 #analysisControls button[hidden],#rateLabel[hidden]{display:none}
 #analysisControls button{font-size:13px;padding:4px 8px}
+#delta{font:500 16px/1.35 'IBM Plex Sans',sans-serif;border-left:3px solid var(--chart-b);padding-left:10px;margin:9px 0}
+#editor input[type=range],.fields input[type=range]{padding:0;border:none;display:block;width:100%;height:18px;margin:0;cursor:pointer;accent-color:var(--ink)}
+#editor input.unset,.fields input.unset{opacity:.45}
+.marginRow{display:flex;align-items:center;gap:14px}.marginRow .pair{width:100px}
+.fields>div{display:grid;grid-template-columns:minmax(45px,1fr) minmax(54px,1fr);align-items:center;gap:6px}
+.fields input[type=number]{padding:4px;font-variant-numeric:tabular-nums}
+.fields{grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.fields>div input[type=range]{grid-column:1;grid-row:1}
+.fields>div input[type=number]{grid-column:2;grid-row:1}
+.fields>div input[data-col="0"][type=range]{accent-color:var(--chart-a)}
+.fields>div input[data-col="1"][type=range]{accent-color:var(--chart-b)}
+@media(max-width:1040px){.fields>div{display:block}.fields{gap:5px 8px}}
+@media(max-width:680px){#editor input[type=range],.fields input[type=range]{height:25px}}
 </style>
 <main>
 <div class="wide ctl" id="tabs"></div>
 <div class="wide"><h2 id="question"></h2>
-<p class="small">Both scenarios start alike. The funnel uses the worked example (20%, 40%, 60%, 80%). Other defaults use unit quantities, equal probabilities and zero effects. No industry estimates are assumed.</p></div>
+<p class="small">Move a slider or type a value. Keep A as your starting point and change B to test an idea. The starting values are examples, not industry averages.</p></div>
 <section class="card" id="inputs" aria-label="Scenario inputs">
 <div class="fields" id="fields"></div>
 <div class="ctl" style="margin-top:12px"><button id="copy">Copy A to B</button><button id="reset">Reset this tab</button></div>
@@ -124,11 +137,11 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 <div id="editor" hidden></div><div id="diagnostic" aria-live="polite"></div>
 <div id="chartlabel" class="small"></div><svg id="plot" role="img"></svg>
 </aside>
-<section class="wide card"><h2>How this comparison works</h2><p id="hint"></p><p id="formula"></p><p id="note"></p>
-<p id="logic" class="small"></p>
+<section class="wide card"><h2>How this comparison works</h2><p id="hint"></p><details><summary>Equations and assumptions</summary><p id="formula"></p><p id="note"></p>
+<p id="logic" class="small"></p></details>
 <details><summary>Inputs and interpretation</summary>
-<p>Change either column to recalculate immediately. Number fields allow exact values. The percentage sliders use the full probability scale. Inputs persist within each tab until reset or reload. Tabs are separate experiments.</p>
-<p>Use the same currency and time period across both scenarios. The default funnel represents one attempt worth one unit if successful. A 100% skill ceiling and gross margin represent the full unit with no reduction. Starting values illustrate the equations. They carry no information about a market, a person or an intervention.</p></details>
+<p>Change either column to recalculate immediately. Number fields allow exact values. Percentage sliders cover 0–100%. For other values, type any valid number to rescale the slider. The ends of a slider are display settings. Inputs persist within each tab until reset or reload. Tabs are separate experiments.</p>
+<p>Use the same currency and time period across both scenarios. The example uses 20%, 40%, 60% and 80% for the four sales stages. The other defaults use unit quantities, equal probabilities and zero effects. The default funnel represents one attempt worth one unit if successful. A 100% skill ceiling and gross margin represent the full unit with no reduction. Starting values illustrate the equations. They carry no information about a market, a person or an intervention.</p></details>
 </section>
 <footer><a href="/consulting/#simulations">Consulting · Simulations</a> · <a href="/models/state-dependent-risk-taking/">State-dependent risk-taking</a></footer>
 </main>
@@ -136,14 +149,14 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 'use strict';
 const $=id=>document.getElementById(id);
 const labels={
- T:'Selling minutes',t:'Minutes per attempt',a:'Access (%)',e:'Engagement given access (%)',q:'Qualification given engagement (%)',c:'Closing given qualification (%)',v:'Mean transaction value',
- entry:'Entry per period (%)',exit:'Exit per period (%)',k:'Periods between contacts',n:'Consecutive refusals',fit:'Prior probability of fit (%)',wait:'Periods since last refusal',
+ T:'Selling time (minutes)',t:'Minutes per attempt',a:'People reached (%)',e:'Of those reached, who engages? (%)',q:'Of those engaged, who qualifies? (%)',c:'Of those qualified, who buys? (%)',v:'Average sale value',
+ entry:'Share of unready buyers becoming ready (%)',exit:'Share leaving without buying (%)',k:'Periods between contacts',n:'Consecutive refusals',fit:'Chance of a fit before contact (%)',wait:'Periods since last refusal',
  N:'Total buyers',A:'Currently ready',C:'Expected sales this period',
- initial:'Initial skill (%)',ceiling:'Attainable skill (%)',rate:'Learning rate per repetition',practice:'Effective repetitions',more:'Additional repetitions',
- F:'Current fatigue',r:'Recovery per period (%)',w:'Workload',j:'Refusals',aW:'Fatigue per workload unit',bJ:'Fatigue per refusal',g:'Engagement sensitivity to fatigue',base:'Rested engagement (%)',
- revenue:'Revenue to date',quota:'Quota',remaining:'Maximum additional revenue possible',
+ initial:'Initial skill (%)',ceiling:'Attainable skill (%)',rate:'Learning rate per repetition',practice:'Practice rounds completed',more:'Extra practice rounds',
+ F:'Starting fatigue',r:'Recovery per period (%)',w:'Workload',j:'Refusals',aW:'Fatigue per workload unit',bJ:'Fatigue per refusal',g:'How strongly fatigue reduces engagement',base:'Rested engagement (%)',
+ revenue:'Revenue to date',quota:'Quota',remaining:'Revenue if all remaining deals close',
  observed:'Observed sales',expected:'Expected sales for this territory',
- margin:'Gross margin (%)',cost:'Total costs beyond cost of goods',team:'Number of sellers',value:'Expected future contribution before transition costs',transition:'Transition costs'
+ margin:'Gross margin (%)',cost:'Costs beyond the cost of goods',team:'Number of sellers',value:'Expected future contribution before transition costs',transition:'Transition costs'
 };
 const funnel='T t a e q c v', eq='E[R] = (T / t̄) × pₐ × pₑ × p_Q × p_C × V';
 function sales(x){
@@ -190,7 +203,7 @@ const pages=[
 
 const defaults={T:1,t:1,a:20,e:40,q:60,c:80,v:1,entry:50,exit:50,k:1,n:1,fit:50,wait:1,N:1,A:1,C:0,initial:50,ceiling:100,rate:0,practice:1,more:1,F:0,r:50,w:1,j:1,aW:0,bJ:0,g:0,base:50,revenue:1,quota:1,remaining:1,observed:1,expected:1,margin:100,cost:0,team:1,value:1,transition:0};
 const states=pages.map(()=>[{...defaults},{...defaults}]);
-const isPct=k=>labels[k].includes('(%)'),integer=k=>['n','k','wait','N','team','practice','more','j'].includes(k);
+const isPct=k=>(labels[k]||'').includes('(%)'),integer=k=>['n','k','wait','N','team','practice','more','j'].includes(k);
 let index=0;
 const fmt=v=>new Intl.NumberFormat('en-CA',{maximumSignificantDigits:6,notation:Math.abs(v)>=1e7||Math.abs(v)>0&&Math.abs(v)<.00001?'scientific':'standard'}).format(v);
 function calculate(i,values){
@@ -244,12 +257,51 @@ function flow(){
  const lost=Math.max(...rows.map(r=>r.lost));
  const volume=Number(states[index][focusCol].T)*(index===5?Number(states[index][focusCol].team):1);
  const message=!volume?'No attempts. Increasing a success rate alone cannot produce sales.':!peak?lost?'Multiple stages block sales. Changing just one cannot restore flow.':'Every stage already converts at 100%.':
- 'Largest gain from one point: <strong>'+topNames(rows,'lift')+'</strong> (+'+short(peak)+' sales per 100 attempts).';
- $('diagnostic').innerHTML='<div class="flow"><b>Stage</b><b>Through</b><b>Lost here</b><b>Extra sales</b>'+rows.map(r=>'<span>'+r.name+'</span><span>'+short(r.remaining)+rail(r.remaining,100,'pass')+'</span><span>'+short(r.lost)+rail(r.lost,100,'drop')+'</span><span>'+short(r.lift)+rail(r.lift,peak,'gain')+'</span>').join('')+'</div><p class="small">'+(focusCol?'B':'A')+' · Per 100 attempts. Extra sales tests +1 percentage point at one stage, capped at 100%. Each blue bar is scaled to the largest gain.</p><p class="insight">'+(lost?'Most lost: <strong>'+topNames(rows,'lost')+'</strong>. ':'')+message+'</p>';
+ 'Improving <strong>'+topNames(rows,'lift')+'</strong> by up to one percentage point adds the most sales, about '+short(peak)+' per 100 attempts.';
+ $('diagnostic').innerHTML='<div class="flow"><b>Stage</b><b>Through</b><b>Lost here</b><b>Extra sales</b>'+rows.map(r=>'<span>'+r.name+'</span><span>'+short(r.remaining)+rail(r.remaining,100,'pass')+'</span><span>'+short(r.lost)+rail(r.lost,100,'drop')+'</span><span>'+short(r.lift)+rail(r.lift,peak,'gain')+'</span>').join('')+'</div><p class="small">'+(focusCol?'B':'A')+' · Per 100 attempts. Extra sales tests +1 percentage point at one stage, capped at 100%. Each blue bar is scaled to the largest gain.</p><p class="insight">'+(lost?'The biggest drop is at <strong>'+topNames(rows,'lost')+'</strong>, where '+short(lost)+' out of 100 attempts end. ':'')+message+'</p>';
+}
+// These limits set the initial travel of a slider, never a cap on typed inputs.
+function limits(k,v){
+ if(isPct(k)||k==='gains')return [0,100,.1];
+ const count=integer(k),signed=k==='value';
+ const fixed=['rate','aW','bJ','g'].includes(k);
+ const magnitude=Math.abs(Number(v))||0;
+ const base=count?10:fixed?1:k==='costs'?(magnitude||1):5;
+ const hi=Math.min(Number.MAX_VALUE,Math.max(base,magnitude*2));
+ const step=count?1:hi/1000;
+ return [signed?-hi:k==='t'?step:(['n','k'].includes(k)?1:0),hi,step]
+}
+function slider(k,v,attr){
+ const [min,max,step]=limits(k,v);
+ return '<input type="range" min="'+min+'" max="'+max+'" step="'+step+'"'+(v===''?attr.replace('value=""','value="0"'):attr)+(v===''?' class="unset" aria-valuetext="Not entered"':'')+'>'
+}
+function syncInput(el,k){
+ const drag=el.type==='range',range=drag?el:el.nextElementSibling;
+ if(!range)return;
+ if(drag)el.previousElementSibling.value=el.value;
+ else if(el.value!==''){
+  const [min,max,step]=limits(k,el.value);
+  range.min=min;range.max=max;range.step=step;range.value=el.value
+ }
+ if(el.value===''){
+  range.value=range.min;range.classList.add('unset');range.setAttribute('aria-valuetext','Not entered')
+ }else{
+  range.classList.remove('unset');range.removeAttribute('aria-valuetext')
+ }
+}
+function extend(e){
+ const el=e.target,k=el.dataset.key||el.dataset.kind;
+ if(el.type!=='range'||isPct(k)||k==='gains')return;
+ if(+el.value===+el.max||k==='value'&&+el.value===+el.min)syncInput(el.previousElementSibling,k)
+}
+$('editor').onchange=$('fields').onchange=extend;
+function planControl(k,v,label,i){
+ const attr=' data-kind="'+k+'" data-row="'+i+'" aria-label="'+label+'" value="'+v+'"';
+ return '<div class="pair"><input type="number" min="0" step="any" placeholder="—"'+attr+'>'+slider(k,v,attr)+'</div>'
 }
 function setupPlan(){
  const plan=plans[index];
- $('editor').innerHTML='<div class="budget"><b>Stage</b><b>Gain (pt)</b><b>Cost</b><b>Break-even</b><b>Net gain</b>'+stageNames.map((n,i)=>'<span>'+n+'</span>'+['gains','costs'].map(k=>'<input aria-label="'+n+(k==='gains'?' expected gain in percentage points':' investment cost')+'" type="number" step="any" min="0" data-row="'+i+'" data-kind="'+k+'" value="'+plan[k][i]+'" placeholder="—">').join('')+'<span id="be'+i+'"></span><span id="net'+i+'"></span>').join('')+'</div>'+(index===0?'<label class="small">Gross margin (%) <input data-kind="margin" type="number" min="0" max="100" step="any" value="'+plan.margin+'"></label>':'')+'<p class="small">Enter an attainable gain in percentage points and total cost for each alternative over the selling period. Break-even is the most you can spend before the gain disappears. Blank costs stay unknown.</p>';
+ $('editor').innerHTML='<div class="budget"><b>Stage</b><b>Gain (pt)</b><b>Cost</b><b>Spend up to</b><b>Net gain</b>'+stageNames.map((n,i)=>'<span>'+n+'</span>'+planControl('gains',plan.gains[i],n+' increase in percentage points',i)+planControl('costs',plan.costs[i],n+' investment cost',i)+'<span id="be'+i+'"></span><span id="net'+i+'"></span>').join('')+'</div>'+(index===0?'<div class="marginRow">Gross margin (%) '+planControl('margin',plan.margin,'Gross margin percent',0)+'</div>':'')+'<p class="small">Set the gain you expect in percentage points. “Spend up to” shows the most you can pay before the gain disappears. Enter zero for a free change. A blank cost is unknown.</p>';
 }
 function investment(){
  const plan=plans[index],x=states[index][focusCol];
@@ -258,18 +310,22 @@ function investment(){
  let complete=true;
  for(const r of rows){
   const i=r.i,ok=valid(plan.gains[i])&&+plan.gains[i]+Number(x[stageKeys[i]])<=100&&valid(plan.margin)&&plan.margin<=100&&Number.isFinite(r.value);
+  const priceSlider=$('editor').querySelector?.('input[type="range"][data-kind="costs"][data-row="'+i+'"]');
+  if(priceSlider&&plan.costs[i]===''&&ok&&r.value>0&&Number.isFinite(2*r.value)){
+   priceSlider.max=2*r.value;priceSlider.step=2*r.value/1000;priceSlider.value=0
+  }
   const priced=ok&&valid(plan.costs[i])&&Number.isFinite(r.net);
   $('be'+i).textContent=ok?short(r.value):'Check';
   $('net'+i).textContent=priced?short(r.net):'—';
   if(!priced)complete=false;
  }
- let msg='Enter all four costs to rank investments by net gain.';
+ let msg='Enter all four costs to see which change leaves you the most money.';
  if(!valid(plan.margin)||plan.margin>100)msg='Enter a margin from 0 to 100%.';
  else if(plan.gains.some((g,i)=>!valid(g)||Number(g)+Number(x[stageKeys[i]])>100))msg='Check the gains. Each resulting rate must stay within 0–100%.';
  else if(plan.costs.some(c=>c!==''&&!valid(c)))msg='Costs must be zero or positive.';
  else if(complete){
   const best=Math.max(...rows.map(r=>r.net));
-  msg=best>0?'Highest net gain: <strong>'+topNames(rows,'net')+'</strong> (+'+fmt(best)+').':'No option earns a positive net gain. Keeping the scenario unchanged yields zero incremental gain.';
+  msg=best>0?'Putting the money into <strong>'+topNames(rows,'net')+'</strong> leaves the most after costs, a gain of '+fmt(best)+'.':'No option earns a positive net gain. You would do at least as well keeping the current approach.';
   const scale=Math.max(...rows.map(r=>Math.abs(r.net)))||1;
   msg+='<div class="rank">'+rows.sort((a,b)=>b.net-a.net).map(r=>'<span>'+r.name+'</span><div class="axis"><i style="left:'+(50+Math.min(0,r.net/scale)*50)+'%;width:'+Math.abs(r.net/scale)*50+'%;background:var(--chart-'+(r.net<0?'a':'b')+')"></i></div><span>'+short(r.net)+'</span>').join('')+'</div>'
  }
@@ -278,6 +334,7 @@ function investment(){
 $('editor').oninput=e=>{
  const {kind,row}=e.target.dataset;
  if(!kind)return;
+ syncInput(e.target,kind);
  if(kind==='margin')plans[index].margin=e.target.value;
  else plans[index][kind][row]=e.target.value;
  render();
@@ -330,9 +387,9 @@ function decisionMap(){
  let tip=full===0?'Changing this rate cannot change B’s outcome.':target<0?'B leads even at 0%.':needed>100+1e-10?'Even 100% cannot match A at this speed.':'B needs <strong>'+fmt(Math.min(100,needed))+'%</strong> '+name.toLowerCase()+' to match A.';
  if(full>0&&target>0&&rate>0){
   const limit=t*(full/target)*(rate/100);
-  if(limit>0&&Number.isFinite(limit))tip+=' At '+fmt(rate)+'%, B can spend up to <strong>'+fmt(limit)+' min</strong> per attempt to match or beat A.';
+  if(limit>0&&Number.isFinite(limit))tip+=' With the rate at '+fmt(rate)+'%, B can spend up to <strong>'+fmt(limit)+' min</strong> per attempt to match or beat A.';
  }
- panel.innerHTML='<p class="small">'+name+' in B · '+(index===0?'Expected revenue':'Net contribution')+'</p><svg id="decision" viewBox="0 0 470 189" role="img" aria-label="'+name+' versus minutes per attempt in B. '+verdict+'."></svg><div class="mapkey">'+(tie?'Equal throughout':'<span class="colA">A leads</span><span class="colB">B leads</span>')+'<span>● Current B</span></div><p class="insight"><strong>'+verdict+'.</strong> '+tip+'</p><p class="small">Select a point to set B’s time and rate together. A stays fixed. Include preparation in time per attempt. The map tests possible gains without assuming preparation causes them.</p>';
+ panel.innerHTML='<p class="small">'+name+' in B · '+(index===0?'Expected revenue':'Net contribution')+'</p><svg id="decision" viewBox="0 0 470 189" role="img" aria-label="'+name+' versus minutes per attempt in B. '+verdict+'."></svg><div class="mapkey">'+(tie?'Equal throughout':'<span class="colA">A leads</span><span class="colB">B leads</span>')+'<span>● Current B</span></div><p class="insight"><strong>'+verdict+'.</strong> '+tip+'</p><p class="small">Select a point to set B’s time and rate together. '+(line.length===2&&full>0&&target>0?'Above the line, B earns more. Below it, A earns more. ':'')+'Count preparation time in each attempt.</p>';
  const chart=$('decision');chart.innerHTML=svg;
  chart.onclick=e=>{
   const m=chart.getScreenCTM();if(!m)return;
@@ -379,7 +436,50 @@ function responsePlot(a,b,key){
  svg+='<circle cx="'+X(+scenarios[j][variable])+'" cy="'+Y([a,b][j][key])+'" r="'+(j?4:7)+'" fill="'+color+'"/>';
  });
  const plot=$('plot');plot.style.height='auto';plot.setAttribute('viewBox','0 0 464 190');plot.setAttribute('aria-label',key+' by '+labels[variable]+'. Scenario A '+fmt(a[key])+', B '+fmt(b[key]));plot.innerHTML=svg;
- $('chartlabel').textContent=key+' as '+labels[variable].toLowerCase()+' changes. A is solid, B dashed. Dots mark current inputs.';
+ $('chartlabel').textContent=key+' · '+({1:'Move right to wait longer between refusal and follow-up.',2:'Move right to see more buyers become ready.',4:'Move right to add practice rounds.',6:'Move right to increase workload.',7:'Move right to earn more toward quota. Zero means you have met it.',8:'Move right to increase sales. Zero means sales match expectations.',9:'Move right to increase the cost of switching.'})[index]+' A is solid and B is dashed. Dots show your settings.';
+}
+function explain(a,b){
+ const [A,B]=states[index],u=Object.values(a),v=Object.values(b);
+ const diff=v[0]-u[0],amount=fmt(Math.abs(diff)),lead=diff>0?'B':'A',other=diff>0?'A':'B';
+ const same=Math.abs(diff)<=Number.EPSILON*8*Math.max(Math.abs(u[0]),Math.abs(v[0]));
+ const equal=pages[index][2].split(' ').every(k=>+A[k]===+B[k]);
+ const pctChange=u[0]>0&&Number.isFinite(diff/u[0]*100)?' ('+fmt(Math.abs(diff/u[0]*100))+'% '+(diff>0?'more':'less')+')':'';
+ if(!Number.isFinite(diff))return 'The difference is too large to display. Use smaller units.';
+ 
+ switch(index){
+ case 0:{
+  if(same&&equal){
+   if(!u[2])return 'No selling time means no attempts. Add selling minutes to try a different approach.';
+   return 'At these rates, 100 attempts would produce about '+fmt(100*A.a/100*A.e/100*A.q/100*A.c/100)+' sales on average. Change B to see what would improve that result.'
+  }
+  const result=same?'Both approaches earn the same revenue.':'B would earn '+amount+(diff>0?' more':' less')+' in revenue than A'+pctChange+'.';
+  if(v[2]<u[2])return result+' B allows fewer attempts. '+(same?'The value per attempt offsets that loss.':diff>0?'Each attempt earns enough to make up the difference.':'The return per attempt does not cover the lost volume.');
+  if(v[2]>u[2]&&diff<0)return result+' B makes more attempts, but earns less from each one.';
+  return result+' This compares revenue before costs.'
+ }
+ case 1:return (same?'Both schedules give a '+fmt(u[0])+'% chance of a sale at the next contact.':'The next contact is more likely to lead to a sale in '+lead+' by '+amount+' percentage points.')+' This measures the next attempt only. Waiting longer can leave time for fewer attempts.';
+ case 2:{
+  const change=(x,n)=>n===0?x+' keeps the same number of ready buyers':x+(n>0?' gains ':' loses ')+fmt(Math.abs(n))+' ready buyers on average';
+  return (equal?change('Each territory',u[1]):change('A',u[1])+'. '+change('B',v[1]))+'. '+(v[1]<0?'In B, sales and other exits outpace new buyers.':'Compare the number entering with the number buying or leaving.')
+ }
+ case 3:case 5:case 10:case 9:{
+  const names={3:'hiring options',5:'teams',9:'retention options',10:'processes'};
+  const bothNegative=u[0]<0&&v[0]<0;
+  const line=same?'Both '+names[index]+' leave the same amount after costs.':bothNegative?'Both lose money. '+lead+' loses '+amount+' less.':lead+' leaves '+amount+' more than '+other+' after costs.';
+  if(index===10&&!equal)return line+(diff>0?' The change to B pays for itself under these assumptions.':same?' Switching breaks even.':' Switching to B would reduce your return.');
+  return line+' '+({3:'Compare candidates over the same period and territory.',5:'Include the whole team’s costs and check that there are enough buyers for the extra calls.',9:'Include lost sales during vacancies and the cost of training replacements.',10:'Put the current process in A and include the tool and review costs in B.'})[index]
+ }
+ case 4:return (same?'Both plans add '+fmt(u[0])+' percentage points of skill.':'Practice adds '+amount+' more percentage points in '+lead+' than in '+other+'.')+(+B.rate===0?' The learning rate in B is zero. Raise it to see how practice could help.':+B.more===0?' Set extra repetitions in B to test a training block.':' Compare the skill gained with the time required.');
+ case 6:return (same?'Both scenarios leave engagement at '+fmt(u[0])+'%.':lead+' has a '+amount+' percentage point advantage in engagement next period.')+(+B.g===0?' B assumes fatigue has no effect on engagement. Raise its sensitivity to test that assumption.':' In B, fatigue reduces engagement by '+fmt(+B.base-v[0])+' percentage points from the rested level.');
+ case 7:{
+  const status=(name,x)=>x[0]>=0?name+(x[0]===0?' has met quota.':' is '+fmt(x[0])+' above quota.'):x[1]<0?name+' would still be '+fmt(-x[1])+' short even if every remaining deal closed.':name+' needs '+fmt(-x[0])+' more to hit quota. '+(x[1]===0?'Every remaining deal must close.':'That is within reach.');
+  return equal?status('Each scenario',u):status('A',u)+' '+status('B',v)
+ }
+ case 8:{
+  const gap=(n,x)=>n+(x===0?' matches expectations.':' is '+fmt(Math.abs(x))+' sales '+(x>0?'above':'below')+' expectations.');
+  return (equal?gap('Each scenario',u[0]):gap('A',u[0])+' '+gap('B',v[0]))+' This gap alone cannot tell you how much credit or blame belongs to the seller.'
+ }
+ }
 }
 function render(){
  $('analysisControls').hidden=!isFunnel();
@@ -395,8 +495,9 @@ function render(){
  const msgs=[a,b].map((v,i)=>typeof v==='string'?('Scenario '+(i?'B':'A')+' · '+v):'').filter(Boolean);
  if(msgs.length){$('results').textContent=msgs.join(' ');return}
  $('editor').hidden=!isFunnel()||!investing;
- const key=Object.keys(a)[0],diff=b[key]-a[key];
- $('results').innerHTML='<div class="result"><strong>Outcome</strong><b class="colA">A</b><b class="colB">B</b>'+Object.keys(a).map(k=>'<span>'+k+'</span><strong>'+fmt(a[k])+'</strong><strong>'+fmt(b[k])+'</strong>').join('')+'</div><div id="delta">'+key+' · B − A = '+(Number.isFinite(diff)?fmt(diff):'out of range')+(key.endsWith('(%)')?' percentage points':'')+'</div>';
+ const key=Object.keys(a)[0];
+ $('results').innerHTML='<div class="result"><strong>Outcome</strong><b class="colA">A</b><b class="colB">B</b>'+Object.keys(a).map(k=>'<span>'+k+'</span><strong>'+fmt(a[k])+'</strong><strong>'+fmt(b[k])+'</strong>').join('')+'</div>';
+ $('results').innerHTML='<p id="delta">'+explain(a,b)+'</p>'+$('results').innerHTML;
  const keys=pages[index][2].split(' ');
  const selected=keys.filter(k=>states[index][0][k]!=states[index][1][k]);
  $('chartlabel').textContent=selected.length?'Changed inputs · '+selected.map(k=>labels[k]).join(', '):'Identical inputs. Change either column to compare outcomes.';
@@ -416,7 +517,7 @@ function show(){
  $('question').textContent=question;$('hint').textContent=hint;$('formula').textContent=formula;$('note').textContent=note;
  $('fields').innerHTML='<strong>Inputs</strong><b class="colA">Scenario A</b><b class="colB">Scenario B</b>'+keys.split(' ').map(k=>'<span>'+labels[k]+'</span>'+states[index].map((v,i)=>{
  const attr=' data-col="'+i+'" data-key="'+k+'" value="'+v[k]+'" aria-label="'+labels[k]+' scenario '+(i?'B':'A')+'"';
- return '<div><input type="number" '+(k==='value'?'':'min="'+(['n','k'].includes(k)?1:0)+'" ')+(isPct(k)?'max="100" ':'')+'step="'+(integer(k)?1:'any')+'"'+attr+'>'+(isPct(k)?'<input type="range" min="0" max="100" step="0.1"'+attr+'>':'')+'</div>'
+ return '<div><input type="number" '+(k==='value'?'':'min="'+(['n','k'].includes(k)?1:0)+'" ')+(isPct(k)?'max="100" ':'')+'step="'+(integer(k)?1:'any')+'"'+attr+'>'+slider(k,v[k],attr)+'</div>'
  }).join('')).join('');
  render()
 }
@@ -425,8 +526,7 @@ $('fields').oninput=e=>{
  const el=e.target,{key,col}=el.dataset;
  if(key==='t')bounds=null;
  states[index][col][key]=el.value;
- const pair=el.type==='range'?el.previousElementSibling:el.nextElementSibling;
- if(pair&&el.value!=='')pair.value=el.value;
+ syncInput(el,key);
  if(isFunnel())focusScenario(+col);else render()
 };
 $('copy').onclick=()=>{bounds=null;states[index][1]={...states[index][0]};show()};
