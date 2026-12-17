@@ -1,7 +1,8 @@
 'use strict';
-// lens model (Brunswik 1956; Hammond 1955; Tucker 1964), the plain version: thirty restaurants, each with a true quality q
-// fixed by a seeded draw. Two clues: a polished sign s = a·q + √(1 − a²)·e (how well it tracks quality, the lever) and a glimpse
-// of the kitchen k = c·q + √(1 − c²)·e (c = 0.85). You judge by w·s + (1 − w)·k and eat where the judgment is above zero.
+// lens model (Brunswik 1956; Hammond 1955; Tucker 1964), the plain version: thirty AI answers, each with a true correctness q
+// fixed by a seeded draw. Two clues: polish (detail and references) s = a·q + √(1 − a²)·e (how well it tracks correctness, the
+// lever) and whether its sources back its claims k = c·q + √(1 − c²)·e (c = 0.85). You judge by w·s + (1 − w)·k and use an
+// answer where the judgment is above zero.
 // The regression-optimal weight on the sign is w* = a(1 − c²) / (a(1 − c²) + c(1 − a²)): each clue counts for what it adds.
 LIB.sims['lens-model'] = () => {
   const {COL, rng, gauss, clamp} = LIB, K = LIB.kit;
@@ -14,26 +15,26 @@ LIB.sims['lens-model'] = () => {
   const wrong = (w, a) => R.filter(p => (judge(p, w, a) > 0) !== (p.q > 0)).length;
   let E = {};
   return {
-    counters: [{label: 'restaurants you judge wrong', sub: '', col: COL.CORAL}],
-    lever: {name: 'how well the sign tracks quality', min: 0, max: 0.8, step: 0.05, fmt: v => v < 0.2 ? 'barely' : v < 0.5 ? 'a little' : 'well'},
+    counters: [{label: 'answers you judge wrong', sub: '', col: COL.CORAL}],
+    lever: {name: 'how well polish tracks being right', min: 0, max: 0.8, step: 0.05, fmt: v => v < 0.2 ? 'barely' : v < 0.5 ? 'a little' : 'well'},
     init: {x: 0.9, lever: 0.3, show: false, grade: false, cut: false},
     track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 0, 1) * 20) / 20},
     beats: [
-      {set: {show: true}, cap: 'each dot is a restaurant, placed by how good it looks to you'},
-      {set: {grade: true}, cap: 'mint ones passed their inspection, coral ones failed'},
-      {set: {cut: true}, cap: 'you go mostly by the polished sign: 14 judged wrong'},
-      {set: {x: 0}, cap: 'go by a glimpse of the kitchen alone: 5 wrong'},
-      {set: {x: 'best'}, cap: 'give the sign a little weight too: 4 wrong'},
-      {set: {lever: 0.75}, cap: 'if the sign tracked quality well, that mix gets 3 wrong'},
-      {set: {x: 'best'}, cap: 'then lean on the sign more: 2 wrong'},
-      {explore: true, cap: 'weigh each clue by how well it tracks what you want to know'}],
+      {set: {show: true}, cap: 'each dot is an AI answer, placed by how good it looks to you'},
+      {set: {grade: true}, cap: 'mint ones turned out correct, coral ones wrong'},
+      {set: {cut: true}, cap: 'you go mostly by detail and references: 14 judged wrong'},
+      {set: {x: 0}, cap: 'go only by whether its sources back it: 5 wrong'},
+      {set: {x: 'best'}, cap: 'give polish a little weight too: 4 wrong'},
+      {set: {lever: 0.75}, cap: 'if polish tracked being right, that mix gets 3 wrong'},
+      {set: {x: 'best'}, cap: 'then lean on polish more: 2 wrong'},
+      {explore: true, cap: 'weigh each clue by how well it tracks being right'}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({wrong: wrong(s.x, s.lever), wStar: Math.round(wStar(s.lever) * 20) / 20}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: sx(-2.6), x1: sx(2.6), y: 392, ticks: [[sx(-2.2), 'looks poor'], [sx(2.2), 'looks good']], size: 17});
       E.dots = K.dots(svg, N, 9);
-      E.cut = K.vline(svg, {y0: 120, y1: 392, label: 'you eat here →', labelY: 110});
-      E.waxis = K.axisX(svg, {x0: wx(0), x1: wx(1), y: RY, ticks: [[wx(0), 'kitchen'], [wx(1), 'sign']], title: 'which clue you go by', size: 17});
+      E.cut = K.vline(svg, {y0: 120, y1: 392, label: 'you use it →', labelY: 110});
+      E.waxis = K.axisX(svg, {x0: wx(0), x1: wx(1), y: RY, ticks: [[wx(0), 'sources'], [wx(1), 'polish']], title: 'which clue you go by', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
@@ -43,9 +44,9 @@ LIB.sims['lens-model'] = () => {
       const moved = s.x !== 0.9 || s.lever !== 0.3;
       K.show([E.waxis, E.knob], moved); LIB.moveTo(E.knob, wx(s.x), 0);
       const legend = [];
-      if (s.show && !s.grade) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one restaurant'});
-      if (s.grade) legend.push({mark: 'dot', col: COL.MINT, label: 'passed inspection'}, {mark: 'dot', col: COL.CORAL, label: 'failed inspection'});
-      if (s.cut) legend.push({mark: 'line', col: COL.DARK, label: 'where you start eating'});
+      if (s.show && !s.grade) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one answer'});
+      if (s.grade) legend.push({mark: 'dot', col: COL.MINT, label: 'correct'}, {mark: 'dot', col: COL.CORAL, label: 'wrong'});
+      if (s.cut) legend.push({mark: 'line', col: COL.DARK, label: 'where you start using them'});
       return {counts: [wrong(s.x, s.lever)], show: s.cut, legend, slider: s.lever !== 0.3};
     }};
 };

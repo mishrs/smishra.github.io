@@ -1,5 +1,5 @@
 'use strict';
-// change detection, the plain version: four friends who used to cancel, twelve plans each, every plan fixed in the code.
+// change detection, the plain version: Sarah and three other friends who used to cancel, twelve plans each, every plan fixed in the code.
 // Two friends really changed partway; two never did. Your rule says a friend has changed once they keep k of their last
 // four plans. An eager rule cries wolf; a strict one notices late. What a false alarm costs decides where the best rule sits.
 LIB.sims['change-detection'] = () => {
@@ -20,20 +20,20 @@ LIB.sims['change-detection'] = () => {
   let E = {};
   return {
     counters: [{label: 'what your mistakes cost', sub: '', col: COL.PURPLE}],
-    lever: {name: 'what a false alarm costs', min: 1, max: 6, step: 1, fmt: v => v + (v === 1 ? ' late plan' : ' late plans')},
+    lever: {name: 'what trusting too soon costs', min: 1, max: 6, step: 1, fmt: v => v + (v === 1 ? ' late plan' : ' late plans')},
     init: {x: 2, lever: 4, one: false, all: false, line: false, reveal: false, cost: false},
     track: {x0: kx(1), x1: kx(W), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 1, W))},
     beats: [
-      {set: {one: true}, cap: 'each square is one plan with a friend: dark if they came'},
-      {set: {all: true}, cap: 'four friends who used to cancel, twelve plans each'},
-      {set: {line: true}, cap: 'your rule: they\'ve changed once they keep 2 of their last 4'},
-      {set: {reveal: true}, cap: 'pink friends really changed at the mark; blue never did'},
-      {set: {cost: true}, cap: 'a false alarm costs 4, each plan you\'re late costs 1: 8'},
-      {set: {x: 4}, cap: 'demand 4 of 4: no false alarms, but you notice late: 11'},
+      {set: {one: true}, cap: 'each square is one plan with Sarah: dark if she came'},
+      {set: {all: true}, cap: 'three more friends who used to cancel, twelve plans each'},
+      {set: {line: true}, cap: 'your rule: trust a friend who keeps 2 of their last 4 plans'},
+      {set: {reveal: true}, cap: 'pink friends really changed at the mark; Sarah never did'},
+      {set: {cost: true}, cap: 'trusting too soon costs 4, each plan trusted late 1: 8'},
+      {set: {x: 4}, cap: 'demand 4 of 4: never too soon, but often late: 11'},
       {set: {x: 'best'}, cap: 'the best rule is 3 of 4: cost 4'},
-      {set: {lever: 1}, cap: 'if a false alarm cost only 1, eager rules get cheaper'},
+      {set: {lever: 1}, cap: 'if trusting too soon cost only 1, eager rules get cheaper'},
       {set: {x: 'best'}, cap: 'then the best rule is the eager 2 of 4: cost 2'},
-      {explore: true, cap: 'what crying wolf costs decides how much proof to wait for'}],
+      {explore: true, cap: 'what trusting too soon costs decides how long to wait'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({cost: cost(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
@@ -59,7 +59,7 @@ LIB.sims['change-detection'] = () => {
       if (s.one) legend.push(s.reveal ? {mark: 'dot', col: COL.PINK, label: 'kept, changed friend'} : {mark: 'dot', col: COL.DARK, label: 'plan kept'});
       if (s.reveal) legend.push({mark: 'dot', col: COL.CYAN, label: 'kept, unchanged friend'});
       if (s.one) legend.push({mark: 'dot', col: COL.LIGHT, label: 'plan cancelled'});
-      if (s.line) legend.push({mark: 'line', col: COL.PURPLE, label: 'you call the change'});
+      if (s.line) legend.push({mark: 'line', col: COL.PURPLE, label: 'you start trusting'});
       if (s.reveal) legend.push({mark: 'line', col: COL.PINK, label: 'the real change'});
       return {counts: [cost(s.x, s.lever)], show: s.cost, legend, slider: s.lever !== 4};
     }};

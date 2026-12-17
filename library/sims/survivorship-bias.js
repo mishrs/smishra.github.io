@@ -20,7 +20,7 @@ LIB.sims['survivorship-bias'] = () => {
     init: {x: 0, lever: 0.03, show: false, all: false, up: false},
     track: {x0: yx(0), x1: yx(YMAX), toX: s => yx(s.x), fromX: px => Math.round(clamp(yx.inv(px), 0, YMAX) / 10) * 10},
     beats: [
-      {set: {show: true}, cap: 'each bar is one house from the 1920s: how well it was built'},
+      {set: {show: true}, cap: 'each bar is a 1920s house on your street: how well built'},
       {set: {all: true}, cap: 'the dashed line is the decade\'s average house: 52'},
       {set: {x: 50}, cap: 'fifty years pass: half the houses have come down'},
       {set: {x: 100}, cap: 'a century on, 11 of the thirty are still standing'},
