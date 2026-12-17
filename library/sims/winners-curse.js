@@ -1,54 +1,56 @@
 'use strict';
-// winner's curse: a jar of coins worth $100; four other bidders each bid their own noisy estimate less 20%; you bid your estimate less a shade.
-// Forty auctions; drag your shade; the best shade maximises your total profit; lever: how noisy everyone's estimates are
+// winner's curse, the plain version: twenty auctions for a jar of coins worth $100. Each row shows your bid and the highest of
+// four rival bids (rivals bid 20% under their own guesses). Guesses stray around $100, fixed by a seeded draw. Bid your honest
+// guess and you win exactly when you guessed too high; shading your bid turns wins profitable, and wilder guesses need more shade.
 LIB.sims['winners-curse'] = () => {
   const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, OTHERS = 4, V = 100, THEIRS = 0.2;
-  const bx = K.lin(40, 160, 100, 640), RX0 = 720, RX1 = 950, RY = 340, sx = K.lin(0, 0.5, RX0, RX1);
-  const r = rng(1), au = []; for (let i = 0; i < N; i++) { const o = []; for (let k = 0; k < OTHERS; k++) o.push(gauss(r)); au.push({you: gauss(r), o}); }
-  const run = (a, sh, sd) => { const yb = (V + sd * a.you) * (1 - sh), top = Math.max(...a.o.map(z => (V + sd * z) * (1 - THEIRS))); return {yb, top, win: yb > top}; };
-  const tally = (sh, sd) => { let loss = 0, missed = 0, profit = 0, wins = 0; for (const a of au) { const x = run(a, sh, sd);
-    if (x.win) { wins++; profit += V - x.yb; if (x.yb > V) loss++; } else if (x.top < V) missed++; } return {loss, missed, profit, wins}; };
-  // the best shade maximises expected profit, estimated on 4,000 auctions apart from the forty shown
-  const big = (() => { const r2 = rng(7), out = []; for (let i = 0; i < 4000; i++) { const o = []; for (let k = 0; k < OTHERS; k++) o.push(gauss(r2)); out.push({you: gauss(r2), o}); } return out; })();
-  const expProfit = (sh, sd) => { let p = 0; for (const a of big) { const x = run(a, sh, sd); if (x.win) p += V - x.yb; } return p / big.length; };
-  const best = sd => K.argbest(sh => -expProfit(sh, sd), K.range(0, 0.5, 0.01));
+  const N = 20, V = 100, THEIRS = 0.2;
+  const bx = K.lin(40, 160, 100, 620), RX0 = 700, RX1 = 940, RY = 250, sx = K.lin(0, 0.5, RX0, RX1);
+  const r = rng(8), au = [];
+  for (let i = 0; i < N; i++) { const o = [0, 0, 0, 0].map(() => gauss(r)); au.push({you: +gauss(r).toFixed(2), top: +Math.max(...o).toFixed(2)}); }
+  const run = (a, sh, sd) => { const yb = (V + sd * a.you) * (1 - sh), tb = (V + sd * a.top) * (1 - THEIRS); return {yb, tb, win: yb > tb}; };
+  const tally = (sh, sd) => au.reduce((t, a) => { const x = run(a, sh, sd);
+    if (x.win) { t.wins++; t.profit += V - x.yb; if (x.yb > V) t.loss++; } return t; }, {wins: 0, loss: 0, profit: 0});
+  const best = sd => K.argbest(sh => -tally(sh, sd).profit, K.range(0, 0.5, 0.05).map(v => Math.round(v * 100) / 100));
+  const money = v => (v < 0 ? '−$' : '$') + Math.abs(Math.round(v));
   let E = {};
   return {
-    counters: [{label: 'auctions won at a loss', sub: 'you paid more than the jar holds', col: COL.CORAL},
-      {label: 'profitable jars you lost', sub: 'the top rival bid was under $100', col: COL.BLUE}],
-    lever: {name: 'how far estimates stray', min: 5, max: 40, step: 1, fmt: v => '±$' + v},
-    init: {x: 0, lever: 20, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: sx(0), x1: sx(0.5), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 0.5) * 100) / 100},
+    counters: [{label: 'your profit over twenty jars', sub: '', col: COL.MINT}],
+    lever: {name: 'how far everyone\'s guesses stray', min: 10, max: 40, step: 5, fmt: v => '±$' + v},
+    init: {x: 0, lever: 20, show: false, you: false, won: false, cash: false},
+    track: {x0: sx(0), x1: sx(0.5), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 0.5) * 20) / 20},
     beats: [
-      {set: {show: true}, cap: 'A jar of coins at a fundraiser holds $100. Forty times, you and four others bid on it, each going by a guess; the others bid 20% under theirs. Each row is one auction; the ring is your bid.'},
-      {set: {ctl: true}, cap: 'This sets how far below your estimate you bid. Bid your honest estimate and you win only when you guessed highest, usually too high.'},
-      {set: {bench: true}, cap: 'Winning is bad news: it tells you your estimate was the most optimistic. That is the winner\'s curse, and the best shade allows for it.'},
-      {set: {x: 'best'}, cap: 'Shade by this much and wins turn profitable, though you win less often.'},
-      {set: {x: 0.4}, cap: 'Shade too much and you almost never win, even when the jar was going cheap.'},
-      {set: {slider: true}, cap: 'What if everyone\'s estimates strayed further? Try the slider.'},
-      {set: {lever: 30}, cap: 'The noisier the estimates, the more the highest one overshoots, and the bigger the shade you need.'},
-      {set: {x: 'best'}, cap: 'Move to the new best shade.'},
-      {explore: true, cap: 'Drag your shade and the slider.'}],
+      {set: {show: true}, cap: 'each row is one auction for a jar of coins worth $100'},
+      {set: {you: true}, cap: 'the ring is your bid: your honest guess at what it holds'},
+      {set: {won: true}, cap: 'filled rings are jars you win; coral ones cost you money'},
+      {set: {cash: true}, cap: 'bidding your honest guess, you lose $153 over twenty jars'},
+      {set: {x: 'best'}, cap: 'bid 30% under your guess: fewer wins, $41 profit'},
+      {set: {x: 0.4}, cap: 'bid 40% under and you never win: $0'},
+      {set: {lever: 35}, cap: 'if everyone\'s guesses strayed further, 40% under pays $46'},
+      {explore: true, cap: 'winning means you guessed highest, so bid below your guess'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
-      E.axis = K.axisX(svg, {x0: bx(40), x1: bx(160), y: 392, ticks: [40, 70, 100, 130, 160].map(v => [bx(v), '$' + v]), title: ''});
+      E.axis = K.axisX(svg, {x0: bx(40), x1: bx(160), y: 392, ticks: [40, 70, 100, 130, 160].map(v => [bx(v), '$' + v]), size: 17});
       E.val = K.vline(svg, {y0: 104, y1: 392, label: 'what the jar holds', labelY: 98});
-      E.rows = au.map(() => { const g = K.group(svg); const os = []; for (let k = 0; k < OTHERS; k++) os.push(el('circle', {r: 2.5, fill: COL.LIGHT}, g));
-        const y = el('circle', {r: 4.5, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 2}, g); return {g, os, y}; });
-      E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(0.5), y: RY, ticks: [[sx(0), 'bid your estimate'], [sx(0.5), '50% below']], title: 'your shade'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'most profit', up: false});
+      E.rows = au.map(() => { const g = K.group(svg);
+        const t = el('circle', {r: 6, fill: '#BDB6AF'}, g), y = el('circle', {r: 7.5, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 2.5}, g);
+        return {g, t, y}; });
+      E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(0.5), y: RY, ticks: [[sx(0), 'bid your guess'], [sx(0.5), '50% under']],
+        title: 'how far under your guess you bid', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
-      au.forEach((a, i) => { const R = E.rows[i], x = run(a, s.x, s.lever), y = 108 + i * 7; LIB.moveTo(R.g, 0, y);
-        a.o.forEach((z, k) => { R.os[k].setAttribute('cx', bx(clamp((V + s.lever * z) * (1 - THEIRS), 40, 160))); });
-        R.y.setAttribute('cx', bx(clamp(x.yb, 40, 160))); R.y.setAttribute('fill', x.win ? (x.yb > V ? COL.CORAL : COL.MINT) : 'none'); K.show(R.g, s.show); });
-      K.show(E.axis, s.show); LIB.moveTo(E.val, bx(V), 0); K.show(E.val, s.show);
-      K.show([E.saxis, E.knob], s.ctl); LIB.moveTo(E.knob, sx(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + '%');
-      LIB.moveTo(E.bench, sx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.loss, t.missed], show: s.ctl, total: `won ${t.wins}, profit $${Math.round(t.profit)}`};
+      au.forEach((a, i) => { const R = E.rows[i], x = run(a, s.x, s.lever); LIB.moveTo(R.g, 0, 118 + i * 13.5);
+        R.t.setAttribute('cx', bx(clamp(x.tb, 40, 160))); R.y.setAttribute('cx', bx(clamp(x.yb, 40, 160)));
+        R.y.setAttribute('fill', s.won && x.win ? (x.yb > V ? COL.CORAL : COL.MINT) : 'none');
+        K.show(R.g, s.show); K.show(R.y, s.you); });
+      LIB.moveTo(E.val, bx(V), 0); K.show([E.axis, E.val], s.show);
+      K.show([E.saxis, E.knob], s.x > 0); LIB.moveTo(E.knob, sx(s.x), 0);
+      const legend = [];
+      if (s.show) legend.push({mark: 'dot', col: '#BDB6AF', label: 'highest rival bid'});
+      if (s.you) legend.push({mark: 'ring', col: COL.PURPLE, label: 'your bid'});
+      if (s.won) legend.push({mark: 'dot', col: COL.MINT, label: 'you won and gained'}, {mark: 'dot', col: COL.CORAL, label: 'you won and lost'});
+      return {counts: [money(tally(s.x, s.lever).profit)], show: s.cash, legend, slider: s.lever !== 20};
     }};
 };
