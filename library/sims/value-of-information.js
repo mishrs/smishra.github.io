@@ -1,58 +1,64 @@
 'use strict';
-// value of information: listings scored by how good they look; buy above the band, pass below it, go and look inside it
-// (a viewing reveals the truth); drag the band's half-width; lever: what a dud costs you
+// value of information, the plain version: thirty used bikes listed online, on one line from "looks bad" to "looks good".
+// Buy right of the band, pass left of it, go and see the ones inside it (a viewing costs a weekend and shows the truth).
+// Every step changes one thing and the caption names it. The payoff: one counter for the cost in weekends, the band at
+// none, at nearly everything and at its best, then a costlier dud, which makes more looking worth it.
 LIB.sims['value-of-information'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 50, PASS_GOOD = 3;                             // passing a good bike costs 3 weekends; a viewing costs 1
-  const xp = K.lin(-3.2, 3.2, 100, 900), RX0 = 300, RX1 = 700, RY = 372, bx = K.lin(0, 2.5, RX0, RX1);
-  const r = rng(53), ls = []; for (let i = 0; i < N; i++) { const good = r() < 0.5; ls.push({good, z: (good ? 0.7 : -0.7) + gauss(r), j: r()}); }
+  const {COL} = LIB, K = LIB.kit;
+  const N = 30, PASS_GOOD = 2, VIEW = 1;
+  const xp = K.lin(-3, 3, 90, 930), AX = 330;
+  const r = LIB.rng(53), ls = [];
+  // fixed positions: each group spread like a bell curve (its 15 quantiles) around +0.8 (sound) or -0.8 (duds),
+  // so the counts never change and the two groups overlap in the middle
+  const Q = [-1.83, -1.28, -0.97, -0.73, -0.52, -0.34, -0.17, 0, 0.17, 0.34, 0.52, 0.73, 0.97, 1.28, 1.83];
+  Q.forEach(e => ls.push({good: true, z: 0.8 + e, y: 110 + r() * 190}));
+  Q.forEach(e => ls.push({good: false, z: -0.8 + e, y: 110 + r() * 190}));
   const act = (l, h) => l.z > h ? 'buy' : l.z < -h ? 'pass' : 'look';
-  const tally = (h, dud) => { let duds = 0, looks = 0, missed = 0;
-    for (const l of ls) { const a = act(l, h); if (a === 'look') looks++; else if (a === 'buy' && !l.good) duds++; else if (a === 'pass' && l.good) missed++; }
-    return {duds, looks, missed, cost: dud * duds + looks + PASS_GOOD * missed}; };
-  // the best band by expected cost under the model (sound bikes score ~N(0.7, 1), duds ~N(−0.7, 1), half of each), not by this sample
-  const dens = (z, m) => Math.exp(-0.5 * (z - m) ** 2) / Math.sqrt(2 * Math.PI);
-  const expCost = (h, dud) => { let c = 0; for (let z = -5; z <= 5; z += 0.02) { const fg = 0.5 * dens(z, 0.7), fb = 0.5 * dens(z, -0.7);
-    c += 0.02 * (z > h ? dud * fb : z < -h ? PASS_GOOD * fg : (fg + fb)); } return c; };
-  const best = dud => K.argbest(h => expCost(h, dud), K.range(0, 2.5, 0.05));
+  const tally = s => { let duds = 0, looks = 0, passed = 0;
+    for (const l of ls) { const a = act(l, s.x); if (a === 'look') looks++; else if (a === 'buy' && !l.good) duds++; else if (a === 'pass' && l.good) passed++; }
+    return {duds, looks, passed, cost: s.lever * duds + PASS_GOOD * passed + VIEW * looks}; };
+  const best = dud => K.argbest(h => tally({x: h, lever: dud}).cost, K.range(0, 2.6, 0.05));
   let E = {};
   return {
-    counters: [{label: 'duds bought unseen', sub: 'a viewing would have caught them', col: COL.CORAL},
-      {label: 'weekends on viewings', sub: 'one each', col: COL.BLUE}],
-    lever: {name: 'what a dud costs you', min: 1, max: 12, step: 1, fmt: v => v + ' weekends\' worth'},
-    init: {x: 0, lever: 5, show: false, reveal: false, ctl: false, bench: false, slider: false},
-    track: {x0: bx(0), x1: bx(2.5), toX: s => bx(s.x), fromX: px => Math.round(clamp(bx.inv(px), 0, 2.5) * 20) / 20},
+    counters: [{label: 'weekends\' worth lost', sub: '', col: COL.PINK}],
+    lever: {name: 'what a dud costs you', min: 1, max: 12, step: 1, fmt: v => v + ' weekends'},
+    init: {x: 0.2, lever: 6, show: false, reveal: false, band: false, ring: false, count: false},
+    track: {x0: xp(0), x1: xp(2.6), toX: s => xp(s.x), fromX: px => Math.max(0, Math.min(2.6, xp.inv(px)))},
     beats: [
-      {set: {show: true}, cap: 'Fifty used bikes listed online. Each dot is one listing, by how good it looks from the photos.'},
-      {set: {reveal: true}, cap: 'Half are sound (blue) and half are duds (coral). Duds tend to look worse, but plenty look fine.'},
-      {set: {ctl: true}, cap: 'Buy what looks good, pass on what looks bad, and go see the ones in the shaded band. A viewing costs a weekend and tells you the truth.'},
-      {set: {x: 2.2}, cap: 'Go see almost everything: no duds, and forty-odd weekends gone.'},
-      {set: {bench: true}, cap: 'If a dud costs five weekends\' worth, the best band sits here. The value of information is highest where the listing leaves you unsure.'},
-      {set: {x: 'best'}, cap: 'Information is worth gathering only where it could change what you do, and only up to what a mistake would cost.'},
-      {set: {slider: true}, cap: 'What if a dud cost you more? Try the slider.'},
-      {set: {lever: 12}, cap: 'When a dud is costly, more listings are worth a look.'},
-      {set: {x: 'best'}, cap: 'Move to the new best band: higher stakes buy more looking.'},
-      {explore: true, cap: 'Drag the band and the slider.'}],
+      {set: {show: true}, cap: 'each dot is a used bike listed online'},
+      {set: {reveal: true}, cap: 'half are sound bikes, half are duds'},
+      {set: {band: true}, cap: 'buy right of the band, pass left, go see the ones inside'},
+      {set: {ring: true}, cap: 'ringed bikes are mistakes a viewing would have caught'},
+      {set: {count: true}, cap: 'duds, missed bikes and viewings cost 20 weekends'},
+      {set: {x: 0}, cap: 'never go and see: 24 weekends lost'},
+      {set: {x: 2.4}, cap: 'go and see almost every bike: 28'},
+      {set: {x: 'best'}, cap: 'see only the bikes that could go either way: 18'},
+      {set: {lever: 12}, cap: 'if a dud cost 12 weekends, guessing gets dearer: 24'},
+      {set: {x: 'best'}, cap: 'then it pays to look at more bikes: 18'},
+      {explore: true, cap: 'look only where seeing could change what you do'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
+    probe: s => ({...tally(s), best: best(s.lever)}),
     build(svg) {
-      E.band = el('rect', {class: 'mv', y: 96, height: 210, fill: '#EEF4FB'}, svg);
-      E.lp = K.label(svg, xp(-3.2), 112, '← pass', {size: 13}); E.lb = K.label(svg, xp(3.2), 112, 'buy →', {size: 13, anchor: 'end'});
-      E.axis = K.axisX(svg, {x0: xp(-3.2), x1: xp(3.2), y: 306, ticks: [[xp(-3.2), 'looks bad'], [xp(3.2), 'looks good']]});
-      E.dots = K.dots(svg, N, 7);
-      E.baxis = K.axisX(svg, {x0: bx(0), x1: bx(2.5), y: RY, ticks: [[bx(0), 'never look'], [bx(2.5), 'look at nearly all']], title: ''});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
+      E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(3), y: AX, ticks: [[xp(-3), ''], [xp(3), '']]});
+      LIB.txt(E.axis, xp(-3), AX + 22, '← looks bad', {size: 17}); LIB.txt(E.axis, xp(3), AX + 22, 'looks good →', {size: 17, anchor: 'end'});
+      E.dots = K.dots(svg, N, 12);
+      E.lo = K.handle(svg, {y0: 76, y1: AX + 4, label: '← pass', knobY: AX + 4, anchor: 'end'}); E.lo.lab.setAttribute('font-size', '17');
+      E.hi = K.handle(svg, {y0: 76, y1: AX + 4, label: 'buy →', knobY: AX + 4}); E.hi.lab.setAttribute('font-size', '17');
+      E.see = LIB.txt(K.group(svg), 0, 92, 'go see', {size: 17, anchor: 'middle', fill: COL.PURPLE}); E.seeg = E.see.parentNode;
     },
     render(s) {
-      ls.forEach((l, i) => { const a = act(l, s.x), wrong = s.ctl && ((a === 'buy' && !l.good) || (a === 'pass' && l.good));
-        LIB.moveTo(E.dots[i], xp(clamp(l.z, -3.1, 3.1)), 130 + l.j * 160);
-        K.paint(E.dots[i], {fill: s.reveal ? (l.good ? COL.BLUE : COL.CORAL) : COL.MID, ring: wrong ? 2.5 : 0, op: s.ctl && a !== 'look' && !wrong ? 0.4 : 1, vis: s.show}); });
-      K.show([E.axis], s.show);
-      E.band.setAttribute('x', xp(-s.x)); E.band.setAttribute('width', xp(s.x) - xp(-s.x)); K.show([E.band, E.lp, E.lb], s.ctl);
-      K.show([E.baxis, E.knob], s.ctl); LIB.moveTo(E.knob, bx(s.x), 0); K.set(E.knob, '');
-      LIB.moveTo(E.bench, bx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.duds, t.looks], show: s.ctl, total: `${t.missed} good bikes passed`};
+      ls.forEach((l, i) => { const a = act(l, s.x), wrong = s.ring && s.band && ((a === 'buy' && !l.good) || (a === 'pass' && l.good));
+        LIB.moveTo(E.dots[i], xp(l.z), l.y);
+        K.paint(E.dots[i], {fill: s.reveal ? (l.good ? COL.BLUE : COL.CORAL) : '#BDB6AF', ring: wrong ? 3 : 0, vis: s.show}); });
+      K.show(E.axis, s.show);
+      LIB.moveTo(E.lo, xp(-s.x), 0); LIB.moveTo(E.hi, xp(s.x), 0); K.show([E.lo, E.hi], s.band);
+      K.show(E.seeg, s.band && s.x > 0.3);
+      const legend = [];
+      if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one bike for sale'});
+      if (s.reveal) legend.push({mark: 'dot', col: COL.BLUE, label: 'sound bike'}, {mark: 'dot', col: COL.CORAL, label: 'dud'});
+      if (s.band) legend.push({mark: 'line', col: COL.PURPLE, label: 'between the lines: go see (1 weekend)'});
+      if (s.ring && s.band) legend.push({mark: 'ring', col: COL.DARK, label: `dud bought (${s.lever}) or good bike passed (2)`});
+      const t = tally(s);
+      return {counts: [t.cost], show: s.count, legend, slider: s.lever !== 6};
     }};
 };

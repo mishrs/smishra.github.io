@@ -1,10 +1,13 @@
 'use strict';
-// overfitting: a polynomial through last month's days, tested on new days from the same weather; drag its complexity; lever: day-to-day noise
+// overfitting, the plain version: twelve days of last month's weather and a rule that predicts warmth from the morning wind.
+// The rule gets more bends until it threads every day; then new days arrive and one counter shows how far the rule misses
+// them. The payoff: the nine-bend rule, the straight line and the best rule. The slider (how much the weather jumps around)
+// is left for exploring.
 LIB.sims['overfitting'] = () => {
   const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
   const N = 12, DMAX = 9;
   const px = K.lin(-1, 1, 90, 650), py = K.lin(-2.6, 2.6, 380, 96), RX0 = 720, RX1 = 950, RY = 250, dx = K.lin(0, DMAX, RX0, RX1);
-  const truth = x => Math.sin(1.6 * x) + 0.3 * x;          // the real pattern in the weather
+  const truth = x => 1.3 * Math.sin(2.4 * x) + 0.3 * x;         // the real pattern in the weather
   const r = rng(19), train = [], test = [];
   for (let i = 0; i < N; i++) train.push({x: -1 + 2 * (i + 0.5) / N + 0.04 * gauss(r), e: gauss(r)});
   for (let i = 0; i < N; i++) test.push({x: -1 + 2 * (i + 0.25) / N, e: gauss(r)});
@@ -23,33 +26,30 @@ LIB.sims['overfitting'] = () => {
   const best = sd => K.argbest(d => errs(d, sd).test, K.range(0, DMAX, 1));
   let E = {};
   return {
-    counters: [{label: 'miss on last month', sub: 'the days the rule was fitted to', col: COL.BLUE},
-      {label: 'miss on new days', sub: 'the days that count', col: COL.PINK}],
-    lever: {name: 'how noisy each day is', min: 0.1, max: 0.8, step: 0.05, fmt: v => '±' + v.toFixed(2)},
-    init: {x: 1, lever: 0.35, show: false, curve: false, ctl: false, reveal: false, bench: false, slider: false},
+    counters: [{label: 'average miss on new days', sub: '', col: COL.PINK}],
+    lever: {name: 'how much the weather jumps around', min: 0.1, max: 0.8, step: 0.05, fmt: v => v < 0.3 ? 'a little' : v < 0.55 ? 'some' : 'a lot'},
+    init: {x: 1, lever: 0.35, show: false, curve: false, reveal: false, count: false},
     track: {x0: dx(0), x1: dx(DMAX), toX: s => dx(s.x), fromX: px2 => Math.round(clamp(dx.inv(px2), 0, DMAX))},
     beats: [
-      {set: {show: true}, cap: 'Last month\'s weather: each dot is one day, how warm it was against the morning wind.'},
-      {set: {curve: true}, cap: 'A rule predicts warmth from the wind. This one is a straight line: simple, and it misses the bend.'},
-      {set: {ctl: true}, cap: 'This sets how many bends the rule may have.'},
-      {set: {x: 9}, cap: 'Nine bends: the rule threads every day of last month. On those days it barely misses.'},
-      {set: {reveal: true}, cap: 'Now new days from the same weather (pink). The wiggles that fitted last month\'s noise miss them badly.'},
-      {set: {bench: true}, cap: 'The fewest misses on new days come from a rule with a few bends. Past that, more bends are overfitting.'},
-      {set: {x: 'best'}, cap: 'Fitting the past better is not predicting the future better. Past a point, extra detail learns the noise.'},
-      {set: {slider: true}, cap: 'What if each day were noisier? Try the slider.'},
-      {set: {lever: 0.75}, cap: 'With noisier days there is more noise to learn, and an even simpler rule does best.'},
-      {explore: true, cap: 'Drag the bends and the slider.'}],
+      {set: {show: true}, cap: 'each dot is one day last month: wind against warmth'},
+      {set: {curve: true}, cap: 'a rule predicts warmth from the wind: a straight line'},
+      {set: {x: 3}, cap: 'give the rule three bends and it follows the pattern'},
+      {set: {x: 9}, cap: 'give it nine bends and it threads every day'},
+      {set: {reveal: true}, cap: 'new days arrive from the same weather'},
+      {set: {count: true}, cap: 'the nine-bend rule misses new days by 3.9°'},
+      {set: {x: 1}, cap: 'the straight line misses them by 2.7°'},
+      {set: {x: 'best'}, cap: 'a rule with three bends misses them least: 1.8°'},
+      {explore: true, cap: 'a rule that fits the past too well predicts worse'}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...errs(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
       E.axes = K.group(svg);
       el('line', {x1: px(-1), x2: px(1), y1: py(-2.6), y2: py(-2.6), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
-      LIB.txt(E.axes, px(1), py(-2.6) + 20, 'morning wind →', {size: 12.5, anchor: 'end'});
-      LIB.txt(E.axes, px(-1), py(2.6) - 4, '↑ how warm', {size: 12.5});
-      E.tr = K.dots(svg, N, 6.5); E.te = K.dots(svg, N, 6.5);
-      E.curve = K.curve(svg, {col: COL.PURPLE, w: 3});
-      E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: RY, ticks: K.range(0, DMAX, 3).map(d => [dx(d), String(d)]), title: 'bends in the rule'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best on new days', up: false});
+      LIB.txt(E.axes, px(1), py(-2.6) + 22, 'morning wind →', {size: 17, anchor: 'end'});
+      LIB.txt(E.axes, px(-1), py(2.6) - 6, '↑ how warm', {size: 17});
+      E.tr = K.dots(svg, N, 9); E.te = K.dots(svg, N, 9);
+      E.curve = K.curve(svg, {col: COL.PURPLE, w: 4});
+      E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: RY, ticks: K.range(0, DMAX, 3).map(d => [dx(d), String(d)]), title: 'bends in the rule', size: 15});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
@@ -58,9 +58,12 @@ LIB.sims['overfitting'] = () => {
       K.show(E.axes, s.show);
       const f = fit(s.x, s.lever), pts = []; for (let x = -1; x <= 1.0001; x += 0.01) pts.push([px(x), py(clamp(f(x), -2.6, 2.6))]);
       E.curve.setAttribute('d', K.pathD(pts)); K.show(E.curve, s.curve);
-      K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, String(s.x));
-      LIB.moveTo(E.bench, dx(best(s.lever)), 0); K.show(E.bench, s.bench);
+      K.show([E.daxis, E.knob], s.curve); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, String(s.x));
+      const legend = [];
+      if (s.show) legend.push({mark: 'dot', col: COL.DARK, label: 'a day last month'});
+      if (s.curve) legend.push({mark: 'line', col: COL.PURPLE, label: 'the rule'});
+      if (s.reveal) legend.push({mark: 'dot', col: COL.PINK, label: 'a new day'});
       const e = errs(s.x, s.lever);
-      return {counts: [e.train.toFixed(2), e.test.toFixed(2)], show: s.reveal, total: ''};
+      return {counts: [(5 * e.test).toFixed(1) + '°'], show: s.count, legend, slider: s.lever !== 0.35};
     }};
 };
