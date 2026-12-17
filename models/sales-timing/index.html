@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ecology of sales performance | Sandeep Mishra</title>
+<meta name="description" content="Explore how buyer readiness, selling skills, recovery and quotas interact in five sales environments.">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css?v=3">
+<style>
+/* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
+:root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--pink:var(--chart-a);--blue:var(--focus)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--link-ul);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sitehead{max-width:1240px;margin:0 auto;padding:0 24px}
+.sitehead header.top{max-width:none;margin:0;padding:1.1rem 0 0;text-align:left}
+.home a{color:var(--mid);text-decoration:none}.home a:hover{color:var(--dark)}
+header{max-width:900px;margin:0 auto;padding:22px 24px 20px;text-align:center}
+h1{font:400 36px/1.15 'IBM Plex Serif',serif;width:fit-content;max-width:100%;border-bottom:5px solid var(--bar);padding-bottom:3px;margin:0 auto;letter-spacing:-.2px}
+h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--mid);margin-top:6px}
+.authors{font:400 18px/1.4 'IBM Plex Serif',serif;margin:18px 0 6px}
+.authors sup,.affil sup{font-size:.62em;margin-left:1px}
+.affil{font-size:14px;line-height:1.55;color:var(--mid)}
+.cite{font-size:13px;color:var(--mid);margin-top:14px;padding-top:10px;border-top:1px solid var(--light);display:inline-block;min-width:min(520px,100%)}
+</style>
+<div class="sitehead">
+  <header class="top">
+    <a class="house" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M1.6 8.8 9.5 1.9l7.9 6.9M3.8 7.4v9.7h11.4V7.4M7.6 17.1v-5h3.8v5"/></svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/research/">Research</a></li>
+        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a><a href="/teaching/#tradeoff-library">Tradeoff Library</a></div></div></li>
+        <li><a href="/consulting/">Consulting</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/personal/">Personal</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header>
+</div>
+<header>
+  <h1>The ecology of sales performance<span>An interactive, state-dependent model of selling</span></h1>
+<div class="authors">Sandeep Mishra</div><div class="affil">University of Guelph · Working model · Illustrative parameters</div>
+</header>
+<style>
+main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mid);margin-top:6px;min-height:20px}
+.key i{display:inline-block;width:18px;height:0;margin-right:5px;vertical-align:4px;border-top-width:3px;border-top-style:solid}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mid)}
+#math h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.blk{border-left:4px solid var(--light);padding:6px 0 8px 12px;margin:0 0 10px;transition:border-color .4s,opacity .4s}
+.blk.now{border-color:var(--pink)}
+.blk.later{opacity:.38}
+.blk h3{font-size:13px;color:var(--mid);font-weight:400;margin:0 0 2px}
+.blk .eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.blk .note{font-size:13px;color:var(--mid);margin:2px 0 0}
+
+main{align-items:stretch}
+h2{font-size:19px} .ctl{gap:6px}select{max-width:100%}
+#tabs{grid-column:1/-1}button[aria-pressed=true]:not(.theme){background:var(--ink);color:var(--paper)}
+#plot{width:100%;display:block;margin:12px 0 0}
+#summary{font-size:17px;min-height:3em;margin:14px 0}
+#controls,.wide,footer{grid-column:1/-1}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px 26px;margin-top:14px}
+label,summary,footer,.small{font-size:14px}output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:4px 0;accent-color:var(--ink)}
+summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}
+#math .eq{font:17px/1.5 'IBM Plex Serif',serif;overflow-wrap:anywhere}
+#math .blk:last-child{margin:0}#math h3{font-weight:600}
+#guide{margin-left:auto}footer{padding:0 0 32px;color:var(--mid)}
+#stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;color:var(--mid);font-size:13px}
+#stats b{display:block;color:var(--ink);font:22px 'IBM Plex Serif',serif}
+@media(max-width:700px){main{padding:0 12px;gap:10px}.card{padding:14px}h1{font-size:29px}#tabs{gap:4px}#tabs button{padding:4px 9px}#math{order:2}footer{order:3}}
+</style>
+<main>
+<div class="ctl" id="tabs"></div>
+<section class="card">
+<div class="ctl"><select aria-label="Sales environment" id="env"></select><button id="reset">Reset</button><span id="guide"></span></div>
+<h2 id="question" style="margin-top:16px"></h2>
+<svg id="plot" role="img"></svg><div id="legend" class="key"></div>
+<div id="stats"></div>
+<p id="summary" aria-live="polite"></p>
+<div class="ctl"><button id="prev">◀ Back</button><button id="play">▶ Play</button><button id="next">Next ▶</button><button id="sample">New territory</button></div>
+</section>
+<aside id="math" class="card"></aside>
+<section class="card" id="controls"><h2>Explore the model</h2><div class="ctl" id="cases" style="margin-top:12px"></div><div id="primary" class="fields"></div>
+<details id="all"><summary>Other assumptions</summary><div id="other" class="fields"></div></details>
+<details><summary>How to interpret these experiments</summary>
+<p>Each environment sets starting values. Switch questions to keep your changes. Reset restores that environment. Dollar amounts share one currency. All rates, costs, skill profiles and decision rules are hypotheses. The comparisons describe these examples only.</p>
+<p><b>Timing</b> follows 100 buyers who could be contacted again. A permanent mismatch never buys. A suitable buyer moves between ready and unready. Both schedules see the same daily states and stop at the first sale. Here a contact reveals readiness perfectly. An unanswered call provides no such evidence. An explicit request to stop ends contact.</p>
+<p><b>Territory</b> uses expected counts. Each day, sellers divide the territory and contact distinct buyers uniformly, at most once per buyer. The spacing rule limits daily attempts to N/k. Available buyers who buy leave first. Remaining buyers can exit, and previously unavailable buyers can enter. New sales can recur after renewal. The initial ready share is the equilibrium share, or the specified starting share when both rates are zero.</p>
+<p><b>Economics</b> uses gross margin less paid selling time, commission, per-seller daily overhead, and any named intervention cost. The bonus comparison uses expected payouts in the quota experiment only. Territory projections use steady selling unless adaptive decisions are enabled. Fractional sales represent averages. A grid winner is the best tested option, with ties shown by equal bars.</p>
+<p><b>Scope</b> separates three experiments. Timing isolates information. The operating model combines the funnel, renewal, learning and fatigue. The quota experiment compares strategies over a fixed number of remaining opportunities. Its optional feedback into operations is an approximation. None of these calculations estimates a person's ability from observed sales.</p></details>
+</section>
+<footer><a href="/teaching/">Teaching</a> · <a href="/models/state-dependent-risk-taking/">State-dependent risk-taking</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%', num=x=>x.toLocaleString('en-CA',{maximumFractionDigits:2}), money=x=>'$'+num(Math.round(x)), compact=x=>Math.abs(x)>=1e6?num(x/1e6)+'M':Math.abs(x)>=1000?num(x/1000)+'k':num(x);
+const environments={
+'Outbound sales':[4000,8,16,5,20,40,60,80,500],
+'Enterprise software':[80,1,4,90,55,70,45,25,50000],
+'Luxury retail':[600,12,28,25,90,55,50,35,2500],
+'Account management':[100,4,6,35,85,85,80,65,4000],
+'Technical equipment':[250,2,8,60,60,70,50,40,15000]};
+const fields={
+N:['Buyers',0,5000,10,100],a:['Daily entry %',0,50,1,8],b:['Daily exit / competition %',0,50,1,16],t:['Minutes per attempt',1,120,1,5],A:['Access %',0,100,1,20],E:['Engagement %',0,100,1,40],Q:['Qualification %',0,100,1,60],C:['Closing %',0,100,1,80],V:['Transaction value $',0,100000,100,500],
+h:['Hours per seller / day',0,12,1,6],d:['Selling days',1,365,1,60],s:['Sellers',0,20,1,2],k:['Average spacing (days)',1,90,1,7],start:['Initial ready % if frozen',0,100,1,30],
+q:['Potential fit %',0,100,1,70],n:['Contacts per buyer, up to',1,12,1,5],wait:['Wait after last refusal (days)',0,180,1,14],
+r:['Daily recovery %',0,100,1,35],w:['Fatigue per hour × 100',0,20,1,3],j:['Fatigue per refusal × 100',0,20,1,2],g:['Engagement sensitivity %',0,100,1,60],
+l:['Learning rate × 1000',0,100,1,5],practice:['Prior practice per skill',0,1000,10,0],live:['Effective practice per day',0,10,1,1],cost:['Training hour $',0,500,5,75],
+margin:['Gross margin %',0,100,1,40],pay:['Wage per hour $',0,100,1,25],fixed:['Daily overhead per seller $',0,500,5,50],replace:['Replacement cost per hire $',0,50000,100,3000],ai:['AI per seller / day $',0,500,5,25],gain:['AI improvement %',0,80,1,20],
+quota:['Revenue quota $',0,500000,100,5000],earned:['Revenue to date $',0,500000,100,3000],left:['Qualified deals left',0,40,1,5],bonus:['Threshold bonus $',0,10000,100,1500],commission:['Commission %',0,20,1,3],adaptive:['Quota feedback (0 off, 1 on)',0,1,1,0],effort:['Effort cost per deal $',0,100,1,5]};
+const pages=[
+['Funnel','Where does revenue come from?','h t A E Q C V'],
+['Timing','What does another “no” tell you?','k n q a b wait'],
+['Territory','Can the territory replenish what you sell?','N a b k s d'],
+['Hiring','Which capabilities pay here?','t A E Q C j b'],
+['Training','Where should the next hour go?','l practice cost A E Q C'],
+['Staffing','How many sellers can this market support?','N a b s fixed k'],
+['Workload','When does more work cost sales?','d h w j r g'],
+['Quotas','Which deals does the bonus reward?','quota earned left bonus commission effort C V adaptive'],
+['Performance','How much does the territory explain?','N a b k s d'],
+['Retention','Does replacing the team pay?','replace d practice l Q C'],
+['AI','Where would automation pay?','ai gain t A E Q C']];
+let p,step=0,seed=17,timer;
+function reset(){
+ p=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f[4]]));
+ environments[$('env').value].forEach((v,i)=>p[Object.keys(fields)[i]]=v);
+ p.quota=Math.min(500000,10*p.V);p.earned=.6*p.quota;
+ show();
+}
+const stages=['A','E','Q','C'],names=['Access','Engagement','Qualification','Closing'];
+const learn=(x,n,l)=>x+(1-x)*(1-Math.exp(-l*n/1000));
+const ready=x=>x.a+x.b?x.a/(x.a+x.b):x.start/100;
+function tail(m,c,z){
+ if(z<=0)return 1;if(z>m)return 0;
+ let dist=[1];for(let i=0;i<m;i++)dist=Array.from({length:i+2},(_,j)=>(dist[j]||0)*(1-c)+(dist[j-1]||0)*c);
+ return Math.min(1,dist.slice(z).reduce((a,b)=>a+b,0))
+}
+function policies(x,earned=x.earned,m=x.left,c=x.C/100){
+ return [['Defer',0,0,0,0],['Preserve',.5,1,1,.25],['Steady',1,1,1,1],['Search',1.5,1,1,2],['Large deals',1,.28,3,1.3]].map(([name,u,f,v,e])=>{
+ let count=Math.floor(m*u),price=v*x.V,prob=c*f,rev=count*prob*price;
+ let hit=earned>=x.quota?1:price?tail(count,prob,Math.ceil((x.quota-earned)/price)):0;
+ let payout=rev*x.commission/100+x.bonus*hit;
+ return {name,u,f,v,count,hit,rev,utility:payout-x.effort*count*e,profit:rev*x.margin/100-payout}
+ }).sort((a,b)=>b.utility-a.utility)
+}
+
+function run(changes={},extra=-1){
+ const x={...p,...changes};let stock=x.N*ready(x),F=0,rev=0,hours=0,units=0,history=[],last;
+ for(let day=0;day<x.d;day++){
+ let [A,E,Q,C]=stages.map((key,i)=>learn(x[key]/100,x.practice+day*x.live+(i===extra?10:0),x.l));
+ E*=Math.exp(-x.g*F/100);
+ let policy=x.adaptive?policies(x,x.earned+rev/Math.max(1,x.s),Math.ceil(x.left*(1-day/x.d)),C)[0]:{u:1,f:1,v:1};
+ let H=x.h*policy.u,tries=Math.min(x.N/x.k,x.s*H*60/x.t);
+ let conversations=tries*A*E, sales=x.N?conversations*Q*C*policy.f*stock/x.N:0;
+ let reject=(conversations-sales)/Math.max(1,x.s);
+ hours+=H*x.s;units+=sales;rev+=sales*x.V*policy.v;
+ last={stock,F,E,sales,tries,reject};history.push(last);
+ stock=(stock-sales)*(1-x.b/100)+(x.N-stock)*x.a/100;
+ F=(1-x.r/100)*F+(x.s?x.w*H+x.j*reject:0)/100;
+ }
+ return {rev,units,profit:rev*(x.margin-x.commission)/100-hours*x.pay-x.fixed*x.s*x.d,history,last,stock,F}
+}
+function timing(x,randomSeed){
+ let pi=ready(x),rho=1-(x.a+x.b)/100,q=x.q/100,L=k=>(1-pi)*(1-pi+pi*rho**k)**(x.n-1);
+ let chance=k=>q*(1-L(k)),den=1-q+q*L(x.k),post=den?q*L(x.k)/den:null;
+ let rand=()=>((randomSeed=Math.imul(1664525,randomSeed)+1013904223>>>0)/4294967296);
+ let wins=[0,0];
+ for(let i=0;i<100;i++){
+ let fit=rand()<q,state=rand()<pi,won=[false,false];
+ for(let t=0;t<=(x.n-1)*x.k;t++){
+ if(fit&&state){if(t<x.n)won[0]=true;if(t%x.k===0)won[1]=true}
+ state=rand()<(state?1-x.b/100:x.a/100);
+ }
+ wins.forEach((v,j)=>wins[j]+=+won[j])
+ }
+ return {pi,rho,post,wins,chance,next:post===null?null:post*pi*(1-rho**x.wait)}
+}
+const colors=['var(--chart-a)','var(--chart-b)'];
+function plot(rows,keys,line=false,fmt=compact){
+ let svg=$('plot'),W=svg.clientWidth<470?340:600,H=line?250:rows.length*42+22;
+ let vals=rows.flatMap(r=>r.slice(1)),min=Math.min(0,...vals),max=Math.max(0,...vals),span=max-min||1;
+ let txt=(x,y,t,a='start')=>'<text x="'+x+'" y="'+y+'" fill="currentColor" text-anchor="'+a+'">'+t+'</text>';
+ let out='<g font-size="12" font-family="IBM Plex Sans, sans-serif">';
+ if(line){
+ let X=i=>60+i*(W-78)/Math.max(1,rows.length-1),Y=v=>H-30-(v-min)/span*(H-50);
+ for(let i=0;i<=4;i++){let v=min+span*i/4;out+=txt(56,Y(v)+4,fmt(v),'end')+'<path stroke="var(--line)" d="M60 '+Y(v)+'H'+(W-12)+'"/>'}
+ for(let i of new Set([0,Math.floor((rows.length-1)/2),rows.length-1]))out+=txt(X(i),H-7,rows[i][0],'middle');
+ keys.forEach((k,j)=>{out+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="3" '+(j?'stroke-dasharray="6 4"':'')+' points="'+rows.map((r,i)=>X(i)+','+Y(r[j+1])).join(' ')+'"/>';
+ rows.forEach((r,i)=>{if(i===rows.length-1||rows.length<15)out+='<circle fill="'+colors[j]+'" cx="'+X(i)+'" cy="'+Y(r[j+1])+'" r="4"><title>'+r[0]+' · '+k+' '+fmt(r[j+1])+'</title></circle>'})})
+ }else{
+ let X=v=>99+(v-min)/span*(W-175);
+ out+='<path stroke="var(--mid)" d="M'+X(0)+' 4V'+(H-6)+'"/>';
+ rows.forEach(([label,...v],i)=>{let y=12+i*42;out+=txt(0,y+15,label);
+ v.forEach((a,j)=>{let h=24/v.length;out+='<rect x="'+Math.min(X(0),X(a))+'" y="'+(y+j*h)+'" width="'+Math.abs(X(a)-X(0))+'" height="'+(h-2)+'" rx="2" fill="'+colors[j]+'"/>'+txt(W-1,y+j*h+h/2+4,fmt(a),'end')})})
+ }
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=out+'</g>';svg.setAttribute('aria-label',pages[step][1]+' '+keys.join(', ')+'. '+(line?[rows[0],rows.at(-1)]:rows).map(r=>r.join(', ')).join('. '));
+ $('legend').innerHTML=keys.map((k,i)=>'<span><i style="border-color:'+colors[i]+(line&&i?';border-top-style:dashed':'')+'"></i>'+k+'</span>').join('')
+}
+function render(){
+ const x=p,R=run(),base=R.profit,V=x.V,fmt=v=>'$'+compact(Math.round(v)),stats=(...pairs)=>$('stats').innerHTML=pairs.map(([a,b])=>'<span>'+a+'<b>'+b+'</b></span>').join('');
+ let blocks=[],say='',add=(title,eq,note)=>blocks.push('<div class="blk now"><h3>'+title+'</h3><div class="eq">'+eq+'</div><p class="note">'+note+'</p></div>');
+ let compare=(rows,key='Operating profit ($)')=>{
+ plot(rows,[key],false,fmt);let best=Math.max(...rows.map(r=>r[1])),winners=rows.filter(r=>Math.abs(r[1]-best)<.005);
+ stats(['Best tested',winners.length===1?winners[0][0]:'Tie'],['Best result',money(best)],['Current profit',money(base)])
+ };
+ if(step===0){
+ let values=[60*x.h/x.t];stages.forEach(k=>values.push(values.at(-1)*x[k]/100));
+ plot(['Attempts',...names].map((s,i)=>[s,values[i]]),['Expected count per seller per day']);
+ stats(['Sales',num(values[4])],['Revenue',money(values[4]*V)],['Value per attempt',money(values[4]*V/values[0]||0)]);
+ say='Start with a day of selling to ready buyers. Each stage keeps a fraction of the previous stage. Raise access from 20% to 25%, then compare the same five points added to an 80% close rate.';
+ add('Available attempts','T / t̄ = '+num(values[0]),'Selling minutes divided by minutes per attempt. This baseline assumes enough opportunities.');
+ add('Conditional success','p = p(A) × p(E) × p(Q) × p(C) = '+pct(stages.reduce((v,k)=>v*x[k]/100,1)),'Access, attention, qualification and closing are successive conditions.');
+ add('Daily revenue','E[R] = (T / t̄) × p × V','A five-point gain from 20% raises that factor by 25%. From 80% it adds 6.25%. A zero anywhere blocks the sale.');
+ }else if(step===1){
+ let z=timing(x,seed),{pi,rho,post,wins,chance}=z;
+ plot(Array.from({length:91},(_,i)=>[i,pi*(1-rho**i),pi]),['Ready after a refusal · days since contact','Long-run ready share'],true,pct);
+ stats(['Daily · sales / 100',wins[0]],['Every '+x.k+' days',wins[1]],['Next contact',z.next===null?'Undefined':pct(z.next)]);
+ say='With up to '+x.n+' contacts each, expect '+num(100*chance(1))+' sales on a daily schedule and '+num(100*chance(x.k))+' with '+x.k+'-day spacing. The second schedule spans '+(x.n-1)*x.k+' days. Waiting buys information at the cost of time.';
+ add('Readiness among suitable buyers','π = α / (α + β) = '+pct(pi),rho===1?'Both transition rates are zero. The initial share stays fixed.':'Daily entry α and exit β determine the long-run share. A buyer is ready when state meets the purchase threshold.');
+ add('Persistence after a refusal','P(ready at k | no) = π(1 − ρᵏ)','ρ = 1 − α − β = '+num(rho)+'. Half-life in days is '+(rho===1?'infinite':rho===0?'zero':num(Math.log(.5)/Math.log(rho)))+'.');
+ add('Fit after '+x.n+' refusals spaced '+x.k+' days apart','L = (1 − π)(1 − π + πρᵏ)ⁿ⁻¹','Posterior fit qL / (1 − q + qL) = '+(post===null?'undefined because this history is impossible':pct(post))+'. Multiply by readiness after '+x.wait+' days for the next contact. The curve assumes fit.');
+ }else if(step===2){
+ plot(R.history.map((r,i)=>[i+1,r.stock,x.N*ready(x)]),['Ready buyers by day','Without sales'],true);
+ stats(['Day 1',num(R.history[0].stock)],['After '+x.d+' days',num(R.stock)],['Sales',num(R.units)]);
+ say='Raise staffing while holding the number of buyers fixed. Once the team contacts everyone the spacing rule allows, another seller adds cost without adding reach.';
+ let sizes=[10,50,100,250,500,1000,2500,5000],targets=sizes.map(N=>run({N}).units),idx=targets.findIndex(v=>v>=.95*Math.max(...targets));
+ let gaps=[1,2,3,7,14,30,60,90].map(k=>[k,run({k}).profit]),top=Math.max(...gaps.map(r=>r[1]));
+ add('Sizing and contact frequency',Math.max(...targets)>0?sizes[idx]+' buyers for 95% of peak sales':'No sales across tested sizes','Testing 10 to 5,000 buyers at current spacing. At current size, best tested spacing in days: '+gaps.filter(r=>r[1]>=top-.005).map(r=>r[0]).join(', ')+'. With no penalty for contact, short intervals often tie or win.');
+ add('Daily capacity','M = min(N/k, 60sh/t̄)','Up to '+num(R.last.tries)+' attempts on the last day. Spacing k limits average contact frequency.');
+ add('Expected sales','C = M × (A / N) × p','The ready share multiplies the funnel. Zero buyers means zero sales.');
+ add('Renewal after sales','A′ = (A − C)(1 − β) + α(N − A)','Only unsold ready buyers can exit. This prevents counting the same buyer twice. With no entry, the pool can only shrink.');
+ }else if(step===7){
+ let opts=policies(x),best=opts[0],firm=opts.reduce((a,b)=>a.profit>b.profit?a:b);
+ plot(opts.map(o=>[o.name,o.utility,o.profit]),['Seller payoff','Firm contribution'],false,fmt);
+ stats(['Distance to quota',money(x.earned-x.quota)],['Seller choice',best.name],['Quota chance',pct(best.hit)]);
+ say='The seller maximizes expected pay less effort. '+firm.name+' gives the firm its highest expected contribution. Following the seller’s choice costs the firm '+money(firm.profit-best.profit)+' relative to that maximum.';
+ add('Relative state','D = R − Q','Defer takes no deals. Preserve takes half at low effort. Steady takes all. Search adds 50% at double effort. Counts round down. Large deals triple value at 28% of normal close probability and 1.3× effort.');
+ add('Threshold probability','P(hit) = P(Binomial(m, c) × V ≥ −D)','Independent deals within each policy. The bonus is secured above quota, and impossible when even all wins fall short.');
+ add('Incentives','Pay = commission × sales + bonus × P(hit)','Seller subtracts effort costs. Firm subtracts pay from gross margin. Fixed costs are common. Ties favour the first listed strategy.');
+ add('Optional feedback',x.adaptive?'Adaptive selling on':'Steady selling in operations','When on, each day uses projected revenue per seller and a linearly declining deal count to choose hours and deal mix. Operating plots omit the one-time bonus. This is a heuristic, not an optimal policy.');
+
+ }else{
+ const specialist={Q:Math.min(100,x.Q+10),C:Math.min(100,x.C+10),t:x.t*1.15};
+ if(step===3){
+ compare([['Current',base],['Fast',run({t:x.t*.7,E:x.E*.9}).profit],['Diagnostic',run(specialist).profit],['Resilient',run({j:x.j*.3,r:Math.min(100,x.r+15)}).profit],['Engaging',run({E:Math.min(100,x.E+15),t:x.t*1.1}).profit]]);
+ say='Switch environments and watch the ranking. A faster seller can lose the advantage when the territory runs out of eligible buyers.';
+ add('Equal wages','Fast uses 30% less time','Engagement falls by 10% relatively. Diagnostic adds 10 points each to qualification and closing but needs 15% more time.');
+ add('Other profiles','Resilient absorbs 70% less rejection fatigue','Recovery rises 15 points. Engaging adds 15 points of engagement at a 10% time cost. Probabilities stop at 100%. These are hypothetical skill bundles.');
+ }else if(step===4){
+ compare([['No training',0],...names.map((s,i)=>[s,run({},i).profit-base-x.cost*x.s])],'Change in profit ($)');
+ say='Each seller spends one additional hour practising one skill outside selling time. A weak stage can be expensive to improve. Set the learning rate to zero to isolate the cost.';
+ add('Skill after n repetitions','s(n) = 1 − (1 − s₀) exp(−λn)','All skills approach 100% in this example. Each training hour adds ten effective repetitions to one skill.');
+ add('Marginal return','ΔΠ = Π(trained) − Π(current) − cost','A negative result means the added sales fail to cover the training cost over this horizon.');
+ }else if(step===5){
+ let rows=Array.from({length:21},(_,i)=>[i,run({s:i}).profit]),win=rows.reduce((a,b)=>b[1]>a[1]?b:a);
+ plot(rows,['Operating profit by team size'],true,fmt);
+ stats(['Best tested team',win[0]],['Best profit',money(win[1])],['Current team',money(base)]);
+ say='The model tests zero through twenty sellers. A flat top means several team sizes earn the same profit. The smallest maximizer is shown.';
+ add('Capacity ceiling','Daily contacts ≤ N / k','A larger team shares the same opportunity pool. Zero staff earns zero here because all overhead varies with headcount.');
+ }else if(step===6){
+ let rows=Array.from({length:13},(_,h)=>[h,run({h}).profit,run({h,g:0}).profit]);
+ plot(rows,['With fatigue · hours per day','Without fatigue'],true,fmt);
+ let win=rows.reduce((a,b)=>b[1]>a[1]?b:a);
+ stats(['Best tested hours',win[0]],['Best profit',money(win[1])],['Final engagement',pct(R.last.E)]);
+ say='Compare one day with a full year. Work today changes tomorrow’s engagement. Even without fatigue, extra paid hours can cost more than they return.';
+ add('Fatigue per seller','F′ = (1 − r)F + wH + jJ','H is paid hours. J counts engaged conversations without a sale per seller. Fatigue starts at zero. The final day adds '+num(R.last.reject)+' refusals per seller.');
+ }else if(step===8){
+ let ref=run({N:1000,a:8,b:16}),same=run({A:20,E:40,Q:60,C:80,practice:0});
+ plot([['Current',R.units],['Same team',ref.units],['Benchmark',same.units]],['Expected sales across the horizon']);
+ stats(['Current revenue',money(R.rev)],['Team / benchmark',same.units?pct(R.units/same.units):'Undefined']);
+ say='The second bar moves this team to a standard territory. The third puts a benchmark team in the current territory. Only the third comparison holds local opportunities fixed.';
+ add('Standard territory','N = 1,000 · α = 8% · β = 16%','Team size, spacing, product and skills stay fixed.');
+ add('Benchmark team','p₀ = .20 × .40 × .60 × .80','Same working conditions and learning rate, zero prior practice. A zero benchmark has no defined performance ratio.');
+ }else if(step===9){
+ let alt=run({...specialist,practice:0}),delta=alt.profit-base;
+ compare([['Retain',base],['Replace',alt.profit-x.s*x.replace]]);
+ say='Replacing the team changes expected net contribution by '+money(delta-x.s*x.replace)+'. A short horizon gives new hires less time to recover the transition cost.';
+ add('Replacement profile','Qualification and closing +10 points','Each replacement takes 15% longer per attempt and starts with zero practice. Both teams start rested. No vacancy delay is assumed.');
+ add('Break-even cost per hire',x.s?money(delta/x.s):'No sellers','A negative value means the replacement earns less even before transition costs. This comparison does not establish individual job performance.');
+ }else{
+ let cost=x.ai*x.d*x.s;
+ compare([['No AI',0],['Faster calls',run({t:x.t*(1-x.gain/100)}).profit-base-cost],...names.map((s,i)=>[s,run({[stages[i]]:Math.min(100,x[stages[i]]*(1+x.gain/100))}).profit-base-cost])],'Change in profit ($)');
+ say='Speed has little value when contact capacity already exceeds the available market. Compare that intervention with improving one stage at a time.';
+ add('Intervention cost',money(cost)+' across the team','The same percentage cuts attempt time or raises one starting rate proportionally, capped at 100%. These are assumed effects, not measured AI gains.');
+ }
+ add('Operating profit over '+x.d+' days','Π = R × (margin − commission) − costs','Revenue '+money(R.rev)+' from '+num(R.units)+' sales before wages and overhead. All comparisons rerun the daily buyer and seller dynamics.');
+ add('Changing capability','pₑ(t) = sₑ(t) exp(−γFₜ)','Daily practice raises skill toward its ceiling. Work and failed conversations add fatigue. Recovery removes a fraction each day.');
+ }
+ $('summary').textContent=say;$('math').innerHTML='<h2>The model, with the current values</h2>'+blocks.join('');
+}
+const examples=[
+[['Zero access',{A:0}],['No selling time',{h:0}],['Access +5 points',{A:25,C:80}],['Closing +5 points',{A:20,C:85}]],
+[['No fit',{q:0}],['Frozen states',{a:0,b:0}],['Independent days',{a:50,b:50}],['Certain sale',{a:10,b:0,q:100}]],
+[['No renewal',{a:0,b:0,start:50}],['Empty territory',{N:0}],['Saturation',{N:100,s:12,k:1}],['Fast renewal',{a:45,b:5}]],
+[['Scarce accounts',{N:30,k:30}],['Frequent refusals',{j:20,E:95,A:95,C:5}]],
+[['No learning',{l:0}],['Near ceiling',{practice:1000,l:15}],['Free training',{cost:0}]],
+[['No sellers',{s:0}],['Small territory',{N:100}],['Cheap capacity',{pay:0,fixed:0}]],
+[['One day',{d:1}],['One year',{d:365}],['No recovery',{r:0}],['No fatigue',{g:0}]],
+[['Above',{earned:5500}],['Just below',{earned:4500}],['Moderate gap',{earned:2500}],['Long shot',{earned:0}],['Unreachable',{earned:0,quota:10000}],['No deals',{left:0}]],
+[['Sparse market',{a:1,b:40}],['Rich market',{a:40,b:1}],['Zero benchmark',{N:0}]],
+[['Immediate cost',{d:1}],['Long horizon',{d:365}],['Free replacement',{replace:0}]],
+[['No effect',{gain:0}],['Free tool',{ai:0}],['Limited reach',{N:50,k:30}]]
+];
+function show(){
+ $('cases').innerHTML='Try '+examples[step].map(([name],i)=>'<button data-case="'+i+'">'+name+'</button>').join('');
+
+ $('question').textContent=pages[step][1];$('guide').textContent=(step+1)+' / '+pages.length;
+ $('tabs').innerHTML=pages.map(([name],i)=>'<button aria-pressed="'+(step===i)+'" data-step="'+i+'">'+name+'</button>').join('');
+ $('sample').hidden=step!==1;$('prev').disabled=!step;$('next').disabled=step===pages.length-1;
+ let keys=pages[step][2].split(' ');
+ function controls(list){return list.map(k=>{let [name,min,max,inc]=fields[k];return '<label>'+name+'<output id="out-'+k+'">'+p[k]+'</output><input type="range" aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+inc+'" value="'+p[k]+'" data-key="'+k+'"></label>'}).join('')}
+ $('primary').innerHTML=controls(keys);$('other').innerHTML=controls(Object.keys(fields).filter(k=>!keys.includes(k)));render()
+}
+$('cases').onclick=e=>{
+ if(e.target.dataset.case==null)return;
+ pause();
+ if(step===7)Object.assign(p,{quota:5000,earned:3000,V:500,left:5,C:70,effort:20,commission:1,bonus:1500});
+ Object.assign(p,examples[step][+e.target.dataset.case][1]);show()
+};
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(i){pause();step=i;show()}
+$('tabs').onclick=e=>{if(e.target.dataset.step!=null)go(+e.target.dataset.step)};
+$('env').innerHTML=Object.keys(environments).map(s=>'<option>'+s+'</option>').join('');
+$('env').onchange=$('reset').onclick=()=>{pause();reset()};
+$('controls').oninput=e=>{let k=e.target.dataset.key;if(!k)return;pause();p[k]=+e.target.value;$('out-'+k).textContent=p[k];render()};
+$('sample').onclick=()=>{pause();seed++;render()};
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);
+$('play').onclick=()=>{if(timer)return pause();if(step===pages.length-1)go(0);$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{step++;show();if(step===pages.length-1)pause()},9500)};
+window.addEventListener('resize',()=>render());reset();
+</script>
+<script src="/theme.js"></script>
+</body>
+</html>
