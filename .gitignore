@@ -4,3 +4,6 @@ teaching/art-classroom/
 
 # lecture decks are never public (16 Dec 2026): built decks stay out of the repository
 teaching/[0-9][0-9][0-9][0-9]/
+
+# the lecture system lives privately (Drive: Teaching / Online Library / Lecture system.zip), unpacked here as lectures/
+lectures/
