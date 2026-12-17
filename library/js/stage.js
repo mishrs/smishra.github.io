@@ -98,6 +98,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
     q('.caption').textContent = b.cap;
+    q('.caption').classList.toggle('final', !!b.explore);   // the last step's caption is the simulation's conclusion: set in bold
     if (b.explore) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
       + '<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">'
       + '<line x1="3" y1="8" x2="31" y2="8" stroke="#D9D4CF" stroke-width="4" stroke-linecap="round"/>'
