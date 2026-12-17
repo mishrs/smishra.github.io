@@ -1,54 +1,43 @@
 'use strict';
-// volunteer's dilemma (Diekmann 1985): n neighbours notice the broken elevator; reporting costs you 1, a fixed elevator is worth 5 to
-// everyone. Everyone reports with chance p; the mixed equilibrium is p* = 1 − (1/5)^(1/(n − 1)). Forty breakdowns; drag p;
-// show your chance and the building's chance that anyone reports, separately; lever: n
+// volunteer's dilemma (Diekmann 1985; bystander effect, Darley & Latané 1968), the plain version: thirty times the elevator
+// breaks. n neighbours notice (the drag). Reporting costs half of what a working elevator is worth to each of them, so in the mixed
+// equilibrium each reports with chance p* = 1 − (1/2)^(1/(n − 1)), and nobody reports with chance (1/2)^(n/(n − 1)). Each
+// breakdown's luck is fixed in the code. The lever is your own chance of reporting; at 100% somebody always does. One counter:
+// breakdowns nobody reports.
 LIB.sims['volunteers-dilemma'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, NMAX = 40, C = 1, B = 5;
-  const RX0 = 720, RX1 = 950, RY = 340, px = K.lin(0, 1, RX0, RX1), gx = i => 100 + (i % 8) * 66, gy = i => 128 + Math.floor(i / 8) * 52;
-  const r = rng(151), U = []; for (let i = 0; i < N; i++) { const u = []; for (let k = 0; k < NMAX; k++) u.push(r()); U.push(u); }
-  const pStar = n => 1 - Math.pow(C / B, 1 / (n - 1));
-  const anyone = (p, n) => 1 - Math.pow(1 - p, n);
-  const tally = (p, n) => { let mine = 0, broken = 0; for (const u of U) { let k = 0; for (let j = 0; j < n; j++) if (u[j] < p) k++;
-    if (u[0] < p) mine++; if (!k) broken++; } return {mine, broken}; };
+  const {COL, clamp, el} = LIB, K = LIB.kit;
+  const N = 30, CB = 0.5, NS = [2, 4, 10, 40, 200];
+  const SZ = 40, GAP = 12, X0 = 110, Y0 = 140, RX0 = 690, RX1 = 930, RY = 250, kx = K.lin(0, NS.length - 1, RX0, RX1);
+  const u = Array.from({length: N}, (_, i) => (((i * 11) % N) + 0.5) / N);
+  const pStar = n => 1 - Math.pow(CB, 1 / (n - 1));
+  const pNobody = (n, you) => Math.pow(1 - pStar(n), n - 1) * (1 - Math.max(you, pStar(n)));
+  const unreported = s => u.filter(x => x < pNobody(s.x, s.lever)).length;
   let E = {};
   return {
-    counters: [{label: 'times you reported', sub: 'your time spent', col: COL.CORAL},
-      {label: 'breakdowns nobody reported', sub: 'days the elevator stayed broken', col: COL.BLUE}],
-    lever: {name: 'neighbours who notice', min: 2, max: 40, step: 1, fmt: v => v + ' people'},
-    init: {x: 0.5, lever: 4, show: false, ctl: false, bench: false, group: false, slider: false},
-    track: {x0: px(0), x1: px(1), toX: s => px(s.x), fromX: p2 => Math.round(clamp(px.inv(p2), 0, 1) * 100) / 100},
+    counters: [{label: 'breakdowns nobody reports', sub: '', col: COL.CORAL}],
+    lever: {name: 'your own chance of reporting', min: 0, max: 1, step: 0.05, fmt: v => v === 0 ? 'like everyone' : Math.round(v * 100) + '%'},
+    init: {x: 2, lever: 0, show: false, count: false},
+    track: {x0: kx(0), x1: kx(NS.length - 1), toX: s => kx(NS.indexOf(s.x)), fromX: px => NS[Math.round(clamp(kx.inv(px), 0, NS.length - 1))]},
     beats: [
-      {set: {show: true}, cap: 'Forty times the elevator breaks, and four neighbours notice. Reporting costs whoever does it a little time; a working elevator is worth far more to all of them.'},
-      {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. A purple outline means you reported; mint means someone did.'},
-      {set: {bench: true}, cap: 'The volunteer\'s dilemma has a stable mix: each neighbour reports just often enough that reporting and waiting pay the same, here about four times in ten.'},
-      {set: {x: 'best'}, cap: 'At that chance, no one gains by reporting more often or less.'},
-      {set: {group: true}, cap: 'Your chance is one number; the building\'s chance that anyone reports is another. Here it is high.'},
-      {set: {slider: true}, cap: 'What if more neighbours noticed? Try the slider.'},
-      {set: {lever: 30}, cap: 'With thirty watching, each one\'s best chance of reporting drops to a few percent.'},
-      {set: {x: 'best'}, cap: 'And the chance anyone reports falls too: more bystanders, less help. That is the bystander effect.'},
-      {explore: true, cap: 'Drag the chance of reporting, and the slider.'}],
-    resolve(s) { if (s.x === 'best') s.x = Math.round(pStar(s.lever) * 100) / 100; },
-    probe: s => ({...tally(s.x, s.lever), pStar: pStar(s.lever), anyone: anyone(s.x, s.lever)}),
+      {set: {show: true}, cap: 'each square is one time the elevator broke; two neighbours notice'},
+      {set: {count: true}, cap: 'each hopes the other will call: 7 of 30 go unreported'},
+      {set: {x: 4}, cap: 'with four neighbours noticing, 12 go unreported'},
+      {set: {x: 200}, cap: 'in a building of 200, each of you waits longer: 15'},
+      {set: {lever: 1}, cap: 'if you always report it, none go unreported: 0'},
+      {explore: true, cap: 'in a crowd, assume nobody else will make the call'}],
+    probe: s => ({unreported: unreported(s), pStar: pStar(s.x)}),
     build(svg) {
-      E.cells = U.map((_, i) => { const g = K.group(svg); LIB.moveTo(g, gx(i), gy(i));
-        const sq = el('rect', {x: -4, y: -20, width: 54, height: 40, rx: 4}, g), you = el('rect', {x: -4, y: -20, width: 54, height: 40, rx: 4, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 3}, g);
-        const n = LIB.txt(g, 23, 5, '', {size: 13, anchor: 'middle'}); n.style.stroke = 'none'; return {g, sq, you, n}; });
-      E.grp = K.label(svg, RX0, 160, '', {size: 15}); E.yours = K.label(svg, RX0, 136, '', {size: 15, fill: COL.PURPLE});
-      E.paxis = K.axisX(svg, {x0: px(0), x1: px(1), y: RY, ticks: [[px(0), 'never'], [px(0.5), 'half the time'], [px(1), 'always']], title: 'chance each reports'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'stable mix', up: false});
+      E.cells = u.map((_, i) => el('rect', {x: X0 + (i % 10) * (SZ + GAP), y: Y0 + Math.floor(i / 10) * (SZ + GAP), width: SZ, height: SZ, rx: 4}, svg));
+      E.kaxis = K.axisX(svg, {x0: kx(0), x1: kx(NS.length - 1), y: RY, ticks: NS.map((n, i) => [kx(i), String(n)]), title: 'neighbours who notice', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
-      const n = s.lever;
-      U.forEach((u, i) => { const R = E.cells[i]; let k = 0; for (let j = 0; j < n; j++) if (u[j] < s.x) k++;
-        R.sq.setAttribute('fill', s.ctl ? (k ? COL.MINT : COL.LIGHT) : COL.LIGHT); K.set(R.n, s.ctl ? k + ' of ' + n : n + ' see it');
-        K.show(R.you, s.ctl && u[0] < s.x); K.show(R.g, s.show); });
-      K.set(E.yours, `your chance: ${Math.round(s.x * 100)}%`); K.set(E.grp, `chance anyone reports: ${Math.round(anyone(s.x, n) * 100)}%`);
-      K.show(E.yours, s.ctl); K.show(E.grp, s.group);
-      K.show([E.paxis, E.knob], s.ctl); LIB.moveTo(E.knob, px(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + '%');
-      LIB.moveTo(E.bench, px(pStar(n)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, n);
-      return {counts: [t.mine, t.broken], show: s.ctl, total: ''};
+      const pn = pNobody(s.x, s.lever);
+      u.forEach((x, i) => { E.cells[i].setAttribute('fill', !s.count ? '#BDB6AF' : x < pn ? COL.CORAL : COL.MINT); K.show(E.cells[i], s.show); });
+      K.show([E.kaxis, E.knob], s.x !== 2 || s.lever !== 0); LIB.moveTo(E.knob, kx(NS.indexOf(s.x)), 0);
+      const legend = [];
+      if (s.show && !s.count) legend.push({mark: 'dot', col: '#BDB6AF', label: 'a breakdown'});
+      if (s.count) legend.push({mark: 'dot', col: COL.MINT, label: 'someone reported it'}, {mark: 'dot', col: COL.CORAL, label: 'nobody reported it'});
+      return {counts: [unreported(s)], show: s.count, legend, slider: s.lever !== 0};
     }};
 };
