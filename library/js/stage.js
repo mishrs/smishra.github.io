@@ -33,6 +33,18 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   counters.length = sim.counters.length;
   sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('.clab').textContent = c.label;
     counters[i].querySelector('.csub').textContent = c.sub; });
+  // when a step changes the lever's value, the slider's knob glides there and its number counts along, so the audience sees what
+  // moved (a reader dragging it, or reduced motion, gets the value at once)
+  let gl = null;
+  const glide = to => {
+    cancelAnimationFrame(gl); const from = +inp.value, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const set = v => { inp.value = v; q('.levval').textContent = sim.lever.fmt(+inp.value); };
+    if (still || explore || from === to || isNaN(from)) { set(to); return; }
+    const t0 = performance.now(), D = 900;
+    const f = now => { const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      set(k < 1 ? from + (to - from) * e : to); if (k < 1) gl = requestAnimationFrame(f); };
+    gl = requestAnimationFrame(f);
+  };
   q('.levname').textContent = sim.lever.name; inp.setAttribute('aria-label', sim.lever.name); inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
   sim.beats.forEach((b, i) => { const p = h('button', 'pip'); p.setAttribute('aria-label', 'step ' + (i + 1));
     p.onclick = () => { stop(); go(i); }; q('.pips').appendChild(p); });
@@ -94,8 +106,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     legend(out.legend);
     const lev = st.slider || explore || !!out.slider;   // a simulation may show its slider from the step where its value first matters
-    q('.lever').classList.toggle('off', !lev); inp.disabled = !lev; inp.value = st.lever;
-    q('.levval').textContent = sim.lever.fmt(st.lever);
+    q('.lever').classList.toggle('off', !lev); inp.disabled = !lev;
+    glide(st.lever);
     const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
     q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
