@@ -1,56 +1,43 @@
 'use strict';
-// logrolling (Pareto frontier): four hours of dishes and four of vacuuming a week. You mind dishes 3 points an hour and vacuuming 1;
-// your roommate minds dishes 1 and vacuuming w (lever). A deal t ∈ [−1, 1] gives you (1 − t)/2 of the dishes and (1 + t)/2 of the
-// vacuuming: t = 0 splits everything evenly, t = 1 trades fully. The frontier is every deal in which you do no dishes or they do no
-// vacuuming (for w ≥ 1/3). Drag t
+// logrolling (gains from trade on differing priorities; Pareto frontier; Raiffa 1982), the plain version: eight hours of chores a
+// week, four of dishes and four of vacuuming. You mind dishes 3 points an hour and vacuuming 1. Your roommate minds vacuuming h
+// points an hour and dishes 4 − h (h, the lever: 3 means the reverse of you, 1 means the same as you). Alternating weeks gives
+// each of you two hours of each; the drag swaps x of your dish hours for x of her vacuuming hours. One counter: both of you,
+// misery points a week.
 LIB.sims['logrolling'] = () => {
   const {COL, clamp, el} = LIB, K = LIB.kit;
-  const H = 4, YD = 3, YV = 1, TD = 1;
-  const ux = K.lin(0, 16, 120, 560), uy = K.lin(0, 16, 390, 110), RX0 = 720, RX1 = 950, RY = 340, tx = K.lin(-1, 1, RX0, RX1);
-  const misery = (d, v, w) => ({you: H * (YD * d + YV * v), them: H * (TD * (1 - d) + w * (1 - v))});
-  const deal = (t, w) => misery((1 - t) / 2, (1 + t) / 2, w);
-  // the frontier: you do no dishes and some vacuuming, or all vacuuming and some dishes (traced in both directions)
-  const frontier = w => { const pts = []; for (let v = 0; v <= 1.0001; v += 0.05) pts.push(misery(0, v, w)); for (let d = 0; d <= 1.0001; d += 0.05) pts.push(misery(d, 1, w)); return pts; };
-  const even = w => deal(0, w);
-  const tally = (t, w) => { const m = deal(t, w), e = even(w), full = deal(1, w);
-    return {table: Math.max(0, (m.you + m.them) - (full.you + full.them)), away: Math.max(0, m.you - e.you), you: m.you, them: m.them}; };
+  const SZ = 56, GAP = 12, X0 = 110, YD = 150, YV = 270, RX0 = 690, RX1 = 930, RY = 250, sx = K.lin(0, 2, RX0, RX1);
+  // which hours are yours: dishes hour i is yours if i < 2 − x; vacuuming hour i is yours if i < 2 + x
+  const mine = (kind, i, x) => kind === 'd' ? i < 2 - x : i < 2 + x;
+  const total = s => { let m = 0; for (let i = 0; i < 4; i++) { m += mine('d', i, s.x) ? 3 : 4 - s.lever; m += mine('v', i, s.x) ? 1 : s.lever; } return m; };
   let E = {};
   return {
-    counters: [{label: 'misery you could both shed', sub: 'points a week, against the full trade', col: COL.CORAL},
-      {label: 'misery you took on', sub: 'points a week, against splitting evenly', col: COL.BLUE}],
-    lever: {name: 'how much your roommate minds vacuuming', min: 1, max: 5, step: 0.5, fmt: v => v + ' points an hour'},
-    init: {x: 0, lever: 3, show: false, ctl: false, front: false, slider: false},
-    track: {x0: tx(-1), x1: tx(1), toX: s => tx(s.x), fromX: px => Math.round(clamp(tx.inv(px), -1, 1) * 20) / 20},
+    counters: [{label: 'misery for both of you, points a week', sub: '', col: COL.CORAL}],
+    lever: {name: 'how much she minds vacuuming', min: 1, max: 3, step: 1, fmt: v => v === 3 ? 'she hates it' : v === 1 ? 'like you, barely' : 'somewhat'},
+    init: {x: 0, lever: 3, show: false, who: false, count: false},
+    track: {x0: sx(0), x1: sx(2), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 2))},
     beats: [
-      {set: {show: true}, cap: 'Four hours of dishes and four of vacuuming a week. You hate dishes; your roommate hates vacuuming. The dot is how miserable each of you is.'},
-      {set: {ctl: true}, cap: 'Splitting every chore down the middle feels fair. It leaves each of you doing two hours of the chore you hate.'},
-      {set: {x: 0.5}, cap: 'Trade, or logroll: you take more vacuuming, they take more dishes, and both of you are better off.'},
-      {set: {x: 1}, cap: 'You do all the vacuuming, they do all the dishes. Neither can gain now without the other losing.'},
-      {set: {front: true}, cap: 'The line is every such deal, the frontier. Any point on it beats the even split for someone; which one is fair, the frontier doesn\'t say.'},
-      {set: {x: -0.6}, cap: 'Trade the other way, taking on dishes to look generous, and you give away what matters most to you for little.'},
-      {set: {slider: true}, cap: 'What if your roommate minded vacuuming less? Try the slider.'},
-      {set: {lever: 1}, cap: 'If they mind both chores equally, trading helps only you: the gains come from caring about different things.'},
-      {explore: true, cap: 'Drag the deal and the slider.'}],
-    probe: s => tally(s.x, s.lever),
+      {set: {show: true}, cap: 'each square is an hour of chores a week: dishes, then vacuuming'},
+      {set: {who: true}, cap: 'alternating weeks, you each do two hours of each'},
+      {set: {count: true}, cap: 'you mind dishes 3 an hour, vacuuming 1; she is the reverse: 16'},
+      {set: {x: 1}, cap: 'swap one of your dish hours for one of her vacuuming: 12'},
+      {set: {x: 2}, cap: 'you do all the vacuuming, she does all the dishes: 8'},
+      {set: {lever: 1}, cap: 'if she minded what you mind, the swap gains nothing: 16'},
+      {explore: true, cap: 'trade so each of you does what you mind least'}],
+    probe: s => ({total: total(s)}),
     build(svg) {
-      E.ax = K.axisX(svg, {x0: ux(0), x1: ux(16), y: uy(0), ticks: [0, 8, 16].map(v => [ux(v), String(v)]), title: 'your misery, points a week'});
-      E.ay = K.axisY(svg, {x: ux(0), y0: uy(0), y1: uy(16), ticks: [0, 8, 16].map(v => [uy(v), String(v)]), title: 'theirs'});
-      E.front = K.curve(svg, {col: COL.MINT, w: 4});
-      E.even = K.group(svg); el('circle', {r: 6, fill: 'none', stroke: COL.MID, 'stroke-width': 2}, E.even); LIB.txt(E.even, 10, -8, 'even split', {size: 12.5, fill: COL.MID});
-      E.dot = K.group(svg); el('circle', {r: 9, fill: COL.PURPLE}, E.dot);
-      E.taxis = K.axisX(svg, {x0: tx(-1), x1: tx(1), y: RY, ticks: [[tx(-1), 'you do dishes'], [tx(0), 'even'], [tx(1), 'you vacuum']], title: ''});
+      E.cells = ['d', 'v'].map(k => [0, 1, 2, 3].map(i => el('rect', {x: X0 + i * (SZ + GAP), y: k === 'd' ? YD : YV, width: SZ, height: SZ, rx: 6}, svg)));
+      E.labs = K.group(svg); LIB.txt(E.labs, X0, YD - 14, 'dishes', {size: 17}); LIB.txt(E.labs, X0, YV - 14, 'vacuuming', {size: 17});
+      E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(2), y: RY, ticks: [[sx(0), 'none'], [sx(2), 'two hours']], title: 'hours you swap', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
-      E.deal = K.label(svg, RX0, RY + 62, '', {size: 13.5, fill: COL.PURPLE});
     },
     render(s) {
-      const w = s.lever, m = deal(s.x, w), e = even(w);
-      E.front.setAttribute('d', K.pathD(frontier(w).map(p => [ux(p.you), uy(p.them)]))); K.show(E.front, s.front);
-      LIB.moveTo(E.even, ux(e.you), uy(e.them)); K.show(E.even, s.ctl);
-      LIB.moveTo(E.dot, ux(m.you), uy(m.them)); K.show(E.dot, s.show);
-      K.show([E.ax, E.ay], s.show);
-      K.show([E.taxis, E.knob, E.deal], s.ctl); LIB.moveTo(E.knob, tx(s.x), 0);
-      K.set(E.deal, `you: ${((1 - s.x) * 2).toFixed(1)} h dishes, ${((1 + s.x) * 2).toFixed(1)} h vacuuming`);
-      const t = tally(s.x, w);
-      return {counts: [Math.round(t.table), Math.round(t.away)], show: s.ctl, total: ''};
+      ['d', 'v'].forEach((k, j) => E.cells[j].forEach((c, i) => { c.setAttribute('fill', !s.who ? '#BDB6AF' : mine(k, i, s.x) ? COL.PURPLE : COL.BLUE); K.show(c, s.show); }));
+      K.show(E.labs, s.show);
+      K.show([E.saxis, E.knob], s.x !== 0 || s.lever !== 3); LIB.moveTo(E.knob, sx(s.x), 0);
+      const legend = [];
+      if (s.show && !s.who) legend.push({mark: 'dot', col: '#BDB6AF', label: 'an hour of chores'});
+      if (s.who) legend.push({mark: 'dot', col: COL.PURPLE, label: 'your hour'}, {mark: 'dot', col: COL.BLUE, label: 'her hour'});
+      return {counts: [total(s)], show: s.count, legend, slider: s.lever !== 3};
     }};
 };
