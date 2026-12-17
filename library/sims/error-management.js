@@ -1,5 +1,5 @@
 'use strict';
-// error management, the plain version: thirty times your leftovers went missing, on one line from "looked innocent" to
+// error management, the plain version: thirty times your lunch went missing from the work fridge, on one line from "looked innocent" to
 // "looked deliberate", and a line past which you call it taking. Every step changes one thing and the caption names it.
 // Then the payoff: one counter for what your mistakes cost (a false accusation costs 2, a missed taking 1), the line at
 // each extreme and at its best, and finally a clearer view, which is the only thing that cuts both mistakes.
@@ -25,7 +25,7 @@ LIB.sims['error-management'] = () => {
     init: {x: 0, lever: 1.6, show: false, reveal: false, line: false, ring: false, count: false},
     track: {x0: xp(-4), x1: xp(4), toX: s => xp(s.x), fromX: px => xp.inv(px)},
     beats: [
-      {set: {show: true}, cap: 'each dot is one time your leftovers went missing'},
+      {set: {show: true}, cap: 'each dot is one time your lunch went missing at work'},
       {set: {reveal: true}, cap: 'ten were taken; twenty were tossed by mistake'},
       {set: {line: true}, cap: 'right of the line, you call it taking'},
       {set: {ring: true}, cap: 'ringed dots are your mistakes'},
@@ -50,7 +50,7 @@ LIB.sims['error-management'] = () => {
         K.paint(E.dots[i], {fill: s.reveal ? (d.taken ? COL.PINK : COL.CYAN) : '#BDB6AF', ring: wrong ? 3 : 0, vis: s.show}); });
       K.show(E.axis, s.show); LIB.moveTo(E.line, xp(s.x), 0); K.show(E.line, s.line);
       const legend = [];
-      if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'leftovers went missing'});
+      if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'lunch went missing'});
       if (s.reveal) legend.push({mark: 'dot', col: COL.PINK, label: 'taken'}, {mark: 'dot', col: COL.CYAN, label: 'tossed by mistake'});
       if (s.line) legend.push({mark: 'line', col: COL.PURPLE, label: 'past it, you call it taking'});
       if (s.ring && s.line) legend.push({mark: 'ring', col: COL.DARK, label: 'your mistake'});

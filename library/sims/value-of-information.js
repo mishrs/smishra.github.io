@@ -25,7 +25,7 @@ LIB.sims['value-of-information'] = () => {
     init: {x: 0.2, lever: 6, show: false, reveal: false, band: false, ring: false, count: false},
     track: {x0: xp(0), x1: xp(2.6), toX: s => xp(s.x), fromX: px => Math.max(0, Math.min(2.6, xp.inv(px)))},
     beats: [
-      {set: {show: true}, cap: 'each dot is a used bike listed online'},
+      {set: {show: true}, cap: 'each dot is a used bike: right means the AI rates it well'},
       {set: {reveal: true}, cap: 'half are sound bikes, half are duds'},
       {set: {band: true}, cap: 'buy right of the band, pass left, go see the ones inside'},
       {set: {ring: true}, cap: 'ringed bikes are mistakes a viewing would have caught'},
