@@ -1,53 +1,51 @@
 'use strict';
-// wisdom of crowds: blend your guess with three friends'; drag the weight on your own; lever: how much the friends copy each other
+// wisdom of crowds (Galton 1907; Surowiecki 2004; social influence undermines it, Lorenz, Rauhut, Schweitzer & Helbing 2011),
+// the plain version: ten fall fairs, one pumpkin each. Your guess misses by e₀ and each of three friends' own guesses by eᵢ, all
+// fixed by a seeded draw (friends' spread σ, the lever). If you tell them your guess first, each friend's guess becomes
+// (1 − a)·own + a·yours, a the drag. The average of four guesses misses by the mean of the four misses. One counter: the average
+// miss, in pounds, of whatever you go with.
 LIB.sims['wisdom-of-crowds'] = () => {
-  const {COL, rng, gauss, clamp} = LIB, K = LIB.kit;
-  const F = 40, TRUE = 40, SD = 6, BAD = 5;               // forty fairs; each guess misses by about 6 kg; off by more than 5 kg is bad
-  const xs = K.lin(20, 60, 90, 690), RX0 = 730, RX1 = 950, RY = 250, wx = K.lin(0, 1, RX0, RX1);
-  const r = rng(12), fairs = [];
-  for (let i = 0; i < F; i++) fairs.push({you: gauss(r), shared: gauss(r), own: [gauss(r), gauss(r), gauss(r)], j: r()});
-  // friends' errors share a common part: corr c means each friend = √c·shared + √(1−c)·own
-  const est = (f, w, c) => { const fr = f.own.map(o => TRUE + SD * (Math.sqrt(c) * f.shared + Math.sqrt(1 - c) * o));
-    const avg = fr.reduce((a, b) => a + b, 0) / 3; return w * (TRUE + SD * f.you) + (1 - w) * avg; };
-  const stats = (w, c) => { let bad = 0, m = 0; for (const f of fairs) { const e = Math.abs(est(f, w, c) - TRUE); m += e; if (e > BAD) bad++; } return {bad, miss: m / F}; };
-  // the weight that minimises expected squared error: your variance 1 against the friends' average variance (c + (1 − c)/3)
-  const wStar = c => { const vf = c + (1 - c) / 3; return vf / (1 + vf); };
+  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
+  const F = 10, YOU = 12;
+  const ex = K.lin(-40, 40, 100, 620), RX0 = 690, RX1 = 930, RY = 250, ax = K.lin(0, 1, RX0, RX1);
+  const r = rng(17), fairs = []; for (let f = 0; f < F; f++) fairs.push({you: YOU * gauss(r), fr: [gauss(r), gauss(r), gauss(r)]});
+  const friend = (fa, i, s) => (1 - s.x) * s.lever * fa.fr[i] + s.x * fa.you;
+  const avgOf = (fa, s) => (fa.you + friend(fa, 0, s) + friend(fa, 1, s) + friend(fa, 2, s)) / 4;
+  const miss = s => fairs.reduce((a, fa) => a + Math.abs(s.avg ? avgOf(fa, s) : fa.you), 0) / F;
   let E = {};
   return {
-    counters: [{label: 'fairs badly off', sub: 'more than 5 kg from the truth', col: COL.PINK},
-      {label: 'average miss', sub: 'kilograms', col: COL.BLUE}],
-    lever: {name: 'how much your friends copy each other', min: 0, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '% shared'},
-    init: {x: 1, lever: 0, show: false, truth: false, ctl: false, bench: false, slider: false},
-    track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 0, 1) * 20) / 20},
+    counters: [{label: 'average miss, in pounds', sub: '', col: COL.CORAL}],
+    lever: {name: 'how good your friends are at guessing', min: 6, max: 24, step: 1, fmt: v => '±' + v + ' lb'},
+    init: {x: 0, lever: 12, show: false, count: false, friends: false, avg: false},
+    track: {x0: ax(0), x1: ax(1), toX: s => ax(s.x), fromX: px => Math.round(clamp(ax.inv(px), 0, 1) * 10) / 10},
     beats: [
-      {set: {show: true}, cap: 'Forty fall fairs, one pumpkin each. Each dot is your guess of its weight, relative to the truth.'},
-      {set: {truth: true}, cap: 'The line is the true weight. Your guesses scatter widely around it.'},
-      {set: {ctl: true}, cap: 'Three friends guess too. This sets how much weight your own guess gets against their average.'},
-      {set: {x: 0}, cap: 'Use only their average: three independent guesses cancel each other\'s errors, and the dots tighten.'},
-      {set: {bench: true}, cap: 'The best blend counts your guess as one voice among four.'},
-      {set: {x: 'best'}, cap: 'Averaging works because independent errors point in different directions.'},
-      {set: {slider: true}, cap: 'What if your friends copied each other before guessing? Try the slider.'},
-      {set: {lever: 0.8}, cap: 'When they copy, their errors move together, three guesses act like one, and your own guess deserves more weight.'},
-      {set: {x: 'best'}, cap: 'The crowd is wise only when its members err independently.'},
-      {explore: true, cap: 'Drag your weight and the slider.'}],
-    resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
-    probe: s => ({...stats(s.x, s.lever), wStar: wStar(s.lever)}),
+      {set: {show: true}, cap: 'each row is one fair; the dot is your guess at the pumpkin'},
+      {set: {count: true}, cap: 'on your own, you miss by 10 pounds on average'},
+      {set: {friends: true}, cap: 'three friends guess too, each on their own'},
+      {set: {avg: true}, cap: 'average the four guesses: the miss falls to 5'},
+      {set: {lever: 20}, cap: 'even if your friends guess worse than you, the four miss by only 7'},
+      {set: {x: 0.6}, cap: 'tell them your guess first and theirs drift toward it: 8'},
+      {set: {x: 1}, cap: 'if they just echo you, the average is your guess: 10'},
+      {explore: true, cap: 'four guesses beat one only if each is made alone'}],
+    probe: s => ({miss: miss(s)}),
     build(svg) {
-      E.axis = K.axisX(svg, {x0: xs(20), x1: xs(60), y: 300, ticks: [20, 30, 40, 50, 60].map(v => [xs(v), v + ' kg'])});
-      E.truth = K.vline(svg, {y0: 104, y1: 300, label: 'the true weight', labelY: 96});
-      E.dots = K.dots(svg, F, 6.5);
-      E.waxis = K.axisX(svg, {x0: wx(0), x1: wx(1), y: RY, ticks: [[wx(0), 'their average'], [wx(1), 'your guess']], title: 'weight on your own guess'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
+      E.axis = K.axisX(svg, {x0: ex(-40), x1: ex(40), y: 392, ticks: [[ex(-32), '← too light'], [ex(0), 'true weight'], [ex(32), 'too heavy →']], size: 17});
+      E.mid = K.vline(svg, {y0: 104, y1: 392, label: '', labelY: 98});
+      E.rows = fairs.map(() => ({you: K.dots(svg, 1, 8)[0], fr: K.dots(svg, 3, 6), avg: el('rect', {width: 4, height: 18, fill: COL.CORAL}, svg)}));
+      E.aaxis = K.axisX(svg, {x0: ax(0), x1: ax(1), y: RY, ticks: [[ax(0), 'on their own'], [ax(1), 'echo you']], title: 'how much your guess sways theirs', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
-      fairs.forEach((f, i) => { const v = est(f, s.x, s.lever), bad = Math.abs(v - TRUE) > BAD;
-        LIB.moveTo(E.dots[i], xs(clamp(v, 20, 60)), 120 + f.j * 160);
-        K.paint(E.dots[i], {fill: s.truth && bad ? COL.PINK : COL.MID, vis: s.show}); });
-      K.show(E.axis, s.show); LIB.moveTo(E.truth, xs(TRUE), 0); K.show(E.truth, s.truth);
-      K.show([E.waxis, E.knob], s.ctl); LIB.moveTo(E.knob, wx(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + '%');
-      LIB.moveTo(E.bench, wx(wStar(s.lever)), 0); K.show(E.bench, s.bench);
-      const st = stats(s.x, s.lever);
-      return {counts: [st.bad, st.miss.toFixed(1)], show: s.truth, total: ''};
+      fairs.forEach((fa, f) => { const y = 122 + f * 26, R = E.rows[f];
+        LIB.moveTo(R.you, ex(clamp(fa.you, -39, 39)), y); K.paint(R.you, {fill: COL.PURPLE, vis: s.show});
+        R.fr.forEach((d, i) => { LIB.moveTo(d, ex(clamp(friend(fa, i, s), -39, 39)), y); K.paint(d, {fill: '#BDB6AF', vis: s.friends}); });
+        R.avg.setAttribute('x', ex(clamp(avgOf(fa, s), -39, 39)) - 2); R.avg.setAttribute('y', y - 9); K.show(R.avg, s.avg); });
+      LIB.moveTo(E.mid, ex(0), 0); K.show([E.axis, E.mid], s.show);
+      K.show([E.aaxis, E.knob], s.x > 0 || s.lever !== 12); LIB.moveTo(E.knob, ax(s.x), 0);
+      const legend = [];
+      if (s.show) legend.push({mark: 'dot', col: COL.PURPLE, label: 'your guess'});
+      if (s.friends) legend.push({mark: 'dot', col: '#BDB6AF', label: 'a friend\'s guess'});
+      if (s.avg) legend.push({mark: 'line', col: COL.CORAL, label: 'average of the four'});
+      return {counts: [Math.round(miss(s))], show: s.count, legend, slider: s.lever !== 12};
     }};
 };
