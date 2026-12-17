@@ -104,6 +104,11 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 #math .result{margin:6px 0;gap:3px 8px}
 @media(max-width:900px){.budget,.flow{font-size:12px;gap:5px}.budget b{font-size:11px}}
 @media(max-width:680px){#math{position:static;grid-row:auto;order:0}#plot,#chartlabel{display:block}#inputs{grid-row:3}#math h2{display:block}.fields input[type=range]{height:19px}.flow,.budget{font-size:12px}#editor input{font-size:14px}#math{grid-row:4}}
+#decision{display:block;width:100%;cursor:crosshair}
+.mapkey{display:flex;gap:14px;align-items:center;font-size:13px;margin-bottom:6px}
+#rateLabel{font-size:13px}#rateChoice{padding:3px 5px;min-height:30px}
+#analysisControls button[hidden],#rateLabel[hidden]{display:none}
+#analysisControls button{font-size:13px;padding:4px 8px}
 </style>
 <main>
 <div class="wide ctl" id="tabs"></div>
@@ -115,7 +120,7 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 </section>
 <aside class="card" id="math"><h2>Live comparison</h2>
 <div id="results" aria-live="polite"></div>
-<div id="analysisControls"><div class="ctl"><button id="focusA" aria-label="Analyze scenario A" aria-pressed="true">A</button><button id="focusB" aria-label="Analyze scenario B" aria-pressed="false">B</button><button id="flowBtn" aria-pressed="true">Bottlenecks</button><button id="investBtn" aria-pressed="false">Where to invest</button></div></div>
+<div id="analysisControls"><div class="ctl"><button id="focusA" aria-label="Analyze scenario A" aria-pressed="true">A</button><button id="focusB" aria-label="Analyze scenario B" aria-pressed="false">B</button><button id="flowBtn" aria-pressed="true">Bottlenecks</button><button id="investBtn" aria-pressed="false">Where to invest</button><button id="mapBtn" aria-pressed="false">Tradeoffs</button><label id="rateLabel" hidden>Vary <select id="rateChoice"><option value="a">Access</option><option value="e" selected>Engagement</option><option value="q">Qualification</option><option value="c">Closing</option></select></label></div></div>
 <div id="editor" hidden></div><div id="diagnostic" aria-live="polite"></div>
 <div id="chartlabel" class="small"></div><svg id="plot" role="img"></svg>
 </aside>
@@ -277,10 +282,72 @@ $('editor').oninput=e=>{
  else plans[index][kind][row]=e.target.value;
  render();
 };
+let mapMode=typeof location!=='undefined'&&location.hash==='#tradeoffs';
+let rateKey='e',bounds=null;
+function threshold(i,A,B,k){
+ // At B's current attempt time, full is contribution before fixed costs at 100% success on k.
+ const baseline=calculate(i,A), fullResult=calculate(i,{...B,[k]:100,cost:0});
+ const key=Object.keys(baseline)[0],full=fullResult[key],target=baseline[key]+(i===0?0:Number(B.cost));
+ if(!Number.isFinite(full)||!Number.isFinite(target))return null;
+ return {full,target,needed:full>0?target/full*100:null}
+}
+function decisionMap(){
+ const [A,B]=states[index],k=rateKey,t=Number(B.t),rate=Number(B[k]),name=stageNames[stageKeys.indexOf(k)];
+ const info=threshold(index,A,B,k);
+ const panel=$('diagnostic');
+ if(!info){panel.textContent='Values exceed the chart range.';return}
+ const {full,target,needed}=info;
+ const scale=Math.max(Math.abs(full),Math.abs(target))||1;
+ const low=Math.min(+A.t,t)/2,high=Math.max(+A.t,t)*1.5;
+ if(!(low>0&&Number.isFinite(high))){panel.textContent='Time is outside the chart range.';return}
+ if(!bounds||t<bounds[0]||t>bounds[1])bounds=[low,high];
+ const [left,right]=bounds;
+ const X=time=>52+402*((time-left)/(right-left)),Y=p=>161-1.44*p;
+ const delta=(time,p)=>full/scale*p/100-target/scale*(time/t);
+ const corners=[[left,0],[right,0],[right,100],[left,100]];
+ if(!corners.every(pt=>Number.isFinite(delta(...pt)))){panel.textContent='Time is outside the chart range.';return}
+ const line=[];
+ function area(sign,color){
+  let out=[];
+  corners.forEach((point,j)=>{
+   let next=corners[(j+1)%4],u=sign*delta(...point),v=sign*delta(...next);
+   if(u>=0)out.push(point);
+   if((u>=0)!==(v>=0)){
+    const f=u/(u-v),cross=point.map((n,i)=>n+(next[i]-n)*f);
+    out.push(cross);if(sign===1)line.push(cross)
+   }
+  });
+  return '<polygon fill="'+color+'" opacity=".32" points="'+out.map(pt=>X(pt[0])+','+Y(pt[1])).join(' ')+'"/>'
+ }
+ const tie=full===0&&target===0;
+ let svg=tie?'':area(-1,'var(--chart-a)')+area(1,'var(--chart-b)');
+ const label=(x,y,txt,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="currentColor" text-anchor="'+anchor+'" font-size="13">'+txt+'</text>';
+ for(const p of [0,25,50,75,100])svg+='<path stroke="currentColor" opacity=".15" d="M52 '+Y(p)+'H454"/>'+label(46,Y(p)+4,p+'%','end');
+ if(line.length===2)svg+='<path stroke="currentColor" stroke-width="2" d="M'+X(line[0][0])+' '+Y(line[0][1])+'L'+X(line[1][0])+' '+Y(line[1][1])+'"/>';
+ svg+=label(52,180,short(left),'start')+label(454,180,short(right),'end')+label(253,180,'Minutes per attempt in B');
+ svg+='<path stroke="currentColor" stroke-dasharray="3 3" d="M52 '+Y(rate)+'H'+X(t)+'V161"/><circle cx="'+X(t)+'" cy="'+Y(rate)+'" r="5" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/>';
+ const d=delta(t,rate),verdict=tie||Math.abs(d)<=Number.EPSILON*8*Math.max(Math.abs(full/scale*rate/100),Math.abs(target/scale))?'A and B tie':d>0?'B leads':'A leads';
+ let tip=full===0?'Changing this rate cannot change B’s outcome.':target<0?'B leads even at 0%.':needed>100+1e-10?'Even 100% cannot match A at this speed.':'B needs <strong>'+fmt(Math.min(100,needed))+'%</strong> '+name.toLowerCase()+' to match A.';
+ if(full>0&&target>0&&rate>0){
+  const limit=t*(full/target)*(rate/100);
+  if(limit>0&&Number.isFinite(limit))tip+=' At '+fmt(rate)+'%, B can spend up to <strong>'+fmt(limit)+' min</strong> per attempt to match or beat A.';
+ }
+ panel.innerHTML='<p class="small">'+name+' in B · '+(index===0?'Expected revenue':'Net contribution')+'</p><svg id="decision" viewBox="0 0 470 189" role="img" aria-label="'+name+' versus minutes per attempt in B. '+verdict+'."></svg><div class="mapkey">'+(tie?'Equal throughout':'<span class="colA">A leads</span><span class="colB">B leads</span>')+'<span>● Current B</span></div><p class="insight"><strong>'+verdict+'.</strong> '+tip+'</p><p class="small">Select a point to set B’s time and rate together. A stays fixed. Include preparation in time per attempt. The map tests possible gains without assuming preparation causes them.</p>';
+ const chart=$('decision');chart.innerHTML=svg;
+ chart.onclick=e=>{
+  const m=chart.getScreenCTM();if(!m)return;
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  if(pt.x<52||pt.x>454||pt.y<17||pt.y>161)return;
+  B.t=Number((left+(right-left)*((pt.x-52)/402)).toPrecision(5));
+  B[k]=Math.round((161-pt.y)/1.44*10)/10;
+  show()
+ }
+}
+$('rateChoice').onchange=e=>{rateKey=e.target.value;render()};
+$('mapBtn').onclick=()=>switchView('map');
 function switchView(next){
- investing=next;
- $('flowBtn').setAttribute('aria-pressed',String(!next));
- $('investBtn').setAttribute('aria-pressed',String(next));
+ mapMode=next==='map';investing=next===true;bounds=null;
+
  render();
 }
 $('flowBtn').onclick=()=>switchView(false);
@@ -316,6 +383,11 @@ function responsePlot(a,b,key){
 }
 function render(){
  $('analysisControls').hidden=!isFunnel();
+ $('focusA').hidden=$('focusB').hidden=mapMode;
+ $('rateLabel').hidden=!mapMode;
+ $('mapBtn').setAttribute('aria-pressed',String(mapMode));
+ $('flowBtn').setAttribute('aria-pressed',String(!mapMode&&!investing));
+ $('investBtn').setAttribute('aria-pressed',String(investing));
  $('diagnostic').innerHTML='';
  $('editor').hidden=true;
  const [a,b]=states[index].map(v=>calculate(index,v));
@@ -329,7 +401,7 @@ function render(){
  const selected=keys.filter(k=>states[index][0][k]!=states[index][1][k]);
  $('chartlabel').textContent=selected.length?'Changed inputs · '+selected.map(k=>labels[k]).join(', '):'Identical inputs. Change either column to compare outcomes.';
  if(isFunnel()){
-  if(investing)investment();else flow();
+  if(mapMode)decisionMap();else if(investing)investment();else flow();
   return
  }
  responsePlot(a,b,key);
@@ -340,7 +412,7 @@ function show(){
  setupPlan();
  const [title,question,keys,hint,formula,note]=pages[index];
  $('tabs').innerHTML=pages.map(([name],i)=>'<button data-page="'+i+'" aria-pressed="'+(index===i)+'">'+name+'</button>').join('');
- $('logic').textContent=isFunnel()?'Through = 100 × all rates through that stage. Lost here = the count entering the stage minus the count through it. Extra sales = attempts × the increase in one rate × all other rates. Break-even spending = extra sales × transaction value × gross margin. Net gain subtracts the intervention cost. These comparisons hold the other rates and capacity fixed. If an intervention changes several inputs, compare the full scenarios above.':'';
+ $('logic').textContent=isFunnel()?'Through = 100 × all rates through that stage. Lost here = the count entering the stage minus the count through it. Extra sales = attempts × the increase in one rate × all other rates. Break-even spending = extra sales × transaction value × gross margin. Net gain subtracts the intervention cost. These comparisons hold the other rates and capacity fixed. If an intervention changes several inputs, compare the full scenarios above. In Tradeoffs, the boundary marks equal outcomes. B’s return before costs scales with its selected rate divided by minutes per attempt. The other inputs stay fixed within each scenario. Compare equal selling periods to isolate the time tradeoff.':'';
  $('question').textContent=question;$('hint').textContent=hint;$('formula').textContent=formula;$('note').textContent=note;
  $('fields').innerHTML='<strong>Inputs</strong><b class="colA">Scenario A</b><b class="colB">Scenario B</b>'+keys.split(' ').map(k=>'<span>'+labels[k]+'</span>'+states[index].map((v,i)=>{
  const attr=' data-col="'+i+'" data-key="'+k+'" value="'+v[k]+'" aria-label="'+labels[k]+' scenario '+(i?'B':'A')+'"';
@@ -348,16 +420,20 @@ function show(){
  }).join('')).join('');
  render()
 }
-$('tabs').onclick=e=>{if(e.target.dataset.page!=null){index=Number(e.target.dataset.page);show()}};
+$('tabs').onclick=e=>{if(e.target.dataset.page!=null){bounds=null;index=Number(e.target.dataset.page);show()}};
 $('fields').oninput=e=>{
  const el=e.target,{key,col}=el.dataset;
+ if(key==='t')bounds=null;
  states[index][col][key]=el.value;
  const pair=el.type==='range'?el.previousElementSibling:el.nextElementSibling;
  if(pair&&el.value!=='')pair.value=el.value;
  if(isFunnel())focusScenario(+col);else render()
 };
-$('copy').onclick=()=>{states[index][1]={...states[index][0]};show()};
-$('reset').onclick=()=>{plans[index]={gains:[1,1,1,1],costs:['','','',''],margin:100};states[index]=[{...defaults},{...defaults}];show()};
+$('copy').onclick=()=>{bounds=null;states[index][1]={...states[index][0]};show()};
+$('reset').onclick=()=>{bounds=null;plans[index]={gains:[1,1,1,1],costs:['','','',''],margin:100};states[index]=[{...defaults},{...defaults}];show()};
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{
+ if(location.hash==='#tradeoffs'){index=0;mapMode=true;investing=false;bounds=null;show()}
+});
 show();
 </script>
 <script src="/theme.js"></script>
