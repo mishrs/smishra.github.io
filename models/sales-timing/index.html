@@ -51,108 +51,73 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
     </button>
   </header>
 </div>
-<header>
-  <h1>The ecology of sales performance<span>An interactive, state-dependent model of selling</span></h1>
-<div class="authors">Sandeep Mishra</div><div class="affil">University of Guelph · Working model · Editable assumptions</div>
-<div class="cite">I thank <strong>Loren Padelford</strong> and <strong>Mark Bergen</strong> for the insights into sales practice that helped shape this model.</div>
-</header>
 <style>
-main{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1.05fr 1fr;gap:12px 18px;align-items:start}
-body>header{max-width:1240px;padding:10px 16px}
-body>header h1{font-size:29px}h1 span{display:none}
-.authors,.affil,.cite{display:inline;font:13px/1.5 'IBM Plex Sans',sans-serif;margin:0;border:none;padding:0}
-.authors{font-weight:600}.affil:before,.cite:before{content:' · '}
-.wide,footer{grid-column:1/-1}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 18px}
-.ctl{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.ctl button{padding:5px 10px;min-height:32px}
-#tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-h2{font-size:18px}#question{border:none;padding:0;font:500 20px 'IBM Plex Serif',serif}
-p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
-.fields,.result{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1fr));gap:6px 12px;align-items:center;font-size:14px}
-
-.fields input[type=range]{display:block;width:100%;height:13px;margin:0;accent-color:var(--ink)}
-.fields>span{line-height:1.2}
-.colA,.colB{border-bottom:3px solid var(--chart-a);padding-bottom:2px}
-.colB{border-color:var(--chart-b)}
-.result{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:10px 0}
-#math{position:sticky;top:8px}
-#delta{font:20px 'IBM Plex Serif',serif;margin:10px 0}
-#hint{margin:10px 0}#formula{font-family:'IBM Plex Serif',serif;margin:6px 0}
-#plot{display:block;width:100%;height:auto}summary{cursor:pointer}footer{padding-bottom:18px}
-@media(max-width:900px){main{padding:0 10px;gap:8px;grid-template-columns:1.1fr 1fr}.card{padding:10px}.fields,.result{gap:5px;font-size:13px}}
-@media(max-width:680px){main{grid-template-columns:1fr}body>header h1{font-size:24px}#math{grid-row:3;grid-column:1;z-index:1;top:0}#plot,#chartlabel{display:none}.result{margin:3px 0}#delta{margin:4px 0;font-size:16px}#math h2{display:none}#tabs button{font-size:13px;min-height:30px}#inputs{scroll-margin-top:160px}}
-@media(min-width:901px) and (max-height:840px){.fields{gap:4px 10px;font-size:13px}.card{padding:10px 14px}main{row-gap:8px}body>header{padding:5px 16px}.sitehead header.top{padding-top:5px}}
-#analysisControls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#analysisControls{margin:10px 0}
-#diagnostic,#editor{font-size:14px;font-variant-numeric:tabular-nums}
-.flow,.budget,.rank{display:grid;align-items:center;gap:8px 12px;margin:10px 0}
-.flow{grid-template-columns:1.1fr repeat(3,1fr)}
-.flow b,.budget b{font-size:12px;color:var(--mid)}
-.flow span,.rank span,.budget span{overflow-wrap:anywhere}
-.rail,.axis{position:relative;background:var(--rule);height:7px;margin-top:2px;border-radius:2px}
-.rail i,.axis i{display:block;height:100%;border-radius:2px}
-.pass{background:var(--muted)}.drop{background:var(--chart-a)}.gain{background:var(--chart-b)}
-.rank{grid-template-columns:auto 1fr auto;font-size:13px}
-.axis{height:10px;background:linear-gradient(var(--mid),var(--mid)) center/1px 100% no-repeat}
-.axis i{position:absolute}
-.insight{padding:6px 0 2px;border-top:1px solid var(--line)}
-.budget{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:5px}
-#editor input{width:100%;padding:4px;background:var(--paper);color:var(--ink);border:1px solid var(--mid);font:inherit;border-radius:4px}
-#editor label input{width:75px}
-#delta{font-size:16px;margin:6px 0}
-#math .result{margin:6px 0;gap:3px 8px}
-@media(max-width:900px){.budget,.flow{font-size:12px;gap:5px}.budget b{font-size:11px}}
-@media(max-width:680px){#math{position:static;grid-row:auto;order:0}#plot,#chartlabel{display:block}#inputs{grid-row:3}#math h2{display:block}.fields input[type=range]{height:19px}.flow,.budget{font-size:12px}#editor input{font-size:14px}#math{grid-row:4}}
+main{max-width:1100px;margin:clamp(16px,3vh,36px) auto;padding:0 24px}
+.mast,.actions,.row,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast{flex-wrap:wrap;margin-bottom:18px}
+.mast h1{margin:0;font-size:clamp(22px,3vw,30px)}
+small,.note,footer{font-size:14px;line-height:1.45}
+.actions{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.actions a,.options a{font-size:15px;padding:7px 14px;text-decoration:none;border-radius:24px;border:1px solid var(--line)}
+.actions a[aria-current],.options a[aria-current]{background:var(--sel-bg);color:var(--sel-ink);border-color:transparent;font-weight:600}
+.actions a:hover,.options a:hover{border-color:var(--ink)}
+.actions summary{cursor:pointer;padding:7px 6px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}
+#more[open]{width:100%}
+main h2{border:0;padding:0;margin:22px 0 7px;font:400 clamp(24px,3.1vw,34px)/1.18 var(--serif)}
+p{margin:0 0 12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;align-items:start;margin:18px 0}
+.panel{border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2vw,24px);background:var(--card)}
+.answer{position:sticky;top:10px;background:color-mix(in srgb,var(--chart-b) 6%,var(--card))}
+h3,.headline{margin:0;font:600 18px/1.3 var(--sans)}
+.headline{font:400 clamp(22px,2.5vw,29px)/1.22 var(--serif);margin:0 0 14px}
+#reset{border:0;text-decoration:underline;text-underline-offset:3px;padding:0 2px;min-height:28px}
+label{display:block;margin:12px 0 0;line-height:1.3;font-size:15px}
+output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{display:block;width:100%;margin:0;accent-color:var(--ink);cursor:pointer;height:26px}
+details.fold{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.fold summary{cursor:pointer;font-weight:600;font-size:15px}
+.fold p{margin-top:10px}
+.note{margin:10px 0 0}
+.try{padding:10px 12px;margin:15px 0 0;background:var(--rule);border-radius:8px;font-size:14px}
+.barline{margin:12px 0;font-size:15px}
+.track{height:12px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-top:4px;position:relative}
+.fill{height:100%;position:absolute;border-radius:4px;background:var(--chart-b)}
+.axis{position:absolute;top:-2px;bottom:-2px;border-left:1px solid var(--ink)}
+#why{margin:16px 0 0;line-height:1.45}
+#detail{font-size:14px;line-height:1.5}
 #decision{display:block;width:100%;cursor:crosshair}
-.mapkey{display:flex;gap:14px;align-items:center;font-size:13px;margin-bottom:6px}
-#rateLabel{font-size:13px}#rateChoice{padding:3px 5px;min-height:30px}
-#analysisControls button[hidden],#rateLabel[hidden]{display:none}
-#analysisControls button{font-size:13px;padding:4px 8px}
-#delta{font:500 16px/1.35 'IBM Plex Sans',sans-serif;border-left:3px solid var(--chart-b);padding-left:10px;margin:9px 0}
-#editor input[type=range],.fields input[type=range]{padding:0;border:none;display:block;width:100%;height:18px;margin:0;cursor:pointer;accent-color:var(--ink)}
-#editor input.unset,.fields input.unset{opacity:.45}
-.marginRow{display:flex;align-items:center;gap:14px}.marginRow .pair{width:100px}
-.fields>div{display:grid;grid-template-columns:minmax(45px,1fr) minmax(54px,1fr);align-items:center;gap:6px}
-
-.fields{grid-template-columns:1.25fr 1fr 1fr;gap:10px}
-.fields>div input[type=range]{grid-column:1;grid-row:1}
-
-.fields>div input[data-col="0"][type=range]{accent-color:var(--chart-a)}
-.fields>div input[data-col="1"][type=range]{accent-color:var(--chart-b)}
-@media(max-width:1040px){.fields>div{display:block}.fields{gap:5px 8px}}
-@media(max-width:680px){#editor input[type=range],.fields input[type=range]{height:25px}}
-#fields>div,.pair{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
-#fields output,.pair output,#rateName{display:block;font-size:14px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;overflow-wrap:anywhere}
-#fields input[type=range],#editor input[type=range]{width:100%;height:22px;min-width:0;margin:0}
-#rateLabel:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#rateChoice{width:110px;margin:0;padding:0;accent-color:var(--ink);cursor:pointer}
-#rateName{min-width:90px;text-align:left}
-#fields{gap:5px 16px}
-@media(max-width:680px){#fields{gap:6px 9px}#fields input[type=range],#editor input[type=range]{height:28px}.pair output{font-size:12px}}
+.key{display:flex;gap:14px;font-size:13px}
+.key span{border-bottom:3px solid var(--chart-a)}.key span+span{border-color:var(--chart-b)}
+footer{max-width:1052px;margin:24px auto;padding:0 24px 30px;text-align:left}
+footer p{margin:6px 0}
+@media(max-width:740px){main{padding:0 14px}.split{grid-template-columns:1fr;gap:12px}.actions a,.actions summary{font-size:14px;padding:6px 9px}.actions{gap:6px}.options{grid-template-columns:1fr}.answer{position:static}.panel{padding:15px}.mast{margin-bottom:10px}.mast small{display:none}main h2{margin-top:16px}.barline{margin:9px 0}label{margin-top:9px}input[type=range]{height:29px}}
 </style>
 <main>
-<div class="wide ctl" id="tabs"></div>
-<div class="wide"><h2 id="question"></h2>
-<p class="small">Drag a slider or use the arrow keys. Keep A as your starting point and change B to test an idea. The starting values are examples, not industry averages.</p></div>
-<section class="card" id="inputs" aria-label="Scenario inputs">
-<div class="fields" id="fields"></div>
-<div class="ctl" style="margin-top:12px"><button id="copy">Copy A to B</button><button id="reset">Reset this tab</button></div>
+<div class="mast"><h1>The ecology of sales performance</h1><small>Sandeep Mishra · University of Guelph</small></div>
+<nav class="actions" aria-label="Sales questions">
+<a href="#losses">Where do I lose people?</a>
+<a href="#invest">What should I improve?</a>
+<a href="#tradeoffs">Is more time worth it?</a>
+<details id="more"><summary>More questions</summary><div class="options" id="options"></div></details>
+</nav>
+<h2 id="question"></h2>
+<p id="guide"></p>
+<div class="split">
+<section class="panel"><div class="row"><h3 id="heading"></h3><button id="reset">Reset</button></div>
+<div id="controls"></div><p id="prompt" class="try"></p>
 </section>
-<aside class="card" id="math"><h2>Live comparison</h2>
-<div id="results" aria-live="polite"></div>
-<div id="analysisControls"><div class="ctl"><button id="focusA" aria-label="Analyze scenario A" aria-pressed="true">A</button><button id="focusB" aria-label="Analyze scenario B" aria-pressed="false">B</button><button id="flowBtn" aria-pressed="true">Bottlenecks</button><button id="investBtn" aria-pressed="false">Where to invest</button><button id="mapBtn" aria-pressed="false">Tradeoffs</button><label id="rateLabel" hidden>Vary <input id="rateChoice" aria-label="Stage to vary" type="range" min="0" max="3" step="1" value="1" aria-valuetext="Engagement"><output id="rateName" for="rateChoice">Engagement</output></label></div></div>
-<div id="editor" hidden></div><div id="diagnostic" aria-live="polite"></div>
-<div id="chartlabel" class="small"></div><svg id="plot" role="img"></svg>
-</aside>
-<section class="wide card"><h2>How this comparison works</h2><p id="hint"></p><details><summary>Equations and assumptions</summary><p id="formula"></p><p id="note"></p>
-<p id="logic" class="small"></p></details>
-<details><summary>Inputs and interpretation</summary>
-<p>Change either column to recalculate immediately. Use arrow keys for fine adjustments. Percentages run from 0 to 100. For larger quantities, drag to the right edge and release to expand the scale. Inputs persist within each tab until reset or reload. Tabs are separate experiments.</p>
-<p>Use the same currency and time period across both scenarios. The example uses 20%, 40%, 60% and 80% for the four sales stages. The other defaults use unit quantities, equal probabilities and zero effects. The default funnel represents one attempt worth one unit if successful. A 100% skill ceiling and gross margin represent the full unit with no reduction. Starting values illustrate the equations. They carry no information about a market, a person or an intervention.</p></details>
-</section>
-<footer><a href="/consulting/#simulations">Consulting · Simulations</a> · <a href="/models/state-dependent-risk-taking/">State-dependent risk-taking</a></footer>
+<section class="panel answer" aria-label="What changes">
+<div aria-live="polite" aria-atomic="true"><h3 class="headline" id="headline"></h3></div>
+<div id="bars"></div>
+<p id="why"></p>
+<details class="fold" id="map" hidden><summary>Explore time and success together</summary><div id="diagnostic"></div></details>
+</section></div>
+<p class="note">The starting values are examples. They don’t describe a particular industry or predict your results.</p>
+<details class="fold" id="math"><summary>How the numbers work</summary><div id="detail"></div></details>
 </main>
+<footer><p><a href="/consulting/#simulations">Consulting · Simulations</a> · Sandeep Mishra, University of Guelph</p>
+<p>I thank <strong>Loren Padelford</strong> and <strong>Mark Bergen</strong> for the insights into sales practice that helped shape this model.</p></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -228,139 +193,88 @@ function calculate(i,values){
  if(typeof out==='object'&&!Object.values(out).every(Number.isFinite))return 'These values exceed the calculation range.';
  return out
 }
-const stageKeys=['a','e','q','c'],stageNames=['Access','Engagement','Qualification','Closing'];
-const isFunnel=()=>[0,3,5,10].includes(index);
-const plans=pages.map(()=>({gains:[1,1,1,1],costs:['','','',''],margin:100}));
-let investing=false,focusCol=0;
-function focusScenario(i){
- focusCol=i;
- $('focusA').setAttribute('aria-pressed',String(i===0));
- $('focusB').setAttribute('aria-pressed',String(i===1));
- render()
+
+const topics=['plans','timing','territory','hiring','training','staffing','workload','quotas','performance','retention','ai'];
+const questions=['Which plan brings in more revenue?','Should I wait before following up?','Will I run out of ready buyers?','Which hire would leave more after costs?','How much would practice help?','Would a larger team pay for itself?','Will fatigue hurt my next round of calls?','Can I still hit my target?','How did I do against expectations?','Does replacing the team pay?','Will an AI tool cover its cost?'];
+const guidance=['Compare two ways to spend your selling time.','Count a clear “no” here. A missed call tells you nothing about readiness. Respect a request to stop.','Count how many people become ready, buy or leave during the same period.','Compare the same selling period and market for both candidates.','Try more practice rounds. See how much room there is to improve.','Give each seller the same amount of time. Include the full cost of the team.','Change the workload today and see how many people might stay in the conversation next time.','Compare the gap to your target with the value of all deals still open.','Use a target based on what this territory could reasonably produce.','Compare the money you expect to keep over the same period with each team.','Include the cost of the tool and the time you spend checking its work.'];
+const hints=['Try taking longer on each call. How much better would the conversation have to go?','Try waiting one more period. You can use days, weeks or months, as long as every rate uses the same unit.','Try increasing the number of buyers while keeping sales fixed.','Try changing the second candidate’s cost or the share of conversations that lead to a sale.','Raise the learning rate above zero, then add more practice.','Add one seller, then raise the cost of the team.','First raise the fatigue added by work and its effect on conversations. Then try increasing recovery.','Raise your target until even winning every open deal would leave you short.','Move actual sales above or below the expected number.','Raise the cost of switching until staying with the current team makes more sense.','Reduce the time per call, then raise the cost of the tool.'];
+const stageKeys=['a','e','q','c'],stageNames=['Reaching people','Starting conversations','Finding a good fit','Closing sales'];
+const plain={T:'Minutes available to sell',t:'Minutes per call, including preparation',a:'Calls that reach someone',e:'People reached who stay to talk',q:'Conversations that reveal a good fit',c:'Good fits that turn into sales',v:'Value of one sale',margin:'Share of each sale left after product costs',cost:'Other costs for this period',wait:'Time since the last no, in periods',n:'How many times they said no',entry:'People who become ready among those waiting',exit:'Ready buyers who leave without buying',fit:'Chance of a good fit before the first call',k:'Periods between earlier calls',A:'Buyers ready now',C:'Sales this period',initial:'Starting skill',ceiling:'Highest skill you could reach',rate:'Learning rate per practice round',more:'Extra practice rounds',r:'Fatigue you recover from each period',aW:'Fatigue added by each unit of work',bJ:'Fatigue added by each refusal',g:'How much fatigue hurts conversations',base:'People who stay to talk when you’re rested',revenue:'Sales revenue so far',quota:'Revenue target',remaining:'Value of all open deals',value:'Money left before switching costs',transition:'Cost of hiring and getting started',observed:'Actual sales',expected:'Expected sales'};
+const f=n=>new Intl.NumberFormat('en-CA',{maximumSignificantDigits:4}).format(n);
+const eqv=(a,b)=>Math.abs(a-b)<1e-10*Math.max(1,Math.abs(a),Math.abs(b));
+const short=f;
+let offers=stageKeys.map(()=>({gain:1,cost:null}));
+let page,rateKey='e',bounds=null,stage=1,investment={gain:1,worth:1,cost:null};
+const fresh=()=>({...defaults});
+function input(key,title,value,min,max,step,suffix='',col=1){
+ const id='r'+col+key;
+ return '<label for="'+id+'"><span class="row"><span>'+title+'</span><output id="'+id+'out">'+(value===null?'Unknown':f(value)+suffix)+'</output></span><input type="range" id="'+id+'" data-key="'+key+'" data-col="'+col+'" data-unit="'+suffix+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(value===null?min:value)+'" aria-valuetext="'+(value===null?'Unknown':f(value)+suffix)+'"></label>'
 }
-$('focusA').onclick=()=>focusScenario(0);
-$('focusB').onclick=()=>focusScenario(1);
-const short=v=>Number.isFinite(v)?Number(v.toPrecision(4)).toLocaleString('en-CA',{maximumSignificantDigits:4}):'—';
-function diagnose(x,plan){
- const attempts=Number(x.T)/Number(x.t)*(index===5?Number(x.team):1);
- const rates=stageKeys.map(k=>Number(x[k])/100);
- let remaining=100;
- return stageKeys.map((k,i)=>{
-  const before=remaining;
-  remaining*=rates[i];
-  const extra=pp=>rates.reduce((acc,r,j)=>acc*(i===j?Math.min(pp,100-Number(x[k]))/100:r),100);
-  const add=extra(Number(plan.gains[i]));
-  const value=add/100*attempts*Number(x.v)*Number(index===0?plan.margin:x.margin)/100;
-  const cost=plan.costs[i];
-  return {i,name:stageNames[i],remaining,lost:before-remaining,lift:extra(1),add,value,net:cost===''?null:value-Number(cost)};
- })
+function control(k,col=1){
+ const v=states[index][col][k],percent=isPct(k),count=integer(k);
+ let upper=percent?100:Math.max(2*Math.abs(v),({T:120,t:5,rate:1,aW:1,bJ:1,g:1,wait:30,n:10,k:12,team:10})[k]||10);
+ let step=count?1:percent?.1:Math.min(.01,upper/1000);
+ return input(k,index===5&&k==='T'?'Selling minutes per person':plain[k]||labels[k],v,k==='value'?-upper:['k','n'].includes(k)?1:k==='t'?.01:0,upper,step,percent?'%':'',col)
 }
-function topNames(rows,k){
- const high=Math.max(...rows.map(r=>r[k]));
- return rows.filter(r=>Math.abs(r[k]-high)<=Math.abs(high)*1e-10).map(r=>r.name).join(' / ')
+const controls=(ks,col=1)=>ks.split(' ').filter(Boolean).map(k=>control(k,col)).join('');
+const fold=(label,body)=>'<details class="fold"><summary>'+label+'</summary>'+body+'</details>';
+function bars(rows){
+ const nums=rows.map(x=>x[1]),min=Math.min(...nums,0),max=Math.max(...nums,0),span=max-min||1;
+ return rows.map(([label,n,unit='',color='b'])=>'<div class="barline"><div class="row"><span>'+label+'</span><b>'+f(n)+unit+'</b></div><div class="track"><span class="fill" style="background:var(--chart-'+(n<0?'a':color)+');left:'+100*(Math.min(0,n)-min)/span+'%;width:'+100*Math.abs(n)/span+'%"></span>'+(min<0?'<span class="axis" style="left:'+(-100*min/span)+'%"></span>':'')+'</div></div>').join('')
 }
-const rail=(n,max,kind)=>'<div class="rail"><i class="'+kind+'" style="width:'+(max?100*n/max:0)+'%"></i></div>';
-function flow(){
- const rows=diagnose(states[index][focusCol],plans[index]),peak=Math.max(...rows.map(r=>r.lift));
- const lost=Math.max(...rows.map(r=>r.lost));
- const volume=Number(states[index][focusCol].T)*(index===5?Number(states[index][focusCol].team):1);
- const message=!volume?'No attempts. Increasing a success rate alone cannot produce sales.':!peak?lost?'Multiple stages block sales. Changing just one cannot restore flow.':'Every stage already converts at 100%.':
- 'Improving <strong>'+topNames(rows,'lift')+'</strong> by up to one percentage point adds the most sales, about '+short(peak)+' per 100 attempts.';
- $('diagnostic').innerHTML='<div class="flow"><b>Stage</b><b>Through</b><b>Lost here</b><b>Extra sales</b>'+rows.map(r=>'<span>'+r.name+'</span><span>'+short(r.remaining)+rail(r.remaining,100,'pass')+'</span><span>'+short(r.lost)+rail(r.lost,100,'drop')+'</span><span>'+short(r.lift)+rail(r.lift,peak,'gain')+'</span>').join('')+'</div><p class="small">'+(focusCol?'B':'A')+' · Per 100 attempts. Extra sales tests +1 percentage point at one stage, capped at 100%. Each blue bar is scaled to the largest gain.</p><p class="insight">'+(lost?'The biggest drop is at <strong>'+topNames(rows,'lost')+'</strong>, where '+short(lost)+' out of 100 attempts end. ':'')+message+'</p>';
+function answer(title,rows,why){
+ $('headline').textContent=title;$('bars').innerHTML=bars(rows);$('why').textContent=why
 }
-// These limits set the initial travel of a slider, with room to expand at the endpoint.
-function limits(k,v){
- if(isPct(k)||k==='gains')return [0,100,.1];
- const count=integer(k),signed=k==='value';
- const fixed=['rate','aW','bJ','g'].includes(k);
- const magnitude=Math.abs(Number(v))||0;
- const base=count?10:fixed?1:k==='costs'?(magnitude||1):5;
- const hi=Math.min(Number.MAX_VALUE,Math.max(base,magnitude*2));
- const step=count?1:hi/1000;
- return [signed?-hi:k==='t'?step:(['n','k'].includes(k)?1:0),hi,step]
+const flow=x=>stageKeys.reduce((arr,k)=>[...arr,arr.at(-1)*x[k]/100],[100]);
+const rateText=['reach someone','start a conversation','identify a good fit','win a sale'];
+function losses(){
+ const nums=flow(states[0][1]),loss=stageKeys.map((k,i)=>nums[i]-nums[i+1]),peak=Math.max(...loss);
+ const which=loss.map((n,i)=>eqv(n,peak)?rateText[i]:'').filter(Boolean).join(' or ');
+ answer('About '+f(nums[4])+' sales per 100 calls', ['Calls made','People reached','Conversations','Good fits','Sales'].map((n,i)=>[n,nums[i],'',i===4?'b':'a']),peak?'The biggest drop comes when you try to '+which+'. You lose about '+f(peak)+' of the original 100 calls at that step. “What should I improve?” shows where a change would add the most sales.':'Every call ends in a sale at these settings.')
 }
-function readout(k,v){
- return v===''?'Unset':fmt(+v)+(isPct(k)?'%':k==='gains'?' pt':'')
-}
-function slider(k,v,attr){
- let [min,max,step]=limits(k,v);
- if(k==='costs')min=-step;
- const shown=readout(k,v);
- return '<input type="range" min="'+min+'" max="'+max+'" step="'+step+'"'+attr.replace('value=""','value="'+min+'"')+' aria-valuetext="'+shown+'"><output>'+shown+'</output>'
-}
-function syncInput(el,k){
- const v=k==='costs'&&+el.value<0?'':el.value;
- const shown=readout(k,v);
- el.nextElementSibling.textContent=shown;
- el.setAttribute('aria-valuetext',shown);
- return v
-}
-function extend(e){
- const el=e.target,k=el.dataset.key||el.dataset.kind;
- if(el.type!=='range'||isPct(k)||k==='gains')return;
- if(+el.value!==+el.max&&!(k==='value'&&+el.value===+el.min))return;
- const v=el.value;
- const [min,max,step]=limits(k,v);
- if(!Number.isFinite(max)||integer(k)&&!Number.isSafeInteger(max))return;
- el.min=k==='costs'?-step:min;el.max=max;el.step=step;el.value=v;
-}
-$('editor').onchange=$('fields').onchange=extend;
-function planControl(k,v,label,i){
- const attr=' data-kind="'+k+'" data-row="'+i+'" aria-label="'+label+'" value="'+v+'"';
- return '<div class="pair">'+slider(k,v,attr)+'</div>'
-}
-function setupPlan(){
- const plan=plans[index];
- $('editor').innerHTML='<div class="budget"><b>Stage</b><b>Gain (pt)</b><b>Cost</b><b>Spend up to</b><b>Net gain</b>'+stageNames.map((n,i)=>'<span>'+n+'</span>'+planControl('gains',plan.gains[i],n+' increase in percentage points',i)+planControl('costs',plan.costs[i],n+' investment cost',i)+'<span id="be'+i+'"></span><span id="net'+i+'"></span>').join('')+'</div>'+(index===0?'<div class="marginRow">Gross margin (%) '+planControl('margin',plan.margin,'Gross margin percent',0)+'</div>':'')+'<p class="small">Set the gain you expect in percentage points. “Spend up to” shows the most you can pay before the gain disappears. Costs start unset. Move one step right for zero cost, or back to the far left to clear it.</p>';
-}
-function investment(){
- const plan=plans[index],x=states[index][focusCol];
- const valid=v=>v!==''&&Number.isFinite(+v)&&+v>=0;
- const rows=diagnose(x,plan);
- let complete=true;
- for(const r of rows){
-  const i=r.i,ok=valid(plan.gains[i])&&+plan.gains[i]+Number(x[stageKeys[i]])<=100&&valid(plan.margin)&&plan.margin<=100&&Number.isFinite(r.value);
-  const priceSlider=$('editor').querySelector?.('input[type="range"][data-kind="costs"][data-row="'+i+'"]');
-  if(priceSlider&&plan.costs[i]===''&&ok&&r.value>0&&Number.isFinite(2*r.value)){
-   priceSlider.max=2*r.value;priceSlider.step=2*r.value/1000;priceSlider.min=-Number(priceSlider.step);priceSlider.value=priceSlider.min
-  }
-  const priced=ok&&valid(plan.costs[i])&&Number.isFinite(r.net);
-  $('be'+i).textContent=ok?short(r.value):'Check';
-  $('net'+i).textContent=priced?short(r.net):'—';
-  if(!priced)complete=false;
+function invest(){
+ if($('different').open){
+  const x=states[0][1],base=flow(x)[4];
+  const offersWithValue=offers.map((option,i)=>{
+   const k=stageKeys[i],n=flow({...x,[k]:Math.min(100,x[k]+option.gain)})[4]-base;
+   return [stageNames[i],n*investment.worth-(option.cost??0)]
+  }).sort((a,b)=>b[1]-a[1]);
+  const complete=offers.every(o=>o.cost!==null);
+  const [best,profit]=offersWithValue[0];
+  if(!complete){
+   const caps=offersWithValue.map(([label,v])=>[label,v+(offers[stageNames.indexOf(label)].cost??0)]);
+   answer('How much can each change cost?',caps.sort((a,b)=>b[1]-a[1]),'Each bar shows what you could spend before the extra sales stop paying for the change. Set all four costs to compare what you would keep.')
+  }else answer(profit<=0?'No change earns more than it costs':eqv(profit,offersWithValue[1][1])?'Several options tie for first':best+' leaves you the most',offersWithValue,'These amounts show what you keep after paying for each change, per 100 calls. A negative amount means you lose money.');
+  return
  }
- let msg='Set all four costs to see which change leaves you the most money.';
- if(!valid(plan.margin)||plan.margin>100)msg='Set a margin from 0 to 100%.';
- else if(plan.gains.some((g,i)=>!valid(g)||Number(g)+Number(x[stageKeys[i]])>100))msg='Check the gains. Each resulting rate must stay within 0–100%.';
- else if(plan.costs.some(c=>c!==''&&!valid(c)))msg='Costs must be zero or positive.';
- else if(complete){
-  const best=Math.max(...rows.map(r=>r.net));
-  msg=best>0?'Putting the money into <strong>'+topNames(rows,'net')+'</strong> leaves the most after costs, a gain of '+fmt(best)+'.':'No option earns a positive net gain. You would do at least as well keeping the current approach.';
-  const scale=Math.max(...rows.map(r=>Math.abs(r.net)))||1;
-  msg+='<div class="rank">'+rows.sort((a,b)=>b.net-a.net).map(r=>'<span>'+r.name+'</span><div class="axis"><i style="left:'+(50+Math.min(0,r.net/scale)*50)+'%;width:'+Math.abs(r.net/scale)*50+'%;background:var(--chart-'+(r.net<0?'a':'b')+')"></i></div><span>'+short(r.net)+'</span>').join('')+'</div>'
- }
- $('diagnostic').innerHTML='<div class="insight">'+msg+'</div>';
+ const x=states[0][1],base=flow(x)[4],{gain,worth,cost}=investment;
+ const rows=stageKeys.map((k,i)=>{
+  const next=Math.min(100,x[k]+gain);
+  const extra=flow({...x,[k]:next})[4]-base;
+  return [stageNames[i],extra,i,next]
+ }).sort((a,b)=>b[1]-a[1]);
+ const [name,extra,i,next]=rows[0],cap=extra*worth;
+ const tied=rows.filter(r=>eqv(r[1],extra)).length;
+ let title=extra<=0?'No extra sales from this change':tied>1?tied+' improvements tie for first':name+' adds the most sales';
+ let why=extra>0?(tied>1?'For example, ':'')+'Raising the rate for '+name.toLowerCase()+' from '+f(x[stageKeys[i]])+'% to '+f(next)+'% adds about '+f(extra)+' sales per 100 calls.':'One step at a time cannot improve sales at these settings. Check for zero rates or steps already at 100%.';
+ if(extra>0)why+=' If each extra sale leaves you '+f(worth)+', you can spend up to '+f(cap)+' on that change per 100 calls.'+(cost===null?'':eqv(cap,cost)?' You break even.':cost>cap?' You would lose '+f(cost-cap)+'.':' You would keep '+f(cap-cost)+' after costs.');
+ answer(title,rows.map(([n,v])=>[n,v,' extra']),why)
 }
-$('editor').oninput=e=>{
- const {kind,row}=e.target.dataset;
- if(!kind)return;
- const inputValue=syncInput(e.target,kind);
- if(kind==='margin')plans[index].margin=inputValue;
- else plans[index][kind][row]=inputValue;
- render();
-};
-let mapMode=typeof location!=='undefined'&&location.hash==='#tradeoffs';
-let rateKey='e',bounds=null;
-function threshold(i,A,B,k){
- // At B's current attempt time, full is contribution before fixed costs at 100% success on k.
- const baseline=calculate(i,A), fullResult=calculate(i,{...B,[k]:100,cost:0});
- const key=Object.keys(baseline)[0],full=fullResult[key],target=baseline[key]+(i===0?0:Number(B.cost));
- if(!Number.isFinite(full)||!Number.isFinite(target))return null;
- return {full,target,needed:full>0?target/full*100:null}
+function trade(){
+ const [A,B]=states[0],before=flow(A)[4],after=flow(B)[4]*A.t/B.t;
+ const best=flow({...B,[rateKey]:100})[4]*A.t/B.t;
+ const need=best?100*before/best:null,diff=after-before;
+ let why='In '+f(A.t*100)+' minutes, you can make '+f(A.t*100/B.t)+' calls at the new pace. ';
+ if(!best)why+='Another step blocks every sale. Check the other rates below.';
+ else if(need>100+1e-9)why+='Even a 100% success rate at this step cannot make up for the lost calls.';
+ else why+='To match your current sales, you need '+f(Math.min(need,100))+'% at this step. Your new plan assumes '+f(B[rateKey])+'%.';
+ answer(eqv(after,before)?'Both plans produce the same sales': 'About '+f(Math.abs(diff))+(diff>0?' more':' fewer')+' sales in the same time',[['Current plan',before,' sales','a'],['New plan',after,' sales']],why);
+ if($('map').open)decisionMap()
 }
+
 function decisionMap(){
  const [A,B]=states[index],k=rateKey,t=Number(B.t),rate=Number(B[k]),name=stageNames[stageKeys.indexOf(k)];
- const info=threshold(index,A,B,k);
+ const info={full:flow({...B,[k]:100})[4]*A.t/t,target:flow(A)[4]};
  const panel=$('diagnostic');
  if(!info){panel.textContent='Values exceed the chart range.';return}
  const {full,target,needed}=info;
@@ -391,164 +305,156 @@ function decisionMap(){
  const label=(x,y,txt,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="currentColor" text-anchor="'+anchor+'" font-size="13">'+txt+'</text>';
  for(const p of [0,25,50,75,100])svg+='<path stroke="currentColor" opacity=".15" d="M52 '+Y(p)+'H454"/>'+label(46,Y(p)+4,p+'%','end');
  if(line.length===2)svg+='<path stroke="currentColor" stroke-width="2" d="M'+X(line[0][0])+' '+Y(line[0][1])+'L'+X(line[1][0])+' '+Y(line[1][1])+'"/>';
- svg+=label(52,180,short(left),'start')+label(454,180,short(right),'end')+label(253,180,'Minutes per attempt in B');
+ svg+=label(52,180,short(left),'start')+label(454,180,short(right),'end')+label(253,180,'Minutes per call');
  svg+='<path stroke="currentColor" stroke-dasharray="3 3" d="M52 '+Y(rate)+'H'+X(t)+'V161"/><circle cx="'+X(t)+'" cy="'+Y(rate)+'" r="5" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/>';
- const d=delta(t,rate),verdict=tie||Math.abs(d)<=Number.EPSILON*8*Math.max(Math.abs(full/scale*rate/100),Math.abs(target/scale))?'A and B tie':d>0?'B leads':'A leads';
- let tip=full===0?'Changing this rate cannot change B’s outcome.':target<0?'B leads even at 0%.':needed>100+1e-10?'Even 100% cannot match A at this speed.':'B needs <strong>'+fmt(Math.min(100,needed))+'%</strong> '+name.toLowerCase()+' to match A.';
- if(full>0&&target>0&&rate>0){
-  const limit=t*(full/target)*(rate/100);
-  if(limit>0&&Number.isFinite(limit))tip+=' With the rate at '+fmt(rate)+'%, B can spend up to <strong>'+fmt(limit)+' min</strong> per attempt to match or beat A.';
- }
- panel.innerHTML='<p class="small">'+name+' in B · '+(index===0?'Expected revenue':'Net contribution')+'</p><svg id="decision" viewBox="0 0 470 189" role="img" aria-label="'+name+' versus minutes per attempt in B. '+verdict+'."></svg><div class="mapkey">'+(tie?'Equal throughout':'<span class="colA">A leads</span><span class="colB">B leads</span>')+'<span>● Current B</span></div><p class="insight"><strong>'+verdict+'.</strong> '+tip+'</p><p class="small">Select a point to set B’s time and rate together. '+(line.length===2&&full>0&&target>0?'Above the line, B earns more. Below it, A earns more. ':'')+'Count preparation time in each attempt.</p>';
+ panel.innerHTML='<p>'+name+' · Select a point to change both sliders.</p><svg id="decision" viewBox="0 0 470 189" role="img" aria-label="Sales comparison by minutes per call and success rate"></svg><div class="key">'+(tie?'The two plans tie throughout.':'<span>Current plan sells more</span><span>New plan sells more</span>')+'</div>';
  const chart=$('decision');chart.innerHTML=svg;
  chart.onclick=e=>{
-  const m=chart.getScreenCTM();if(!m)return;
-  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-  if(pt.x<52||pt.x>454||pt.y<17||pt.y>161)return;
-  B.t=Number((left+(right-left)*((pt.x-52)/402)).toPrecision(5));
-  B[k]=Math.round((161-pt.y)/1.44*10)/10;
-  show()
+ const m=chart.getScreenCTM();if(!m)return;
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+ if(pt.x<52||pt.x>454||pt.y<17||pt.y>161)return;
+ B.t=Math.max(.01,Math.round((left+(right-left)*((pt.x-52)/402))*100)/100);
+ B[k]=Math.round((161-pt.y)/1.44*10)/10;
+ show()
  }
 }
-$('rateChoice').oninput=e=>{
- const i=Number(e.target.value);
- rateKey=stageKeys[i];$('rateName').textContent=stageNames[i];
- e.target.setAttribute('aria-valuetext',stageNames[i]);render()
-};
-$('mapBtn').onclick=()=>switchView('map');
-function switchView(next){
- mapMode=next==='map';investing=next===true;bounds=null;
 
- render();
-}
-$('flowBtn').onclick=()=>switchView(false);
-$('investBtn').onclick=()=>switchView(true);
-function responsePlot(a,b,key){
- const variable=({1:'wait',2:'entry',4:'more',6:'w',7:'revenue',8:'observed',9:'transition'})[index];
- const scenarios=states[index];
- const max=isPct(variable)?100:Math.max(1,...scenarios.map(s=>Math.max(2*Number(s[variable]),index===7?+s.quota:index===8?+s.expected:index===9?+s.value:0)));
- if(!Number.isFinite(max))return;
- const ticks=integer(variable)?Math.min(60,Math.max(10,max)):60;
- const upper=integer(variable)?Math.max(10,max):max;
- const series=scenarios.map(s=>Array.from({length:ticks+1},(_,i)=>{
- const v=integer(variable)?Math.round(i/ticks*upper):i/ticks*upper;
- const result=calculate(index,{...s,[variable]:v});
- return [v,result[key]]
- }));
- if(series.flat().some(pair=>!Number.isFinite(pair[1])))return;
- const vals=series.flat().map(p=>p[1]);
- const lo=Math.min(...vals,0),hi=Math.max(...vals,0),span=hi-lo||1;
- if(!Number.isFinite(span))return;
- const X=x=>72+376*(x/upper),Y=y=>161-143*((y-lo)/span);
- const label=(x,y,t,anchor='middle')=>'<text fill="currentColor" font-size="12" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
- let svg='';
- for(const y of [...new Set([lo,0,hi])])svg+='<path stroke="var(--line)" d="M72 '+Y(y)+'H448"/>'+label(65,Y(y)+4,short(y),'end');
- svg+=label(72,181,'0')+label(448,181,short(upper),'end')+label(260,181,labels[variable]);
- series.forEach((points,j)=>{
- const color='var(--chart-'+(j?'b':'a')+')';
- svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" '+(j?'stroke-dasharray="6 5"':'')+' points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
- svg+='<circle cx="'+X(+scenarios[j][variable])+'" cy="'+Y([a,b][j][key])+'" r="'+(j?4:7)+'" fill="'+color+'"/>';
- });
- const plot=$('plot');plot.style.height='auto';plot.setAttribute('viewBox','0 0 464 190');plot.setAttribute('aria-label',key+' by '+labels[variable]+'. Scenario A '+fmt(a[key])+', B '+fmt(b[key]));plot.innerHTML=svg;
- $('chartlabel').textContent=key+' · '+({1:'Move right to wait longer between refusal and follow-up.',2:'Move right to see more buyers become ready.',4:'Move right to add practice rounds.',6:'Move right to increase workload.',7:'Move right to earn more toward quota. Zero means you have met it.',8:'Move right to increase sales. Zero means sales match expectations.',9:'Move right to increase the cost of switching.'})[index]+' A is solid and B is dashed. Dots show your settings.';
-}
-function explain(a,b){
- const [A,B]=states[index],u=Object.values(a),v=Object.values(b);
- const diff=v[0]-u[0],amount=fmt(Math.abs(diff)),lead=diff>0?'B':'A',other=diff>0?'A':'B';
- const same=Math.abs(diff)<=Number.EPSILON*8*Math.max(Math.abs(u[0]),Math.abs(v[0]));
- const equal=pages[index][2].split(' ').every(k=>+A[k]===+B[k]);
- const pctChange=u[0]>0&&Number.isFinite(diff/u[0]*100)?' ('+fmt(Math.abs(diff/u[0]*100))+'% '+(diff>0?'more':'less')+')':'';
- if(!Number.isFinite(diff))return 'The difference is too large to display. Use smaller units.';
- 
- switch(index){
- case 0:{
-  if(same&&equal){
-   if(!u[2])return 'No selling time means no attempts. Add selling minutes to try a different approach.';
-   return 'At these rates, 100 attempts would produce about '+fmt(100*A.a/100*A.e/100*A.q/100*A.c/100)+' sales on average. Change B to see what would improve that result.'
-  }
-  const result=same?'Both approaches earn the same revenue.':'B would earn '+amount+(diff>0?' more':' less')+' in revenue than A'+pctChange+'.';
-  if(v[2]<u[2])return result+' B allows fewer attempts. '+(same?'The value per attempt offsets that loss.':diff>0?'Each attempt earns enough to make up the difference.':'The return per attempt does not cover the lost volume.');
-  if(v[2]>u[2]&&diff<0)return result+' B makes more attempts, but earns less from each one.';
-  return result+' This compares revenue before costs.'
+const pairNames={3:['First hire','Second hire'],5:['Current team','New team'],9:['Keep the team','Replace the team'],10:['Without AI','With AI']};
+const mainKeys=['t e','wait n','N A C','t e c cost','more rate','team cost','w j g aW','quota revenue remaining','observed expected','value transition','t cost e'];
+function compare(){
+ const [A,B]=states[index],a=calculate(index,A),b=calculate(index,B);
+ if(typeof a==='string'||typeof b==='string'){
+  answer('Check the numbers',[],typeof a==='string'?'Open the starting plan. '+a:b);return
  }
- case 1:return (same?'Both schedules give a '+fmt(u[0])+'% chance of a sale at the next contact.':'The next contact is more likely to lead to a sale in '+lead+' by '+amount+' percentage points.')+' This measures the next attempt only. Waiting longer can leave time for fewer attempts.';
- case 2:{
-  const change=(x,n)=>n===0?x+' keeps the same number of ready buyers':x+(n>0?' gains ':' loses ')+fmt(Math.abs(n))+' ready buyers on average';
-  return (equal?change('Each territory',u[1]):change('A',u[1])+'. '+change('B',v[1]))+'. '+(v[1]<0?'In B, sales and other exits outpace new buyers.':'Compare the number entering with the number buying or leaving.')
+ const [p,q]=[Object.values(a),Object.values(b)],diff=q[0]-p[0],same=eqv(q[0],p[0]);
+ const [first,second]=pairNames[index]||['Starting plan','New plan'];
+ let title='',why='',unit='',rows;
+ if([0,3,5,9,10].includes(index)){
+ const what=index===0?' in revenue':' after costs';
+ title=same?'Both plans leave you with the same amount':(diff>0?second:first)+' leaves you '+f(Math.abs(diff))+' more'+what;
+ why=({0:'Revenue is the total value of sales before costs.',3:'These totals use the selling rates you set for each candidate. They do not measure a person’s ability.',5:'Extra staff can only make these sales if enough buyers are available. Include the cost of every seller.',9:'Count training and time spent filling vacancies as costs of switching.',10:'Include software and review costs. You decide whether the tool changes speed or sales.'})[index];
+ if(p[0]<0&&q[0]<0)why='Both options lose money. '+why;
+ }else if(index===1){
+ unit='%';title='About a '+f(q[0])+'% chance of a sale on the next call';
+ why='After '+B.n+(B.n===1?' refusal':' refusals')+', the estimated chance of a good fit is '+f(q[1])+'%. '+(same?'Try a different wait.':'The chance of selling is '+f(Math.abs(diff))+' percentage points '+(diff>0?'higher':'lower')+' than in the starting plan.')+' Waiting also uses time.';
+ }else if(index===2){
+ title='About '+f(q[0])+' ready buyers next period';
+ why=eqv(q[1],0)?'New buyers replace everyone who buys or leaves.':'The ready group '+(q[1]>0?'grows':'shrinks')+' by about '+f(Math.abs(q[1]))+' buyers after sales, departures and new arrivals.';
+ rows=[['Ready now',B.A,'','a'],['Ready next period',q[0]]];
+ }else if(index===4){
+ title=eqv(q[0],0)?'No further improvement at these settings':'Practice adds '+f(q[0])+' percentage points';
+ why=!B.rate?'With a learning rate of zero, practice has no effect.':!B.more?'Add practice rounds to see the effect.':'Each round closes part of the gap to your best possible score. Smaller gaps mean smaller gains.';
+ rows=[['Before extra practice',q[1],'%','a'],['After extra practice',q[2],'%']];
+ }else if(index===6){
+ title='About '+f(q[0])+' in 100 stay to talk';
+ why=!B.g?'Fatigue has no effect on conversations until you raise its impact.':'Compared with a rested seller, about '+f(B.base-q[0])+' fewer people per 100 stay to talk.';
+ rows=[['When rested',B.base,'%','a'],['Next period',q[0],'%']];
+ }else if(index===7){
+ title=q[0]>=0?'You’ve hit your target':q[1]<0?'Even winning every deal leaves you '+f(-q[1])+' short':'You need '+f(-q[0])+' more to hit your target';
+ why=q[0]>=0?'Additional sales put you further ahead.':q[1]<0?'You need more opportunities to reach the target.':eqv(q[1],0)?'You need every open deal to close.':'You need '+f(-q[0]/B.remaining*100)+'% of the value of your open deals. That tells you what it takes, not how likely it is.';
+ rows=[['Target',B.quota,'','a'],['Sold so far',B.revenue],['If every deal closes',B.revenue+B.remaining]];
+ }else if(index===8){
+ title=eqv(q[0],0)?'Sales match expectations':f(Math.abs(q[0]))+' sales '+(q[0]>0?'above':'below')+' expectations';
+ why='This comparison depends on the target you set. It cannot tell you how much of the gap came from the seller.';
+ rows=[['Expected sales',B.expected,'','a'],['Actual sales',B.observed]];
  }
- case 3:case 5:case 10:case 9:{
-  const names={3:'hiring options',5:'teams',9:'retention options',10:'processes'};
-  const bothNegative=u[0]<0&&v[0]<0;
-  const line=same?'Both '+names[index]+' leave the same amount after costs.':bothNegative?'Both lose money. '+lead+' loses '+amount+' less.':lead+' leaves '+amount+' more than '+other+' after costs.';
-  if(index===10&&!equal)return line+(diff>0?' The change to B pays for itself under these assumptions.':same?' Switching breaks even.':' Switching to B would reduce your return.');
-  return line+' '+({3:'Compare candidates over the same period and territory.',5:'Include the whole team’s costs and check that there are enough buyers for the extra calls.',9:'Include lost sales during vacancies and the cost of training replacements.',10:'Put the current process in A and include the tool and review costs in B.'})[index]
- }
- case 4:return (same?'Both plans add '+fmt(u[0])+' percentage points of skill.':'Practice adds '+amount+' more percentage points in '+lead+' than in '+other+'.')+(+B.rate===0?' The learning rate in B is zero. Raise it to see how practice could help.':+B.more===0?' Set extra repetitions in B to test a training block.':' Compare the skill gained with the time required.');
- case 6:return (same?'Both scenarios leave engagement at '+fmt(u[0])+'%.':lead+' has a '+amount+' percentage point advantage in engagement next period.')+(+B.g===0?' B assumes fatigue has no effect on engagement. Raise its sensitivity to test that assumption.':' In B, fatigue reduces engagement by '+fmt(+B.base-v[0])+' percentage points from the rested level.');
- case 7:{
-  const status=(name,x)=>x[0]>=0?name+(x[0]===0?' has met quota.':' is '+fmt(x[0])+' above quota.'):x[1]<0?name+' would still be '+fmt(-x[1])+' short even if every remaining deal closed.':name+' needs '+fmt(-x[0])+' more to hit quota. '+(x[1]===0?'Every remaining deal must close.':'That is within reach.');
-  return equal?status('Each scenario',u):status('A',u)+' '+status('B',v)
- }
- case 8:{
-  const gap=(n,x)=>n+(x===0?' matches expectations.':' is '+fmt(Math.abs(x))+' sales '+(x>0?'above':'below')+' expectations.');
-  return (equal?gap('Each scenario',u[0]):gap('A',u[0])+' '+gap('B',v[0]))+' This gap alone cannot tell you how much credit or blame belongs to the seller.'
- }
- }
+ answer(title,rows||[[first,p[0],unit,'a'],[second,q[0],unit]],why)
 }
 function render(){
- $('analysisControls').hidden=!isFunnel();
- $('focusA').hidden=$('focusB').hidden=mapMode;
- $('rateLabel').hidden=!mapMode;
- $('mapBtn').setAttribute('aria-pressed',String(mapMode));
- $('flowBtn').setAttribute('aria-pressed',String(!mapMode&&!investing));
- $('investBtn').setAttribute('aria-pressed',String(investing));
- $('diagnostic').innerHTML='';
- $('editor').hidden=true;
- const [a,b]=states[index].map(v=>calculate(index,v));
- const plot=$('plot');plot.innerHTML='';plot.style.height='0';plot.removeAttribute('aria-label');$('chartlabel').textContent='';
- const msgs=[a,b].map((v,i)=>typeof v==='string'?('Scenario '+(i?'B':'A')+' · '+v):'').filter(Boolean);
- if(msgs.length){$('results').textContent=msgs.join(' ');return}
- $('editor').hidden=!isFunnel()||!investing;
- const key=Object.keys(a)[0];
- $('results').innerHTML='<div class="result"><strong>Outcome</strong><b class="colA">A</b><b class="colB">B</b>'+Object.keys(a).map(k=>'<span>'+k+'</span><strong>'+fmt(a[k])+'</strong><strong>'+fmt(b[k])+'</strong>').join('')+'</div>';
- $('results').innerHTML='<p id="delta">'+explain(a,b)+'</p>'+$('results').innerHTML;
- const keys=pages[index][2].split(' ');
- const selected=keys.filter(k=>states[index][0][k]!=states[index][1][k]);
- $('chartlabel').textContent=selected.length?'Changed inputs · '+selected.map(k=>labels[k]).join(', '):'Identical inputs. Change either column to compare outcomes.';
- if(isFunnel()){
-  if(mapMode)decisionMap();else if(investing)investment();else flow();
-  return
- }
- responsePlot(a,b,key);
-
+ if(page==='losses')losses();else if(page==='invest')invest();else if(page==='tradeoffs')trade();else compare()
 }
+const saved={losses:[fresh(),fresh()],tradeoffs:[fresh(),fresh()]};
 function show(){
- focusCol=0;$('focusA').setAttribute('aria-pressed','true');$('focusB').setAttribute('aria-pressed','false');
- setupPlan();
- const [title,question,keys,hint,formula,note]=pages[index];
- $('tabs').innerHTML=pages.map(([name],i)=>'<button data-page="'+i+'" aria-pressed="'+(index===i)+'">'+name+'</button>').join('');
- $('logic').textContent=isFunnel()?'Through = 100 × all rates through that stage. Lost here = the count entering the stage minus the count through it. Extra sales = attempts × the increase in one rate × all other rates. Break-even spending = extra sales × transaction value × gross margin. Net gain subtracts the intervention cost. These comparisons hold the other rates and capacity fixed. If an intervention changes several inputs, compare the full scenarios above. In Tradeoffs, the boundary marks equal outcomes. B’s return before costs scales with its selected rate divided by minutes per attempt. The other inputs stay fixed within each scenario. Compare equal selling periods to isolate the time tradeoff.':'';
- $('question').textContent=question;$('hint').textContent=hint;$('formula').textContent=formula;$('note').textContent=note;
- $('fields').innerHTML='<strong>Inputs</strong><b class="colA">Scenario A</b><b class="colB">Scenario B</b>'+keys.split(' ').map(k=>'<span>'+labels[k]+'</span>'+states[index].map((v,i)=>{
- const attr=' data-col="'+i+'" data-key="'+k+'" value="'+v[k]+'" aria-label="'+labels[k]+' scenario '+(i?'B':'A')+'"';
- return '<div>'+slider(k,v[k],attr)+'</div>'
- }).join('')).join('');
+ const special=['losses','tradeoffs','invest'].includes(page);
+ index=special?0:topics.indexOf(page);
+ if(special)states[0]=page==='tradeoffs'?saved.tradeoffs:saved.losses;
+ else if(!index)states[0]=planPair;
+ const [A,B]=states[index];
+ let title,guide,heading,body,hint,detail;
+ $('map').hidden=page!=='tradeoffs';
+ if(page==='losses'){
+ title='What happens to 100 calls?';guide='Each step starts with the people who made it through the previous one.';heading='Out of every 100 calls';
+ body=controls('a e q c');hint='Try reaching more people. Watch how many of those extra calls turn into sales.';
+ detail='Multiply 100 by the four percentages in order. A fraction of a sale is an average across many sets of calls. The largest drop may be expensive to fix.';
+ }else if(page==='invest'){
+ title='Which change would win the most sales?';guide='Try the same improvement at each step, one at a time, across 100 calls.';heading='Size of the improvement';
+ body='<div id="equalPlan">'+input('gain','Raise one rate by',investment.gain,0,100,.1,' points')+fold('What can I afford to spend?',input('worth','Amount kept per sale',investment.worth,0,Math.max(10,investment.worth*2),.01)+input('price','Cost of the change',investment.cost,-.001,Math.max(1,(investment.cost||0)*2),.01)+'<p class="note">Use one currency. The far left means cost unknown. One step right means free.</p>')+'</div><details id="different" class="fold"><summary>Compare different gains and costs</summary><p class="note">Set each change separately. One step right from unknown means free.</p>'+input('worth2','Amount kept per sale',investment.worth,0,Math.max(10,investment.worth*2),.01)+stageNames.map((label,i)=>'<h3 style="margin-top:14px">'+label+'</h3>'+input('gain'+i,'Raise this rate by',offers[i].gain,0,100,.1,' points')+input('price'+i,'Cost per 100 calls',offers[i].cost,-.001,Math.max(1,2*offers[i].cost),.001)).join('')+'</details>'+fold('Change the starting rates',controls('a e q c'));
+ hint='One percentage point takes a rate from 20% to 21%. Try a larger increase and watch which step benefits most.';
+ detail='These starting rates are shared with “Where do I lose people?” Each rate stops at 100%. Extra sales × amount kept per sale gives the most you can pay. Different costs and achievable gains can change the best choice.';
+ }else if(page==='tradeoffs'){
+ title='Would longer calls win more sales?';guide='Compare two ways to spend the time it takes to make 100 calls at your current pace.';heading='Try a new approach';
+ body=control('t')+control(rateKey)+fold('Change the current plan',controls('t a e q c',0)+'<button id="copy">Use these settings for both plans</button>')+fold('Try a different step',input('stage','Step to test',stage,0,3,1)+stageKeys.filter(k=>k!==rateKey).map(k=>control(k)).join(''));
+ hint='Try doubling the time per call. Then raise the success rate until you catch up.';
+ detail='Count preparation in the time per call. We divide the available minutes by the time per call, then multiply by the four success rates. The comparison counts sales, so it assumes equal value per sale. You choose how much the extra time helps.';
+ }else{
+ title=questions[index];guide=guidance[index];heading=(pairNames[index]||[])[1]||'Try a change';
+ const extra=pages[index][2].split(' ').filter(k=>!mainKeys[index].split(' ').includes(k)).join(' ');
+ body=controls(mainKeys[index])+(extra?fold('More settings',controls(extra)):'');
+ if([0,1,3,5,9,10].includes(index))body+=fold('Change the '+((pairNames[index]||[])[0]||'starting plan').toLowerCase()+' settings',controls(pages[index][2],0)+'<button id="copy">Use these settings for both plans</button>');
+ hint=hints[index];detail=pages[index][4]+'<br>'+pages[index][5];
+ }
+ $('question').textContent=title;$('guide').textContent=guide;$('heading').textContent=heading;
+ $('controls').innerHTML=body;$('prompt').textContent=hint;
+ if(page==='invest')$('different').ontoggle=()=>{
+ if(page!=='invest')return;
+ const separate=$('different').open;
+ $('equalPlan').hidden=separate;
+ $('guide').textContent=separate?'Compare what each change earns after you pay for it.':guide;
+ $('prompt').textContent=separate?'Use the same currency for costs and the amount you keep per sale.':hint;
+ render()
+};
+ if(page==='tradeoffs'){$('r1stageout').textContent=stageNames[stage];$('r1stage').setAttribute('aria-valuetext',stageNames[stage])}
+ $('detail').innerHTML='<p>'+detail+'</p><p>The example assumes 20% of calls reach someone, 40% of those people talk, 60% of those conversations reveal a fit and 80% of good fits buy. Other starting values use single units, equal chances or zero effects. Use the arrow keys for small changes. Drag an open-ended slider to the right edge and release to extend it.</p>';
  render()
 }
-$('tabs').onclick=e=>{if(e.target.dataset.page!=null){bounds=null;index=Number(e.target.dataset.page);show()}};
-$('fields').oninput=e=>{
- const el=e.target,{key,col}=el.dataset;
- if(key==='t')bounds=null;
- states[index][col][key]=el.value;
- syncInput(el,key);
- if(isFunnel())focusScenario(+col);else render()
+const planPair=states[0];
+$('controls').oninput=e=>{
+ const el=e.target,{key,col,unit}=el.dataset;
+ if(!key)return;
+ const v=Number(el.value);
+ if(key==='stage'){
+  stage=v;rateKey=stageKeys[v];$('r1stageout').textContent=stageNames[v];el.setAttribute('aria-valuetext',stageNames[v]);
+  const labels=$('controls').querySelectorAll('label');
+  const changed=Array.from(labels).find(l=>l.htmlFor==='r1'+rateKey);
+  const old=labels[1];
+  if(changed!==old){const place=document.createComment('');old.replaceWith(place);changed.replaceWith(old);place.replaceWith(changed)}
+ }else{
+  const out=$(el.id+'out');out.textContent=key==='price'&&v<0?'Unknown':f(v)+unit;
+  el.setAttribute('aria-valuetext',out.textContent);
+  if(/^price[0-3]$/.test(key))offers[+key.at(-1)].cost=v<0?null:v;
+  else if(/^gain[0-3]$/.test(key))offers[+key.at(-1)].gain=v;
+  else if(key==='worth2'||key==='worth'){
+   investment.worth=v;const alt=key==='worth'?'r1worth2':'r1worth';
+   $(alt).max=el.max;$(alt).value=v;$(alt+'out').textContent=f(v);$(alt).setAttribute('aria-valuetext',f(v))
+  }
+  else if(key==='price')investment.cost=v<0?null:v;
+  else if(['gain','worth'].includes(key))investment[key]=v;
+  else states[index][col][key]=v;
+  if(key==='t')bounds=null;
+ }
+ render()
 };
-$('copy').onclick=()=>{bounds=null;states[index][1]={...states[index][0]};show()};
-$('reset').onclick=()=>{bounds=null;plans[index]={gains:[1,1,1,1],costs:['','','',''],margin:100};states[index]=[{...defaults},{...defaults}];show()};
-if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{
- if(location.hash==='#tradeoffs'){index=0;mapMode=true;investing=false;bounds=null;show()}
-});
-show();
+$('controls').onchange=e=>{
+ const el=e.target,k=el.dataset.key;
+ if(k==='stage'||k.startsWith('gain')||isPct(k))return;
+ if(+el.max<1e12&&(+el.value===+el.max||k==='value'&&+el.value===+el.min)){el.max=+el.max*2;if(k==='value')el.min=-el.max}
+};
+$('controls').onclick=e=>{if(e.target.id==='copy'){states[index][1]={...states[index][0]};bounds=null;show()}};
+$('reset').onclick=()=>{
+ if(page==='invest'){investment={gain:1,worth:1,cost:null};offers=stageKeys.map(()=>({gain:1,cost:null}))}
+ if(page==='tradeoffs'){stage=1;rateKey='e'}
+ states[index][0]=fresh();states[index][1]=fresh();bounds=null;show()
+};
+$('options').innerHTML=questions.map((q,i)=>'<a href="#'+topics[i]+'">'+q+'</a>').join('');
+$('map').ontoggle=()=>{if(page==='tradeoffs'&&$('map').open)decisionMap()};
+function route(){
+ const hash=location.hash.slice(1);
+ page=[...topics,'tradeoffs','invest','losses'].includes(hash)?hash:'losses';
+ $('more').open=false;$('math').open=false;$('map').open=false;bounds=null;
+ document.querySelectorAll('.actions a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ show()
+}
+window.addEventListener('hashchange',route);route();
 </script>
 <script src="/theme.js"></script>
 </body>
