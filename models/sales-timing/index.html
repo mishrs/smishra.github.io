@@ -83,6 +83,27 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 @media(max-width:900px){main{padding:0 10px;gap:8px;grid-template-columns:1.1fr 1fr}.card{padding:10px}.fields,.result{gap:5px;font-size:13px}}
 @media(max-width:680px){main{grid-template-columns:1fr}body>header h1{font-size:24px}#math{grid-row:3;grid-column:1;z-index:1;top:0}#plot,#chartlabel{display:none}.result{margin:3px 0}#delta{margin:4px 0;font-size:16px}#math h2{display:none}.fields input[type=number]{font-size:16px}#tabs button{font-size:13px;min-height:30px}#inputs{scroll-margin-top:160px}}
 @media(min-width:901px) and (max-height:840px){.fields{gap:4px 10px;font-size:13px}.fields input[type=number]{padding:2px 5px}.card{padding:10px 14px}main{row-gap:8px}body>header{padding:5px 16px}.sitehead header.top{padding-top:5px}}
+#analysisControls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#analysisControls{margin:10px 0}
+#diagnostic,#editor{font-size:14px;font-variant-numeric:tabular-nums}
+.flow,.budget,.rank{display:grid;align-items:center;gap:8px 12px;margin:10px 0}
+.flow{grid-template-columns:1.1fr repeat(3,1fr)}
+.flow b,.budget b{font-size:12px;color:var(--mid)}
+.flow span,.rank span,.budget span{overflow-wrap:anywhere}
+.rail,.axis{position:relative;background:var(--rule);height:7px;margin-top:2px;border-radius:2px}
+.rail i,.axis i{display:block;height:100%;border-radius:2px}
+.pass{background:var(--muted)}.drop{background:var(--chart-a)}.gain{background:var(--chart-b)}
+.rank{grid-template-columns:auto 1fr auto;font-size:13px}
+.axis{height:10px;background:linear-gradient(var(--mid),var(--mid)) center/1px 100% no-repeat}
+.axis i{position:absolute}
+.insight{padding:6px 0 2px;border-top:1px solid var(--line)}
+.budget{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:5px}
+#editor input{width:100%;padding:4px;background:var(--paper);color:var(--ink);border:1px solid var(--mid);font:inherit;border-radius:4px}
+#editor label input{width:75px}
+#delta{font-size:16px;margin:6px 0}
+#math .result{margin:6px 0;gap:3px 8px}
+@media(max-width:900px){.budget,.flow{font-size:12px;gap:5px}.budget b{font-size:11px}}
+@media(max-width:680px){#math{position:static;grid-row:auto;order:0}#plot,#chartlabel{display:block}#inputs{grid-row:3}#math h2{display:block}.fields input[type=range]{height:19px}.flow,.budget{font-size:12px}#editor input{font-size:14px}#math{grid-row:4}}
 </style>
 <main>
 <div class="wide ctl" id="tabs"></div>
@@ -94,9 +115,12 @@ p{margin:6px 0} .small,footer,details{font-size:13px;color:var(--mid)}
 </section>
 <aside class="card" id="math"><h2>Live comparison</h2>
 <div id="results" aria-live="polite"></div>
+<div id="analysisControls"><div class="ctl"><button id="focusA" aria-label="Analyze scenario A" aria-pressed="true">A</button><button id="focusB" aria-label="Analyze scenario B" aria-pressed="false">B</button><button id="flowBtn" aria-pressed="true">Bottlenecks</button><button id="investBtn" aria-pressed="false">Where to invest</button></div></div>
+<div id="editor" hidden></div><div id="diagnostic" aria-live="polite"></div>
 <div id="chartlabel" class="small"></div><svg id="plot" role="img"></svg>
 </aside>
 <section class="wide card"><h2>How this comparison works</h2><p id="hint"></p><p id="formula"></p><p id="note"></p>
+<p id="logic" class="small"></p>
 <details><summary>Inputs and interpretation</summary>
 <p>Change either column to recalculate immediately. Number fields allow exact values. The percentage sliders use the full probability scale. Inputs persist within each tab until reset or reload. Tabs are separate experiments.</p>
 <p>Use the same currency and time period across both scenarios. The default funnel represents one attempt worth one unit if successful. A 100% skill ceiling and gross margin represent the full unit with no reduction. Starting values illustrate the equations. They carry no information about a market, a person or an intervention.</p></details>
@@ -135,7 +159,7 @@ function timing(x){
  return {'Sale at next contact (%)':Math.min(100,100*posterior*pi*(1-rho**x.wait)),'Fit after refusals (%)':100*posterior,'Long-run ready share (%)':100*pi};
 }
 const pages=[
- ['Funnel','Where does revenue come from?',funnel,'Use conditional rates from the same sales process.',eq,'This stationary baseline assumes sufficient opportunities. The time ratio gives average attempt capacity.',sales],
+ ['Funnel','Where are sales lost, and what would an improvement earn?',funnel,'Use conditional rates from the same sales process.',eq,'This stationary baseline assumes sufficient opportunities. The time ratio gives average attempt capacity.',sales],
  ['Timing','What does another refusal tell you?','entry exit fit k n wait','Compare two contact schedules for the same kind of buyer. Only count contacts that reveal a refusal.','π = α/(α + β), ρ = 1 − α − β. L = (1 − π)(1 − π + πρᵏ)ⁿ⁻¹. Fit after refusals = qL/(1 − q + qL).','Assumes a stationary two-state process for suitable buyers, equal spacing and perfect observation. Multiply updated fit by π(1 − ρʷ) for a wait of w periods. A request to stop ends contact.',timing],
  ['Territory','How many buyers will be ready next period?','N A entry exit C','Use counts and rates for one period.','E[A′] = A + α(N − A) − βA − E[C]','Sales and other exits must draw from separate parts of the current ready pool.',x=>{
  if(x.A>x.N||x.C>x.A*(1-x.exit)+Number.EPSILON*x.N)return 'Check that ready buyers fit the territory and sales plus other exits fit the ready pool.';
@@ -178,24 +202,145 @@ function calculate(i,values){
  if(typeof out==='object'&&!Object.values(out).every(Number.isFinite))return 'These values exceed the calculation range.';
  return out
 }
+const stageKeys=['a','e','q','c'],stageNames=['Access','Engagement','Qualification','Closing'];
+const isFunnel=()=>[0,3,5,10].includes(index);
+const plans=pages.map(()=>({gains:[1,1,1,1],costs:['','','',''],margin:100}));
+let investing=false,focusCol=0;
+function focusScenario(i){
+ focusCol=i;
+ $('focusA').setAttribute('aria-pressed',String(i===0));
+ $('focusB').setAttribute('aria-pressed',String(i===1));
+ render()
+}
+$('focusA').onclick=()=>focusScenario(0);
+$('focusB').onclick=()=>focusScenario(1);
+const short=v=>Number.isFinite(v)?Number(v.toPrecision(4)).toLocaleString('en-CA',{maximumSignificantDigits:4}):'—';
+function diagnose(x,plan){
+ const attempts=Number(x.T)/Number(x.t)*(index===5?Number(x.team):1);
+ const rates=stageKeys.map(k=>Number(x[k])/100);
+ let remaining=100;
+ return stageKeys.map((k,i)=>{
+  const before=remaining;
+  remaining*=rates[i];
+  const extra=pp=>rates.reduce((acc,r,j)=>acc*(i===j?Math.min(pp,100-Number(x[k]))/100:r),100);
+  const add=extra(Number(plan.gains[i]));
+  const value=add/100*attempts*Number(x.v)*Number(index===0?plan.margin:x.margin)/100;
+  const cost=plan.costs[i];
+  return {i,name:stageNames[i],remaining,lost:before-remaining,lift:extra(1),add,value,net:cost===''?null:value-Number(cost)};
+ })
+}
+function topNames(rows,k){
+ const high=Math.max(...rows.map(r=>r[k]));
+ return rows.filter(r=>Math.abs(r[k]-high)<=Math.abs(high)*1e-10).map(r=>r.name).join(' / ')
+}
+const rail=(n,max,kind)=>'<div class="rail"><i class="'+kind+'" style="width:'+(max?100*n/max:0)+'%"></i></div>';
+function flow(){
+ const rows=diagnose(states[index][focusCol],plans[index]),peak=Math.max(...rows.map(r=>r.lift));
+ const lost=Math.max(...rows.map(r=>r.lost));
+ const volume=Number(states[index][focusCol].T)*(index===5?Number(states[index][focusCol].team):1);
+ const message=!volume?'No attempts. Increasing a success rate alone cannot produce sales.':!peak?lost?'Multiple stages block sales. Changing just one cannot restore flow.':'Every stage already converts at 100%.':
+ 'Largest gain from one point: <strong>'+topNames(rows,'lift')+'</strong> (+'+short(peak)+' sales per 100 attempts).';
+ $('diagnostic').innerHTML='<div class="flow"><b>Stage</b><b>Through</b><b>Lost here</b><b>Extra sales</b>'+rows.map(r=>'<span>'+r.name+'</span><span>'+short(r.remaining)+rail(r.remaining,100,'pass')+'</span><span>'+short(r.lost)+rail(r.lost,100,'drop')+'</span><span>'+short(r.lift)+rail(r.lift,peak,'gain')+'</span>').join('')+'</div><p class="small">'+(focusCol?'B':'A')+' · Per 100 attempts. Extra sales tests +1 percentage point at one stage, capped at 100%. Each blue bar is scaled to the largest gain.</p><p class="insight">'+(lost?'Most lost: <strong>'+topNames(rows,'lost')+'</strong>. ':'')+message+'</p>';
+}
+function setupPlan(){
+ const plan=plans[index];
+ $('editor').innerHTML='<div class="budget"><b>Stage</b><b>Gain (pt)</b><b>Cost</b><b>Break-even</b><b>Net gain</b>'+stageNames.map((n,i)=>'<span>'+n+'</span>'+['gains','costs'].map(k=>'<input aria-label="'+n+(k==='gains'?' expected gain in percentage points':' investment cost')+'" type="number" step="any" min="0" data-row="'+i+'" data-kind="'+k+'" value="'+plan[k][i]+'" placeholder="—">').join('')+'<span id="be'+i+'"></span><span id="net'+i+'"></span>').join('')+'</div>'+(index===0?'<label class="small">Gross margin (%) <input data-kind="margin" type="number" min="0" max="100" step="any" value="'+plan.margin+'"></label>':'')+'<p class="small">Enter an attainable gain in percentage points and total cost for each alternative over the selling period. Break-even is the most you can spend before the gain disappears. Blank costs stay unknown.</p>';
+}
+function investment(){
+ const plan=plans[index],x=states[index][focusCol];
+ const valid=v=>v!==''&&Number.isFinite(+v)&&+v>=0;
+ const rows=diagnose(x,plan);
+ let complete=true;
+ for(const r of rows){
+  const i=r.i,ok=valid(plan.gains[i])&&+plan.gains[i]+Number(x[stageKeys[i]])<=100&&valid(plan.margin)&&plan.margin<=100&&Number.isFinite(r.value);
+  const priced=ok&&valid(plan.costs[i])&&Number.isFinite(r.net);
+  $('be'+i).textContent=ok?short(r.value):'Check';
+  $('net'+i).textContent=priced?short(r.net):'—';
+  if(!priced)complete=false;
+ }
+ let msg='Enter all four costs to rank investments by net gain.';
+ if(!valid(plan.margin)||plan.margin>100)msg='Enter a margin from 0 to 100%.';
+ else if(plan.gains.some((g,i)=>!valid(g)||Number(g)+Number(x[stageKeys[i]])>100))msg='Check the gains. Each resulting rate must stay within 0–100%.';
+ else if(plan.costs.some(c=>c!==''&&!valid(c)))msg='Costs must be zero or positive.';
+ else if(complete){
+  const best=Math.max(...rows.map(r=>r.net));
+  msg=best>0?'Highest net gain: <strong>'+topNames(rows,'net')+'</strong> (+'+fmt(best)+').':'No option earns a positive net gain. Keeping the scenario unchanged yields zero incremental gain.';
+  const scale=Math.max(...rows.map(r=>Math.abs(r.net)))||1;
+  msg+='<div class="rank">'+rows.sort((a,b)=>b.net-a.net).map(r=>'<span>'+r.name+'</span><div class="axis"><i style="left:'+(50+Math.min(0,r.net/scale)*50)+'%;width:'+Math.abs(r.net/scale)*50+'%;background:var(--chart-'+(r.net<0?'a':'b')+')"></i></div><span>'+short(r.net)+'</span>').join('')+'</div>'
+ }
+ $('diagnostic').innerHTML='<div class="insight">'+msg+'</div>';
+}
+$('editor').oninput=e=>{
+ const {kind,row}=e.target.dataset;
+ if(!kind)return;
+ if(kind==='margin')plans[index].margin=e.target.value;
+ else plans[index][kind][row]=e.target.value;
+ render();
+};
+function switchView(next){
+ investing=next;
+ $('flowBtn').setAttribute('aria-pressed',String(!next));
+ $('investBtn').setAttribute('aria-pressed',String(next));
+ render();
+}
+$('flowBtn').onclick=()=>switchView(false);
+$('investBtn').onclick=()=>switchView(true);
+function responsePlot(a,b,key){
+ const variable=({1:'wait',2:'entry',4:'more',6:'w',7:'revenue',8:'observed',9:'transition'})[index];
+ const scenarios=states[index];
+ const max=isPct(variable)?100:Math.max(1,...scenarios.map(s=>Math.max(2*Number(s[variable]),index===7?+s.quota:index===8?+s.expected:index===9?+s.value:0)));
+ if(!Number.isFinite(max))return;
+ const ticks=integer(variable)?Math.min(60,Math.max(10,max)):60;
+ const upper=integer(variable)?Math.max(10,max):max;
+ const series=scenarios.map(s=>Array.from({length:ticks+1},(_,i)=>{
+ const v=integer(variable)?Math.round(i/ticks*upper):i/ticks*upper;
+ const result=calculate(index,{...s,[variable]:v});
+ return [v,result[key]]
+ }));
+ if(series.flat().some(pair=>!Number.isFinite(pair[1])))return;
+ const vals=series.flat().map(p=>p[1]);
+ const lo=Math.min(...vals,0),hi=Math.max(...vals,0),span=hi-lo||1;
+ if(!Number.isFinite(span))return;
+ const X=x=>72+376*(x/upper),Y=y=>161-143*((y-lo)/span);
+ const label=(x,y,t,anchor='middle')=>'<text fill="currentColor" font-size="12" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+ let svg='';
+ for(const y of [...new Set([lo,0,hi])])svg+='<path stroke="var(--line)" d="M72 '+Y(y)+'H448"/>'+label(65,Y(y)+4,short(y),'end');
+ svg+=label(72,181,'0')+label(448,181,short(upper),'end')+label(260,181,labels[variable]);
+ series.forEach((points,j)=>{
+ const color='var(--chart-'+(j?'b':'a')+')';
+ svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" '+(j?'stroke-dasharray="6 5"':'')+' points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ svg+='<circle cx="'+X(+scenarios[j][variable])+'" cy="'+Y([a,b][j][key])+'" r="'+(j?4:7)+'" fill="'+color+'"/>';
+ });
+ const plot=$('plot');plot.style.height='auto';plot.setAttribute('viewBox','0 0 464 190');plot.setAttribute('aria-label',key+' by '+labels[variable]+'. Scenario A '+fmt(a[key])+', B '+fmt(b[key]));plot.innerHTML=svg;
+ $('chartlabel').textContent=key+' as '+labels[variable].toLowerCase()+' changes. A is solid, B dashed. Dots mark current inputs.';
+}
 function render(){
+ $('analysisControls').hidden=!isFunnel();
+ $('diagnostic').innerHTML='';
+ $('editor').hidden=true;
  const [a,b]=states[index].map(v=>calculate(index,v));
  const plot=$('plot');plot.innerHTML='';plot.style.height='0';plot.removeAttribute('aria-label');$('chartlabel').textContent='';
  const msgs=[a,b].map((v,i)=>typeof v==='string'?('Scenario '+(i?'B':'A')+' · '+v):'').filter(Boolean);
  if(msgs.length){$('results').textContent=msgs.join(' ');return}
+ $('editor').hidden=!isFunnel()||!investing;
  const key=Object.keys(a)[0],diff=b[key]-a[key];
  $('results').innerHTML='<div class="result"><strong>Outcome</strong><b class="colA">A</b><b class="colB">B</b>'+Object.keys(a).map(k=>'<span>'+k+'</span><strong>'+fmt(a[k])+'</strong><strong>'+fmt(b[k])+'</strong>').join('')+'</div><div id="delta">'+key+' · B − A = '+(Number.isFinite(diff)?fmt(diff):'out of range')+(key.endsWith('(%)')?' percentage points':'')+'</div>';
  const keys=pages[index][2].split(' ');
  const selected=keys.filter(k=>states[index][0][k]!=states[index][1][k]);
  $('chartlabel').textContent=selected.length?'Changed inputs · '+selected.map(k=>labels[k]).join(', '):'Identical inputs. Change either column to compare outcomes.';
- const lo=Math.min(0,a[key],b[key]),hi=Math.max(0,a[key],b[key]),scale=Math.max(-lo,hi)||1;
- const X=v=>30+385*(v/scale-lo/scale)/((hi/scale-lo/scale)||1);
- plot.setAttribute('viewBox','0 0 430 100');plot.style.height='auto';plot.setAttribute('aria-label',key+' A '+fmt(a[key])+', B '+fmt(b[key]));
- plot.innerHTML='<path stroke="var(--mid)" d="M'+X(0)+' 8V96"/>'+[a,b].map((o,i)=>'<text x="3" y="'+(35+40*i)+'" fill="currentColor" font-size="15">'+(i?'B':'A')+'</text><rect x="'+Math.min(X(0),X(o[key]))+'" y="'+(17+40*i)+'" width="'+Math.abs(X(0)-X(o[key]))+'" height="24" rx="3" fill="var(--chart-'+(i?'b':'a')+')"/>').join('');
+ if(isFunnel()){
+  if(investing)investment();else flow();
+  return
+ }
+ responsePlot(a,b,key);
+
 }
 function show(){
+ focusCol=0;$('focusA').setAttribute('aria-pressed','true');$('focusB').setAttribute('aria-pressed','false');
+ setupPlan();
  const [title,question,keys,hint,formula,note]=pages[index];
  $('tabs').innerHTML=pages.map(([name],i)=>'<button data-page="'+i+'" aria-pressed="'+(index===i)+'">'+name+'</button>').join('');
+ $('logic').textContent=isFunnel()?'Through = 100 × all rates through that stage. Lost here = the count entering the stage minus the count through it. Extra sales = attempts × the increase in one rate × all other rates. Break-even spending = extra sales × transaction value × gross margin. Net gain subtracts the intervention cost. These comparisons hold the other rates and capacity fixed. If an intervention changes several inputs, compare the full scenarios above.':'';
  $('question').textContent=question;$('hint').textContent=hint;$('formula').textContent=formula;$('note').textContent=note;
  $('fields').innerHTML='<strong>Inputs</strong><b class="colA">Scenario A</b><b class="colB">Scenario B</b>'+keys.split(' ').map(k=>'<span>'+labels[k]+'</span>'+states[index].map((v,i)=>{
  const attr=' data-col="'+i+'" data-key="'+k+'" value="'+v[k]+'" aria-label="'+labels[k]+' scenario '+(i?'B':'A')+'"';
@@ -209,10 +354,10 @@ $('fields').oninput=e=>{
  states[index][col][key]=el.value;
  const pair=el.type==='range'?el.previousElementSibling:el.nextElementSibling;
  if(pair&&el.value!=='')pair.value=el.value;
- render()
+ if(isFunnel())focusScenario(+col);else render()
 };
 $('copy').onclick=()=>{states[index][1]={...states[index][0]};show()};
-$('reset').onclick=()=>{states[index]=[{...defaults},{...defaults}];show()};
+$('reset').onclick=()=>{plans[index]={gains:[1,1,1,1],costs:['','','',''],margin:100};states[index]=[{...defaults},{...defaults}];show()};
 show();
 </script>
 <script src="/theme.js"></script>
