@@ -1,51 +1,48 @@
 'use strict';
-// coordination (Granovetter 1978 threshold model): forty parties, each with 29 other guests whose thresholds (how many must already
-// be dancing before they join) are normal with mean 7 and spread σ. You join once k others dance. A night catches on when 15 or more dance.
-// Drag k; lever: σ, how much guests differ
+// coordination (threshold models; Granovetter 1978; Schelling 1978), the plain version: thirty guests at your party, each with a
+// fixed threshold: how many people must already be dancing before they join, t = L·(3 + ⌊i/2⌋) rounded (L, the lever: how shy
+// the room is). k people start together (the drag); then everyone whose threshold is met joins, round after round. One counter:
+// people dancing by the end.
 LIB.sims['coordination'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, G = 29, MEAN = 7, ON = 15, KMAX = 10;
-  const nx = i => 100 + (i % 10) * 54, ny = i => 128 + Math.floor(i / 10) * 66, RX0 = 720, RX1 = 950, RY = 340, kx = K.lin(0, KMAX, RX0, RX1);
-  const r = rng(137), parties = []; for (let i = 0; i < N; i++) { const z = []; for (let g = 0; g < G; g++) z.push(gauss(r)); parties.push(z); }
-  // the crowd: keep adding everyone whose threshold is met, until no one else joins
-  const crowd = (z, sd, k) => { const th = z.map(v => Math.round(MEAN + sd * v)); if (k != null) th.push(k);
-    let n = 0; for (;;) { const m = th.filter(t => t <= n).length; if (m === n) return {n, you: k != null && k <= n}; n = m; } };
-  const tally = (k, sd) => { let alone = 0, missed = 0, caught = 0; for (const z of parties) { const c = crowd(z, sd, k), first = crowd(z, sd, 0);
-    if (c.you && c.n < ON) alone++; if (first.n >= ON && c.n < ON) missed++; if (c.n >= ON) caught++; } return {alone, missed, caught}; };
-  const best = sd => K.argbest(k => { const t = tally(k, sd); return t.alone + t.missed; }, K.range(0, KMAX, 1));
+  const {COL, rng, clamp} = LIB, K = LIB.kit;
+  const N = 30;
+  const tx = K.lin(0, 25, 100, 620), RX0 = 690, RX1 = 930, RY = 250, kx = K.lin(0, 6, RX0, RX1);
+  const r = rng(5), guests = Array.from({length: N}, (_, i) => ({b: 3 + Math.floor(i / 2), j: r()}));
+  const th = (g, L) => Math.round(L * g.b);
+  const final = s => { let d = s.x, prev = -1; while (d !== prev) { prev = d; d = s.x + guests.filter(g => th(g, s.lever) <= d).length; } return Math.min(d, N + s.x); };
+  const joined = (g, s) => th(g, s.lever) <= final(s);
   let E = {};
   return {
-    counters: [{label: 'nights you danced alone', sub: 'you got up and it never caught on', col: COL.CORAL},
-      {label: 'nights you let fizzle', sub: 'getting up first would have started it', col: COL.BLUE}],
-    lever: {name: 'how much guests differ', min: 1, max: 6, step: 0.5, fmt: v => '± ' + v + ' dancers'},
-    init: {x: 5, lever: 3, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: kx(0), x1: kx(KMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, KMAX))},
+    counters: [{label: 'people dancing by the end', sub: '', col: COL.PINK}],
+    lever: {name: 'how shy the room is', min: 0.5, max: 2, step: 0.25, fmt: v => v < 1 ? 'outgoing' : v < 1.5 ? 'average' : 'shy'},
+    init: {x: 0, lever: 1, show: false, line: false, count: false},
+    track: {x0: kx(0), x1: kx(6), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, 6))},
     beats: [
-      {set: {show: true}, cap: 'Forty parties of thirty. Each guest dances once enough others are: a few need nobody, most want six or seven first. Each bar is how many end up dancing.'},
-      {set: {ctl: true}, cap: 'You join once this many are dancing. Waiting for five, most nights stay dead: nobody goes first.'},
-      {set: {x: 0}, cap: 'Get up first, and one extra dancer tips many rooms into a full floor. On the rest, you dance alone.'},
-      {set: {bench: true}, cap: 'In a threshold cascade one dancer often decides the night, so the best rule is to go first or almost first.'},
-      {set: {x: 'best'}, cap: 'Here you balance dancing alone against letting nights fizzle.'},
-      {set: {slider: true}, cap: 'What if guests differed less in what they need to see? Try the slider.'},
-      {set: {lever: 1}, cap: 'When everyone needs about the same, nobody goes first and every room stays dead, though the average guest is no shyer than before.'},
-      {explore: true, cap: 'Drag when you join, and the slider.'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
+      {set: {show: true}, cap: 'each dot is a guest: how many must be dancing before they join'},
+      {set: {line: true}, cap: 'nobody joins an empty floor; the shyest wait for 17'},
+      {set: {count: true}, cap: 'everyone waits for someone else, so nobody dances: 0'},
+      {set: {x: 1}, cap: 'you get up alone: no one is ready for one dancer, 1'},
+      {set: {x: 3}, cap: 'you and two friends start: guests join in waves, 33'},
+      {set: {lever: 1.5}, cap: 'in a shyer room, three starters are not enough: 3'},
+      {set: {x: 5}, cap: 'then it takes five to get things going: 35'},
+      {explore: true, cap: 'when everyone waits for others, someone has to go first'}],
+    probe: s => ({dancing: final(s)}),
     build(svg) {
-      E.bars = parties.map((_, i) => { const g = K.group(svg); LIB.moveTo(g, nx(i), ny(i));
-        el('line', {x1: -2, x2: 38, y1: 0, y2: 0, stroke: COL.LIGHT, 'stroke-width': 1.5}, g);
-        const b = el('rect', {x: 6, width: 24, rx: 2}, g), you = el('circle', {cx: 18, r: 5, fill: COL.PURPLE}, g); return {g, b, you}; });
-      E.kaxis = K.axisX(svg, {x0: kx(0), x1: kx(KMAX), y: RY, ticks: [0, 2, 4, 6, 8, 10].map(k => [kx(k), String(k)]), title: 'dancers before you get up'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
+      E.axis = K.axisX(svg, {x0: tx(0), x1: tx(25), y: 392, ticks: [0, 5, 10, 15, 20, 25].map(v => [tx(v), String(v)]), title: 'dancers a guest waits for', size: 17});
+      E.dots = K.dots(svg, N, 8);
+      E.h = K.handle(svg, {y0: 104, y1: 392, label: 'dancing now', knobY: 392}); E.h.lab.setAttribute('font-size', '17');
+      E.kaxis = K.axisX(svg, {x0: kx(0), x1: kx(6), y: RY, ticks: [[kx(0), 'nobody'], [kx(6), 'six']], title: 'how many start together', size: 17});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
-      parties.forEach((z, i) => { const R = E.bars[i], c = crowd(z, s.lever, s.ctl ? s.x : null), h = c.n * 1.6;
-        R.b.setAttribute('y', -h); R.b.setAttribute('height', h); R.b.setAttribute('fill', c.n >= ON ? COL.MINT : COL.MID);
-        R.you.setAttribute('cy', -h - 7); K.show(R.you, s.ctl && c.you); K.show(R.g, s.show); });
-      K.show([E.kaxis, E.knob], s.ctl); LIB.moveTo(E.knob, kx(s.x), 0); K.set(E.knob, String(s.x));
-      LIB.moveTo(E.bench, kx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.alone, t.missed], show: s.ctl, total: `${t.caught} of ${N} nights caught on`};
+      const f = final(s);
+      guests.forEach((g, i) => { LIB.moveTo(E.dots[i], tx(clamp(th(g, s.lever), 0, 25)), 130 + g.j * 230);
+        K.paint(E.dots[i], {fill: s.count && joined(g, s) ? COL.PINK : '#BDB6AF', vis: s.show}); });
+      K.show(E.axis, s.show); LIB.moveTo(E.h, tx(clamp(f, 0, 25)), 0); K.show(E.h, s.count);
+      K.show([E.kaxis, E.knob], s.x !== 0 || s.lever !== 1); LIB.moveTo(E.knob, kx(s.x), 0);
+      const legend = [];
+      if (s.show) legend.push({mark: 'dot', col: '#BDB6AF', label: 'a guest still waiting'});
+      if (s.count) legend.push({mark: 'dot', col: COL.PINK, label: 'a guest dancing'}, {mark: 'line', col: COL.PURPLE, label: 'dancers by the end'});
+      return {counts: [f], show: s.count, legend, slider: s.lever !== 1};
     }};
 };
