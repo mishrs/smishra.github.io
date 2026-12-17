@@ -1,46 +1,46 @@
 'use strict';
-// ultimatum game: a $20 refund; forty proposers make offers; you accept anything at or above your minimum.
-// The money-maximising minimum is $1 (solid); inequity aversion (Fehr & Schmidt 1999) rejects offers below 20α/(1 + 2α) (dashed);
-// drag your minimum; lever: α, how much being behind hurts
+// ultimatum game (Güth, Schmittberger & Schwarze 1982; inequity aversion, Fehr & Schmidt 1999), the plain version: you split $20
+// with thirty classmates, one game each. You propose an offer x (the drag); a classmate accepts if x is at least their minimum,
+// m = 20·α/(1 + 2α), where α (how much being behind bothers them) is fixed in the code, spread from 0 to 2L (L, the lever).
+// A rejection leaves you both with nothing. One counter: dollars you keep over the thirty games.
 LIB.sims['ultimatum-game'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, POT = 20;
-  const ox = K.lin(0, 10, 100, 640), RY = 380;
-  const r = rng(103), offers = []; for (let i = 0; i < N; i++) { const v = r(); offers.push({o: Math.round(v < 0.55 ? 6 + 4 * r() : 1 + 6 * r()), j: r()}); }
-  const fs = a => POT * a / (1 + 2 * a);                  // the lowest offer an inequity-averse responder accepts
-  const tally = (m, a) => { let lost = 0, unfair = 0; for (const f of offers) { if (f.o < m) lost += f.o; else if (f.o < fs(a)) unfair++; } return {lost, unfair}; };
+  const {COL, rng, clamp} = LIB, K = LIB.kit;
+  const N = 30, POT = 20;
+  const ox = K.lin(0, 10, 100, 620);
+  const r = rng(103), cls = []; for (let i = 0; i < N; i++) cls.push({q: 2 * (((i * 11) % N) + 0.5) / N, j: r()});
+  const minOf = (c, L) => { const a = L * c.q; return POT * a / (1 + 2 * a); };
+  const keep = s => cls.reduce((t, c) => t + (s.x >= minOf(c, s.lever) ? POT - s.x : 0), 0);
+  const best = L => K.argbest(x => -keep({x, lever: L}), K.range(1, 10, 1));
   let E = {};
   return {
-    counters: [{label: 'money turned down', sub: 'dollars, from offers below your minimum', col: COL.CORAL},
-      {label: 'splits taken that felt unfair', sub: 'below what inequity aversion accepts', col: COL.BLUE}],
-    lever: {name: 'how much being behind hurts', min: 0, max: 2, step: 0.1, fmt: v => 'α = ' + v.toFixed(1)},
-    init: {x: 1, lever: 0.5, show: false, ctl: false, money: false, fair: false, slider: false},
+    counters: [{label: 'dollars you keep over thirty games', sub: '', col: COL.MINT}],
+    lever: {name: 'how much being behind bothers people', min: 0, max: 1, step: 0.1, fmt: v => v === 0 ? 'not at all' : v < 0.4 ? 'a little' : 'a lot'},
+    init: {x: 5, lever: 0.5, show: false, line: false, count: false},
     track: {x0: ox(0), x1: ox(10), toX: s => ox(s.x), fromX: px => Math.round(clamp(ox.inv(px), 0, 10))},
     beats: [
-      {set: {show: true}, cap: 'The ultimatum game: forty times, someone splits a $20 refund with you. They propose; you accept, or you both get nothing. Each dot is one offer to you.'},
-      {set: {ctl: true}, cap: 'Your rule: accept anything at or above this. Accepting any dollar is more than nothing.'},
-      {set: {money: true}, cap: 'For money alone, the best minimum is one dollar: every rejection throws money away.'},
-      {set: {x: 6}, cap: 'Most people reject offers well below half. Demand $6, and you turn down a good deal of money.'},
-      {set: {fair: true}, cap: 'Inequity aversion explains it: being far behind hurts. With this much aversion, offers below $5 feel worse than nothing.'},
-      {set: {slider: true}, cap: 'What if being behind hurt more? Try the slider.'},
-      {set: {lever: 1.5}, cap: 'With stronger aversion, only near-even splits are worth taking. The gap between the two lines is a preference, not a miscalculation.'},
-      {explore: true, cap: 'Drag your minimum and the slider.'}],
-    probe: s => ({...tally(s.x, s.lever), fs: fs(s.lever)}),
+      {set: {show: true}, cap: 'each dot is a classmate: the smallest offer they\'d accept'},
+      {set: {line: true}, cap: 'you offer $5 of the $20: classmates left of the line say yes'},
+      {set: {count: true}, cap: 'over thirty games, you keep $225'},
+      {set: {x: 1}, cap: 'offer $1: almost everyone says no, and you keep $38'},
+      {set: {x: 'best'}, cap: 'offer $7: you keep the most, $390'},
+      {set: {lever: 0}, cap: 'if being behind bothered no one, $7 still keeps $390'},
+      {set: {x: 'best'}, cap: 'then a $1 offer keeps the most: $570'},
+      {explore: true, cap: 'a low offer only pays if the other person says yes'}],
+    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
+    probe: s => ({keep: keep(s), best: best(s.lever)}),
     build(svg) {
-      E.axis = K.axisX(svg, {x0: ox(0), x1: ox(10), y: RY, ticks: [0, 2, 4, 6, 8, 10].map(v => [ox(v), '$' + v]), title: 'offer to you (of $20)'});
-      E.dots = K.dots(svg, N, 7);
-      E.money = K.vline(svg, {y0: 110, y1: RY, label: 'money alone', labelY: 102});
-      E.fair = K.vline(svg, {y0: 126, y1: RY, label: 'inequity aversion', labelY: 120, dash: true});
-      E.h = K.handle(svg, {y0: 140, y1: RY - 8, label: 'accept →', knobY: RY});
+      E.axis = K.axisX(svg, {x0: ox(0), x1: ox(10), y: 392, ticks: [0, 2, 4, 6, 8, 10].map(v => [ox(v), '$' + v]), title: 'smallest offer they\'d accept', size: 17});
+      E.dots = K.dots(svg, N, 8);
+      E.h = K.handle(svg, {y0: 104, y1: 392, label: 'your offer', knobY: 392}); E.h.lab.setAttribute('font-size', '17');
     },
     render(s) {
-      offers.forEach((f, i) => { const acc = f.o >= s.x;
-        LIB.moveTo(E.dots[i], ox(f.o) + (f.j - 0.5) * 30, 150 + f.j * 200);
-        K.paint(E.dots[i], {fill: s.ctl ? (acc ? COL.MINT : COL.MID) : COL.MID, op: s.ctl && !acc ? 0.5 : 1, vis: s.show}); });
-      K.show(E.axis, s.show); LIB.moveTo(E.money, ox(1), 0); K.show(E.money, s.money);
-      LIB.moveTo(E.fair, ox(fs(s.lever)), 0); K.show(E.fair, s.fair);
-      LIB.moveTo(E.h, ox(s.x), 0); K.show(E.h, s.ctl);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.lost, t.unfair], show: s.ctl, total: `you collect $${offers.filter(f => f.o >= s.x).reduce((a, f) => a + f.o, 0)}`};
+      cls.forEach((c, i) => { const m = minOf(c, s.lever), yes = s.x >= m;
+        LIB.moveTo(E.dots[i], ox(clamp(m, 0, 10)), 130 + c.j * 230);
+        K.paint(E.dots[i], {fill: s.line ? (yes ? COL.MINT : COL.CORAL) : '#BDB6AF', vis: s.show}); });
+      K.show(E.axis, s.show); LIB.moveTo(E.h, ox(s.x), 0); K.show(E.h, s.line);
+      const legend = [];
+      if (s.show && !s.line) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one classmate'});
+      if (s.line) legend.push({mark: 'dot', col: COL.MINT, label: 'says yes'}, {mark: 'dot', col: COL.CORAL, label: 'says no: both get $0'});
+      return {counts: ['$' + keep(s)], show: s.count, legend, slider: s.lever !== 0.5};
     }};
 };
