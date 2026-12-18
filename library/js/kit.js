@@ -12,8 +12,8 @@ LIB.kit = (() => {
     const g = K.group(svg);
     el('line', {x1: x0, x2: x1, y1: y, y2: y, stroke: COL.LIGHT, 'stroke-width': 2}, g);
     for (const [x, s] of ticks) { el('line', {x1: x, x2: x, y1: y - 4, y2: y + 4, stroke: COL.LIGHT}, g);
-      txt(g, x, y + 20, s, {size, anchor: 'middle'}); }
-    if (title) txt(g, (x0 + x1) / 2, y + 42, title, {size: 13, anchor: 'middle'});
+      txt(g, x, y + 12 + 0.95 * size, s, {size, anchor: 'middle'}); }   // the label's box starts just below a knob on the line (radius 11) (18 Dec 2026)
+    if (title) txt(g, (x0 + x1) / 2, Math.min(y + 27 + 1.3 * size, 437.5), title, {size: 13, anchor: 'middle'});   // clear of the labels where there is room; never past the drawing's bottom edge (442)
     return g;
   };
   K.axisY = (svg, {x, y0, y1, ticks = [], title}) => {

@@ -40,7 +40,7 @@ LIB.sims['value-of-information'] = () => {
     probe: s => ({...tally(s), best: best(s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(3), y: AX, ticks: [[xp(-3), ''], [xp(3), '']]});
-      LIB.txt(E.axis, xp(-3), AX + 22, '← looks bad', {size: 17}); LIB.txt(E.axis, xp(3), AX + 22, 'looks good →', {size: 17, anchor: 'end'});
+      LIB.txt(E.axis, xp(-3), AX + 34, '← looks bad', {size: 17}); LIB.txt(E.axis, xp(3), AX + 34, 'looks good →', {size: 17, anchor: 'end'});
       E.dots = K.dots(svg, N, 12);
       E.lo = K.handle(svg, {y0: 76, y1: AX + 4, label: '← pass', knobY: AX + 4, anchor: 'end'}); E.lo.lab.setAttribute('font-size', '17');
       E.hi = K.handle(svg, {y0: 76, y1: AX + 4, label: 'buy →', knobY: AX + 4}); E.hi.lab.setAttribute('font-size', '17');
@@ -52,7 +52,7 @@ LIB.sims['value-of-information'] = () => {
         K.paint(E.dots[i], {fill: s.reveal ? (l.good ? COL.BLUE : COL.CORAL) : '#BDB6AF', ring: wrong ? 3 : 0, vis: s.show}); });
       K.show(E.axis, s.show);
       LIB.moveTo(E.lo, xp(-s.x), 0); LIB.moveTo(E.hi, xp(s.x), 0); K.show([E.lo, E.hi], s.band);
-      K.show(E.seeg, s.band && s.x > 0.3);
+      LIB.moveTo(E.seeg, xp(0), 0); K.show(E.seeg, s.band && s.x > 0.3);   // centred in the band (it sat at x = 0, off the drawing)
       const legend = [];
       if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one bike for sale'});
       if (s.reveal) legend.push({mark: 'dot', col: COL.BLUE, label: 'sound bike'}, {mark: 'dot', col: COL.CORAL, label: 'dud'});

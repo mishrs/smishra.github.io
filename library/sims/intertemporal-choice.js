@@ -44,6 +44,8 @@ LIB.sims['intertemporal-choice'] = () => {
       const pts = []; for (let d = 0; d <= DMAX; d += 2) pts.push([dx(d), sy(Math.exp(-s.lever * d))]);
       E.curve.setAttribute('d', K.pathD(pts)); K.show(E.curve, s.curve);
       LIB.moveTo(E.h, dx(s.x), 0); K.show(E.h, s.line);
+      const near = s.x < 15;   // near the left edge the label sits right of the line, so it stays on the drawing
+      E.h.lab.setAttribute('text-anchor', near ? 'start' : 'end'); E.h.lab.setAttribute('x', near ? 10 : -10);
       const legend = [];
       if (s.show) legend.push(s.reveal ? {mark: 'dot', col: COL.MID, label: 'Jake paid the $30'} : {mark: 'dot', col: COL.MID, label: 'one offer'});
       if (s.reveal) legend.push({mark: 'ring', col: COL.MID, label: 'Jake never paid'});

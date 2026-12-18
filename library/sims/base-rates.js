@@ -37,7 +37,7 @@ LIB.sims['base-rates'] = () => {
     probe: s => tally(s),                                                    // for tests: the counts behind a state
     build(svg) {
       E.axis = K.axisX(svg, {x0: xp(0), x1: xp(10), y: AX, ticks: [[xp(0), ''], [xp(10), '']]});
-      LIB.txt(E.axis, xp(0), AX + 22, '← looks normal', {size: 17}); LIB.txt(E.axis, xp(10), AX + 22, 'looks odd →', {size: 17, anchor: 'end'});
+      LIB.txt(E.axis, xp(0), AX + 34, '← looks normal', {size: 17}); LIB.txt(E.axis, xp(10), AX + 34, 'looks odd →', {size: 17, anchor: 'end'});
       E.dots = K.dots(svg, N, 12);
       E.line = K.handle(svg, {y0: 76, y1: AX + 4, label: 'alert', knobY: AX + 4}); K.set(E.line, 'alert'); E.line.lab.setAttribute('font-size', '17');
     },

@@ -32,9 +32,10 @@ LIB.sims['winners-curse'] = () => {
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
-      E.axis = K.axisX(svg, {x0: bx(40), x1: bx(160), y: 392, ticks: [200, 300, 400, 500, 600].map(v => [bx(v), '$' + v + 'k']), size: 17});
+      E.axis = K.axisX(svg, {x0: bx(160), x1: bx(640), y: 392, ticks: [200, 300, 400, 500, 600].map(v => [bx(v), '$' + v + 'k']), size: 17});
       E.val = K.vline(svg, {y0: 104, y1: 392, label: 'resale price', labelY: 98});
-      E.rows = au.map(() => { const g = K.group(svg);
+      E.rows = au.map(() => { const g = K.group(svg);   // a faint rule under each house makes the rows readable
+        el('line', {x1: bx(160), x2: bx(640), y1: 0, y2: 0, stroke: '#EEEAE6', 'stroke-width': 1.5}, g);
         const t = el('circle', {r: 6, fill: '#BDB6AF'}, g), y = el('circle', {r: 7.5, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 2.5}, g);
         return {g, t, y}; });
       E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(0.5), y: RY, ticks: [[sx(0), 'offer your guess'], [sx(0.5), '50% under']],

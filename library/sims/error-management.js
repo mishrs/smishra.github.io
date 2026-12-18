@@ -40,7 +40,7 @@ LIB.sims['error-management'] = () => {
     probe: s => ({...tally(s), best: best(s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: xp(-4), x1: xp(4), y: AX, ticks: [[xp(-4), ''], [xp(4), '']]});
-      LIB.txt(E.axis, xp(-4), AX + 22, '← looked innocent', {size: 17}); LIB.txt(E.axis, xp(4), AX + 22, 'looked deliberate →', {size: 17, anchor: 'end'});
+      LIB.txt(E.axis, xp(-4), AX + 34, '← looked innocent', {size: 17}); LIB.txt(E.axis, xp(4), AX + 34, 'looked deliberate →', {size: 17, anchor: 'end'});
       E.dots = K.dots(svg, N0 + N1, 12);
       E.line = K.handle(svg, {y0: 76, y1: AX + 4, label: 'taking →', knobY: AX + 4}); E.line.lab.setAttribute('font-size', '17');
     },
