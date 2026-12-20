@@ -157,7 +157,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v5';
+const cacheKey='tasty-shapes.book.v6';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range,gid='82965174'){
   const url=new URL(feed);
@@ -199,7 +199,13 @@ async function getBook(){
     seen.add(clean(title));
     songs.push({title,level:7,type:artist==='(Standard)'?types[0]:types[3],key:'—',feel:['Extended pool',artist].filter(Boolean).join(' · ')});
   }
-  const goals=head.slice(0,3).map(r=>r[0]===''?NaN:Math.round(Number(r[0])*50));
+  // Allocate whole slots from the last category back, matching the workbook.
+  let points=0;
+  const goals=head.slice(0,3).reverse().map(r=>{
+    const previous=Math.round(points/2);
+    points+=r[0]===''?NaN:Math.round(Number(r[0])*100);
+    return Math.round(points/2)-previous;
+  }).reverse();
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>50))throw Error('Incomplete book');
   return {songs,goals,poolMissing:!pool,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
