@@ -46,7 +46,7 @@ h2{font-size:1.18rem}
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
 .track{margin-top:.2rem;display:flex;border-radius:3px;overflow:hidden;background:var(--rule);height:.69rem}
-.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb574}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}.l7{--tone:var(--line)}
+.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb574}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}
 .track i,.dot{background:var(--tone,var(--rule))}
 .legend{display:flex;gap:.75rem;flex-wrap:wrap;font-size:.82rem;margin-top:.7rem}
 .dot{display:inline-block;width:.69rem;height:.69rem;border-radius:2px;margin-right:.26rem}
@@ -129,7 +129,7 @@ body:has(dialog[open]){overflow:hidden}
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
-          <select id="level" aria-label="Filter by level"><option value="active">Target 50</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option><option value="7">Extended pool</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Target 50</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="list"></div>
@@ -158,16 +158,16 @@ function el(tag,cls,text){
 // Read only the band-facing list and rehearsal plan. Never render sheet text as markup.
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
-const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier','Extended pool'];
+const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
 function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v6';
+const cacheKey='tasty-shapes.book.v7';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
-async function read(range,gid='82965174'){
+async function read(range){
   const url=new URL(feed);
-  url.search=new URLSearchParams({gid,headers:'0',range,tqx:'out:json',t:Date.now()});
+  url.search=new URLSearchParams({gid:'82965174',headers:'0',range,tqx:'out:json',t:Date.now()});
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
     const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:controller.signal});
@@ -193,18 +193,12 @@ function media(s){
 
 
 async function getBook(){
-  const [rows,head,pool]=await Promise.all([read('A7:U'),read('G2:Q5'),read('A1:B','387838049').catch(()=>null)]);
-  const songs=rows.filter(r=>r[2]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,played])=>{
+  const [rows,head]=await Promise.all([read('A7:U'),read('G2:Q5')]);
+  const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,played])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
     return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):"",played};
   }).sort((a,b)=>a.level-b.level);
-  const seen=new Set(songs.map(s=>clean(s.title)));
-  for(const [artist,title] of pool||[]){
-    if(!title||seen.has(clean(title)))continue;
-    seen.add(clean(title));
-    songs.push({title,level:7,type:artist==='(Standard)'?types[0]:types[3],key:'—',feel:['Extended pool',artist].filter(Boolean).join(' · ')});
-  }
   // Allocate whole slots from the last category back, matching the workbook.
   let points=0;
   const goals=head.slice(0,3).reverse().map(r=>{
@@ -213,7 +207,7 @@ async function getBook(){
     return Math.round(points/2)-previous;
   }).reverse();
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>50))throw Error('Incomplete book');
-  return {songs,goals,poolMissing:!pool,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
+  return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
@@ -232,7 +226,7 @@ function overview(){
     track.title=info;track.setAttribute('role','img');track.setAttribute('aria-label',info);
     $('bars').append(label,track);
   });
-  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==50?'Targets under review':active.length!==50?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':data.poolMissing?'Extended pool unavailable. Refresh to retry.':'';
+  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==50?'Targets under review':active.length!==50?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
