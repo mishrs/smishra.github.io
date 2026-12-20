@@ -48,6 +48,14 @@ a:hover{text-decoration-color:var(--link-hover)}
 .top nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;list-style:none;margin:0;padding:0}
 .top nav a{color:var(--muted);text-decoration:none;padding:.15em .7em;border-radius:999px}
 .top nav a:hover{color:var(--ink)}
+@media (hover:hover){
+  .top nav ul>li:hover>a{box-shadow:inset 0 0 0 1.5px var(--sel-bg)}
+  .top nav ul>li:hover>a:not([aria-current="page"]){color:var(--ink);background-color:color-mix(in srgb,var(--sel-bg) 24%,transparent)}
+  .top nav ul>li:hover>a[aria-current="page"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--sel-bg) 32%,transparent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .top nav ul>li>a{transition:background-color .14s,color .14s,box-shadow .14s}
+}
 .top nav a[aria-current="page"]{color:var(--sel-ink);background:var(--sel-bg)}
 .house{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-right:auto;flex:none;color:var(--muted);border-radius:999px}
 .house:hover{color:var(--ink)}
