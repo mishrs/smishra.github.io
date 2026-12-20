@@ -98,6 +98,10 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks{display:grid;grid-template-columns:2.25rem 2.65rem;flex:none;align-items:center}
 .songlinks a{display:flex;justify-content:center;align-items:center;min-height:2.5rem;font-size:.87rem;font-weight:600;text-decoration:none}
 .yt{display:inline-block;width:0;height:0;border-top:.48rem solid transparent;border-bottom:.48rem solid transparent;border-left:.82rem solid #e32323}
+.songlinks a.take{border-radius:.55rem;background:var(--ink);color:var(--paper);box-shadow:0 2px 3px #0003}
+.songlinks a.take::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 14%,currentColor 15% 23%,var(--ink) 24% 29%,transparent 30%),conic-gradient(from 30deg,currentColor 0 12%,transparent 12% 18%,currentColor 18% 62%,transparent 62% 68%,currentColor 68%);box-shadow:inset 0 0 0 1.5px currentColor}
+.songlinks a.take:hover,.songlinks a.take:focus-visible{background:var(--ink);outline:2px solid var(--ink);outline-offset:2px}
+.songlinks a.take:active{transform:translateY(1px);box-shadow:none}
 .resources .yt{margin-right:.4rem}
 .songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
@@ -374,8 +378,8 @@ function songLinks(s){
   const links=el('span','songlinks');
   for(const [label,url] of [['YouTube',s.video||s.ref],['Take',s.take]]){
     if(!url){links.append(el('span'));continue}
-    const video=youtube(url),a=el('a','',label==='Take'?'Take':video?'':'Ref');
-    if(video)a.prepend(el('span','yt'));
+    const take=label==='Take',video=youtube(url),a=el('a',take?'take':'',take||video?'':'Ref');
+    if(video&&!take)a.prepend(el('span','yt'));
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';
     a.title=(label==='Take'?'Tasty Shapes recording':s.video?'Band video':video?'YouTube reference':'Reference')+' · '+s.title;
     a.setAttribute('aria-label',a.title);
