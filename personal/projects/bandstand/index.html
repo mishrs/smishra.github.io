@@ -30,9 +30,14 @@ h2{font-size:1.18rem}
 #agenda{padding:0;list-style:none;margin:.55rem 0 0}
 #agenda button{display:flex;align-items:center;gap:.7rem;border:0;border-bottom:1px solid var(--rule);border-radius:0;width:100%;text-align:left;padding:.55rem 0;background:none}
 #agenda button:hover b{text-decoration:underline;text-decoration-color:var(--link-ul);text-decoration-thickness:3px}
-#agenda .num{background:var(--sel-bg);color:var(--sel-ink);font-weight:600;border-radius:50%;flex:0 0 1.65rem;line-height:1.65rem;text-align:center}
+#agenda .num{background:var(--tone,var(--sel-bg));color:#25211d;font-weight:600;border-radius:50%;flex:0 0 1.65rem;line-height:1.65rem;text-align:center}
 #agenda .arrow{margin-left:auto;color:var(--link)}
 #agenda .task{font-size:.92rem}
+#agenda .task small{display:block;color:var(--muted);font-size:.82rem}
+#feedback{margin:.6rem 0 0;background:none;border:0}
+#feedback summary{padding:.3rem 0;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--link-ul);text-underline-offset:3px}
+#feedback p{margin:.5rem 0;font-size:.92rem}
+#feedback button{font-size:.9rem}
 #bars{margin-top:.6rem}
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
@@ -100,7 +105,11 @@ body:has(dialog[open]){overflow:hidden}
     </section>
     <div id="book" hidden>
       <div class="overview">
-        <section><h2>This rehearsal</h2><ol id="agenda"></ol></section>
+        <section><h2>This rehearsal</h2><ol id="agenda"></ol>
+          <details id="feedback"><summary>After practice</summary>
+            <p id="question">Of the songs we played, which felt ready, which need another pass, and which should we set aside?</p>
+            <button id="copy" type="button">Copy question</button> <span class="small" role="status" id="copied"></span>
+          </details></section>
         <section><div class="line"><h2>Target 40</h2><span id="total" class="total"></span></div>
           <div id="bars"></div>
           <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
@@ -142,7 +151,7 @@ const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4Kzx
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
 const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v1';
+const cacheKey='tasty-shapes.book.v2';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -158,13 +167,13 @@ async function read(range){
 }
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 async function getBook(){
-  const [rows,head]=await Promise.all([read('A7:J53'),read('G2:I4')]);
+  const [rows,head]=await Promise.all([read('A7:J53'),read('G2:I5')]);
   const songs=rows.filter(r=>r[2]).map(([symbol,l,title,key,feel,start,features,back,end,next])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
     return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next};
   }).sort((a,b)=>a.level-b.level);
-  const goals=head.map(r=>r[0]===''?NaN:Math.round(Number(r[0])*40));
+  const goals=head.slice(0,3).map(r=>r[0]===''?NaN:Math.round(Number(r[0])*40));
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>40))throw Error('Incomplete book');
   return {songs,goals,focus:head.map(r=>r[2]||''),time:Date.now()};
 }
@@ -190,19 +199,16 @@ function overview(){
   const rehearsal=[];
   data.focus.forEach((line,i)=>{
     if(!line)return;
-    const label=line.replace(/^\d+\s*[·.\-]\s*/,''),[title,...notes]=label.split(' — ');
-    const key=clean(title),matches=key?active.filter(s=>clean(s.title).includes(key)):[];
-    const song=matches.find(s=>clean(s.title)===key)||(matches.length===1?matches[0]:null);
-    const li=el('li'),button=el('button'),task=el('span','task');
-    task.append(el('b','',title),document.createTextNode(notes.length?' — '+notes.join(' — '):''));
-    button.append(el('span','num',i+1),task);
-    if(song){
-      const index=rehearsal.length;
-      rehearsal.push({...song,task:notes.join(' — ')});
-      button.append(el('span','arrow','↗'));
-      button.onclick=()=>openStage(index,rehearsal);
-    }
-    else button.disabled=true;
+    const closer=i===3;
+    const title=line.replace(/^\d+\s*·\s*|^Optional closer\s*·\s*/,'').replace(/\s*↗$/,'').trim();
+    const song=active.find(s=>s.title===title);
+    if(!song)return;
+    const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
+    task.append(el('b','',title),el('small','',closer?'Optional closer':(i===0?'Warm up':levels[song.level])+(song.next&&song.next!=='—'?' · '+song.next:'')));
+    button.append(el('span','num',i+1),task,el('span','arrow','↗'));
+    const index=rehearsal.length;
+    rehearsal.push({...song,closer});
+    button.onclick=()=>openStage(index,rehearsal);
     li.append(button);$('agenda').append(li);
   });
   if(!$('agenda').children.length)$('agenda').append(el('li','small','No priorities set yet.'));
@@ -239,8 +245,8 @@ function openStage(i,sequence=shown){
   stageIndex=i;const s=queue[i],heading=el('div','line');
   heading.append(el('h2','',s.title),el('span','key',s.key));
   $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s));
-  if(s.task&&(!s.next||s.next==='—'))$('chart').append(el('p','',s.task));
-  $('position').textContent=(queue===shown?'':'Rehearsal · ')+(i+1)+' / '+queue.length+(queue===shown?' · '+levels[s.level]:'');
+  $('next').textContent=queue[i+1]?.closer?'Optional closer →':'Next →';
+  $('position').textContent=(queue===shown?'':s.closer?'Optional · ':'Rehearsal · ')+(i+1)+' / '+queue.length+(queue===shown?' · '+levels[s.level]:'');
   $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
   if(!$('stage').open)$('stage').showModal();
   $('stage').scrollTop=0;
@@ -266,6 +272,10 @@ async function refresh(){
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   $('book').hidden=false;overview();render();
 }
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('question').textContent);$('copied').textContent='Copied'}
+  catch{$('copied').textContent='Select the question above to copy it.'}
+};
 $('refresh').onclick=refresh;
 refresh();
 </script>
