@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audio Lab | Sandeep Mishra</title><meta name="description" content="A reusable private blind-listening player for matched audio comparisons."><meta name="referrer" content="no-referrer"><script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="/style.css?v=4"><style>
+main{padding-bottom:2rem}.intro{max-width:none;padding:1.8rem 0 1.15rem}.intro p{max-width:var(--measure)}.lab{font:400 1rem/1.45 var(--sans);max-width:48rem}.row{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.spread{justify-content:space-between}.act{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.55rem;padding:.65rem 1rem;min-height:44px;cursor:pointer;touch-action:manipulation}.act:hover{border-color:var(--focus)}.act[aria-pressed=true]{background:var(--sel-bg);color:var(--sel-ink);border-color:var(--sel-bg);font-weight:600}.act:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-weight:600}.ab{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}.ab .act{min-height:6rem;font-size:2.3rem;font-weight:600}.muted{color:var(--muted);font-size:.9rem}.box{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}.votes{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}.votes .act{padding:.6rem .35rem}.clock{font-variant-numeric:tabular-nums}.idrow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.metrics{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}.metrics td{border-bottom:1px solid var(--line);padding:.4rem;text-align:right}.metrics td:first-child{text-align:left}.metrics caption{text-align:left;color:var(--muted)}#rounds .act,#clips .act{font-size:.88rem;padding:.45rem .65rem}.lab h2{font-size:1.3rem;margin:0}.lab p{margin:.5rem 0}.lab #status{min-height:1.4rem}@media(max-width:500px){.votes{grid-template-columns:1fr 1fr}.top{gap:.2rem}.top nav ul{gap:.25rem .1rem}.top nav a{padding:.25rem .4rem;font-size:.83rem}.ab .act{min-height:5.2rem}.row .act{flex-grow:1}} 
+</style></head><body><div class="wrap">  <header class="top">
+    <a class="house" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M1.6 8.8 9.5 1.9l7.9 6.9M3.8 7.4v9.7h11.4V7.4M7.6 17.1v-5h3.8v5"/></svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/research/">Research</a></li>
+        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a><a href="/teaching/#tradeoff-library">Tradeoff Library</a></div></div></li>
+        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/personal/" aria-current="page">Personal</a></li>
+        </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header><main><section class="intro"><p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Music</p><h1>Audio Lab</h1><p>Compare precisely aligned, level-matched recordings without knowing which is which.</p></section><section class="lab"><div class="row spread"><button class="act primary" id="open">Open test pack</button><input type="file" id="file" accept=".json,application/json" hidden><p class="muted" id="status" role="status">Choose a local Audio Lab test pack. Audio stays on this device.</p></div><div id="panel" hidden><div class="box"><div class="row spread"><h2 id="session"></h2><span id="progress" class="muted" aria-live="polite"></span></div><p class="muted" id="subtitle"></p><div class="row" id="rounds" aria-label="Comparisons"></div><div class="row" id="clips" aria-label="Excerpts"></div></div><div class="box"><div class="row spread"><b id="round"></b><span class="muted" id="clip"></span></div><p id="prompt"></p><div class="ab"><button class="act" id="a" aria-pressed="true">A</button><button class="act" id="b" aria-pressed="false">B</button></div><div class="row"><button class="act primary" id="play">Play loop</button><button class="act" id="restart">From start</button><button class="act" id="mono" aria-pressed="false">Mono</button><span class="clock muted" id="clock">0:00</span></div><p class="muted">Switch A/B at any point in the loop. Keep your listening volume fixed.</p></div><div class="box"><b>Which do you prefer?</b><div class="votes"><button class="act" id="vote-A">A</button><button class="act" id="vote-B">B</button><button class="act" id="vote-tie">Tie</button><button class="act" id="vote-unsure">Unsure</button></div><div class="row spread"><button class="act" id="previous">Previous excerpt</button><button class="act" id="next">Next excerpt →</button></div></div><div class="box"><div class="row"><button class="act" id="reveal" disabled>Reveal identities (after all votes)</button><button class="act" id="copy">Copy results</button><button class="act" id="reset">Reset votes</button></div><div id="identity" hidden><p id="meaning"></p><div class="idrow"><p id="identityA"></p><p id="identityB"></p></div><table class="metrics" id="metrics"></table></div><p class="muted">Votes and random assignments are stored locally in this browser. Nothing is uploaded.</p></div></div></section></main><footer><span>Sandeep Mishra, University of Guelph</span><a href="/personal/#projects">Projects</a></footer></div><script src="/theme.js"></script><script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),state={pack:null,trial:0,choice:0,ctx:null,sources:[],gains:[],master:null,started:0,playing:false,mono:false,order:[],votes:[],revealed:false},finite=n=>Number.isFinite(n);
+const TEXT={A:"A",B:"B",tie:"Tie",unsure:"Unsure"};
+const say=(id,v)=>$(id).textContent=v;
+function validate(p){
+ if(!p||p.schema!=="audio-lab/v1"||typeof p.id!=="string"||!Array.isArray(p.clips)||!Array.isArray(p.labels)||!Array.isArray(p.tests)||!Array.isArray(p.variants))throw Error("This is not an Audio Lab v1 test pack.");
+ if(p.channels!==2||!finite(p.sampleRate)||p.sampleRate<8000||p.sampleRate>96000||!finite(p.duration)||p.duration<1||p.duration>120)throw Error("Unsupported audio format.");
+ if(!p.clips.length||p.clips.length>40||p.labels.length<2||p.labels.length>12||!p.tests.length||p.tests.length>20||p.variants.length!==p.clips.length)throw Error("Invalid comparison list.");
+ const expected=Math.round(p.duration*p.sampleRate)*4;
+ for(const row of p.variants){if(!Array.isArray(row)||row.length!==p.labels.length||row.some(v=>typeof v!=="string"||Math.floor(v.length*3/4)-expected>2||Math.floor(v.length*3/4)<expected))throw Error("Audio length does not match the pack.");}
+ for(const t of p.tests)if(!Array.isArray(t.pair)||t.pair.length!==2||t.pair[0]===t.pair[1]||t.pair.some(v=>!Number.isInteger(v)||v<0||v>=p.labels.length))throw Error("Invalid pair.");
+ return p
+}
+function key(){return "audio-lab-v1:"+state.pack.id}
+function persist(){try{localStorage.setItem(key(),JSON.stringify({order:state.order,votes:state.votes,trial:state.trial,revealed:state.revealed}))}catch(e){}}
+function current(){const p=state.pack,c=state.trial%p.clips.length,t=Math.floor(state.trial/p.clips.length),pair=p.tests[t].pair.slice();if(state.order[state.trial])pair.reverse();return {c,t,pair}}
+function pressed(id,v){$(id).setAttribute("aria-pressed",String(v))}
+function stop(){for(const src of state.sources)try{src.stop()}catch(e){};for(const src of state.sources)try{src.disconnect()}catch(e){};for(const g of state.gains)try{g.disconnect()}catch(e){};state.sources=[];state.gains=[];state.playing=false;say("play","Play loop");say("clock","0:00")}
+function init(p){
+ stop();state.pack=validate(p);const n=p.clips.length*p.tests.length;state.trial=0;state.order=Array.from({length:n},()=>Math.random()<.5?1:0);state.votes=Array(n).fill(null);state.revealed=false;
+ try{const saved=JSON.parse(localStorage.getItem(key()));if(saved&&saved.order?.length===n&&saved.votes?.length===n&&saved.order.every(v=>v===0||v===1)&&saved.votes.every(v=>v===null||Object.hasOwn(TEXT,v))){state.order=saved.order;state.votes=saved.votes;state.trial=Math.max(0,Math.min(n-1,Math.floor(saved.trial)||0));state.revealed=!!saved.revealed}}catch(e){}
+ state.choice=0;state.mono=false;$("panel").hidden=false;say("session",String(p.title||"Listening test"));say("subtitle",String(p.subtitle||""));say("status","Loaded locally · "+n+" trials");render();persist();
+}
+function render(){
+ const p=state.pack,{c,t,pair}=current(),v=state.votes[state.trial],done=state.votes.filter(x=>x!==null).length;
+ say("progress",done+" / "+state.votes.length+" votes");say("round",p.tests[t].title||"Comparison "+(t+1));say("prompt",p.tests[t].prompt||"Which sounds better?");say("clip", "Excerpt "+(c+1)+" of "+p.clips.length);
+ $("previous").disabled=state.trial===0;$("next").disabled=state.trial===state.votes.length-1;
+ const rounds=$("rounds");rounds.replaceChildren();p.tests.forEach((test,i)=>{const b=document.createElement("button");b.textContent="Comparison "+(i+1)+(state.votes.slice(i*p.clips.length,(i+1)*p.clips.length).every(x=>x!==null)?" ✓":"");b.setAttribute("aria-pressed",String(i===t));b.onclick=()=>goto(i*p.clips.length);rounds.append(b)});
+ const clips=$("clips");clips.replaceChildren();p.clips.forEach((_,i)=>{const b=document.createElement("button");b.textContent="Excerpt "+(i+1)+(state.votes[t*p.clips.length+i]!==null?" ✓":"");b.setAttribute("aria-pressed",String(i===c));b.onclick=()=>goto(t*p.clips.length+i);clips.append(b)});
+ pressed("a",state.choice===0);pressed("b",state.choice===1);pressed("mono",state.mono);
+ for(const x of Object.keys(TEXT))pressed("vote-"+x,v===x);
+ $("reveal").disabled=done!==state.votes.length&&!state.revealed;
+ say("reveal",state.revealed?"Hide identities":"Reveal identities (after all votes)");
+ $("identity").hidden=!state.revealed;
+ if(state.revealed){
+  say("meaning",p.tests[t].meaning||"");
+  say("identityA","A — "+p.labels[pair[0]]);
+  say("identityB","B — "+p.labels[pair[1]]);
+  const m=p.metrics?.[c],table=$("metrics");table.replaceChildren();
+  if(m){const caption=document.createElement("caption");caption.textContent="Matched-excerpt measurements";table.append(caption);
+   const rows=[["Metric","A","B"],["Matched K-weighted level",m[pair[0]].matched_level.toFixed(2)+" dB",m[pair[1]].matched_level.toFixed(2)+" dB"],["Crest factor",m[pair[0]].crest.toFixed(2)+" dB",m[pair[1]].crest.toFixed(2)+" dB"],["Stereo correlation",m[pair[0]].corr.toFixed(2),m[pair[1]].corr.toFixed(2)]];
+   for(const row of rows){const tr=document.createElement("tr");row.forEach(x=>{const td=document.createElement("td");td.textContent=x;tr.append(td)});table.append(tr)}
+  }
+ }
+ persist()
+}
+function goto(n){stop();state.trial=n;state.choice=0;render()}
+function buffer(index,c){const p=state.pack,raw=atob(p.variants[c][index]),num=Math.round(p.duration*p.sampleRate),buf=state.ctx.createBuffer(2,num,p.sampleRate),left=buf.getChannelData(0),right=buf.getChannelData(1);if(raw.length!==num*4)throw Error("Corrupt audio data.");
+ for(let i=0,k=0;i<num;i++,k+=4){let a=raw.charCodeAt(k)|raw.charCodeAt(k+1)<<8,b=raw.charCodeAt(k+2)|raw.charCodeAt(k+3)<<8;left[i]=(a<<16>>16)/32768;right[i]=(b<<16>>16)/32768}return buf
+}
+async function play(){
+ if(state.playing){stop();return}
+ try{if(!state.ctx)state.ctx=new (window.AudioContext||window.webkitAudioContext)();await state.ctx.resume();
+ if(state.master)state.master.disconnect();
+ state.master=state.ctx.createGain();state.master.channelCountMode="explicit";state.master.channelCount=state.mono?1:2;state.master.connect(state.ctx.destination);
+ const {c,pair}=current(),bufs=pair.map(i=>buffer(i,c));state.started=state.ctx.currentTime+.08;
+ for(let j=0;j<2;j++){const src=state.ctx.createBufferSource(),g=state.ctx.createGain();src.buffer=bufs[j];src.loop=true;g.gain.value=j===state.choice?1:0;src.connect(g).connect(state.master);src.start(state.started);state.sources.push(src);state.gains.push(g)}
+ state.playing=true;say("play","Stop");say("status","Playing · synchronized loop");
+ }catch(e){stop();say("status","Playback error: "+e.message)}
+}
+function choose(j){state.choice=j;pressed("a",j===0);pressed("b",j===1);if(state.playing)state.gains.forEach((g,i)=>g.gain.setTargetAtTime(i===j?1:0,state.ctx.currentTime,.003))}
+function results(){
+ const p=state.pack;let rows=[p.title+" | "+p.subtitle];for(let t=0;t<p.tests.length;t++){rows.push(p.tests[t].title||"Comparison "+(t+1));for(let c=0;c<p.clips.length;c++){let i=t*p.clips.length+c,v=state.votes[i],pair=p.tests[t].pair.slice();if(state.order[i])pair.reverse();rows.push("Excerpt "+(c+1)+": "+(v===null?"Not voted":v==="A"||v==="B"?p.labels[pair[v==="A"?0:1]]:TEXT[v]))}}return rows.join("\n")
+}
+$("open").onclick=()=>$("file").click();$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{say("status","Reading test pack…");init(JSON.parse(await file.text()))}catch(err){say("status",err.message)}finally{e.target.value=""}};
+$("play").onclick=play;$("restart").onclick=()=>{stop();play()};$("a").onclick=()=>choose(0);$("b").onclick=()=>choose(1);$("previous").onclick=()=>goto(state.trial-1);$("next").onclick=()=>goto(state.trial+1);
+$("mono").onclick=()=>{state.mono=!state.mono;pressed("mono",state.mono);if(state.master)state.master.channelCount=state.mono?1:2}
+for(const x of Object.keys(TEXT))$("vote-"+x).onclick=()=>{state.votes[state.trial]=x;render()}
+$("reveal").onclick=()=>{state.revealed=!state.revealed;render()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(results());say("status","Results copied.")}catch(e){const b=new Blob([results()],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="audio-lab-results.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};
+$("reset").onclick=()=>{if(!confirm("Clear votes and randomize all A/B assignments?"))return;try{localStorage.removeItem(key())}catch(e){};init(state.pack)};
+setInterval(()=>{if(state.playing){let t=Math.max(0,state.ctx.currentTime-state.started)%state.pack.duration;say("clock","0:"+Math.floor(t).toString().padStart(2,"0"))}},100);
+window.addEventListener("pagehide",stop);
+})();</script></body></html>
