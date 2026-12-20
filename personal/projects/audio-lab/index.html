@@ -80,8 +80,20 @@ const isX=()=>state.plan?.[state.trial]?.type==="abx";
 const targetX=i=>state.bank.x[i]?"B":"A";
 function placement(p=state.pack){return p?.design==="placement"&&p.study==="instinct"&&p.protocol==="feel1"}
 function holdout(p=state.pack){return p?.design==="holdout5"&&p.study==="instinct"&&p.protocol==="feel1"}
-function screen(p=state.pack){return (holdout(p)||placement(p)||p?.design==="screen2")&&p.study==="instinct"&&p.protocol==="feel1"}
+function whole(p=state.pack){return p?.design==="whole4"&&p.study==="instinct"&&p.protocol==="feel1"}
+function screen(p=state.pack){return (whole(p)||holdout(p)||placement(p)||p?.design==="screen2")&&p.study==="instinct"&&p.protocol==="feel1"}
 function buildStages(p){
+ if(whole(p)){
+ if(p.clips.length!==4||p.labels.length!==4||p.tests.length!==6||p.tests.some(t=>t.sounds?.length!==2))throw Error("Invalid production set");
+ const full=[];
+ for(let j=0;j<6;j++)for(let c=0;c<4;c++){
+ const t=(j+[0,3,1,4][c])%6;
+ full.push({id:"w"+full.length,t,c,f:0,label:"Whole mix",scope:"overall",type:"preference",question:"Which one moves you more?"});
+ }
+ for(const [i,j] of [[0,14],[5,20],[7,24]]){
+ const a=full[i];full.splice(j,0,{...a,id:"check"+i,type:"repeat",ref:a.id})}
+ return {quick:full,compact:full,full}
+ }
  if(holdout(p)){
  if(p.clips.length!==5||p.tests.length!==1||p.labels.length!==2||p.tests[0].sounds?.length!==2||p.clips.some((c,i)=>c.duration!==(i%2?16:4)||c.contrast!==0))throw Error("Invalid confirmation");
  const full=[0,1,2,3,4,0].map((c,i)=>({id:"h"+i,t:0,c,f:0,label:"Whole mix",scope:"overall",type:i===5?"repeat":"preference",ref:i===5?"h0":null,question:"Which one moves you more?"}));
@@ -135,7 +147,7 @@ function startRun(p,mode,fresh){
  for(let k=0;k<p.tests.length;k++){
  const ids=full.map((r,i)=>r.type==="preference"&&r.t===k?i:-1).filter(i=>i>=0);
  if(holdout(p)){for(const [a,b] of [[1,3],[2,4]])bank.order[b]=1-bank.order[a]}
- else if(placement(p)||k<2){const bits=placement(p)?[0,0,1,1]:[0,0,0,1,1,1];for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0]}
+ else if(whole(p)||placement(p)||k<2){const bits=(whole(p)||placement(p))?[0,0,1,1]:[0,0,0,1,1,1];for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0]}
  else{const flip=Number(Math.random()<.5);bank.order[ids[1]]=flip;bank.order[ids[2]]=1-flip}
  }}
  state.bank=bank;
@@ -176,6 +188,12 @@ if(screen(p)){
  const q=signal();add("h3","Which sound moved you more?");
  add("p","Each bar shows first choices in the order printed. Grey means tie.");
  q.windows.forEach((a,i)=>{const t=p.tests[i];add("strong",t.title+" · "+t.sounds[0]+" "+a[0]+" / Tie "+a[1]+" / "+t.sounds[1]+" "+a[2]);const bar=add("div","",summary,"signalbar");a.forEach((n,k)=>{if(n){const el=add("span",String(n),bar);el.style.flex=String(n);el.style.background=["#246862","#797979","#984872"][k]}})});
+ if(whole(p)){
+ const scores=p.labels.map(label=>({label,w:0,l:0,t:0}));
+ q.windows.forEach(([x,y,z],i)=>{const [a,b]=p.tests[i].pair;scores[a].w+=x;scores[b].w+=z;scores[a].l+=z;scores[b].l+=x;scores[a].t+=y;scores[b].t+=y});
+ add("h3","Across four passages");scores.sort((a,b)=>(b.w-b.l)-(a.w-a.l)).forEach(a=>add("p",a.label+" · "+a.w+" wins · "+a.l+" losses · "+a.t+" ties"));
+ add("p","Reversed pairs · same sound "+q.same+" · other sound "+q.flip+" · tied twice "+q.tied+" · tied once "+q.mixed);
+ add("p","These counts describe four passages from one rehearsal. Repeats only check consistency.");return}
  if(holdout(p)){
  add("p","Long passages · "+[1,3].map(i=>Number.isInteger(q.first[i])?p.labels[q.first[i]]:q.first[i]==="tie"?"Tie":"Excluded").join(" / "));
  add("p","Reversed pair · "+(q.same?"same sound":q.flip?"other sound":q.tied?"two ties":q.mixed?"one tie":"excluded"));
@@ -269,7 +287,7 @@ const detect=p.protocol==="sensitivity1";$("mono").hidden=detect;
 const feel=p.protocol==="feel1";$("feel-tie").hidden=!feel;$("feel-tie").disabled=state.revealed;if(feel){$("directions").hidden=true;say("test-plan","Which version would you keep listening to? Compare A and B. Release the slider to choose, or tap Tie / unsure. The next passage plays automatically. Some pairs return with sides switched. Reveal at the end.");}else if(p.study==="dynamics4")say("test-plan","32 fresh passages · Keep volume fixed. Press ▶ and compare A, X and B. Replay restarts the phrase on each tap. Continuous keeps it moving. Choose the match to play the next passage. Reveal after all 32.");else if(detect)say("test-plan","Every passage is new. Press ▶, then tap A, B and X to switch. X copies one of them. Choose its match, even if you have to guess. Keep the same earphones and volume. Reveal only when finished.");
 say("progress",done+" / "+state.votes.length+" responses");$("test-progress").max=state.votes.length;$("test-progress").value=done;
 say("round",r.label);say("step-help","");say("prompt",r.question);say("listen-cue",state.auto?"A and B alternate automatically. Tap either for manual listening.":"Manual listening. Tap Auto A/B to alternate.");say("scope-note",abx&&p.study==="dynamics4"?(p.clips[r.c].restartOnSwitch?"Replay · Each tap restarts the phrase.":"Continuous · Switch without restarting."):abx?"Choose a match to start the next clip on A.":r.scope==="overall"?"Whole mix":"Only this quality");say("clip",feel?"": "Excerpt "+(r.c+1)+" of "+p.clips.length);$("panel").className=fast()?"wizard-panel instant":"wizard-panel";$("fast-votes").hidden=!fast();
-if(fast()){say("test-plan","High beep → B. Low beep → vote. F = A · Space = tie · J = B. Wait to replay from A. Vote to continue."+(holdout()?" 6 pairs · about 2 minutes.":placement()?" 36 pairs · about 6 minutes.":screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
+if(fast()){say("test-plan","High beep → B. Low beep → vote. F = A · Space = tie · J = B. Wait to replay from A. Vote to continue."+(whole()?" 27 pairs · about 6 minutes.":holdout()?" 6 pairs · about 2 minutes.":placement()?" 36 pairs · about 6 minutes.":screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
 say("vote-question",feel?"Release to choose":"Your response");
 pressed("x",state.choice===2);pressed("a",state.choice===0);pressed("b",state.choice===1);pressed("mono",state.mono);pressed("auto",state.auto);const rating=state.ratings[state.trial],slider=$("preference");slider.value=validRating(rating)?sliderPosition(rating):v==="A"?-1:v==="B"?1:0;slider.disabled=state.revealed;slider.dataset.side=Number(slider.value)<0?"A":Number(slider.value)>0?"B":"";const desc=validRating(rating)||v===null?ratingText(validRating(rating)?rating:sliderCode(Number(slider.value))):TEXT[v]+" · strength not recorded";say("preference-readout",desc);slider.setAttribute("aria-valuetext",desc);
 say("next-action",state.revealed?"Results are revealed. Start a new run for another blind test.":v!==null?"Response saved.":"");if(page>=3&&page<lastStep())updateNav();persist()}
@@ -323,7 +341,7 @@ function setManualGain(j){if(state.playing)state.gains.forEach((g,i)=>{const now
 function choose(j){if(fast())return;state.auto=false;pressed("auto",false);say("listen-cue","Manual listening. Tap Auto A/B to alternate.");if(isX()&&state.pack.clips[current().c].restartOnSwitch===true){const resume=state.playing;stop();setChoice(j);if(resume)play();return}setChoice(j);setManualGain(j);heardChoice()}
 function scheduleAlternation(){if(!state.playing||!state.auto||!state.loopDuration)return;const now=state.ctx.currentTime,d=state.loopDuration,elapsed=Math.max(0,now-state.started),cycle=Math.floor(elapsed/d),j=cycle%2;if(fast()){setChoice(Math.min(cycle,1));return}if(cycle>=state.nextSwitch){state.gains.forEach((g,i)=>{g.gain.cancelScheduledValues(now);g.gain.setTargetAtTime(i===j?1:0,now,.003)});state.nextSwitch=cycle+1}setChoice(j);const horizon=now+Math.max(10,2*d);while(state.started+state.nextSwitch*d<=horizon){const at=state.started+state.nextSwitch*d,target=state.nextSwitch%2;state.gains.forEach((g,i)=>g.gain.setTargetAtTime(i===target?1:0,at,.003));state.nextSwitch++}}
 $("auto").onclick=()=>{if(state.auto){state.auto=false;pressed("auto",false);say("listen-cue","Manual listening. Tap Auto A/B to alternate.");setManualGain(state.choice)}else{state.auto=true;pressed("auto",true);say("listen-cue","A and B alternate automatically. Tap either for manual listening.");setChoice(0);if(state.playing){stop();play()}else if(offset)offset%=state.loopDuration}};
-function results(){const p=state.pack,lines=[p.title+" | "+p.subtitle,"Cumulative · "+levelName(state.mode)+(state.bank.exposedAt?" · identities disclosed":"")];state.plan.forEach((r,i)=>{const v=state.votes[i],rv=resolved(i);if(r.type==="abx"){lines.push((i+1)+". Match X · "+(v||"—")+(state.revealed?" · correct answer "+targetX(i):""));return}lines.push((i+1)+". "+r.label+" | Excerpt "+(r.c+1)+" | "+(state.revealed?r.type:"Blind response")+" | "+(v===null?"Not voted":state.revealed&&Number.isInteger(rv)?(p.tests[r.t].sounds||p.labels)[rv]:TEXT[v])+ratingSuffix(i))});if(state.revealed)lines.push("Consistency: "+JSON.stringify(checks()));return lines.join("\n")}
+function results(){const p=state.pack,lines=[p.title+" | "+p.subtitle,"Cumulative · "+levelName(state.mode)+(state.bank.exposedAt?" · identities disclosed":"")];state.plan.forEach((r,i)=>{const v=state.votes[i],rv=resolved(i);if(r.type==="abx"){lines.push((i+1)+". Match X · "+(v||"—")+(state.revealed?" · correct answer "+targetX(i):""));return}lines.push((i+1)+". "+r.label+" | Excerpt "+(r.c+1)+" | "+(state.revealed?r.type:"Blind response")+" | "+(v===null?"Not voted":state.revealed&&Number.isInteger(rv)?(whole(p)?p.labels:p.tests[r.t].sounds||p.labels)[rv]:TEXT[v])+ratingSuffix(i))});if(state.revealed)lines.push("Consistency: "+JSON.stringify(checks()));return lines.join("\n")}
 
 /* Google Drive integration. Only selected files are accessible. OAuth tokens remain in memory.
    The browser API key is intentionally public and restricted to Picker and this site's origin. */
@@ -339,14 +357,14 @@ function signal(){
  const windows=state.pack.tests.map(()=>[0,0,0]);let same=0,flip=0,tied=0,mixed=0;
  state.plan.forEach((r,i)=>{if(!state.votes[i]||state.bank.afterReveal[i])return;const x=resolved(i);
  if(r.type==="repeat"){const j=state.plan.findIndex(z=>z.id===r.ref);if(!state.votes[j]||state.bank.afterReveal[j])return;const y=resolved(j);if(Number.isInteger(x)&&Number.isInteger(y)){if(x===y)same++;else flip++}else if(x===y)tied++;else mixed++}
- else windows[r.t][x===0?0:x===1?2:1]++});
+ else {const [a,b]=state.pack.tests[r.t].pair;windows[r.t][x===a?0:x===b?2:1]++}});
  if(holdout()){
  const first=state.plan.slice(0,5).map((r,i)=>state.bank.afterReveal[i]?null:resolved(i));
  const complete=first.every(x=>x!==null)&&same+flip+tied+mixed===1;
  const pass=complete&&windows[0][2]>=4&&first[1]!==0&&first[3]!==0&&same===1;
  return {windows,first,same,flip,tied,mixed,complete,pass}
  }
- if(placement())return {windows,same,flip,tied,mixed};
+ if(whole()||placement())return {windows,same,flip,tied,mixed};
  if(screen()){
  let forward=0,reverse=0,stable=0,neutral=0;const candidates=[],pairs=[];
  const first=c=>state.plan.findIndex(r=>r.c===c&&r.type==="preference");
@@ -360,7 +378,7 @@ function signal(){
  const total=k=>windows.reduce((a,w)=>a+w[k],0),wins=total(2),n=wins+total(0),z=1.96,h=z*Math.sqrt(wins*(n-wins)/(n||1)+z*z/4),interval=[-1,1].map(k=>Math.round(100*(wins+z*z/2+k*h)/(n+z*z)));
  return {windows,n,wins,ties:total(1),interval,same,flip,tied,mixed}
 }
-function makeSnapshot(){const p=state.pack,rows=state.plan.map((r,i)=>{const pair=trialPair(i),vote=state.votes[i],rv=resolved(i);return {trial:i+1,trialId:r.id,afterReveal:state.bank.afterReveal[i],trialType:r.type,matchedTrialId:r.ref||null,comparison:r.t+1,comparisonTitle:p.tests[r.t].title||"Comparison "+(r.t+1),questionId:r.t+"-"+r.f,questionLabel:r.label,question:r.question,questionScope:r.scope||"facet",phase:r.phase||null,excerpt:r.c+1,excerptMetadata:p.clips[r.c],a:{index:pair[0],label:(p.tests[r.t].sounds||p.labels)[pair[0]]},b:{index:pair[1],label:(p.tests[r.t].sounds||p.labels)[pair[1]]},vote,preferenceRating:state.ratings[i],preferenceStrength:validRating(state.ratings[i])?Math.abs(state.ratings[i]):null,preferenceCategory:validRating(state.ratings[i])?(state.ratings[i]===0?"neutral":Math.abs(state.ratings[i])>=4?"strong":"weak"):null,resolvedPreference:r.type==="abx"?null:Number.isInteger(rv)?(p.tests[r.t].sounds||p.labels)[rv]:rv,...(r.type==="abx"?{xMatches:targetX(i),response:vote,correct:vote===null?null:vote===targetX(i)}:{})}});
+function makeSnapshot(){const p=state.pack,rows=state.plan.map((r,i)=>{const pair=trialPair(i),vote=state.votes[i],rv=resolved(i);return {trial:i+1,trialId:r.id,afterReveal:state.bank.afterReveal[i],trialType:r.type,matchedTrialId:r.ref||null,comparison:r.t+1,comparisonTitle:p.tests[r.t].title||"Comparison "+(r.t+1),questionId:r.t+"-"+r.f,questionLabel:r.label,question:r.question,questionScope:r.scope||"facet",phase:r.phase||null,excerpt:r.c+1,excerptMetadata:p.clips[r.c],a:{index:pair[0],label:(whole(p)?p.labels:p.tests[r.t].sounds||p.labels)[pair[0]]},b:{index:pair[1],label:(whole(p)?p.labels:p.tests[r.t].sounds||p.labels)[pair[1]]},vote,preferenceRating:state.ratings[i],preferenceStrength:validRating(state.ratings[i])?Math.abs(state.ratings[i]):null,preferenceCategory:validRating(state.ratings[i])?(state.ratings[i]===0?"neutral":Math.abs(state.ratings[i])>=4?"strong":"weak"):null,resolvedPreference:r.type==="abx"?null:Number.isInteger(rv)?(whole(p)?p.labels:p.tests[r.t].sounds||p.labels)[rv]:rv,...(r.type==="abx"?{xMatches:targetX(i),response:vote,correct:vote===null?null:vote===targetX(i)}:{})}});
 const completed=state.votes.filter(x=>x!==null).length;return {schema:"audio-lab-results/v1",protocol:p.protocol==="feel1"?"feel1":p.protocol==="sensitivity1"?"sensitivity1":p.protocol==="abx2"?"abx2":"cumulative-v1",level:state.mode,previousRunId:state.bank.origin,firstReveal:state.bank.exposedAt,ratingScale:fast()?{categories:["A","tie","B"],strength:false}:{min:-5,max:5,positions:[-5,-2,0,2,5],categories:["Strong A","Weak A","Tie / unsure","Weak B","Strong B"],zero:"tie or unsure",negative:"A",positive:"B",legacyMissing:null,legacyNote:"Prior 11-point ratings retain original values; display groups magnitudes 1–3 as weak and 4–5 as strong."},runId:state.runId,packId:p.id,sourceFileId:state.sourceFileId,title:p.title||"Listening test",subtitle:p.subtitle||"",createdAt:state.createdAt,updatedAt:new Date().toISOString(),completed,total:state.votes.length,complete:completed===state.votes.length,revealed:state.revealed,outcome:fast()?"Which one moves you more?":undefined,signal:fast()?signal():undefined,consistency:checks(),trials:rows}}
 function queueResult(){if(!state.pack||state.pack.demo===true||!state.votes.some(v=>v!==null))return;if(!token&&!state.sourceFileId){syncStatus("Votes saved in this browser. Copy results when you finish.");return}const snapshot=resultSnapshot(),out=readOutbox();out[snapshot.runId]=snapshot;if(!writeOutbox(out))return;syncStatus(token?"Saving results to Drive…":"Results saved on this device; connect Drive to synchronize.",!token);clearTimeout(syncTimer);syncTimer=setTimeout(flushResults,400)}
 async function resultApi(url,method="GET",body=null,contentType="application/json"){if(!token||Date.now()>=expires){token=null;say("drive","Reconnect Google Drive");throw Error("Connect Google Drive to finish saving results.")}const headers={Authorization:"Bearer "+token};if(body!==null)headers["Content-Type"]=contentType;const r=await fetch(url,{method,headers,body,cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"});if(r.status===401){token=null;say("drive","Reconnect Google Drive");throw Error("Drive access expired; reconnect to finish saving.")}if(!r.ok)throw Error("Google Drive result save returned "+r.status+". Your votes remain queued locally.");return r.json()}
