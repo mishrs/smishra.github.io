@@ -163,7 +163,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v7';
+const cacheKey='tasty-shapes.book.v8';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -193,11 +193,11 @@ function media(s){
 
 
 async function getBook(){
-  const [rows,head]=await Promise.all([read('A7:U'),read('G2:Q5')]);
-  const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,played])=>{
+  const [rows,head]=await Promise.all([read('A7:T'),read('G2:Q5')]);
+  const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
-    return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):"",played};
+    return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
   // Allocate whole slots from the last category back, matching the workbook.
   let points=0;
@@ -269,7 +269,7 @@ function cues(s){
   for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end],['Next',s.next?.replace(/^\d+\s*·\s*/,'')]]){
     if(v&&v!=='—')dl.append(el('dt','',label),el('dd','',v));
   }
-  if(s.played)dl.append(el('dt','','Last documented'),el('dd','',s.played));
+
   return dl;
 }
 function render(){
@@ -298,7 +298,7 @@ function openStage(i,sequence=shown){
   if(i<0||i>=queue.length)return;
   stageIndex=i;const s=queue[i],heading=el('div','line');
   heading.append(el('h2','',s.title),el('span','key',s.key));
-  $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s),media(s));
+  $('chart').replaceChildren(heading,...(s.feel?[el('p','',s.feel)]:[]),cues(s),media(s));
   $('next').textContent='Next →';
   const position=$('position');
   position.replaceChildren();
