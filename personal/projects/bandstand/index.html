@@ -121,14 +121,14 @@ body:has(dialog[open]){overflow:hidden}
 .views button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding-inline:.42rem}
 .views svg{flex:none}
 @media(max-width:430px){.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mixpie{display:grid;grid-template-columns:minmax(0,1fr) minmax(10.4rem,1.15fr);align-items:center;gap:.85rem;margin-top:.8rem}
-.mixpie svg{display:block;width:100%;max-width:215px;margin:auto}
-.piekey{display:grid;gap:.5rem;font-variant-numeric:tabular-nums;font-size:.85rem}
-.pieitem{display:grid;grid-template-columns:.68rem 1fr auto;align-items:center;gap:.15rem .35rem}
-.pieitem .track{grid-column:2/-1;height:.35rem;margin:0}
-.pieitem strong{font-size:.8rem;white-space:nowrap}
-.piechip{height:.68rem;border-radius:50%}
-@media(max-width:380px),(min-width:670px) and (max-width:790px){.mixpie{grid-template-columns:1fr}.mixpie svg{max-width:158px}}
+.distrow{grid-template-columns:8rem minmax(1rem,1fr) 3rem;font-size:.92rem;margin:.72rem 0}
+.distrow .track{height:.65rem;border-radius:1rem}
+.distrow .track i{background:var(--tone,#629dcc);border-radius:inherit}
+.distrow strong{font-weight:600}
+#goalDetail,#goalDetail[open]{background:none;border:0;margin:.55rem 0 0}
+#goalDetail summary{display:list-item;list-style:disclosure-closed;padding:.45rem 0;font-size:.85rem}
+#goalDetail[open] summary{list-style:disclosure-open}
+#goalDetail summary::-webkit-details-marker{display:inline-block}
 </style>
 </head>
 <body>
@@ -172,10 +172,8 @@ body:has(dialog[open]){overflow:hidden}
           <div class="views" role="group" aria-label="Target breakdown">
             <button type="button" data-view="Category" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Category</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
           </div>
-          <div id="bars"></div>
-          <div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
-          <div id="distribution" aria-live="polite" hidden></div>
-          <div id="progressLegend" class="legend" hidden><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot l4"></i>Vibe check</span></div>
+          <div id="distribution" aria-live="polite"></div>
+          <details id="goalDetail"><summary id="progressTitle">Progress toward targets</summary><div id="bars"></div><div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div></details>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -267,80 +265,32 @@ const requestedView=new URLSearchParams(location.search).get('view');
 let view=['Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Category';
 const views=document.querySelectorAll('.views button');
 views.forEach(button=>button.onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Category")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
-function drawPie(box,entries,total,stack){
-  const wrap=el('div','mixpie'),key=el('div','piekey');
-  const svgNode=(tag,attrs)=>{
-    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
-    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
-    return node;
-  };
-  const chart=svgNode('svg',{viewBox:'0 0 200 200','aria-hidden':'true'});
-  const colors={'Groove':'#80c7ea','Bossa':'#f4b696','Shuffle':'#8fd8c6','Swing':'#d8b8ed','NOLA':'#f4d57e','Afro-Latin':'#f399ad'};
-  const point=(n,r)=>[100+r*Math.sin(2*Math.PI*n/total),100-r*Math.cos(2*Math.PI*n/total)];
-  let start=0;
-  entries.forEach(([label,count,counts],i)=>{
-    const level=view==='Level',color=level?'var(--tone)':colors[label]||'#c5cbd2';
-    const cls=level?'l'+(i+1):'';
-    if(count){
-      const end=start+count;
-      const slice=count===total?svgNode('circle',{cx:100,cy:100,r:98}):svgNode('path',{d:'M100 100 L'+point(start,98).join(' ')+' A98 98 0 '+(2*count>total?1:0)+' 1 '+point(end,98).join(' ')+' Z'});
-      slice.setAttribute('class',cls);slice.setAttribute('fill',color);
-      slice.setAttribute('stroke','var(--paper)');slice.setAttribute('stroke-width','2');
-      const tip=svgNode('title',{});tip.textContent=label+' · '+count; slice.append(tip);chart.append(slice);
-      if(count/total>=.07){
-        const [x,y]=point(start+count/2,count===total?0:66);
-        const number=svgNode('text',{x,y,'text-anchor':'middle',dy:'.35em',fill:'#24202b','font-weight':600,'font-size':16});
-        number.textContent=count;chart.append(number);
-      }
-      start=end;
-    }
-    const item=el('div','pieitem '+cls),chip=el('span','piechip');
-    chip.style.background=color;
-    item.append(chip,el('span','',label),el('strong','',count+' · '+Math.round(100*count/total)+'%'));
-    if(!level&&count){
-      const bar=el('div','track');stack(bar,counts,count);item.append(bar);
-    }
-    key.append(item);
-  });
-  wrap.append(chart,key);box.append(wrap);
-}
 function breakdown(){
-  const box=$('distribution'),original=view==='Category';
+  const box=$('distribution');
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;$('progressLegend').hidden=original||view==='Level';
+  $('goalDetail').hidden=view!=='Category';
   box.replaceChildren();
-  if(original)return;
   const songs=data.songs.filter(s=>s.level<=4);
-  function stack(bar,counts,base=songs.length){
-    const info=counts.map((n,i)=>n+' '+levels[i+1]).join(', ');
-    bar.title=info;bar.setAttribute('role','img');bar.setAttribute('aria-label',info);
-    counts.forEach((n,i)=>{
-      if(!n)return;
-      const segment=el('i','l'+(i+1));
-      segment.style.width=100*n/(base||1)+'%';
-      bar.append(segment);
-    });
-  }
   if(!songs.length){box.append(el('p','','No active songs'));return}
   const speeds=['↓ Slow','↘ Slow–mid','→ Mid','↗ Mid–up','↑ Up'];
-  const groups=new Map((view==='Tempo'?speeds:view==='Level'?levels.slice(1,5):[]).map(x=>[x,[0,0,0,0]]));
+  const labels={Category:types.slice(0,3),Feel:[],Tempo:speeds,Level:levels.slice(1,5)};
+  const groups=new Map(labels[view].map(label=>[label,0]));
   for(const s of songs){
     const feel=s.feel.replace(/^[↓↘→↗↑]\s*/,'').split(' (')[0].trim();
-    const label=(view==='Level'?levels[s.level]:view==='Tempo'?speeds.find(x=>x[0]===s.feel[0]):feel)||'Unset';
-    if(!groups.has(label))groups.set(label,[0,0,0,0]);
-    groups.get(label)[s.level-1]++;
+    const label=({Category:s.type,Feel:feel,Tempo:speeds.find(x=>x[0]===s.feel[0]),Level:levels[s.level]})[view]||'Unset';
+    groups.set(label,(groups.get(label)||0)+1);
   }
-  const entries=[...groups].map(([key,counts])=>[key,counts.reduce((a,b)=>a+b,0),counts]);
+  const entries=[...groups];
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  if(view==='Feel'||view==='Level'){drawPie(box,entries,songs.length,stack);return}
-  for(const [label,count,counts] of entries){
+  for(const [label,count] of entries){
     const row=el('div','distrow'),bar=el('div','track');
-    const share=100*count/(songs.length||1);
-    stack(bar,counts);
-    row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',count+' · '+Math.round(share)+'%'));
+    const share=count*100/songs.length;
+    const fill=el('i',view==='Level'?'l'+levels.indexOf(label):'');
+    fill.style.width=share+'%';bar.append(fill);
+    row.title=count+' of '+songs.length+' songs';
+    row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',Math.round(share)+'%'));
     box.append(row);
   }
-
 }
 let stretchTitle='';
 function stretchPick(active,agenda,goals){
@@ -354,7 +304,8 @@ function stretchPick(active,agenda,goals){
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
-  $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
+  $('total').textContent=active.length+' songs';
+  $('progressTitle').textContent='Progress toward targets · '+active.filter(s=>s.level===1).length+' ready';
   $('bars').replaceChildren();
   data.goals.forEach((goal,i)=>{
     const tally=[1,2,3].map(l=>active.filter(s=>s.type===types[i]&&s.level===l).length);
@@ -370,7 +321,7 @@ function overview(){
     $('bars').append(label,track);
   });
   breakdown();
-  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.length!==45?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
+  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
