@@ -125,7 +125,7 @@ body:has(dialog[open]){overflow:hidden}
       <div class="pager"><button id="prev">← Previous</button><button id="next">Next →</button></div>
     </article></dialog>
   </main>
-  <footer><a href="/personal/#projects">More projects</a><a href="#">Back to top</a></footer>
+  <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
 </div>
 <script src="/theme.js"></script>
 <script>
@@ -143,7 +143,7 @@ const types=['Standards','Motown / soul','Pop surprises','Undecided'];
 const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
 const symbols=['👓','🪩','🍿','🎧'];
 const cacheKey='tasty-shapes.book.v1';
-let data,shown=[],stageIndex=0,loading=false;
+let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
   url.search=new URLSearchParams({gid:'82965174',headers:'0',range,tqx:'out:json',t:Date.now()});
@@ -164,7 +164,7 @@ async function getBook(){
     if(!levels[level])throw Error('Unknown level');
     return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next};
   }).sort((a,b)=>a.level-b.level);
-  const goals=head.map(r=>Math.round(Number(r[0])*40));
+  const goals=head.map(r=>r[0]===''?NaN:Math.round(Number(r[0])*40));
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>40))throw Error('Incomplete book');
   return {songs,goals,focus:head.map(r=>r[2]||''),time:Date.now()};
 }
@@ -187,17 +187,25 @@ function overview(){
   });
   $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==40?'Targets under review':active.length!==40?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
+  const rehearsal=[];
   data.focus.forEach((line,i)=>{
     if(!line)return;
     const label=line.replace(/^\d+\s*[·.\-]\s*/,''),[title,...notes]=label.split(' — ');
-    const song=active.find(s=>s.next?.match(/^\d+/)?.[0]===String(i+1)&&clean(s.title).includes(clean(title)))||active.find(s=>clean(s.title)===clean(title))||active.find(s=>clean(s.title).includes(clean(title)));
+    const key=clean(title),matches=key?active.filter(s=>clean(s.title).includes(key)):[];
+    const song=matches.find(s=>clean(s.title)===key)||(matches.length===1?matches[0]:null);
     const li=el('li'),button=el('button'),task=el('span','task');
     task.append(el('b','',title),document.createTextNode(notes.length?' — '+notes.join(' — '):''));
     button.append(el('span','num',i+1),task);
-    if(song){button.append(el('span','arrow','↗'));button.onclick=()=>{reset();openStage(shown.indexOf(song))}}
+    if(song){
+      const index=rehearsal.length;
+      rehearsal.push({...song,task:notes.join(' — ')});
+      button.append(el('span','arrow','↗'));
+      button.onclick=()=>openStage(index,rehearsal);
+    }
     else button.disabled=true;
     li.append(button);$('agenda').append(li);
   });
+  if(!$('agenda').children.length)$('agenda').append(el('li','small','No priorities set yet.'));
 }
 function cues(s){
   const dl=el('dl','cues');
@@ -206,7 +214,6 @@ function cues(s){
   }
   return dl;
 }
-function reset(){$('query').value='';$('level').value='active';$('type').value='all';render()}
 function render(){
   const q=clean($('query').value),l=$('level').value,t=$('type').value;
   shown=data.songs.filter(s=>(l==='all'||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title).includes(q));
@@ -222,22 +229,25 @@ function render(){
   });
   if(!shown.length){
     const all=el('button','','Search all songs');all.onclick=()=>{$('level').value='all';$('type').value='all';render();$('query').focus()};
+    if(l==='all'&&t==='all'){all.textContent='Clear search';all.onclick=()=>{$('query').value='';render();$('query').focus()}}
     $('list').append(el('p','','No matches in this selection.'),all);
   }
 }
-function openStage(i){
-  if(i<0||i>=shown.length)return;
-  stageIndex=i;const s=shown[i],heading=el('div','line');
+function openStage(i,sequence=shown){
+  queue=sequence;
+  if(i<0||i>=queue.length)return;
+  stageIndex=i;const s=queue[i],heading=el('div','line');
   heading.append(el('h2','',s.title),el('span','key',s.key));
   $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s));
-  $('position').textContent=(i+1)+' / '+shown.length+' · '+levels[s.level];
-  $('prev').disabled=i===0;$('next').disabled=i===shown.length-1;
+  if(s.task&&(!s.next||s.next==='—'))$('chart').append(el('p','',s.task));
+  $('position').textContent=(queue===shown?'':'Rehearsal · ')+(i+1)+' / '+queue.length+(queue===shown?' · '+levels[s.level]:'');
+  $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
   if(!$('stage').open)$('stage').showModal();
   $('stage').scrollTop=0;
 }
 $('perform').onclick=()=>openStage(0);$('close').onclick=()=>$('stage').close();
-$('prev').onclick=()=>openStage(stageIndex-1);$('next').onclick=()=>openStage(stageIndex+1);
-$('stage').onkeydown=e=>{if(e.key==='ArrowLeft')openStage(stageIndex-1);if(e.key==='ArrowRight')openStage(stageIndex+1)};
+$('prev').onclick=()=>openStage(stageIndex-1,queue);$('next').onclick=()=>openStage(stageIndex+1,queue);
+$('stage').onkeydown=e=>{if(e.key==='ArrowLeft')openStage(stageIndex-1,queue);if(e.key==='ArrowRight')openStage(stageIndex+1,queue)};
 $('query').oninput=render;$('type').onchange=render;$('level').onchange=render;
 async function refresh(){
   if(loading||$('stage').open)return;
@@ -245,7 +255,7 @@ async function refresh(){
   let cached=false;
   try{
     const fresh=await getBook();
-    if($('stage').open)return;
+    if($('stage').open){$('status').textContent='Refresh again after stage mode';return}
     data=fresh;
     try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}
   }catch{
