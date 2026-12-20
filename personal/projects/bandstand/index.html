@@ -89,6 +89,14 @@ body:has(dialog[open]){overflow:hidden}
 .direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
 .tempo{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
 .resources .direction{margin-left:.2em}
+.views{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#keyLegend[hidden],#distribution[hidden]{display:none}
+.distrow{display:grid;grid-template-columns:6.6rem minmax(2rem,1fr) 5.3rem;gap:.45rem;align-items:center;font-size:.86rem;margin:.44rem 0}
+.distrow .track{margin:0;height:.55rem}
+.distrow .track i{background:var(--tone,var(--ink))}
+.distrow strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 </style>
 </head>
 <body>
@@ -123,8 +131,12 @@ body:has(dialog[open]){overflow:hidden}
 
           </section>
         <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
+          <div class="views" role="group" aria-label="Target breakdown">
+            <button aria-pressed="true">Category</button><button aria-pressed="false">Feel</button><button aria-pressed="false">Tempo</button><button aria-pressed="false">Level</button>
+          </div>
           <div id="bars"></div>
-          <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
+          <div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
+          <div id="distribution" aria-live="polite" hidden></div>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -212,6 +224,33 @@ async function getBook(){
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>45))throw Error('Incomplete book');
   return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
+let view='Category';
+const views=document.querySelectorAll('.views button');
+views.forEach(button=>button.onclick=()=>{view=button.textContent;breakdown()});
+function breakdown(){
+  const box=$('distribution'),original=view==='Category';
+  views.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===view)));
+  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;
+  box.replaceChildren();
+  if(original)return;
+  const songs=data.songs.filter(s=>s.level<=4);
+  const speeds=['↓ Slow','↘ Slow–mid','→ Mid','↗ Mid–up','↑ Up'];
+  const groups=new Map((view==='Tempo'?speeds:view==='Level'?levels.slice(1,5):[]).map(x=>[x,0]));
+  for(const s of songs){
+    const feel=s.feel.replace(/^[↓↘→↗↑]\s*/,'').split(' (')[0].trim();
+    const label=(view==='Level'?levels[s.level]:view==='Tempo'?speeds.find(x=>x[0]===s.feel[0]):feel)||'Unset';
+    groups.set(label,(groups.get(label)||0)+1);
+  }
+  const entries=[...groups];
+  if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  for(const [label,count] of entries){
+    const row=el('div','distrow'),bar=el('div','track'),fill=el('i',view==='Level'?'l'+levels.indexOf(label):'');
+    const share=100*count/(songs.length||1);
+    fill.style.width=share+'%';bar.append(fill);
+    row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',count+' · '+Math.round(share)+'%'));
+    box.append(row);
+  }
+}
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
   $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
@@ -229,6 +268,7 @@ function overview(){
     track.title=info;track.setAttribute('role','img');track.setAttribute('aria-label',info);
     $('bars').append(label,track);
   });
+  breakdown();
   $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.length!==45?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
