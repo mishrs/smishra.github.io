@@ -95,17 +95,18 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:670px){.overview{grid-template-columns:1fr 1fr;gap:2.25rem}.tools{grid-template-columns:1fr auto auto}input{grid-column:auto}.intro{padding-top:2.5rem}.name{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.75rem}.name small{font-size:.91rem}summary{padding:.74rem 1rem}}
 @media(max-width:500px){.top{align-items:center;gap:.15rem}.top nav ul{gap:.25rem .1rem;justify-content:center}.top nav a{padding:.3rem .4rem;font-size:.84rem}.wrap{padding:0 1rem}.intro{padding-top:1rem}.tools{font-size:1rem}.legend{gap:.6rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.songlinks{display:grid;grid-template-columns:2.25rem 2.65rem;flex:none;align-items:center}
+.songlinks{display:grid;grid-template-columns:repeat(2,2.5rem);gap:.5rem;flex:none;align-items:center}
 .songlinks a{display:flex;justify-content:center;align-items:center;min-height:2.5rem;font-size:.87rem;font-weight:600;text-decoration:none}
 .yt{display:inline-block;width:0;height:0;border-top:.48rem solid transparent;border-bottom:.48rem solid transparent;border-left:.82rem solid #e32323}
-.songlinks a.take{border-radius:.55rem;background:var(--ink);color:var(--paper);box-shadow:0 2px 3px #0003}
+.songlinks a.take,.songlinks a.youtube{box-sizing:border-box;width:100%;height:2.5rem;border-radius:.55rem;background:var(--ink);color:var(--paper);box-shadow:0 2px 3px #0003}
+.songlinks a.youtube{background:#ff0033}
 .songlinks a.take::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 14%,currentColor 15% 23%,var(--ink) 24% 29%,transparent 30%),conic-gradient(from 30deg,currentColor 0 12%,transparent 12% 18%,currentColor 18% 62%,transparent 62% 68%,currentColor 68%);box-shadow:inset 0 0 0 1.5px currentColor}
-.songlinks a.take:hover,.songlinks a.take:focus-visible{background:var(--ink);outline:2px solid var(--ink);outline-offset:2px}
-.songlinks a.take:active{transform:translateY(1px);box-shadow:none}
-.songlinks .yt{width:1.75rem;height:1.225rem;border:0;border-radius:24% / 32%;background:#ff0033;display:grid;place-items:center}
-.songlinks .yt::before{content:"";width:.525rem;height:.6125rem;background:white;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(.055rem)}
+.songlinks a:is(.take,.youtube):is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.songlinks a:is(.take,.youtube):active{transform:translateY(1px);box-shadow:none}
+.songlinks .yt{border:0;display:grid;place-items:center}
+.songlinks .yt::before{content:"";width:.84rem;height:1rem;background:white;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(.055rem)}
 .resources .yt{margin-right:.4rem}
-.songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
+.songlinks a:where(:not(.youtube,.take)):is(:hover,:focus-visible){background:var(--card);border-radius:.35rem}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
 .direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
 .tempo{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
@@ -380,7 +381,7 @@ function songLinks(s){
   const links=el('span','songlinks');
   for(const [label,url] of [['YouTube',s.video||s.ref],['Take',s.take]]){
     if(!url){links.append(el('span'));continue}
-    const take=label==='Take',video=youtube(url),a=el('a',take?'take':'',take||video?'':'Ref');
+    const take=label==='Take',video=youtube(url),a=el('a',take?'take':video?'youtube':'',take||video?'':'Ref');
     if(video&&!take)a.prepend(el('span','yt'));
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';
     a.title=(label==='Take'?'Tasty Shapes recording':s.video?'Band video':video?'YouTube reference':'Reference')+' · '+s.title;
