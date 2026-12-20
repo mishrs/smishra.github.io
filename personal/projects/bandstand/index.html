@@ -114,7 +114,10 @@ body:has(dialog[open]){overflow:hidden}
 .distrow .track i{background:var(--tone,var(--ink))}
 .distrow strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 #stretch{display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap;padding:.25rem .46rem;min-height:30px;font-size:.8rem;line-height:1.1;border-radius:.45rem}
-#stretch[hidden]{display:none}
+#stretch:disabled{opacity:.7;cursor:default}
+#stretch{scroll-margin-top:6rem;border:1px solid currentColor;padding:.18rem .55rem .18rem .22rem;font-weight:600}
+#stretch svg{background:#ffda72;color:#272238;border-radius:50%;padding:3px;box-sizing:border-box;width:25px;height:25px}
+.overview .line:has(#stretch){flex-wrap:wrap}
 #stretch[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #stretch svg{display:block;flex:none}
 </style>
@@ -148,7 +151,7 @@ body:has(dialog[open]){overflow:hidden}
     <div id="book" hidden>
       <div class="overview">
         <section><div class="line"><h2>This rehearsal</h2>
-          <button id="stretch" type="button" aria-pressed="false" aria-controls="agenda" hidden>
+          <button id="stretch" type="button" aria-pressed="false" aria-controls="agenda" disabled>
             <svg width="20" height="18" viewBox="0 0 24 22" aria-hidden="true" fill="currentColor">
               <path d="M17 0.8C18.1 5.7 18.8 6.4 23.6 7.5C18.8 8.6 18.1 9.3 17 14.2C15.9 9.3 15.2 8.6 10.4 7.5C15.2 6.4 15.9 5.7 17 .8Z"/>
               <path d="M1.5 17.5Q4.3 11.7 11.8 10M6 20.4Q8.3 15.5 13.2 13.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -331,7 +334,9 @@ function overview(){
   const agenda=jam?[jam,...plan.filter(s=>s!==jam)]:plan;
   const extra=stretchPick(active,agenda,data.goals),toggle=$('stretch');
   if(!extra||stretchTitle!==extra.title)stretchTitle='';
-  toggle.hidden=!extra;
+  toggle.disabled=!extra;
+  toggle.onclick=null;
+  toggle.title='Available for a three- or four-song plan with another rehearsal song in a known key';
   toggle.setAttribute('aria-pressed',String(!!stretchTitle));
   if(extra){
     toggle.title=(stretchTitle?'Remove ':'Add ')+extra.title;
@@ -502,7 +507,7 @@ async function refresh(){
   $('book').hidden=false;overview();render();
 }
 $('refresh').onclick=refresh;
-refresh().then(()=>{if(requestedView&&view!=='Category')$('total').closest('section').scrollIntoView({block:'center'})});
+refresh().then(()=>{if(location.hash==='#stretch')$('stretch').scrollIntoView({block:'center'});else if(requestedView&&view!=='Category')$('total').closest('section').scrollIntoView({block:'center'})});
 </script>
 </body>
 </html>
