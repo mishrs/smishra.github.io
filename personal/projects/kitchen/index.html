@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
-<link rel="stylesheet" href="kitchen.css">
+<link rel="stylesheet" href="kitchen-v3.css">
 </head>
 <body><div class="wrap">
 <header class="top">
@@ -33,18 +33,22 @@
 <div class="appbar line"><p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Kitchen</p><button class="pill" id="wake" aria-pressed="false"><span id="wake-label">Keep screen on</span></button></div>
 <p id="wake-message" class="muted" role="status" hidden></p>
 <section id="library">
-<section class="intro"><h1>Kitchen</h1><p class="muted">Our recipe book.</p></section>
-<div class="tabs" id="versions" aria-label="Recipe collection"></div>
+<section class="source-control" aria-label="Google Sheets connection">
+<div class="line"><div><strong>Meal planning</strong><p id="sync-state" class="small" role="status">Connect to your master spreadsheet.</p></div><div class="source-buttons"><button class="primary" id="connect" type="button">Connect Google Sheet</button><button id="refresh-sheet" hidden>Refresh</button><button id="disconnect-sheet" hidden>Disconnect</button></div></div>
+</section>
+<section class="intro"><h1>Kitchen</h1><p class="muted">Choose a recipe, plan your meals, and refine them after cooking.</p></section>
+<div class="planner-bar line"><button id="open-planner">Shopping planner <span id="plan-count"></span></button><button id="browse-recipes" hidden>Recipe book</button></div><div class="tabs" id="versions" aria-label="Recipe collection"></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Find a meal or ingredient" aria-label="Search recipes"></label><button id="clear" class="pill" hidden>Clear</button></div>
-<section class="filter-area" aria-label="Filter recipes"><div id="statuses" class="filters"></div><div id="mains" class="filters"></div></section>
+<section class="filter-area" aria-label="Filter recipes"><div id="statuses" class="filters"></div><div id="mains" class="filters"></div><div id="cuisines" class="filters"></div><div id="sort-by" class="filters"></div></section>
 <div class="result-line"><h2 id="collection-title">Version 2</h2><span id="count" role="status" class="muted"></span></div>
 <div class="key"><span><i class="green"></i> Passed</span><span><i class="white"></i> Not tried</span></div>
 <div id="recipe-grid" class="recipe-list"></div>
-<p class="small">Recipe snapshot · 16 Dec 2026</p>
+<p id="source-note" class="small">Recipe data from the master workbook.</p>
 </section>
-<section id="recipe" hidden></section><section id="cook" hidden></section>
+<section id="recipe" hidden></section><section id="cook" hidden></section><section id="planner" hidden></section><section id="feedback" hidden></section>
 <button id="home" hidden>Recipe book</button>
 </main>
 <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
-</div><script src="/theme.js"></script><script src="kitchen.js" defer></script>
+</div><script src="/theme.js"></script><script src="kitchen-v3.js" defer></script>
+<script src="kitchen-connect.js?v=3" defer></script><script src="kitchen-extras.js?v=3" defer></script><script src="kitchen-nutrition.js?v=3" defer></script>
 </body></html>
