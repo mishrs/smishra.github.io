@@ -127,3 +127,10 @@ body.cooking .kitchen{padding-bottom:.5rem}
 .amount-controls input{min-width:8rem;width:0;flex:1;min-height:44px;padding:.55rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 1rem/1.3 var(--sans);box-sizing:border-box}
 .history-row p{white-space:pre-line}
 @media(max-width:550px){.amount-row{grid-template-columns:1fr;gap:.4rem}.app-actions{gap:.35rem}.kitchen .app-actions button,.kitchen a.cart-link{font-size:.9rem;padding:.45rem .65rem;min-height:42px}}
+
+/* Final usability pass */
+.kitchen :is(button,a,input,textarea,summary):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cart-warning{padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:8px;background:var(--card)}
+.kitchen .amount-controls input{max-width:100%}
+.kitchen textarea{resize:vertical}
+@media(max-width:360px){.appbar{gap:.25rem}.app-actions{justify-content:flex-start}.kitchen .card .meta{font-size:.8rem}.amount-controls input{min-width:7rem}}
