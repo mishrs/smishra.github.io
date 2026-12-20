@@ -36,10 +36,12 @@ h2{font-size:1.18rem}
 #agenda .arrow{margin-left:auto;color:var(--link)}
 #agenda .task{font-size:.92rem}
 #agenda .task small{display:block;color:color-mix(in srgb,var(--ink) 85%,var(--paper));font-size:.82rem}
-#feedback{margin:.6rem 0 0;background:none;border:0}
-#feedback summary{padding:.3rem 0;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--link-ul);text-underline-offset:3px}
-#feedback p{margin:.5rem 0;font-size:.92rem}
-#feedback button{font-size:.9rem}
+.resources{display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:.4rem .8rem .8rem;font-size:.92rem}
+.resources:empty{display:none}
+.resources a{padding:.35rem 0}
+#share{margin:.55rem 0 0;font-size:.9rem}
+#manual{width:100%;font:inherit;margin:.5rem 0;color:var(--ink);background:var(--paper)}
+#copied{font-size:.88rem;margin-left:.5rem}
 #bars{margin-top:.6rem}
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
@@ -108,10 +110,8 @@ body:has(dialog[open]){overflow:hidden}
     <div id="book" hidden>
       <div class="overview">
         <section><h2>This rehearsal</h2><ol id="agenda"></ol>
-          <details id="feedback"><summary>After practice</summary>
-            <p id="question">Of the songs we played, which felt ready, which need another pass, and which should we set aside?</p>
-            <button id="copy" type="button">Copy question</button> <span class="small" role="status" id="copied"></span>
-          </details></section>
+          <button id="share" type="button">Copy rehearsal</button><span id="copied" role="status"></span>
+          <textarea id="manual" aria-label="Rehearsal to copy" rows="6" readonly hidden></textarea></section>
         <section><div class="line"><h2>Target 40</h2><span id="total" class="total"></span></div>
           <div id="bars"></div>
           <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
@@ -153,7 +153,7 @@ const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4Kzx
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
 const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v2';
+const cacheKey='tasty-shapes.book.v3';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -168,16 +168,30 @@ async function read(range){
   }finally{clearTimeout(timer)}
 }
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+function safe(raw){
+  try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&/^(?:(?:drive|docs)\.google\.com|(?:[a-z0-9-]+\.)?youtube\.com|youtu\.be)$/i.test(u.hostname)?u.href:''}catch{return ''}
+}
+function youtube(raw){return !!safe(raw)&&/^(?:[a-z0-9-]+\.)?(?:youtube\.com|youtu\.be)$/i.test(new URL(raw).hostname)}
+function media(s){
+  const box=el('div','resources');
+  for(const [label,url] of [['Chart',s.score],['Band take',s.take],['▶ Band video',s.video],[youtube(s.ref)?'▶ YouTube reference':'Reference',s.ref]]){
+    if(!url)continue;
+    const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
+  }
+  return box;
+}
+function indicator(s){return s.video?' · ▶ Band video':youtube(s.ref)?' · ▶ YouTube':''}
+let shareText='';
 async function getBook(){
-  const [rows,head]=await Promise.all([read('A7:J53'),read('G2:I5')]);
-  const songs=rows.filter(r=>r[2]).map(([symbol,l,title,key,feel,start,features,back,end,next])=>{
+  const [rows,head]=await Promise.all([read('A7:U53'),read('G2:Q5')]);
+  const songs=rows.filter(r=>r[2]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,played])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
-    return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next};
+    return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):"",played};
   }).sort((a,b)=>a.level-b.level);
   const goals=head.slice(0,3).map(r=>r[0]===''?NaN:Math.round(Number(r[0])*40));
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>40))throw Error('Incomplete book');
-  return {songs,goals,focus:head.map(r=>r[2]||''),time:Date.now()};
+  return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
@@ -198,21 +212,24 @@ function overview(){
   });
   $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==40?'Targets under review':active.length!==40?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
-  const rehearsal=[];
-  data.focus.forEach((line,i)=>{
-    if(!line)return;
-    const closer=i===3;
-    const title=line.replace(/^\d+\s*·\s*|^Optional closer\s*·\s*/,'').replace(/\s*↗$/,'').trim();
-    const song=active.find(s=>s.title===title);
-    if(!song)return;
+  const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
+  const jam=active.find(s=>s.title===data.jam);
+  const agenda=jam?[jam,...plan.filter(s=>s!==jam)]:plan;
+  const rehearsal=[],lines=['Tasty Shapes · This rehearsal'];
+  agenda.forEach((song,index)=>{
+    const slot=plan.indexOf(song)+1,opening=song===jam,closer=slot===4&&song.level===1;
+    const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
+    const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
-    task.append(el('b','',title),el('small','',closer?'Optional closer':(i===0?'Rehearse · warm up':levels[song.level])+(song.next&&song.next!=='—'?' · '+song.next:'')));
-    button.append(el('span','num',i+1),task,el('span','arrow','↗'));
-    const index=rehearsal.length;
-    rehearsal.push({...song,closer});
+    task.append(el('b','',song.title),el('small','',taskLabel+cue+indicator(song)));
+    button.append(el('span','num',slot||'♪'),task,el('span','arrow','↗'));
+    lines.push([null,'🟢','🟡','🟠'][song.level]+' '+song.title+(song.key==='—'?'':' ('+song.key+')')+' · '+taskLabel+cue);
+    rehearsal.push({...song,taskLabel});
     button.onclick=()=>openStage(index,rehearsal);
     li.append(button);$('agenda').append(li);
   });
+  shareText=lines.concat('https://sandeepmishra.ca/personal/projects/bandstand/').join('\n');
+  $('share').disabled=!agenda.length;$('copied').textContent='';$('manual').hidden=true;
   if(!$('agenda').children.length)$('agenda').append(el('li','small','No priorities set yet.'));
 }
 function cues(s){
@@ -220,6 +237,7 @@ function cues(s){
   for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end],['Next',s.next?.replace(/^\d+\s*·\s*/,'')]]){
     if(v&&v!=='—')dl.append(el('dt','',label),el('dd','',v));
   }
+  if(s.played)dl.append(el('dt','','Last documented'),el('dd','',s.played));
   return dl;
 }
 function render(){
@@ -230,10 +248,10 @@ function render(){
   $('list').replaceChildren();
   shown.forEach((s,i)=>{
     const row=el('details','l'+s.level),summary=el('summary','summary'),name=el('span','name');
-    name.append(el('b','',s.title),el('small','',[levels[s.level],s.feel||s.type].join(' · ')));
+    name.append(el('b','',s.title),el('small','',[levels[s.level],s.feel||s.type].join(' · ')+indicator(s)));
     summary.append(name,el('span','key',s.key));
     const box=el('div','inside'),btn=el('button','','Stage mode');
-    btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),box);$('list').append(row);
+    btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
   });
   if(!shown.length){
     const all=el('button','','Search all songs');all.onclick=()=>{$('level').value='all';$('type').value='all';render();$('query').focus()};
@@ -246,9 +264,9 @@ function openStage(i,sequence=shown){
   if(i<0||i>=queue.length)return;
   stageIndex=i;const s=queue[i],heading=el('div','line');
   heading.append(el('h2','',s.title),el('span','key',s.key));
-  $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s));
-  $('next').textContent=queue[i+1]?.closer?'Optional closer →':'Next →';
-  $('position').textContent=(queue===shown?'':s.closer?'Optional · ':'Rehearsal · ')+(i+1)+' / '+queue.length+(queue===shown?' · '+levels[s.level]:'');
+  $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s),media(s));
+  $('next').textContent='Next →';
+  $('position').textContent=(s.taskLabel?s.taskLabel+' · ':'')+(i+1)+' / '+queue.length+(s.taskLabel?'':' · '+levels[s.level]);
   $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
   if(!$('stage').open)$('stage').showModal();
   $('stage').scrollTop=0;
@@ -274,9 +292,9 @@ async function refresh(){
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   $('book').hidden=false;overview();render();
 }
-$('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('question').textContent);$('copied').textContent='Copied'}
-  catch{$('copied').textContent='Select the question above to copy it.'}
+$('share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(shareText);$('copied').textContent='Copied'}
+  catch{$('manual').value=shareText;$('manual').hidden=false;$('manual').select();$('copied').textContent='Select and copy'}
 };
 $('refresh').onclick=refresh;
 refresh();
