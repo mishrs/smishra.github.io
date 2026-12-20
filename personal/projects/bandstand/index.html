@@ -39,9 +39,9 @@ h2{font-size:1.18rem}
 .resources{display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:.4rem .8rem .8rem;font-size:.92rem}
 .resources:empty{display:none}
 .resources a{padding:.35rem 0}
-#share{margin:.55rem 0 0;font-size:.9rem}
-#manual{width:100%;font:inherit;margin:.5rem 0;color:var(--ink);background:var(--paper)}
-#copied{font-size:.88rem;margin-left:.5rem}
+
+
+
 #bars{margin-top:.6rem}
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
@@ -80,6 +80,12 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:670px){.overview{grid-template-columns:1fr 1fr;gap:2.25rem}.tools{grid-template-columns:1fr auto auto}input{grid-column:auto}.intro{padding-top:2.5rem}.name{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.75rem}.name small{font-size:.91rem}summary{padding:.74rem 1rem}}
 @media(max-width:500px){.top{align-items:center;gap:.15rem}.top nav ul{gap:.25rem .1rem;justify-content:center}.top nav a{padding:.3rem .4rem;font-size:.84rem}.wrap{padding:0 1rem}.intro{padding-top:1rem}.tools{font-size:1rem}.legend{gap:.6rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.songlinks{display:grid;grid-template-columns:2.25rem 2.65rem;flex:none;align-items:center}
+.songlinks a{display:flex;justify-content:center;align-items:center;min-height:2.5rem;font-size:.87rem;font-weight:600;text-decoration:none}
+.yt{display:inline-block;width:0;height:0;border-top:.48rem solid transparent;border-bottom:.48rem solid transparent;border-left:.82rem solid #e32323}
+.resources .yt{margin-right:.4rem}
+.songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
+@media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
 </style>
 </head>
 <body>
@@ -111,8 +117,8 @@ body:has(dialog[open]){overflow:hidden}
     <div id="book" hidden>
       <div class="overview">
         <section><h2>This rehearsal</h2><ol id="agenda"></ol>
-          <button id="share" type="button">Copy rehearsal</button><span id="copied" role="status"></span>
-          <textarea id="manual" aria-label="Rehearsal to copy" rows="6" readonly hidden></textarea></section>
+
+          </section>
         <section><div class="line"><h2>Target 50</h2><span id="total" class="total"></span></div>
           <div id="bars"></div>
           <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
@@ -178,14 +184,14 @@ function safe(raw){
 function youtube(raw){return !!safe(raw)&&/^(?:[a-z0-9-]+\.)?(?:youtube\.com|youtu\.be)$/i.test(new URL(raw).hostname)}
 function media(s){
   const box=el('div','resources');
-  for(const [label,url] of [['Chart',s.score],['Band take',s.take],['▶ Band video',s.video],[youtube(s.ref)?'▶ YouTube reference':'Reference',s.ref]]){
+  for(const [label,url] of [['Chart',s.score],['Band take',s.take],['Band video',s.video],[youtube(s.ref)?'YouTube reference':'Reference',s.ref]]){
     if(!url)continue;
-    const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
+    const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
   }
   return box;
 }
-function indicator(s){return s.video?' · ▶ Band video':youtube(s.ref)?' · ▶ YouTube':''}
-let shareText='';
+
+
 async function getBook(){
   const [rows,head,pool]=await Promise.all([read('A7:U'),read('G2:Q5'),read('A1:B','387838049').catch(()=>null)]);
   const songs=rows.filter(r=>r[2]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,played])=>{
@@ -231,24 +237,38 @@ function overview(){
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
   const agenda=jam?[jam,...plan.filter(s=>s!==jam)]:plan;
-  const rehearsal=[],lines=['Tasty Shapes · This rehearsal'];
+  const rehearsal=[];
   agenda.forEach((song,index)=>{
     const slot=plan.indexOf(song)+1,opening=song===jam,closer=slot===4&&song.level===1;
     const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
     const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
     const detail=el('small');
-    detail.append(statusText(song.level),((taskLabel===levels[song.level]?'':taskLabel)+cue+indicator(song)).replace(/^ · /,''));
+    detail.append(statusText(song.level),((taskLabel===levels[song.level]?'':taskLabel)+cue).replace(/^ · /,''));
     task.append(el('b','',song.title),detail);
     button.append(el('span','num',slot||'♪'),task,el('span','arrow','↗'));
-    lines.push([null,'🟢','🟡','🟠'][song.level]+' '+song.title+(song.key==='—'?'':' ('+song.key+')')+' · '+taskLabel+cue);
+
     rehearsal.push({...song,taskLabel});
     button.onclick=()=>openStage(index,rehearsal);
     li.append(button);$('agenda').append(li);
   });
-  shareText=lines.concat('https://sandeepmishra.ca/personal/projects/bandstand/').join('\n');
-  $('share').disabled=!agenda.length;$('copied').textContent='';$('manual').hidden=true;
+
+
   if(!$('agenda').children.length)$('agenda').append(el('li','small','No priorities set yet.'));
+}
+function songLinks(s){
+  const links=el('span','songlinks');
+  for(const [label,url] of [['YouTube',s.video||s.ref],['Take',s.take]]){
+    if(!url){links.append(el('span'));continue}
+    const video=youtube(url),a=el('a','',label==='Take'?'Take':video?'':'Ref');
+    if(video)a.prepend(el('span','yt'));
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    a.title=(label==='Take'?'Tasty Shapes recording':s.video?'Band video':video?'YouTube reference':'Reference')+' · '+s.title;
+    a.setAttribute('aria-label',a.title);
+    a.onclick=e=>e.stopPropagation();
+    links.append(a);
+  }
+  return links;
 }
 function cues(s){
   const dl=el('dl','cues');
@@ -267,9 +287,9 @@ function render(){
   shown.forEach((s,i)=>{
     const row=el('details','l'+s.level),summary=el('summary','summary'),name=el('span','name');
     const detail=el('small');
-    detail.append(statusText(s.level),(s.feel||s.type)+indicator(s));
+    detail.append(statusText(s.level),(s.feel||s.type));
     name.append(el('b','',s.title),detail);
-    summary.append(name,el('span','key',s.key));
+    summary.append(name,songLinks(s),el('span','key',s.key));
     const box=el('div','inside'),btn=el('button','','Stage mode');
     btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
   });
@@ -315,10 +335,6 @@ async function refresh(){
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   $('book').hidden=false;overview();render();
 }
-$('share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(shareText);$('copied').textContent='Copied'}
-  catch{$('manual').value=shareText;$('manual').hidden=false;$('manual').select();$('copied').textContent='Select and copy'}
-};
 $('refresh').onclick=refresh;
 refresh();
 </script>
