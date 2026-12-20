@@ -102,6 +102,8 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks a.take::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 14%,currentColor 15% 23%,var(--ink) 24% 29%,transparent 30%),conic-gradient(from 30deg,currentColor 0 12%,transparent 12% 18%,currentColor 18% 62%,transparent 62% 68%,currentColor 68%);box-shadow:inset 0 0 0 1.5px currentColor}
 .songlinks a.take:hover,.songlinks a.take:focus-visible{background:var(--ink);outline:2px solid var(--ink);outline-offset:2px}
 .songlinks a.take:active{transform:translateY(1px);box-shadow:none}
+.songlinks .yt{width:1.75rem;height:1.225rem;border:0;border-radius:24% / 32%;background:#ff0033;display:grid;place-items:center}
+.songlinks .yt::before{content:"";width:.525rem;height:.6125rem;background:white;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(.055rem)}
 .resources .yt{margin-right:.4rem}
 .songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
