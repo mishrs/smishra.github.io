@@ -92,6 +92,7 @@ body:has(dialog[open]){overflow:hidden}
 .views{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
 .views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.legend{row-gap:.3rem}
 #keyLegend[hidden],#distribution[hidden]{display:none}
 .distrow{display:grid;grid-template-columns:6.6rem minmax(2rem,1fr) 5.3rem;gap:.45rem;align-items:center;font-size:.86rem;margin:.44rem 0}
 .distrow .track{margin:0;height:.55rem}
@@ -234,22 +235,43 @@ function breakdown(){
   box.replaceChildren();
   if(original)return;
   const songs=data.songs.filter(s=>s.level<=4);
+  function stack(bar,counts){
+    const info=counts.map((n,i)=>n+' '+levels[i+1]).join(', ');
+    bar.title=info;bar.setAttribute('role','img');bar.setAttribute('aria-label',info);
+    counts.forEach((n,i)=>{
+      if(!n)return;
+      const segment=el('i','l'+(i+1));
+      segment.style.width=100*n/(songs.length||1)+'%';
+      bar.append(segment);
+    });
+  }
+  if(view==='Level'){
+    const all=el('div','track');
+    stack(all,[1,2,3,4].map(n=>songs.filter(s=>s.level===n).length));
+    box.append(all);
+  }
   const speeds=['↓ Slow','↘ Slow–mid','→ Mid','↗ Mid–up','↑ Up'];
-  const groups=new Map((view==='Tempo'?speeds:view==='Level'?levels.slice(1,5):[]).map(x=>[x,0]));
+  const groups=new Map((view==='Tempo'?speeds:view==='Level'?levels.slice(1,5):[]).map(x=>[x,[0,0,0,0]]));
   for(const s of songs){
     const feel=s.feel.replace(/^[↓↘→↗↑]\s*/,'').split(' (')[0].trim();
     const label=(view==='Level'?levels[s.level]:view==='Tempo'?speeds.find(x=>x[0]===s.feel[0]):feel)||'Unset';
-    groups.set(label,(groups.get(label)||0)+1);
+    if(!groups.has(label))groups.set(label,[0,0,0,0]);
+    groups.get(label)[s.level-1]++;
   }
-  const entries=[...groups];
+  const entries=[...groups].map(([key,counts])=>[key,counts.reduce((a,b)=>a+b,0),counts]);
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  for(const [label,count] of entries){
-    const row=el('div','distrow'),bar=el('div','track'),fill=el('i',view==='Level'?'l'+levels.indexOf(label):'');
+  for(const [label,count,counts] of entries){
+    const row=el('div','distrow'),bar=el('div','track');
     const share=100*count/(songs.length||1);
-    fill.style.width=share+'%';bar.append(fill);
+    stack(bar,counts);
     row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',count+' · '+Math.round(share)+'%'));
     box.append(row);
   }
+  const legend=el('div','legend');
+  for(let i=1;i<=4;i++){
+    const item=el('span');item.append(el('i','dot l'+i),levels[i]);legend.append(item);
+  }
+  box.append(legend);
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
