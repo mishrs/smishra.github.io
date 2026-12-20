@@ -15,6 +15,7 @@ branch, so a push publishes. The concept library has its own notes in [library/R
 | `lab/` | current and former students |
 | `models/state-dependent-risk-taking/` | interactive version of the 2018 model |
 | `personal/`, `music/` | outside work |
+| `personal/projects/kitchen/` | household recipe applet; [Kitchen handoff and maintenance guide](personal/projects/kitchen/README.md) |
 
 ## Shared parts
 
