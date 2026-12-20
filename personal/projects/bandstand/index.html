@@ -86,6 +86,7 @@ body:has(dialog[open]){overflow:hidden}
 .resources .yt{margin-right:.4rem}
 .songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
+.tempo{font-family:"IBM Plex Sans","Segoe UI Symbol",sans-serif;font-variant-emoji:text;font-weight:600;font-size:1.15em;line-height:1;color:inherit}
 </style>
 </head>
 <body>
@@ -119,7 +120,7 @@ body:has(dialog[open]){overflow:hidden}
         <section><h2>This rehearsal</h2><ol id="agenda"></ol>
 
           </section>
-        <section><div class="line"><h2>Target 50</h2><span id="total" class="total"></span></div>
+        <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
           <div id="bars"></div>
           <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
           <div id="warning" class="small"></div>
@@ -129,7 +130,7 @@ body:has(dialog[open]){overflow:hidden}
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
-          <select id="level" aria-label="Filter by level"><option value="active">Target 50</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Target 45</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="list"></div>
@@ -163,7 +164,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v8';
+const cacheKey='tasty-shapes.book.v9';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -199,19 +200,19 @@ async function getBook(){
     if(!levels[level])throw Error('Unknown level');
     return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
-  // Allocate whole slots from the last category back, matching the workbook.
+  // Allocate whole slots in category order, matching the workbook.
   let points=0;
-  const goals=head.slice(0,3).reverse().map(r=>{
-    const previous=Math.round(points/2);
+  const goals=head.slice(0,3).map(r=>{
+    const previous=Math.round(points*45/100);
     points+=r[0]===''?NaN:Math.round(Number(r[0])*100);
-    return Math.round(points/2)-previous;
-  }).reverse();
-  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>50))throw Error('Incomplete book');
+    return Math.round(points*45/100)-previous;
+  });
+  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>45))throw Error('Incomplete book');
   return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
-  $('total').textContent=active.filter(s=>s.level===1).length+' / 50 ready';
+  $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
   $('bars').replaceChildren();
   data.goals.forEach((goal,i)=>{
     const tally=[1,2,3].map(l=>active.filter(s=>s.type===types[i]&&s.level===l).length);
@@ -226,7 +227,7 @@ function overview(){
     track.title=info;track.setAttribute('role','img');track.setAttribute('aria-label',info);
     $('bars').append(label,track);
   });
-  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==50?'Targets under review':active.length!==50?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
+  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.length!==45?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
@@ -264,6 +265,17 @@ function songLinks(s){
   }
   return links;
 }
+function feelLabel(feel){
+  const labels={'↑':'Up','↗':'Mid to up','→':'Mid','↘':'Slow to mid','↓':'Slow'};
+  const match=/^([↑↗→↘↓])\s+(.+)$/.exec(feel);
+  if(!match)return document.createTextNode(feel);
+  const holder=el('span'),arrow=el('span','tempo',match[1]);
+  arrow.title=labels[match[1]];
+  arrow.setAttribute('role','img');
+  arrow.setAttribute('aria-label',arrow.title);
+  holder.append(arrow,' '+match[2]);
+  return holder;
+}
 function cues(s){
   const dl=el('dl','cues');
   for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end],['Next',s.next?.replace(/^\d+\s*·\s*/,'')]]){
@@ -281,7 +293,7 @@ function render(){
   shown.forEach((s,i)=>{
     const row=el('details','l'+s.level),summary=el('summary','summary'),name=el('span','name');
     const detail=el('small');
-    detail.append(statusText(s.level),(s.feel||s.type));
+    detail.append(statusText(s.level),feelLabel(s.feel||s.type));
     name.append(el('b','',s.title),detail);
     summary.append(name,songLinks(s),el('span','key',s.key));
     const box=el('div','inside'),btn=el('button','','Stage mode');
@@ -298,7 +310,8 @@ function openStage(i,sequence=shown){
   if(i<0||i>=queue.length)return;
   stageIndex=i;const s=queue[i],heading=el('div','line');
   heading.append(el('h2','',s.title),el('span','key',s.key));
-  $('chart').replaceChildren(heading,...(s.feel?[el('p','',s.feel)]:[]),cues(s),media(s));
+  const feel=el('p');if(s.feel)feel.append(feelLabel(s.feel));
+  $('chart').replaceChildren(heading,...(s.feel?[feel]:[]),cues(s),media(s));
   $('next').textContent='Next →';
   const position=$('position');
   position.replaceChildren();
