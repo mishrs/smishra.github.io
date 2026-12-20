@@ -78,8 +78,14 @@ function abxPlan(p){
 }
 const isX=()=>state.plan?.[state.trial]?.type==="abx";
 const targetX=i=>state.bank.x[i]?"B":"A";
-function screen(p=state.pack){return p?.design==="screen2"&&p.study==="instinct"&&p.protocol==="feel1"}
+function placement(p=state.pack){return p?.design==="placement"&&p.study==="instinct"&&p.protocol==="feel1"}
+function screen(p=state.pack){return (placement(p)||p?.design==="screen2")&&p.study==="instinct"&&p.protocol==="feel1"}
 function buildStages(p){
+ if(placement(p)){
+ if(p.clips.length!==32||p.tests.length!==8||p.tests.some(t=>!Array.isArray(t.sounds)||t.sounds.length!==2)||p.clips.some((c,i)=>c.duration!==4||c.contrast!==Math.floor(i/4)))throw Error("Invalid placement comparison");
+ const full=[8,23,2,7,29,18,24,13,11,28,12,1,22,17,27,6,15,2,31,5,16,21,0,7,26,10,3,20,4,23,19,25,9,30,8,14].map((c,i,a)=>({id:"p"+i,t:p.clips[c].contrast,c,f:0,label:"Whole mix",scope:"overall",type:a.indexOf(c)===i?"preference":"repeat",ref:a.indexOf(c)===i?null:"p"+a.indexOf(c),question:"Which one moves you more?"}));
+ return {quick:full,compact:full,full}
+ }
  if(screen(p)){
  if(p.clips.length!==27||p.tests.length!==7||p.tests.some(t=>!Array.isArray(t.sounds)||t.sounds.length!==2)||p.clips.some((c,i)=>c.duration!==(i>=6&&i<12?16:4)||c.contrast!==(i<12?Math.floor(i/6):2+Math.floor((i-12)/3))))throw Error("Invalid screen");
  const full=[0,12,7,15,18,2,21,9,24,4,13,11,16,19,0,22,25,6,12,1,14,17,8,20,21,3,23,10,15,26,5,18,7,24].map((c,i,a)=>({id:"s"+i,t:p.clips[c].contrast,c,f:0,label:"Whole mix",scope:"overall",type:a.indexOf(c)===i?"preference":"repeat",ref:a.indexOf(c)===i?null:"s"+a.indexOf(c),question:"Which one moves you more?"}));
@@ -120,9 +126,9 @@ function startRun(p,mode,fresh){
  const bank={signature,x:full.map(()=>crypto.getRandomValues(new Uint8Array(1))[0]&1),order:full.map(()=>Math.random()<.5?1:0),votes:Array(n).fill(null),ratings:Array(n).fill(null),exposedAt:null,afterReveal:Array(n).fill(false),origin:null};
  if(saved&&saved.signature===signature&&saved.votes?.length===n&&saved.order?.length===n&&saved.ratings?.length===n){state.bank=saved;state.runId=saved.runId;state.createdAt=saved.createdAt;state.sourceFileId=saved.sourceFileId;selectLevel(saved.mode in levels?saved.mode:mode);return}
  if(screen(p)){
- for(let k=0;k<7;k++){
+ for(let k=0;k<p.tests.length;k++){
  const ids=full.map((r,i)=>r.type==="preference"&&r.t===k?i:-1).filter(i=>i>=0);
- if(k<2){const bits=[0,0,0,1,1,1];for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0]}
+ if(placement(p)||k<2){const bits=placement(p)?[0,0,1,1]:[0,0,0,1,1,1];for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0]}
  else{const flip=Number(Math.random()<.5);bank.order[ids[1]]=flip;bank.order[ids[2]]=1-flip}
  }}
  state.bank=bank;
@@ -163,6 +169,9 @@ if(screen(p)){
  const q=signal();add("h3","Which sound moved you more?");
  add("p","Each bar shows first choices in the order printed. Grey means tie.");
  q.windows.forEach((a,i)=>{const t=p.tests[i];add("strong",t.title+" · "+t.sounds[0]+" "+a[0]+" / Tie "+a[1]+" / "+t.sounds[1]+" "+a[2]);const bar=add("div","",summary,"signalbar");a.forEach((n,k)=>{if(n){const el=add("span",String(n),bar);el.style.flex=String(n);el.style.background=["#246862","#797979","#984872"][k]}})});
+ if(placement(p)){
+ add("h3","When the sides switched");add("p","Same sound "+q.same+" · Other sound "+q.flip+" · Tied twice "+q.tied+" · Tied once "+q.mixed);
+ add("p","Each row covers four passages. Compare each option with baseline before interpreting the direct comparisons. A preference over another EQ or compressor alone does not justify adding it.");return}
  add("h3","Same snare hits, different context");add("p","Sharper to rounder "+q.forward+" · Rounder to sharper "+q.reverse+" · Same sound "+q.stable+" · Included a tie "+q.neutral);
  add("p","Reversed pairs · same sound "+q.same+" · other sound "+q.flip+" · tied twice "+q.tied+" · tied once "+q.mixed);
  add("p","Follow-up candidates · "+(q.candidates.join(", ")||"None yet")+". These are leads from one rehearsal. Keep the current defaults until a fresh comparison confirms them.");return}
@@ -247,7 +256,7 @@ const detect=p.protocol==="sensitivity1";$("mono").hidden=detect;
 const feel=p.protocol==="feel1";$("feel-tie").hidden=!feel;$("feel-tie").disabled=state.revealed;if(feel){$("directions").hidden=true;say("test-plan","Which version would you keep listening to? Compare A and B. Release the slider to choose, or tap Tie / unsure. The next passage plays automatically. Some pairs return with sides switched. Reveal at the end.");}else if(p.study==="dynamics4")say("test-plan","32 fresh passages · Keep volume fixed. Press ▶ and compare A, X and B. Replay restarts the phrase on each tap. Continuous keeps it moving. Choose the match to play the next passage. Reveal after all 32.");else if(detect)say("test-plan","Every passage is new. Press ▶, then tap A, B and X to switch. X copies one of them. Choose its match, even if you have to guess. Keep the same earphones and volume. Reveal only when finished.");
 say("progress",done+" / "+state.votes.length+" responses");$("test-progress").max=state.votes.length;$("test-progress").value=done;
 say("round",r.label);say("step-help","");say("prompt",r.question);say("listen-cue",state.auto?"A and B alternate automatically. Tap either for manual listening.":"Manual listening. Tap Auto A/B to alternate.");say("scope-note",abx&&p.study==="dynamics4"?(p.clips[r.c].restartOnSwitch?"Replay · Each tap restarts the phrase.":"Continuous · Switch without restarting."):abx?"Choose a match to start the next clip on A.":r.scope==="overall"?"Whole mix":"Only this quality");say("clip",feel?"": "Excerpt "+(r.c+1)+" of "+p.clips.length);$("panel").className=fast()?"wizard-panel instant":"wizard-panel";$("fast-votes").hidden=!fast();
-if(fast()){say("test-plan","High beep → B. Low beep → vote. F = A · Space = tie · J = B. Wait to replay from A. Vote to continue."+(screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
+if(fast()){say("test-plan","High beep → B. Low beep → vote. F = A · Space = tie · J = B. Wait to replay from A. Vote to continue."+(placement()?" 36 pairs · about 6 minutes.":screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
 say("vote-question",feel?"Release to choose":"Your response");
 pressed("x",state.choice===2);pressed("a",state.choice===0);pressed("b",state.choice===1);pressed("mono",state.mono);pressed("auto",state.auto);const rating=state.ratings[state.trial],slider=$("preference");slider.value=validRating(rating)?sliderPosition(rating):v==="A"?-1:v==="B"?1:0;slider.disabled=state.revealed;slider.dataset.side=Number(slider.value)<0?"A":Number(slider.value)>0?"B":"";const desc=validRating(rating)||v===null?ratingText(validRating(rating)?rating:sliderCode(Number(slider.value))):TEXT[v]+" · strength not recorded";say("preference-readout",desc);slider.setAttribute("aria-valuetext",desc);
 say("next-action",state.revealed?"Results are revealed. Start a new run for another blind test.":v!==null?"Response saved.":"");if(page>=3&&page<lastStep())updateNav();persist()}
@@ -318,6 +327,7 @@ function signal(){
  state.plan.forEach((r,i)=>{if(!state.votes[i]||state.bank.afterReveal[i])return;const x=resolved(i);
  if(r.type==="repeat"){const j=state.plan.findIndex(z=>z.id===r.ref);if(!state.votes[j]||state.bank.afterReveal[j])return;const y=resolved(j);if(Number.isInteger(x)&&Number.isInteger(y)){if(x===y)same++;else flip++}else if(x===y)tied++;else mixed++}
  else windows[r.t][x===0?0:x===1?2:1]++});
+ if(placement())return {windows,same,flip,tied,mixed};
  if(screen()){
  let forward=0,reverse=0,stable=0,neutral=0;const candidates=[],pairs=[];
  const first=c=>state.plan.findIndex(r=>r.c===c&&r.type==="preference");
