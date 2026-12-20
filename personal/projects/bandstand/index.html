@@ -113,7 +113,7 @@ body:has(dialog[open]){overflow:hidden}
         <section><h2>This rehearsal</h2><ol id="agenda"></ol>
           <button id="share" type="button">Copy rehearsal</button><span id="copied" role="status"></span>
           <textarea id="manual" aria-label="Rehearsal to copy" rows="6" readonly hidden></textarea></section>
-        <section><div class="line"><h2>Target 40</h2><span id="total" class="total"></span></div>
+        <section><div class="line"><h2>Target 50</h2><span id="total" class="total"></span></div>
           <div id="bars"></div>
           <div class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
           <div id="warning" class="small"></div>
@@ -123,7 +123,7 @@ body:has(dialog[open]){overflow:hidden}
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
-          <select id="level" aria-label="Filter by level"><option value="all">All songs</option><option value="active">Target 40</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option><option value="7">Extended pool</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Target 50</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option><option value="7">Extended pool</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="list"></div>
@@ -157,7 +157,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v4';
+const cacheKey='tasty-shapes.book.v5';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range,gid='82965174'){
   const url=new URL(feed);
@@ -199,13 +199,13 @@ async function getBook(){
     seen.add(clean(title));
     songs.push({title,level:7,type:artist==='(Standard)'?types[0]:types[3],key:'—',feel:['Extended pool',artist].filter(Boolean).join(' · ')});
   }
-  const goals=head.slice(0,3).map(r=>r[0]===''?NaN:Math.round(Number(r[0])*40));
-  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>40))throw Error('Incomplete book');
+  const goals=head.slice(0,3).map(r=>r[0]===''?NaN:Math.round(Number(r[0])*50));
+  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>50))throw Error('Incomplete book');
   return {songs,goals,poolMissing:!pool,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
-  $('total').textContent=active.filter(s=>s.level===1).length+' / 40 ready';
+  $('total').textContent=active.filter(s=>s.level===1).length+' / 50 ready';
   $('bars').replaceChildren();
   data.goals.forEach((goal,i)=>{
     const tally=[1,2,3].map(l=>active.filter(s=>s.type===types[i]&&s.level===l).length);
@@ -220,7 +220,7 @@ function overview(){
     track.title=info;track.setAttribute('role','img');track.setAttribute('aria-label',info);
     $('bars').append(label,track);
   });
-  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==40?'Targets under review':active.length!==40?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':data.poolMissing?'Extended pool unavailable. Refresh to retry.':'';
+  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==50?'Targets under review':active.length!==50?active.length+' active songs':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':data.poolMissing?'Extended pool unavailable. Refresh to retry.':'';
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
