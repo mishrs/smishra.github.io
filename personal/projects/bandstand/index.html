@@ -86,7 +86,9 @@ body:has(dialog[open]){overflow:hidden}
 .resources .yt{margin-right:.4rem}
 .songlinks a:hover,.songlinks a:focus-visible{background:var(--card);border-radius:.35rem}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
-.tempo{font-family:"IBM Plex Sans","Segoe UI Symbol",sans-serif;font-variant-emoji:text;font-weight:600;font-size:1.15em;line-height:1;color:inherit}
+.direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
+.tempo{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
+.resources .direction{margin-left:.2em}
 </style>
 </head>
 <body>
@@ -164,7 +166,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v9';
+const cacheKey='tasty-shapes.book.v10';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -187,7 +189,7 @@ function media(s){
   const box=el('div','resources');
   for(const [label,url] of [['Chart',s.score],['Band take',s.take],['Band video',s.video],[youtube(s.ref)?'YouTube reference':'Reference',s.ref]]){
     if(!url)continue;
-    const a=el('a','',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
+    const a=el('a','',label);a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
   }
   return box;
 }
@@ -241,7 +243,8 @@ function overview(){
     const detail=el('small');
     detail.append(statusText(song.level),((taskLabel===levels[song.level]?'':taskLabel)+cue).replace(/^ · /,''));
     task.append(el('b','',song.title),detail);
-    button.append(el('span','num',slot||'♪'),task,el('span','arrow','↗'));
+    const linkArrow=el('span','arrow');linkArrow.append(direction());
+    button.append(el('span','num',slot||'♪'),task,linkArrow);
 
     rehearsal.push({...song,taskLabel});
     button.onclick=()=>openStage(index,rehearsal);
@@ -265,15 +268,27 @@ function songLinks(s){
   }
   return links;
 }
+function direction(degrees=-45){
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 20 20');
+  svg.setAttribute('class','direction');
+  svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d','M2 10H18 M12 4L18 10L12 16');
+  path.setAttribute('transform','rotate('+degrees+' 10 10)');
+  for(const [k,v] of Object.entries({fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(k,v);
+  svg.append(path);return svg;
+}
 function feelLabel(feel){
   const labels={'↑':'Up','↗':'Mid to up','→':'Mid','↘':'Slow to mid','↓':'Slow'};
   const match=/^([↑↗→↘↓])\s+(.+)$/.exec(feel);
   if(!match)return document.createTextNode(feel);
-  const holder=el('span'),arrow=el('span','tempo',match[1]);
+  const holder=el('span','tempo'),arrow=el('span');
+  arrow.append(direction({'↑':-90,'↗':-45,'→':0,'↘':45,'↓':90}[match[1]]));
   arrow.title=labels[match[1]];
   arrow.setAttribute('role','img');
   arrow.setAttribute('aria-label',arrow.title);
-  holder.append(arrow,' '+match[2]);
+  holder.append(arrow,el('span','',match[2]));
   return holder;
 }
 function cues(s){
