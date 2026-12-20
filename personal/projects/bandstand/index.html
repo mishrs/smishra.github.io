@@ -122,7 +122,7 @@ body:has(dialog[open]){overflow:hidden}
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
-          <select id="level" aria-label="Filter by level"><option value="active">Target 40</option><option value="all">All songs</option><option value="1">1 · Ready</option><option value="2">2 · Rehearse</option><option value="3">3 · Prep</option><option value="4">4 · Vibe check</option><option value="5">5 · High potential</option><option value="6">6 · Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Target 40</option><option value="all">All songs</option><option value="1">✓ Ready</option><option value="2">▶ Rehearse</option><option value="3">○ Prep</option><option value="4">④ Vibe check</option><option value="5">⑤ High potential</option><option value="6">⑥ Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="list"></div>
@@ -152,6 +152,14 @@ function el(tag,cls,text){
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
 const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
+const marks=['','✓','▶','○','④','⑤','⑥'];
+function statusMark(level){
+  const mark=el('span','',marks[level]);
+  mark.title=levels[level];
+  mark.setAttribute('role','img');
+  mark.setAttribute('aria-label',levels[level]);
+  return mark;
+}
 const symbols=['👓','🪩','🍿','🎧'];
 const cacheKey='tasty-shapes.book.v3';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
@@ -221,7 +229,9 @@ function overview(){
     const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
     const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
-    task.append(el('b','',song.title),el('small','',taskLabel+cue+indicator(song)));
+    const detail=el('small');
+    detail.append(taskLabel===levels[song.level]?statusMark(song.level):taskLabel,cue+indicator(song));
+    task.append(el('b','',song.title),detail);
     button.append(el('span','num',slot||'♪'),task,el('span','arrow','↗'));
     lines.push([null,'🟢','🟡','🟠'][song.level]+' '+song.title+(song.key==='—'?'':' ('+song.key+')')+' · '+taskLabel+cue);
     rehearsal.push({...song,taskLabel});
@@ -248,7 +258,9 @@ function render(){
   $('list').replaceChildren();
   shown.forEach((s,i)=>{
     const row=el('details','l'+s.level),summary=el('summary','summary'),name=el('span','name');
-    name.append(el('b','',s.title),el('small','',[levels[s.level],s.feel||s.type].join(' · ')+indicator(s)));
+    const detail=el('small');
+    detail.append(statusMark(s.level),' · '+(s.feel||s.type)+indicator(s));
+    name.append(el('b','',s.title),detail);
     summary.append(name,el('span','key',s.key));
     const box=el('div','inside'),btn=el('button','','Stage mode');
     btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
@@ -266,7 +278,10 @@ function openStage(i,sequence=shown){
   heading.append(el('h2','',s.title),el('span','key',s.key));
   $('chart').replaceChildren(heading,el('p','',[s.type,s.feel].filter(Boolean).join(' · ')),cues(s),media(s));
   $('next').textContent='Next →';
-  $('position').textContent=(s.taskLabel?s.taskLabel+' · ':'')+(i+1)+' / '+queue.length+(s.taskLabel?'':' · '+levels[s.level]);
+  const position=$('position');
+  position.replaceChildren();
+  if(s.taskLabel && s.taskLabel!==levels[s.level])position.append(s.taskLabel+' · ');
+  position.append((i+1)+' / '+queue.length+' · ',statusMark(s.level));
   $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
   if(!$('stage').open)$('stage').showModal();
   $('stage').scrollTop=0;
