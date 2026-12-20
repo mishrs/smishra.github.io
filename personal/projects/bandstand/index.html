@@ -121,6 +121,14 @@ body:has(dialog[open]){overflow:hidden}
 .views button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding-inline:.42rem}
 .views svg{flex:none}
 @media(max-width:430px){.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mixpie{display:grid;grid-template-columns:minmax(0,1fr) minmax(10.4rem,1.15fr);align-items:center;gap:.85rem;margin-top:.8rem}
+.mixpie svg{display:block;width:100%;max-width:215px;margin:auto}
+.piekey{display:grid;gap:.5rem;font-variant-numeric:tabular-nums;font-size:.85rem}
+.pieitem{display:grid;grid-template-columns:.68rem 1fr auto;align-items:center;gap:.15rem .35rem}
+.pieitem .track{grid-column:2/-1;height:.35rem;margin:0}
+.pieitem strong{font-size:.8rem;white-space:nowrap}
+.piechip{height:.68rem;border-radius:50%}
+@media(max-width:380px),(min-width:670px) and (max-width:790px){.mixpie{grid-template-columns:1fr}.mixpie svg{max-width:158px}}
 </style>
 </head>
 <body>
@@ -259,28 +267,61 @@ const requestedView=new URLSearchParams(location.search).get('view');
 let view=['Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Category';
 const views=document.querySelectorAll('.views button');
 views.forEach(button=>button.onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Category")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
+function drawPie(box,entries,total,stack){
+  const wrap=el('div','mixpie'),key=el('div','piekey');
+  const svgNode=(tag,attrs)=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+    return node;
+  };
+  const chart=svgNode('svg',{viewBox:'0 0 200 200','aria-hidden':'true'});
+  const colors={'Groove':'#80c7ea','Bossa':'#f4b696','Shuffle':'#8fd8c6','Swing':'#d8b8ed','NOLA':'#f4d57e','Afro-Latin':'#f399ad'};
+  const point=(n,r)=>[100+r*Math.sin(2*Math.PI*n/total),100-r*Math.cos(2*Math.PI*n/total)];
+  let start=0;
+  entries.forEach(([label,count,counts],i)=>{
+    const level=view==='Level',color=level?'var(--tone)':colors[label]||'#c5cbd2';
+    const cls=level?'l'+(i+1):'';
+    if(count){
+      const end=start+count;
+      const slice=count===total?svgNode('circle',{cx:100,cy:100,r:98}):svgNode('path',{d:'M100 100 L'+point(start,98).join(' ')+' A98 98 0 '+(2*count>total?1:0)+' 1 '+point(end,98).join(' ')+' Z'});
+      slice.setAttribute('class',cls);slice.setAttribute('fill',color);
+      slice.setAttribute('stroke','var(--paper)');slice.setAttribute('stroke-width','2');
+      const tip=svgNode('title',{});tip.textContent=label+' · '+count; slice.append(tip);chart.append(slice);
+      if(count/total>=.07){
+        const [x,y]=point(start+count/2,count===total?0:66);
+        const number=svgNode('text',{x,y,'text-anchor':'middle',dy:'.35em',fill:'#24202b','font-weight':600,'font-size':16});
+        number.textContent=count;chart.append(number);
+      }
+      start=end;
+    }
+    const item=el('div','pieitem '+cls),chip=el('span','piechip');
+    chip.style.background=color;
+    item.append(chip,el('span','',label),el('strong','',count+' · '+Math.round(100*count/total)+'%'));
+    if(!level&&count){
+      const bar=el('div','track');stack(bar,counts,count);item.append(bar);
+    }
+    key.append(item);
+  });
+  wrap.append(chart,key);box.append(wrap);
+}
 function breakdown(){
   const box=$('distribution'),original=view==='Category';
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;$('progressLegend').hidden=original;
+  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;$('progressLegend').hidden=original||view==='Level';
   box.replaceChildren();
   if(original)return;
   const songs=data.songs.filter(s=>s.level<=4);
-  function stack(bar,counts){
+  function stack(bar,counts,base=songs.length){
     const info=counts.map((n,i)=>n+' '+levels[i+1]).join(', ');
     bar.title=info;bar.setAttribute('role','img');bar.setAttribute('aria-label',info);
     counts.forEach((n,i)=>{
       if(!n)return;
       const segment=el('i','l'+(i+1));
-      segment.style.width=100*n/(songs.length||1)+'%';
+      segment.style.width=100*n/(base||1)+'%';
       bar.append(segment);
     });
   }
-  if(view==='Level'){
-    const all=el('div','track');
-    stack(all,[1,2,3,4].map(n=>songs.filter(s=>s.level===n).length));
-    box.append(all);
-  }
+  if(!songs.length){box.append(el('p','','No active songs'));return}
   const speeds=['↓ Slow','↘ Slow–mid','→ Mid','↗ Mid–up','↑ Up'];
   const groups=new Map((view==='Tempo'?speeds:view==='Level'?levels.slice(1,5):[]).map(x=>[x,[0,0,0,0]]));
   for(const s of songs){
@@ -291,6 +332,7 @@ function breakdown(){
   }
   const entries=[...groups].map(([key,counts])=>[key,counts.reduce((a,b)=>a+b,0),counts]);
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  if(view==='Feel'||view==='Level'){drawPie(box,entries,songs.length,stack);return}
   for(const [label,count,counts] of entries){
     const row=el('div','distrow'),bar=el('div','track');
     const share=100*count/(songs.length||1);
