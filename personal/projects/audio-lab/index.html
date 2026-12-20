@@ -199,7 +199,7 @@ if(screen(p)){
  if(removal(p)){
  add("h3","When the sides switched");
  add("p","Same sound "+q.same+" · Other sound "+q.flip+" · Tied twice "+q.tied+" · Tied once "+q.mixed);
- add("p","Each row compares the complete mix against one removal on four passages. Repeats only check consistency. The tape and master tests both remove master tape.");return}
+ add("p","Each row compares the complete mix against one removal on four passages. Repeats only check consistency."+(p.id==="tasty-shapes-20261215-removals-01"?" The tape and master tests both remove master tape.":p.id==="tasty-shapes-20261201-ensemble-01"?" The guitar comparison changes EQ and level together.":""));return}
  if(whole(p)){
  const scores=p.labels.map(label=>({label,w:0,l:0,t:0}));
  q.windows.forEach(([x,y,z],i)=>{const [a,b]=p.tests[i].pair;scores[a].w+=x;scores[b].w+=z;scores[a].l+=z;scores[b].l+=x;scores[a].t+=y;scores[b].t+=y});
