@@ -82,8 +82,15 @@ function placement(p=state.pack){return p?.design==="placement"&&p.study==="inst
 function holdout(p=state.pack){return p?.design==="holdout5"&&p.study==="instinct"&&p.protocol==="feel1"}
 function removal(p=state.pack){return p?.design==="remove5"&&p.study==="instinct"&&p.protocol==="feel1"}
 function whole(p=state.pack){return removal(p)||p?.design==="whole4"&&p.study==="instinct"&&p.protocol==="feel1"}
-function screen(p=state.pack){return (whole(p)||holdout(p)||placement(p)||p?.design==="screen2")&&p.study==="instinct"&&p.protocol==="feel1"}
+function standard16(p=state.pack){return p?.design==="standard16"&&p.study==="instinct"&&p.protocol==="feel1"}
+function screen(p=state.pack){return (standard16(p)||whole(p)||holdout(p)||placement(p)||p?.design==="screen2")&&p.study==="instinct"&&p.protocol==="feel1"}
 function buildStages(p){
+ if(standard16(p)){
+ if(p.clips.length!==14||p.labels.length!==2||p.tests.length!==4||p.tests.some((t,i)=>t.pair[0]!==0||t.pair[1]!==1||t.sounds?.length!==2||p.clips.filter(c=>c.contrast===i).length!==[3,3,3,5][i]))throw Error("Invalid standard round");
+ const full=p.clips.map((x,c)=>({id:"std"+c,t:x.contrast,c,f:0,label:"Whole mix",scope:"overall",type:"preference",question:"Which one moves you more?"}));
+ for(const [i,j] of [[0,10],[6,15]]){const a=full[i];full.splice(j,0,{...a,id:"check"+i,type:"repeat",ref:a.id})}
+ return {quick:full,compact:full,full}
+ }
  if(removal(p)){
  if(p.clips.length!==4||p.labels.length!==6||p.tests.length!==5||p.tests.some((t,i)=>t.pair[0]!==0||t.pair[1]!==i+1||t.sounds?.length!==2))throw Error("Invalid removal set");
  const full=Array.from({length:20},(_,i)=>({id:"m"+i,t:(Math.floor(i/4)+[0,2,1,3][i%4])%5,c:i%4,f:0,label:"Whole mix",scope:"overall",type:"preference",question:"Which one moves you more?"}));
@@ -142,7 +149,7 @@ if(p.protocol==="abx2")return abxPlan(p);
  extra.forEach((r,i)=>{full.push(r);if(extra.length>=4&&i===Math.floor(extra.length*.4))full.push({...r,id:"detail-null",ref:r.id,type:"identical"});if(extra.length>=4&&i===Math.floor(extra.length*.8))full.push({...extra[0],id:"detail-repeat",ref:extra[0].id,type:"repeat"})});
  return {quick:quick.length?quick:standard,compact:standard,full}
 }
-function levelName(m){if(screen())return "Mixed";return fast()?({quick:"Quick",compact:"Medium",full:"Long"})[m]:levels[m][0]}
+function levelName(m){if(standard16())return "Standard";if(screen())return "Mixed";return fast()?({quick:"Quick",compact:"Medium",full:"Long"})[m]:levels[m][0]}
 function labelPlans(){if(!state.pack||state.pack.demo)return;for(const [m,[name]] of Object.entries(levels)){const n=state.stages[m].length,done=state.bank.votes.slice(0,n).filter(v=>v!==null).length;pressed(m+"-plan",state.mode===m);say(m+"-plan",fast()?levelName(m)+({quick:" · 8 × 4s",compact:" · +4 × 12s",full:" · +2 × 40s"})[m]:name+" · "+(done===n?"Complete":done?(n-done)+" left":n))}}
 function selectLevel(mode){state.mode=mode;state.plan=state.stages[mode];for(const k of ["votes","order","ratings"])state[k]=state.bank[k].slice(0,state.plan.length);state.trial=0;state.revealed=false;state.choice=0;state.auto=true}
 function startRun(p,mode,fresh){
@@ -152,9 +159,13 @@ function startRun(p,mode,fresh){
  const bank={signature,x:full.map(()=>crypto.getRandomValues(new Uint8Array(1))[0]&1),order:full.map(()=>Math.random()<.5?1:0),votes:Array(n).fill(null),ratings:Array(n).fill(null),exposedAt:null,afterReveal:Array(n).fill(false),origin:null};
  if(saved&&saved.signature===signature&&saved.votes?.length===n&&saved.order?.length===n&&saved.ratings?.length===n){state.bank=saved;state.runId=saved.runId;state.createdAt=saved.createdAt;state.sourceFileId=saved.sourceFileId;selectLevel(saved.mode in levels?saved.mode:mode);return}
  if(screen(p)){
+ const extras=[0,0,1,1];
  for(let k=0;k<p.tests.length;k++){
  const ids=full.map((r,i)=>r.type==="preference"&&r.t===k?i:-1).filter(i=>i>=0);
- if(holdout(p)){for(const [a,b] of [[1,3],[2,4]])bank.order[b]=1-bank.order[a]}
+ if(standard16(p)){
+ const bits=[0,1,...(k===3?[0,1]:[]),extras.splice(Math.floor(Math.random()*extras.length),1)[0]];
+ for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0];
+ }else if(holdout(p)){for(const [a,b] of [[1,3],[2,4]])bank.order[b]=1-bank.order[a]}
  else if(whole(p)||placement(p)||k<2){const bits=(whole(p)||placement(p))?[0,0,1,1]:[0,0,0,1,1,1];for(const i of ids)bank.order[i]=bits.splice(Math.floor(Math.random()*bits.length),1)[0]}
  else{const flip=Number(Math.random()<.5);bank.order[ids[1]]=flip;bank.order[ids[2]]=1-flip}
  }}
@@ -196,6 +207,9 @@ if(screen(p)){
  const q=signal();add("h3","Which sound moved you more?");
  add("p","Each bar shows first choices in the order printed. Grey means tie.");
  q.windows.forEach((a,i)=>{const t=p.tests[i];add("strong",t.title+" · "+t.sounds[0]+" "+a[0]+" / Tie "+a[1]+" / "+t.sounds[1]+" "+a[2]);const bar=add("div","",summary,"signalbar");a.forEach((n,k)=>{if(n){const el=add("span",String(n),bar);el.style.flex=String(n);el.style.background=["#246862","#797979","#984872"][k]}})});
+ if(standard16(p)){
+ add("h3","When the sides switched");add("p","Same sound "+q.same+" · Other sound "+q.flip+" · Tied twice "+q.tied+" · Tied once "+q.mixed);
+ add("p","12 passages, 14 first choices. The two repeats only check consistency. Give the combined mix the most weight.");return}
  if(removal(p)){
  add("h3","When the sides switched");
  add("p","Same sound "+q.same+" · Other sound "+q.flip+" · Tied twice "+q.tied+" · Tied once "+q.mixed);
@@ -299,7 +313,7 @@ const detect=p.protocol==="sensitivity1";$("mono").hidden=detect;
 const feel=p.protocol==="feel1";$("feel-tie").hidden=!feel;$("feel-tie").disabled=state.revealed;if(feel){$("directions").hidden=true;say("test-plan","Which version would you keep listening to? Compare A and B. Release the slider to choose, or tap Tie / unsure. The next passage plays automatically. Some pairs return with sides switched. Reveal at the end.");}else if(p.study==="dynamics4")say("test-plan","32 fresh passages · Keep volume fixed. Press ▶ and compare A, X and B. Replay restarts the phrase on each tap. Continuous keeps it moving. Choose the match to play the next passage. Reveal after all 32.");else if(detect)say("test-plan","Every passage is new. Press ▶, then tap A, B and X to switch. X copies one of them. Choose its match, even if you have to guess. Keep the same earphones and volume. Reveal only when finished.");
 say("progress",done+" / "+state.votes.length+" responses");$("test-progress").max=state.votes.length;$("test-progress").value=done;
 say("round",r.label);say("step-help","");say("prompt",r.question);say("listen-cue",state.auto?"A and B alternate automatically. Tap either for manual listening.":"Manual listening. Tap Auto A/B to alternate.");say("scope-note",abx&&p.study==="dynamics4"?(p.clips[r.c].restartOnSwitch?"Replay · Each tap restarts the phrase.":"Continuous · Switch without restarting."):abx?"Choose a match to start the next clip on A.":r.scope==="overall"?"Whole mix":"Only this quality");say("clip",feel?"": "Excerpt "+(r.c+1)+" of "+p.clips.length);$("panel").className=fast()?"wizard-panel instant":"wizard-panel";$("fast-votes").hidden=!fast();
-if(fast()){say("test-plan","Vote as soon as B starts after the high beep. F = A · Space = tie · J = B. Low beep = end of B. Wait to replay."+(removal()?" 25 pairs · about 6 minutes.":whole()?" 27 pairs · about 6 minutes.":holdout()?" 6 pairs · about 2 minutes.":placement()?" 36 pairs · about 6 minutes.":screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
+if(fast()){say("test-plan","Vote as soon as B starts after the high beep. F = A · Space = tie · J = B. Low beep = end of B. Wait to replay."+(standard16()?" 16 pairs · about 3 minutes.":removal()?" 25 pairs · about 6 minutes.":whole()?" 27 pairs · about 6 minutes.":holdout()?" 6 pairs · about 2 minutes.":placement()?" 36 pairs · about 6 minutes.":screen()?" 34 pairs · about 8 minutes.":" Finish Long before revealing."));say("prompt","Which one moves you more?");say("clip","");$("audition").hidden=true;for(const v of ["A","tie","B"])pressed("pick"+v,state.votes[state.trial]===v);syncPick()}else $("audition").hidden=false;
 say("vote-question",feel?"Release to choose":"Your response");
 pressed("x",state.choice===2);pressed("a",state.choice===0);pressed("b",state.choice===1);pressed("mono",state.mono);pressed("auto",state.auto);const rating=state.ratings[state.trial],slider=$("preference");slider.value=validRating(rating)?sliderPosition(rating):v==="A"?-1:v==="B"?1:0;slider.disabled=state.revealed;slider.dataset.side=Number(slider.value)<0?"A":Number(slider.value)>0?"B":"";const desc=validRating(rating)||v===null?ratingText(validRating(rating)?rating:sliderCode(Number(slider.value))):TEXT[v]+" · strength not recorded";say("preference-readout",desc);slider.setAttribute("aria-valuetext",desc);
 say("next-action",state.revealed?"Results are revealed. Start a new run for another blind test.":v!==null?"Response saved.":"");if(page>=3&&page<lastStep())updateNav();persist()}
@@ -377,7 +391,7 @@ function signal(){
  const pass=complete&&windows[0][2]>=4&&first[1]!==0&&first[3]!==0&&same===1;
  return {windows,first,same,flip,tied,mixed,complete,pass}
  }
- if(whole()||placement())return {windows,same,flip,tied,mixed};
+ if(standard16()||whole()||placement())return {windows,same,flip,tied,mixed};
  if(screen()){
  let forward=0,reverse=0,stable=0,neutral=0;const candidates=[],pairs=[];
  const first=c=>state.plan.findIndex(r=>r.c===c&&r.type==="preference");
