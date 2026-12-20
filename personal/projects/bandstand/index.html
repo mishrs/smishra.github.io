@@ -93,9 +93,9 @@ body:has(dialog[open]){overflow:hidden}
 .views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .legend{row-gap:.3rem}
-#keyLegend[hidden],#distribution[hidden]{display:none}
+#progressLegend[hidden],#keyLegend[hidden],#distribution[hidden]{display:none}
 .distrow{display:grid;grid-template-columns:6.6rem minmax(2rem,1fr) 5.3rem;gap:.45rem;align-items:center;font-size:.86rem;margin:.44rem 0}
-.distrow .track{margin:0;height:.55rem}
+.distrow .track{margin:0;height:.8rem}
 .distrow .track i{background:var(--tone,var(--ink))}
 .distrow strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 </style>
@@ -138,6 +138,7 @@ body:has(dialog[open]){overflow:hidden}
           <div id="bars"></div>
           <div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div>
           <div id="distribution" aria-live="polite" hidden></div>
+          <div id="progressLegend" class="legend" hidden><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot l4"></i>Vibe check</span></div>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -225,13 +226,14 @@ async function getBook(){
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>45))throw Error('Incomplete book');
   return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
-let view='Category';
+const requestedView=new URLSearchParams(location.search).get('view');
+let view=['Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Category';
 const views=document.querySelectorAll('.views button');
-views.forEach(button=>button.onclick=()=>{view=button.textContent;breakdown()});
+views.forEach(button=>button.onclick=()=>{view=button.textContent;breakdown();const url=new URL(location.href);if(view==="Category")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
 function breakdown(){
   const box=$('distribution'),original=view==='Category';
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===view)));
-  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;
+  $('bars').hidden=!original;$('keyLegend').hidden=!original;box.hidden=original;$('progressLegend').hidden=original;
   box.replaceChildren();
   if(original)return;
   const songs=data.songs.filter(s=>s.level<=4);
@@ -267,11 +269,7 @@ function breakdown(){
     row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',count+' · '+Math.round(share)+'%'));
     box.append(row);
   }
-  const legend=el('div','legend');
-  for(let i=1;i<=4;i++){
-    const item=el('span');item.append(el('i','dot l'+i),levels[i]);legend.append(item);
-  }
-  box.append(legend);
+
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
@@ -420,7 +418,7 @@ async function refresh(){
   $('book').hidden=false;overview();render();
 }
 $('refresh').onclick=refresh;
-refresh();
+refresh().then(()=>{if(requestedView&&view!=='Category')$('total').closest('section').scrollIntoView({block:'center'})});
 </script>
 </body>
 </html>
