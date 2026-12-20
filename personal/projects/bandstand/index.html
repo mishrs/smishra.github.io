@@ -113,6 +113,10 @@ body:has(dialog[open]){overflow:hidden}
 .distrow .track{margin:0;height:.8rem}
 .distrow .track i{background:var(--tone,var(--ink))}
 .distrow strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+#stretch{display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap;padding:.25rem .46rem;min-height:30px;font-size:.8rem;line-height:1.1;border-radius:.45rem}
+#stretch[hidden]{display:none}
+#stretch[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#stretch[aria-pressed=true] svg rect{stroke:var(--ink)}
 </style>
 </head>
 <body>
@@ -143,7 +147,10 @@ body:has(dialog[open]){overflow:hidden}
     </section>
     <div id="book" hidden>
       <div class="overview">
-        <section><h2>This rehearsal</h2><ol id="agenda"></ol>
+        <section><div class="line"><h2>This rehearsal</h2>
+          <button id="stretch" type="button" aria-pressed="false" aria-controls="agenda" hidden>
+            <svg width="16" height="14" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2 Q1 1 3 2 L10 7 L17 2 Q19 1 19 2 V14 Q19 15 17 14 L10 9 L3 14 Q1 15 1 14Z" fill="currentColor"/><rect x="8" y="5" width="4" height="6" rx="1" fill="currentColor" stroke="var(--paper)"/></svg>
+            Stretch goal</button></div><ol id="agenda" aria-live="polite"></ol>
 
           </section>
         <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
@@ -195,7 +202,7 @@ function statusText(level){
   return el('span','sr-only',levels[level]+'. ');
 }
 const symbols=['👓','🪩','🍿','🎧'];
-const cacheKey='tasty-shapes.book.v10';
+const cacheKey='tasty-shapes.book.v11';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
 async function read(range){
   const url=new URL(feed);
@@ -225,11 +232,11 @@ function media(s){
 
 
 async function getBook(){
-  const [rows,head]=await Promise.all([read('A7:T'),read('G2:Q5')]);
-  const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video])=>{
+  const [rows,head]=await Promise.all([read('A7:U'),read('G2:Q5')]);
+  const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,first])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
-    return {title,level,type,key:key||'—',feel:feel||'',start,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
+    return {title,level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
   // Allocate whole slots in category order, matching the workbook.
   let points=0;
@@ -286,6 +293,16 @@ function breakdown(){
   }
 
 }
+let stretchTitle='';
+function stretchPick(active,agenda,goals){
+  if(agenda.length!==3&&agenda.length!==4)return;
+  const gap=s=>{
+    const goal=goals[types.indexOf(s.type)];
+    return goal?1-active.filter(x=>x.type===s.type&&x.level===1).length/goal:0;
+  };
+  const available=active.filter(s=>s.level===2&&s.key&&s.key!=='—'&&!agenda.includes(s));
+  return available.sort((a,b)=>gap(b)-gap(a))[0];
+}
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
   $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
@@ -309,10 +326,24 @@ function overview(){
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
   const agenda=jam?[jam,...plan.filter(s=>s!==jam)]:plan;
+  const extra=stretchPick(active,agenda,data.goals),toggle=$('stretch');
+  if(!extra||stretchTitle!==extra.title)stretchTitle='';
+  toggle.hidden=!extra;
+  toggle.setAttribute('aria-pressed',String(!!stretchTitle));
+  if(extra){
+    toggle.title=(stretchTitle?'Remove ':'Add ')+extra.title;
+    toggle.onclick=()=>{stretchTitle=stretchTitle?'':extra.title;overview()};
+    if(stretchTitle){
+      const last=agenda[agenda.length-1];
+      const closing=last===plan[3]&&last.level===1;
+      agenda.splice(agenda.length-Number(closing),0,extra);
+    }
+  }
   const rehearsal=[];
   agenda.forEach((song,index)=>{
-    const slot=plan.indexOf(song)+1,opening=song===jam,closer=slot===4&&song.level===1;
-    const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
+    const opening=song===jam,closer=song===plan[3]&&song.level===1;
+    const slot=opening&&!plan.includes(jam)?0:index+Number(!jam||plan.includes(jam));
+    const taskLabel=song===extra?'Stretch goal':opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
     const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
     const detail=el('small');
@@ -390,14 +421,16 @@ function sectionCue(value,allowSingle=true){
 function cues(s){
   const dl=el('dl','cues');
   let step=0;
-  for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end]]){
-    if(!v||v==='—')continue;
+  const parts=[['Start',s.start],['First vocal',s.first],['Features',s.features],['Return',s.back],['Finish',s.end]];
+  if(!parts.some(([,v])=>v&&v!=='—')){
+    const blank=el('div','cue-note');blank.append(el('dt','','Arrangement'),el('dd','','Not charted yet'));dl.append(blank);
+  }else for(const [label,v] of parts){
     const row=el('div','cue-step');
     const heading=el('dt');
     const marker=el('span','cue-number',String(++step));
     marker.setAttribute('aria-hidden','true');
     heading.append(marker,label);
-    row.append(heading,sectionCue(v));
+    row.append(heading,v&&v!=='—'?sectionCue(v):el('dd','','Unconfirmed'));
     dl.append(row);
   }
   const next=s.next?.replace(/^\d+\s*·\s*/,'');
