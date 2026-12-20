@@ -125,10 +125,15 @@ body:has(dialog[open]){overflow:hidden}
 .distrow .track{height:.65rem;border-radius:1rem}
 .distrow .track i{background:var(--tone,#629dcc);border-radius:inherit}
 .distrow strong{font-weight:600}
-#goalDetail,#goalDetail[open]{background:none;border:0;margin:.55rem 0 0}
-#goalDetail summary{display:list-item;list-style:disclosure-closed;padding:.45rem 0;font-size:.85rem}
-#goalDetail[open] summary{list-style:disclosure-open}
-#goalDetail summary::-webkit-details-marker{display:inline-block}
+#goalDetail[hidden]{display:none}
+@media(max-width:510px),(min-width:670px) and (max-width:1000px){
+  .views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .views button:first-child{grid-column:1/-1}
+  .views button{padding-inline:.18rem;font-size:.78rem}
+}
+@media(max-width:390px),(min-width:670px) and (max-width:780px){
+  .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -170,10 +175,10 @@ body:has(dialog[open]){overflow:hidden}
           </section>
         <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
           <div class="views" role="group" aria-label="Target breakdown">
-            <button type="button" data-view="Category" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Category</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
+            <button type="button" data-view="Progress" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Progress</button><button type="button" data-view="Category" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Category</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
           </div>
-          <div id="distribution" aria-live="polite"></div>
-          <details id="goalDetail"><summary id="progressTitle">Progress toward targets</summary><div id="bars"></div><div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div></details>
+          <div id="distribution" aria-live="polite" hidden></div>
+          <div id="goalDetail" aria-label="Progress toward targets"><div id="bars"></div><div id="keyLegend" class="legend"><span><i class="dot l1"></i>Ready</span><span><i class="dot l2"></i>Rehearse</span><span><i class="dot l3"></i>Prep</span><span><i class="dot"></i>Open</span></div></div>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -262,13 +267,15 @@ async function getBook(){
   return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 const requestedView=new URLSearchParams(location.search).get('view');
-let view=['Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Category';
+let view=['Category','Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Progress';
 const views=document.querySelectorAll('.views button');
-views.forEach(button=>button.onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Category")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
+views.forEach(button=>button.onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Progress")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
 function breakdown(){
   const box=$('distribution');
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('goalDetail').hidden=view!=='Category';
+  $('goalDetail').hidden=view!=='Progress';
+  box.hidden=view==='Progress';
+  if(box.hidden)return;
   box.replaceChildren();
   const songs=data.songs.filter(s=>s.level<=4);
   if(!songs.length){box.append(el('p','','No active songs'));return}
@@ -282,10 +289,12 @@ function breakdown(){
   }
   const entries=[...groups];
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  for(const [label,count] of entries){
+  const palette=['#208f92','#3783ce','#6866d7','#a456bc','#ce477f','#df6252'];
+  for(const [i,[label,count]] of entries.entries()){
     const row=el('div','distrow'),bar=el('div','track');
     const share=count*100/songs.length;
-    const fill=el('i',view==='Level'?'l'+levels.indexOf(label):'');
+    const fill=el('i');
+    fill.style.backgroundColor=palette[Math.round(i*5/Math.max(1,entries.length-1))];
     fill.style.width=share+'%';bar.append(fill);
     row.title=count+' of '+songs.length+' songs';
     row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',Math.round(share)+'%'));
@@ -304,8 +313,7 @@ function stretchPick(active,agenda,goals){
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
-  $('total').textContent=active.length+' songs';
-  $('progressTitle').textContent='Progress toward targets · '+active.filter(s=>s.level===1).length+' ready';
+  $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
   $('bars').replaceChildren();
   data.goals.forEach((goal,i)=>{
     const tally=[1,2,3].map(l=>active.filter(s=>s.type===types[i]&&s.level===l).length);
@@ -501,7 +509,7 @@ async function refresh(){
   $('book').hidden=false;overview();render();
 }
 $('refresh').onclick=refresh;
-refresh().then(()=>{if(location.hash==='#stretch')$('stretch').scrollIntoView({block:'center'});else if(requestedView&&view!=='Category')$('total').closest('section').scrollIntoView({block:'center'})});
+refresh().then(()=>{if(location.hash==='#stretch')$('stretch').scrollIntoView({block:'center'});else if(requestedView&&view!=='Progress')$('total').closest('section').scrollIntoView({block:'center'})});
 </script>
 </body>
 </html>
