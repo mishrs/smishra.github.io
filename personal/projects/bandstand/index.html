@@ -62,7 +62,19 @@ details[open] .summary:after{content:'−'}
 .name b{display:block;font-size:1.045rem}
 .name small{display:block;font-size:.83rem;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
 .key{min-width:2.7rem;text-align:center;background:var(--card);padding:.18rem .36rem;border-radius:.35rem}
-.cues{margin:0;padding:.2rem .8rem .85rem;display:grid;grid-template-columns:5.1rem 1fr;gap:.45rem .6rem;font-size:.96rem}
+.cues{margin:0;padding:.15rem .8rem .65rem;font-size:.96rem}
+.cues:empty{display:none}
+.cue-step{position:relative;display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:baseline;gap:.55em;padding:.38em 0}
+.cue-step dt{display:flex;align-items:center;gap:.55em;font-size:.93em}
+.cue-number{display:inline-grid;place-items:center;width:1.65em;height:1.65em;border:1px solid currentColor;border-radius:50%;font-size:.85em;font-variant-numeric:tabular-nums}
+.cue-step:has(+.cue-step):after{content:"";position:absolute;left:.65em;top:1.98em;bottom:-.21em;width:1px;background:currentColor;opacity:.28}
+.form-sequence{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:.15em;vertical-align:middle;line-height:1}
+.part{display:inline-grid;place-items:center;width:1.6em;height:1.65em;border-radius:.26em;font-weight:700;font-variant-numeric:tabular-nums;color:#162033;box-shadow:inset 0 0 0 1px #15203620}
+.part-A{background:#a2d5ff}.part-B{background:#ffdb7c}.part-C{background:#91e3c1}.part-D{background:#d3bbff}
+.cue-note{padding-top:.45em;font-size:.9em}
+.cue-step+.cue-note{border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);margin-top:.5em}
+.cue-note dt{font-size:.9em;margin-bottom:.15em}
+@media(max-width:540px){.cue-step{grid-template-columns:1fr;padding-left:1.95em;gap:.23em}.cue-number{position:absolute;left:0}.cue-step dd{line-height:1.7}}
 dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
 .inside{padding:0 .8rem .85rem}
 details[open]{background:color-mix(in srgb,var(--tone) 16%,var(--paper))}
@@ -74,7 +86,10 @@ body:has(dialog[open]){overflow:hidden}
 #stage button:disabled{opacity:.4}
 #stage h2{font-size:clamp(1.75rem,6vw,2.7rem);color:#89f0c4}
 #stage .cues{padding:0;font-size:1.2rem;display:block}
-#stage dt{color:#fbe87d;font-size:.96rem;margin-top:.75rem}
+#stage dt{color:#fbe87d}
+#stage .form-sequence{font-size:1.1em}
+#stage .cue-note{font-size:.84em;color:#e0dcd6}
+#stage .cue-step{padding-block:.48em}
 #stage .key{background:#fbe87d;color:#1f1c1a;font-size:1.55rem}
 #stage .pager{margin-top:auto}#stage .pager button{flex:1}
 @media(min-width:670px){.overview{grid-template-columns:1fr 1fr;gap:2.25rem}.tools{grid-template-columns:1fr auto auto}input{grid-column:auto}.intro{padding-top:2.5rem}.name{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.75rem}.name small{font-size:.91rem}summary{padding:.74rem 1rem}}
@@ -351,12 +366,45 @@ function feelLabel(feel){
   holder.append(arrow,el('span','',match[2]));
   return holder;
 }
+function sectionCue(value,allowSingle=true){
+  const line=el('dd');
+  let last=0;
+  for(const hit of value.matchAll(/\b[A-D]+\b/g)){
+    const token=hit[0],before=value.slice(0,hit.index);
+    if(/\b(?:in|key of|chord|on|to|over|from)\s+$/i.test(before))continue;
+    if(token.length===1&&(!allowSingle||!(
+      /(?:bars of|section|melody|vocal|🎸|🎺|🎷|🥁|🎙️|→)\s*$/iu.test(before)||
+      (!before&&/^(?:[A-D])(?:$| ×| →| after | section)/.test(value))
+    )))continue;
+    line.append(value.slice(last,hit.index));
+    const group=el('span','form-sequence');
+    group.setAttribute('role','img');
+    group.setAttribute('aria-label','Section'+(token.length>1?'s ':' ')+[...token].join(', '));
+    for(const letter of token)group.append(el('span','part part-'+letter,letter));
+    line.append(group);
+    last=hit.index+token.length;
+  }
+  line.append(value.slice(last));
+  return line;
+}
 function cues(s){
   const dl=el('dl','cues');
-  for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end],['Next',s.next?.replace(/^\d+\s*·\s*/,'')]]){
-    if(v&&v!=='—')dl.append(el('dt','',label),el('dd','',v));
+  let step=0;
+  for(const [label,v] of [['Start',s.start],['Features',s.features],['Return',s.back],['Finish',s.end]]){
+    if(!v||v==='—')continue;
+    const row=el('div','cue-step');
+    const heading=el('dt');
+    const marker=el('span','cue-number',String(++step));
+    marker.setAttribute('aria-hidden','true');
+    heading.append(marker,label);
+    row.append(heading,sectionCue(v));
+    dl.append(row);
   }
-
+  const next=s.next?.replace(/^\d+\s*·\s*/,'');
+  if(next&&next!=='—'){
+    const note=el('div','cue-note');
+    note.append(el('dt','','Next rehearsal'),sectionCue(next,false));dl.append(note);
+  }
   return dl;
 }
 function render(){
