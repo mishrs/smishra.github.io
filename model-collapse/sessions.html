@@ -110,9 +110,22 @@ main{gap:10px 4%}
 #gate .choices{max-width:300px;margin:0 0 14px}
 #library .choices{margin:0 0 14px auto;max-width:300px}
 @media(max-width:760px){.choices{font-size:11px;gap:12px}}
-#modes:before{content:attr(data-figure);white-space:nowrap}@media(max-width:380px){#modes:before{display:none}}</style>
+#modes:before{content:attr(data-figure);white-space:nowrap}@media(max-width:380px){#modes:before{display:none}}
+#audioFrame{overflow:hidden;width:100%}
+#player{transform-origin:top left}
+#deck,#tracks,#list span,#now{min-width:0}
+#list span,#who{overflow-wrap:anywhere}
+#room,.topnav a,footer a,footer button,#back,#motion,.choices button,#modes button,#filters button{min-height:44px;min-width:44px}
+.topnav a,footer a{display:inline-flex;align-items:center}
+.star,#transport button{width:44px;height:44px}
+#list button{grid-template-columns:136px minmax(0,1fr) auto}
+@media(max-width:760px){#list button{grid-template-columns:minmax(0,1fr) auto;gap:6px}#list span{grid-row:2;grid-column:1/-1}
+#tracks{max-height:none}#find{font-size:16px}#modes{font-size:12px}.choices{font-size:12px}#prefs{font-size:12px}}
+@media(max-width:425px){#modes:before{display:none}}
+@media(max-width:360px){#logo{display:none}#list b{font-size:15px}#list small{font-size:10px}}
+</style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
-<div class=topnav><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><button id=room hidden>Sessions</button><a id=private href="./?v=figures2" class=mono>← Home</a></div></header>
+<div class=topnav><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><button id=room hidden aria-label="Lock sessions">Lock ×</button><a id=private href="./?v=mobile3" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
 <h1>Sessions</h1>
@@ -123,9 +136,9 @@ main{gap:10px 4%}
 <section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
 <section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
-<iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
+<div id=audioFrame><iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe></div>
 </section></main>
-<footer hidden><a href="./?v=figures2">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+<footer hidden><a href="./?v=mobile3">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
 let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false
@@ -199,6 +212,7 @@ async function load(password){
 function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
 function sessions(){
  if(!gate.hidden)return
+ if(!main.hidden)scrollTo(0,0)
  player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=true
  const list=$('#list');list.replaceChildren()
 
@@ -236,6 +250,7 @@ function openSession(g,start=0){
 function select(j){
  i=j;current=active.t[j];let f=bytes(current.f);current.w=f.slice(0,384);current.z=f.slice(384)
  ;[...$('#tracks').children].forEach((r,n)=>r.classList.toggle('active',n===j))
+ $('#tracks').querySelectorAll('.row button:first-child').forEach((b,n)=>b.setAttribute('aria-current',n===j?'true':'false'))
  let item=$('#tracks').children[j],box=$('#tracks')
  $('#now').textContent=current.title||'Take '+String(i+1).padStart(2,'0')
  let offset=item.getBoundingClientRect().top-box.getBoundingClientRect().top
@@ -252,8 +267,21 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')$('#prev').click()
  if(e.key==='ArrowRight')$('#next').click()
 })
-$('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sessions
+$('#back').onclick=$('#find').oninput=sessions
+$('#home').onclick=()=>{if(!gate.hidden)location.assign($('#private').href);else{sessions();scrollTo(0,0)}}
+$('#room').onclick=lock
 $('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
+// Give Drive enough layout width for the complete transport, then fit the result.
+const audioFrame=$('#audioFrame')
+new ResizeObserver(([entry])=>{
+ const w=entry.contentRect.width
+ if(!w)return
+ const scale=Math.min(1,w/544)
+ player.style.width=(w/scale)+'px'
+ player.style.height='202px'
+ player.style.transform='scale('+scale+')'
+ audioFrame.style.height=Math.ceil(202*scale)+'px'
+}).observe(audioFrame)
 function lock(){player.removeAttribute('src');document.body.replaceChildren();location.replace(location.pathname+location.search)}
 $('#lock').onclick=lock
 if(location.hash)history.replaceState(null,'',location.pathname+location.search)
