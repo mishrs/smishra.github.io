@@ -1,0 +1,250 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Sessions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
+:root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;width:min(1160px,92%);background:#0a0a09;color:var(--paper);font:500 16px/1.35 "Space Grotesk","Avenir Next",sans-serif;letter-spacing:-.02em}
+button,input,a{border:none;background:none;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
+button:hover,a:hover,[aria-pressed=true],#room,#last{color:var(--pink)}
+button:disabled{color:#777;cursor:default}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+input{display:block;width:100%;cursor:text;border:1px solid #656264;border-radius:6px;padding:13px;margin:18px 0}
+header,footer,nav,.bar,.row,.row button,#filters,#transport{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #8b8782}
+#home{display:flex;align-items:center;text-align:left;gap:16px;font-size:clamp(25px,3vw,37px);line-height:.84;letter-spacing:-.068em;font-weight:700}
+#logo{width:2.35em}
+small,time,.mono,footer,.pill,#room,#modes,#back,#review-note,#list em{font:400 13px/1.4 var(--mono);letter-spacing:0;color:var(--dim)}
+time,small{white-space:nowrap}
+h1,h2,p{margin:0}
+h1{font-weight:700;letter-spacing:-.055em;line-height:1.04;font-size:clamp(36px,6vw,68px);margin:14px 0}
+h2{font-size:clamp(19px,2.1vw,27px);line-height:1.15;letter-spacing:-.035em;font-weight:500}
+#gate,#library{margin:42px auto;max-width:870px}
+#gate{max-width:640px;margin-top:13vh}
+#filters{justify-content:start;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1px solid #555155;border-radius:6px;padding:10px 15px;color:var(--paper)}
+.pill[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+.row{border-top:1px solid var(--line);padding:0 8px}
+.row button{text-align:left;min-width:0;min-height:44px}
+.row button:first-child{flex:1;overflow-wrap:anywhere}
+#list button{display:grid;grid-template-columns:136px minmax(0,1fr) auto;width:100%;padding:17px 0;gap:22px}
+#list b{font-size:18px;letter-spacing:-.04em}
+#list span{font-size:18px}
+#list em{display:block;margin-top:4px;font-size:12px}
+#list .row:hover{background:#161516}
+main{display:grid;grid-template-columns:minmax(0, .86fr) minmax(470px,1fr);grid-template-areas:"sleeve details" "sleeve deck" "sleeve tracks";align-items:start;gap:20px 6%;margin:36px 0}
+#sleeve{grid-area:sleeve;align-self:start;position:sticky;top:20px}
+#art{display:block;width:100%;aspect-ratio:1}
+#modes{border-top:1px solid var(--line);gap:3px}
+#modes button{padding:13px 0}
+#details{grid-area:details}
+#date{font-size:clamp(34px,4.4vw,56px);margin:14px 0 7px}
+#review-note{font-size:11px;margin-top:9px}
+#back{min-height:32px;color:var(--pink)}
+#deck{grid-area:deck;background:#222123;border:1px solid #403b40;border-radius:9px;overflow:hidden}
+#transport{gap:8px;padding:6px;background:#191819}
+#transport button{border:1px solid #494549;border-radius:5px;width:44px;height:38px;display:grid;place-items:center;flex:none}
+#transport svg{width:16px;height:16px;fill:currentColor}
+#now{font-size:17px;letter-spacing:-.025em;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--pink)}
+#player{display:block;width:100%;height:188px;border:none;background:#28292b}
+#tracks{grid-area:tracks;max-height:min(42vh,390px);overflow:auto;scrollbar-width:thin;scrollbar-color:#675a61 transparent}
+#tracks .row{gap:8px}
+#tracks .row button:first-child{padding:12px 0}
+#tracks span{flex:1}
+.star{width:38px;justify-content:center;font-size:21px;color:#aaa5a2}
+.star[aria-pressed=true]{color:var(--pink)}
+.active{background:#281820;box-shadow:inset 2px 0 var(--pink)}
+.active :is(button:first-child,small,time){color:var(--pink)}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:15px 0;flex-wrap:wrap}
+#prefs{font-size:13px;color:#aca8a3;margin:0 0 20px;font-weight:400}
+@media(max-width:900px){
+header{padding:16px 0}
+main{grid-template-areas:"sleeve details" "modes modes" "deck deck" "tracks tracks";grid-template-columns:30% 1fr;align-items:center;gap:16px 5%;margin:18px auto;max-width:690px}
+#sleeve{position:static;align-self:center}
+#modes{grid-area:modes;justify-content:space-around;border:none}
+#modes button{padding:4px 0}
+#details{min-width:0}
+#date{font-size:clamp(30px,6vw,46px);margin:7px 0}
+#tracks{max-height:38vh}
+#review-note{margin-top:6px}
+#list button{grid-template-columns:124px 1fr auto;gap:12px}
+}
+@media(max-width:620px){
+#home{gap:8px;font-size:23px}#room{font-size:11px}
+#list button{grid-template-columns:1fr auto;gap:6px;padding:12px 0}
+#list span{grid-row:2;grid-column:1/-1;font-size:16px}
+#list b{font-size:17px}
+#filters .pill{padding:9px;font-size:11px}
+#library{margin:22px auto}
+#details .bar{flex-wrap:wrap;gap:0 8px}
+small,time,#back,#modes,#filters,.mono,footer{font-size:11px}
+#date{font-size:clamp(24px,6.7vw,37px)}h2{font-size:17px}
+#review-note{font-size:10px}
+#player{height:196px}
+main{gap:10px 4%}
+.row{padding:0 5px}
+#tracks .row button:first-child{gap:9px;font-size:15px}
+#tracks .row{gap:3px}
+#now{font-size:15px}
+}
+#gate{max-width:440px;margin:clamp(36px,10vh,120px) auto}
+#orbit{width:78%;max-width:300px;margin-bottom:12px}
+#gate h1{margin:0 0 28px;font-size:clamp(50px,9vw,82px)}
+#gate label,#info{font:13px/1.5 var(--mono);color:var(--dim)}
+.entry{display:flex;gap:10px;margin:10px 0 15px}
+#pass{margin:0;min-width:0;font:18px var(--mono)}
+#enter{border-radius:6px;background:var(--pink);color:#100c0e;white-space:nowrap;padding:0 20px;font-weight:700}
+#enter:disabled{opacity:.6}
+#info{color:var(--pink)}
+#lock{color:var(--pink)}
+</style>
+<header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
+<button id=room hidden>Sessions</button><a id=private href="./" class=mono>← Home</a></header>
+<section id=gate>
+<svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
+<h1>Sessions</h1>
+<form id=unlock><label for=pass>Listening room password</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
+<p id=info role=status aria-live=polite></p></section>
+<section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
+<section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
+<h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
+<section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
+<iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
+</section></main>
+<footer hidden><a href="./">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+<script>
+const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
+let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false
+function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
+function remember(uid){
+ namespace='mc-prefs-v1-'+uid
+ try{prefs=JSON.parse(localStorage.getItem(namespace))||{}}catch{prefs={}}
+ prefs.stars??={};mode=[0,1,2,3].includes(prefs.mode)?prefs.mode:0
+}
+function clock(d){return (d>=3600?Math.floor(d/3600)+':':'')+String(Math.floor(d/60)%60).padStart(d>=3600?2:1,'0')+':'+String(d%60).padStart(2,'0')}
+function lengthOf(g){return clock(g.t.reduce((s,t)=>s+t.d,0))}
+function fav(t){return !!prefs.stars[t.ref]}
+async function refFor(id){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(hash).slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+function draw(){
+ let c=art.getContext('2d'),{w,z}=current;[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!w;
+ c.fillStyle=['#0a0a09','#050c19','#100d13','#141210'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
+ if(!w){c.font='bold 74px Helvetica';c.fillText('Take '+(i+1),90,600);return}
+ const oval=(x,y,r,s,b=0,fill=false)=>{c.beginPath();c.ellipse(x,y,r,s,b,0,2*pi);fill?c.fill():c.stroke()};
+ let avg=(v,j)=>v.slice(j*8,j*8+8).reduce((a,b)=>a+b,0)/2040;
+ let phase=avg(z,13)*7+avg(w,25)*5;
+ if(mode<2){
+ if(mode)for(let j=0;j<384;j++)oval((j*103+z[j]*7)%1200,(j*47+w[j]*3)%1200,0.5+w[j]/170,0.5+w[j]/170,0,true);
+ for(let j=0;j<48;j++){let f=(48-j)/48,r=520*f,e=avg(w,j),q=avg(z,j),angle=(mode?1.32:.38)*Math.sin(phase+j*.074)*(.25+q),x=1100-r*Math.cos(angle),y=600-r*Math.sin(angle);c.lineWidth=1+e*2;c.strokeStyle=mode?'#c9d6efab':'#f6f1e4';oval(x,y,r,f*(220+245*e+42*Math.sin(j*.11+phase)),angle)}
+ c.fillStyle='#ff619e';oval(1100,600,16,16,0,true)
+ }else if(mode===2){
+ for(let j=-24;j<76;j++){let m=(j+48)%48,e=avg(w,m),q=avg(z,m);c.strokeStyle=['#ff935e','#c980ae','#a382de','#ed613e','#ffd3b1'][Math.floor((j+25)/7)%5];c.lineWidth=5+e*14;c.beginPath();for(let x=0;x<1210;x+=4){let y=j*24+160*Math.sin(x/242+j*.092+phase)+85*Math.cos(x/128-j*.08+q*.45)+e*14;c.lineTo(x,y)}c.stroke()}
+ }else{c.fillStyle='#df377a';oval(600,600,515,515,0,true);for(let j=0;j<24;j++){let k=j*2,b=j<12,y=32+j*48,l=145+avg(w,k)*625;c.fillStyle=b?'#f1e6cf':'#141210';c.fillRect(b?1200-l:0,y,l,9+avg(z,k)*26)}
+ let seed=1;c.fillStyle='#0003';for(let j=0;j<95000;j++){seed=seed*16807%2147483647;c.fillRect(seed%1200,(seed>>12)%1200,2,2)}}
+}
+function download(data,name){let l=document.createElement('a');l.href=data;l.download=name;l.click()}
+$('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
+window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
+
+;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;prefs.mode=j;save();draw()})
+const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+async function openArchive(password,db){
+ if(db.v!==2)throw Error('version')
+ const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(db.salt),iterations:600000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['decrypt'])
+ const blob=bytes(db.payload)
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},key,blob.slice(12))
+ return JSON.parse(new TextDecoder().decode(plain))
+}
+async function load(password){
+ const enter=$('#enter')
+ if(enter.disabled)return
+ enter.disabled=true
+ try{
+ $('#info').textContent='Opening sessions…'
+ const response=await fetch('./rooms.json?v=2-'+Math.floor(Date.now()/60000),{cache:'no-store'})
+ if(!response.ok)throw Error('network')
+ let archive=await openArchive(password,await response.json())
+ remember('sessions')
+ groups=await Promise.all(archive.map(async([d,p,t,label=''])=>{
+ await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
+ return {label,iso:d,review:!label&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ }))
+ gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
+ $('#prefs').hidden=false;$('#review').hidden=true
+ let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last))
+ sessions()
+ }catch(e){
+ $('#info').textContent=e.name==='OperationError'?'Incorrect password. Try again.':'Sessions unavailable. Reload and try again.'
+ $('#pass').focus()
+ }finally{enter.disabled=false}
+}
+function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+function sessions(){
+ if(!gate.hidden)return
+ player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=true
+ const list=$('#list');list.replaceChildren()
+
+ $('#stars').setAttribute('aria-pressed',onlyStars);$('#review').setAttribute('aria-pressed',onlyReview)
+ let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last));$('#last').hidden=!last
+ if(last)$('#last').onclick=()=>openSession(last,last.t.findIndex(t=>t.ref===prefs.last))
+ let q=$('#find').value.trim().toLowerCase().split(/\s+/)
+ for(let g of groups){
+ if(onlyReview&&!g.review)continue
+ let tags=(g.who+' '+g.who.replaceAll('-', ' · ')+' '+g.date+' '+g.iso).toLowerCase()
+ let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().includes(s)))
+ if(!found.length)continue
+ let r=node('div','',list);r.className='row';let b=node('button','',r)
+ node('b',g.date,b);let desc=node('span',g.who,b)
+ let titles=found.map(t=>t.title).filter(Boolean)
+ if(titles.length)node('em',titles.slice(0,2).join('  /  ')+(titles.length>2?' …':''),desc)
+ node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g)+'  ›',b);b.onclick=()=>openSession(g,g.t.indexOf(found[0]))
+ }
+ if(!list.children.length)list.textContent=groups.length?'No matching sessions.':'No sessions assigned yet.'
+}
+$('#stars').onclick=()=>{onlyStars=!onlyStars;sessions()}
+$('#review').onclick=()=>{onlyReview=!onlyReview;sessions()}
+$('#clear').onclick=()=>{$('#find').value='';onlyReview=onlyStars=false;sessions()}
+function openSession(g,start=0){
+ active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=false
+ $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=true;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
+ $('#tracks').replaceChildren()
+ g.t.forEach((t,j)=>{let r=node('div','',$('#tracks'));r.className='row'
+ let b=node('button','',r);node('small',String(j+1).padStart(2,'0'),b);node('span',t.title||'Take '+String(j+1).padStart(2,'0'),b);node('time',clock(t.d),b);b.onclick=()=>{if(j!==i)select(j)}
+ let star=node('button','',r);star.className='star';star.setAttribute('aria-label','Favourite take '+(j+1))
+ function update(){star.textContent=fav(t)?'★':'☆';star.setAttribute('aria-pressed',fav(t))}
+ star.onclick=()=>{if(fav(t))delete prefs.stars[t.ref];else prefs.stars[t.ref]=true;save();update()};update()})
+ $('#tracks').scrollTop=0;select(start);scrollTo(0,0)
+}
+function select(j){
+ i=j;current=active.t[j];let f=bytes(current.f);current.w=f.slice(0,384);current.z=f.slice(384)
+ ;[...$('#tracks').children].forEach((r,n)=>r.classList.toggle('active',n===j))
+ let item=$('#tracks').children[j],box=$('#tracks')
+ $('#now').textContent=current.title||'Take '+String(i+1).padStart(2,'0')
+ let offset=item.getBoundingClientRect().top-box.getBoundingClientRect().top
+ if(offset<0)box.scrollTop+=offset;else if(offset+item.offsetHeight>box.clientHeight)box.scrollTop+=offset+item.offsetHeight-box.clientHeight
+ prefs.last=current.ref;save();$('#prev').disabled=j===0;$('#next').disabled=j===active.t.length-1
+ draw();let base='https://drive.google.com/file/d/'+current.id
+ player.hidden=false;player.src=base+'/preview';$('#direct').href=base+'/view'
+}
+$('#prev').onclick=()=>select(i-1);$('#next').onclick=()=>select(i+1)
+document.addEventListener('keydown',e=>{
+ if(!gate.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return
+ if(e.key==='/'){e.preventDefault();sessions();$('#find').focus()}
+ if(main.hidden)return
+ if(e.key==='ArrowLeft')$('#prev').click()
+ if(e.key==='ArrowRight')$('#next').click()
+})
+$('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sessions
+$('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
+function lock(){player.removeAttribute('src');document.body.replaceChildren();location.replace(location.pathname)}
+$('#lock').onclick=lock
+if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+window.onhashchange=()=>history.replaceState(null,'',location.pathname+location.search)
+window.addEventListener('pagehide',()=>{if(!gate.hidden)return;player.removeAttribute('src');document.body.replaceChildren()})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+$('#orbit').innerHTML=Array.from({length:23},(_,i)=>{let f=(23-i)/23;return '<ellipse cx="'+(304-213*f)+'" cy="56" rx="'+(88*f)+'" ry="'+(52*f)+'" stroke="currentColor" stroke-width=".95" fill="none"/>'}).join('')+'<circle cx="304" cy="56" r="5" fill="#ff72a9"/>'
+const compact=matchMedia('(max-width:900px)')
+function arrange(){if(compact.matches)$('#details').after($('#modes'));else $('#sleeve').append($('#modes'))}
+compact.addEventListener('change',arrange);arrange()
+
+</script></html>
