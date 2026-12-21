@@ -129,7 +129,7 @@ body:has(dialog[open]){overflow:hidden}
 #playlistBar [hidden],#editor[hidden]{display:none}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
 .direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
-.tempo{display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
+.tempo{max-width:100%;display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
 .resources .direction{margin-left:.2em}
 .views{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
 .views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
@@ -161,6 +161,28 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:390px),(min-width:670px) and (max-width:780px){
   .views{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.setTools,#naming{display:flex;align-items:center;gap:.35rem;margin:.65rem 0 .15rem}
+.setTools select,#naming input{flex:1;width:0}
+.setTools button,#naming button{font-size:.91rem;padding:.4rem .55rem}
+.setTools [hidden],#naming[hidden],#order[hidden]{display:none}
+#order{max-height:42dvh;overflow:auto}
+#stage h2,#agenda .task{min-width:0;overflow-wrap:anywhere}
+#stage .key,.summary .key{flex:none}
+#stage .pager button{padding-inline:.3rem}
+#stage .resources a{color:#aee1ff}
+#stage .resources{margin-inline:0}
+@media(max-width:540px){
+  #playlistBar{gap:.32rem}
+  #playlistBar button{padding-inline:.46rem;font-size:.87rem}
+  .setTools button,#naming button{padding-inline:.4rem}
+  .setTools select{padding-inline:.36rem}
+  #stage article{gap:.65rem}
+  #stage .cue-step{padding-block:.32em}
+  #stage .cue-step dd{line-height:1.42}
+  #chart p{margin:.55rem 0}
+  .summary{padding-block:.55rem}
+  .name b{font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -190,7 +212,7 @@ body:has(dialog[open]){overflow:hidden}
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
-      <div id="sharedSet" hidden><button id="reopenSet">Open shared set</button><span id="setNote" class="small" role="status"></span></div>
+      <div id="sharedSet" hidden><button id="reopenSet">Open shared set</button><button id="keepShared">Save shared set</button><span id="setNote" class="small" role="status"></span></div>
       <div class="overview">
         <section><div class="line"><h2>This rehearsal</h2>
           <button id="stretch" type="button" aria-label="Stretch goal" title="Stretch goal" aria-pressed="false" aria-controls="agenda" disabled>
@@ -212,6 +234,17 @@ body:has(dialog[open]){overflow:hidden}
       </div>
       <section>
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
+        <div class="setTools">
+          <select id="setPicker" aria-label="Saved playlists"></select>
+          <button id="newSet">New</button>
+          <button id="saveAs">Save as</button>
+          <button id="deleteSet" hidden>Delete</button>
+        </div>
+        <form id="naming" hidden>
+          <input id="setName" required maxlength="70" placeholder="Show or set name" aria-label="Show or set name" autocomplete="off">
+          <button>Save</button><button type="button" id="cancelName">Cancel</button>
+        </form>
+        <div id="saveStatus" role="status" class="small"></div>
         <div id="playlistBar">
           <button id="editSet" aria-expanded="false" aria-controls="editor">Playlist</button>
           <button id="playSet" hidden>Start playlist</button>
@@ -220,7 +253,7 @@ body:has(dialog[open]){overflow:hidden}
           <div id="shareMessage" class="small" role="status"></div>
         </div>
         <div id="editor" hidden>
-          <div class="small" id="pickHint">Tap + beside songs in playing order. Saved in this browser.</div>
+          <div class="small" id="pickHint">Tap + to add songs in order. Changes save in this browser.</div>
           <ol id="order" aria-label="Playing order"></ol>
         </div>
         <div class="tools">
@@ -497,22 +530,92 @@ try{
   const saved=JSON.parse(localStorage.getItem(playlistKey));
   if(Array.isArray(saved))chosen=[...new Set(saved.filter(x=>typeof x==='string'))];
 }catch{}
+// The original playlist remains available as the draft. Named sets are independent copies.
+const setsKey='tasty-shapes.sets.v1';
+let sets=new Map(),activeName='',namingMode='',reviewing=false;
+const draft=chosen;
+try{
+  const saved=JSON.parse(localStorage.getItem(setsKey));
+  if(saved){
+    for(const [name,list] of saved.entries){
+      if(typeof name==='string'&&name&&Array.isArray(list)&&list.every(t=>typeof t==='string'))sets.set(name,list);
+    }
+    if(sets.has(saved.active)){activeName=saved.active;chosen=sets.get(activeName)}
+  }
+}catch{}
+function persist(){
+  try{
+    if(!activeName)localStorage.setItem(playlistKey,JSON.stringify(draft));
+    localStorage.setItem(setsKey,JSON.stringify({active:activeName,entries:[...sets]}));
+    $('saveStatus').textContent='';
+    return true;
+  }catch{
+    $('saveStatus').textContent='Could not save in this browser. Copy a link before closing.';
+    return false;
+  }
+}
+function picker(){
+  const picker=$('setPicker');
+  picker.replaceChildren();
+  for(const name of ['',...sets.keys()]){
+    const option=el('option','',name||'Draft');
+    option.value=name;picker.append(option);
+  }
+  picker.value=activeName;
+  $('deleteSet').hidden=!activeName;
+}
+function selectSet(name,edit=false){
+  activeName=name;chosen=sets.get(name)||draft;editing=edit;reviewing=false;
+  $('naming').hidden=true;
+  persist();picker();render();
+}
+$('setPicker').onchange=e=>selectSet(e.target.value);
+function askName(mode){
+  namingMode=mode;
+  $('naming').hidden=false;
+  const input=$('setName');
+  input.value='';input.setCustomValidity('');input.focus();
+  input.scrollIntoView({block:'center'});
+}
+$('newSet').onclick=()=>askName('empty');
+$('saveAs').onclick=()=>askName('copy');
+$('keepShared').onclick=()=>askName('shared');
+$('cancelName').onclick=()=>$('naming').hidden=true;
+$('setName').oninput=e=>e.target.setCustomValidity('');
+$('naming').onsubmit=e=>{
+  e.preventDefault();
+  const input=$('setName'),name=input.value.trim();
+  if(!name||[...sets.keys(),'Draft'].some(n=>n.toLowerCase()===name.toLowerCase())){
+    input.setCustomValidity('Enter a different name.');input.reportValidity();return;
+  }
+  const list=namingMode==='shared'?readSet(location.hash):namingMode==='copy'?[...chosen]:[];
+  sets.set(name,list);
+  selectSet(name,!list.length);
+};
+$('deleteSet').onclick=()=>{
+  if(!activeName||!confirm('Delete “'+activeName+'” from this browser?'))return;
+  sets.delete(activeName);selectSet('');
+};
+picker();
 function playlist(){
   const book=new Map(data.songs.map(s=>[s.title,s]));
   return chosen.map(title=>book.get(title)).filter(Boolean);
 }
 function updateSet(save=false){
-  if(save)try{localStorage.setItem(playlistKey,JSON.stringify(chosen))}
-  catch{$('pickHint').textContent='Browser storage unavailable. Changes last until you reload.'}
+  if(save)persist();
+  if(!chosen.length)reviewing=false;
+  $('order').hidden=!reviewing;
+  $('reviewSet').textContent=reviewing?'Add':'Review';
+  $('reviewSet').setAttribute('aria-expanded',reviewing);
   const n=playlist().length;
-  $('editSet').textContent=editing?'Done':chosen.length?'Playlist ('+chosen.length+')':'Build playlist';
+  $('editSet').textContent=editing?'Done':chosen.length?'Edit ('+chosen.length+')':'Build playlist';
   $('editSet').setAttribute('aria-expanded',editing);
   $('playlistBar').classList.toggle('editing',editing);
   $('editor').hidden=!editing;
   $('playSet').hidden=!n;
   $('shareSet').hidden=!n;
   $('shareMessage').replaceChildren();
-  $('playSet').textContent='Start playlist · '+n;
+  $('playSet').textContent='Stage · '+n;
   $('reviewSet').hidden=!editing||!chosen.length;
   if(!editing)return;
   for(const b of $('list').querySelectorAll('.pick')){
@@ -541,8 +644,11 @@ function updateSet(save=false){
     $('order').append(row);
   });
 }
-$('editSet').onclick=()=>{editing=!editing;render()};
-$('reviewSet').onclick=()=>$('playlistBar').parentElement.scrollIntoView({block:'start'});
+$('editSet').onclick=()=>{editing=!editing;reviewing=editing&&chosen.length>0;render()};
+$('reviewSet').onclick=()=>{
+  reviewing=!reviewing;updateSet();
+  $('playlistBar').parentElement.scrollIntoView({block:'start'});
+};
 $('playSet').onclick=()=>openStage(0,playlist());
 // The fragment carries ordered titles only. Resolve charts from the current book
 // without writing to the recipient's local playlist.
@@ -550,7 +656,7 @@ function setLink(songs){
   const bytes=new TextEncoder().encode(JSON.stringify(songs.map(s=>s.title)));
   const token=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  return location.origin+location.pathname+'?v=share1#set='+token;
+  return location.origin+location.pathname+'?v=sets2#set='+token;
 }
 function readSet(hash){
   if(!/^#set=[A-Za-z0-9_-]{1,32768}$/.test(hash))return [];
@@ -584,7 +690,7 @@ function loadShared(){
   const titles=readSet(hash),book=new Map(data.songs.map(s=>[s.title,s]));
   shared=titles.map(t=>book.get(t)).filter(Boolean);
   const missing=titles.length-shared.length;
-  $('reopenSet').hidden=!shared.length;
+  $('reopenSet').hidden=$('keepShared').hidden=!shared.length;
   $('setNote').textContent=!titles.length?'Invalid playlist link. Ask for a new link.':
     missing?missing+' of '+titles.length+' songs unavailable. Check for renamed songs or refresh the book.':'';
   if(autoOpen&&shared.length)openStage(0,shared);
