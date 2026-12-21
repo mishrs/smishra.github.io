@@ -1,22 +1,102 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Listening room</title>
-<style>
-*{box-sizing:border-box}body{background:#0a0a09;color:#f6f1e4;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin:auto;width:min(1240px,92%);--red:#ff619e;--line:#474642}button,input,a{color:inherit;font:inherit;background:none;border:none;text-decoration:none;padding:0;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{color:var(--red)}header,nav,.row,.bar,.controls,footer{display:flex;align-items:center;gap:18px}header,footer{padding:25px 0;border-bottom:1px solid #aaa69b;justify-content:space-between}header button:first-child{font-size:clamp(22px,3vw,40px);font-weight:850;line-height:.79;letter-spacing:-.075em;text-align:left;display:flex;align-items:center;gap:14px}svg{width:2.6em}small,footer,.mono,time{font:13px "SFMono-Regular",Menlo,monospace;color:#bdb8ae}main{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6%;margin:5vh 0}canvas{display:block;width:100%}#art{border:1px solid var(--line)}h1{font-size:clamp(36px,5vw,76px);letter-spacing:-.067em;margin:22px 0 4px;line-height:1}h2{font-size:clamp(19px,2vw,29px);letter-spacing:-.04em;margin:0 0 32px;font-weight:500}.row{border-top:1px solid var(--line);min-height:52px;padding:0 8px;gap:12px}.row button{display:flex;align-items:center;gap:14px;text-align:left;flex:1;padding:15px 0;min-width:0;overflow-wrap:anywhere}.row a{padding:10px 4px}.active{background:#231911}.active button,.active time,.active small{color:var(--red)}time{margin-left:auto}nav{justify-content:space-between;padding:15px 0;gap:8px;font-size:14px}#wave{height:78px;margin:22px 0 12px;cursor:crosshair}.controls{gap:14px}.controls button{font-size:18px}#play{background:var(--red);color:black;border-radius:50%;width:45px;height:45px;flex:none}input[type=range]{min-width:35px;width:100%;accent-color:var(--red)}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}#status{color:#d5cfc3;font-size:14px;line-height:1.45}#find,.pill{padding:10px 14px;border:1px solid #77736b;border-radius:6px}#find{width:100%;margin:20px 0;cursor:text}.bar{justify-content:space-between}#list button{width:100%;justify-content:space-between}#list{margin-bottom:40px}#list b{flex:1}#list small{text-align:right}#library{max-width:900px;margin:40px auto}#takes{max-height:310px;overflow:auto}[hidden]{display:none!important}#title{overflow-wrap:anywhere}#help{max-width:660px;line-height:1.55}#change{font-size:14px}#notice{min-height:16px}
-@media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:16px 0}#sleeve{width:min(100%,38vh);margin:auto}header{padding:18px 0;gap:6px}header button:first-child{gap:6px}header .pill{font-size:12px}nav{font-size:12px}h1{margin:10px 0 4px}h2{margin-bottom:16px}.row{min-height:43px}.row button{padding:12px 0;font-size:14px}#wave{height:50px;margin:10px 0}.controls{gap:8px}#list button{flex-wrap:wrap}#list b{min-width:52%}#list small{font-size:11px}footer{font-size:11px}}
-#gate{margin:12vh auto;max-width:680px}#gate input{cursor:text;width:100%;border:1px solid #555;padding:14px;margin:18px 0}h1{font-size:clamp(34px,4.6vw,68px)}.mono,small,time,footer,#modes,#back,.row small,.pill,#room{font:13px Menlo,monospace}#room{color:var(--red)}#player{width:100%;border:0;height:125px;background:#141414;display:block;margin-top:18px}#tracks{max-height:310px;overflow:auto}.active{background:#26171f}.row.active small{color:var(--red)}.row span{flex:1}.row a{font-size:18px}#list b{min-width:120px}#list small{margin-left:auto}#list .row{padding:8px}#art{border:0}#now{color:#aaa;margin:16px 0}#save{margin-top:12px}#lock{font:12px Menlo,monospace}footer{margin-top:30px}#player[hidden]{display:none}.bar{flex-wrap:wrap}#back{padding:10px 0}#sleeve{max-width:520px}#who{color:#ddd}#modes button{padding:8px 0}#modes{gap:4px}#logo{max-width:96px}#date{margin-top:14px}#library{margin-top:28px}@media(max-width:740px){#room{font-size:11px}#logo{max-width:50px}#modes{font-size:11px}#sleeve{width:min(100%,31vh)}#tracks{max-height:185px}#player{height:110px}#list b{min-width:105px}#list .row{padding:2px}#list button{gap:5px}#list small{font-size:10px}#list span{min-width:100px}header{padding:17px 0}}
-#tracks .star{flex:0 0 40px;justify-content:center;font-size:22px;padding:8px}#tracks .row{gap:4px}#tracks .star[aria-pressed=true],#stars[aria-pressed=true],#review[aria-pressed=true]{color:var(--red)}
-#filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}#filters button{font-size:12px}#last{color:var(--red)}#list span{line-height:1.45}#list em{display:block;font:12px Menlo,monospace;color:#c1bdb5;font-style:normal;margin-top:4px}#list button{display:grid;grid-template-columns:135px 1fr auto}#tracks .active{border-left:2px solid var(--red)}#tracks .active button:first-child{font-weight:600}#tracks .row button:first-child{font-size:17px}#tracks .row time{white-space:nowrap}#tracks .row button span{text-align:left}#total{font-size:12px}#prefs{margin:16px 0 30px;color:#aba69d;font-size:13px;line-height:1.5}#prev:disabled,#next:disabled{color:#888;cursor:default}#review-note{font:12px Menlo,monospace;color:var(--red);margin:-15px 0 16px}#tracks{overscroll-behavior:contain}#tracks button{min-height:44px}
-@media(max-width:640px){#list button{grid-template-columns:1fr auto}#list span{grid-column:1/-1;grid-row:2}#list .row button{padding:10px 0}#tracks .row button:first-child{font-size:15px}#tracks .row button{gap:8px}#tracks .row{padding:0 2px}#total{font-size:11px}#who{font-size:18px}#tracks .row small{font-size:11px}#filters .pill{padding:10px}#date{font-size:36px}#sleeve{width:min(100%,32vh)}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
+:root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;width:min(1160px,92%);background:#0a0a09;color:var(--paper);font:500 16px/1.35 "Space Grotesk","Avenir Next",sans-serif;letter-spacing:-.02em}
+button,input,a{border:none;background:none;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
+button:hover,a:hover,[aria-pressed=true],#room,#last{color:var(--pink)}
+button:disabled{color:#777;cursor:default}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+input{display:block;width:100%;cursor:text;border:1px solid #656264;border-radius:6px;padding:13px;margin:18px 0}
+header,footer,nav,.bar,.row,.row button,#filters,#transport{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #8b8782}
+#home{display:flex;align-items:center;text-align:left;gap:16px;font-size:clamp(25px,3vw,37px);line-height:.84;letter-spacing:-.068em;font-weight:700}
+#logo{width:2.35em}
+small,time,.mono,footer,.pill,#room,#modes,#back,#review-note,#list em{font:400 13px/1.4 var(--mono);letter-spacing:0;color:var(--dim)}
+time,small{white-space:nowrap}
+h1,h2,p{margin:0}
+h1{font-weight:700;letter-spacing:-.055em;line-height:1.04;font-size:clamp(36px,6vw,68px);margin:14px 0}
+h2{font-size:clamp(19px,2.1vw,27px);line-height:1.15;letter-spacing:-.035em;font-weight:500}
+#gate,#library{margin:42px auto;max-width:870px}
+#gate{max-width:640px;margin-top:13vh}
+#filters{justify-content:start;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1px solid #555155;border-radius:6px;padding:10px 15px;color:var(--paper)}
+.pill[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+.row{border-top:1px solid var(--line);padding:0 8px}
+.row button{text-align:left;min-width:0;min-height:44px}
+.row button:first-child{flex:1;overflow-wrap:anywhere}
+#list button{display:grid;grid-template-columns:136px minmax(0,1fr) auto;width:100%;padding:17px 0;gap:22px}
+#list b{font-size:18px;letter-spacing:-.04em}
+#list span{font-size:18px}
+#list em{display:block;margin-top:4px;font-size:12px}
+#list .row:hover{background:#161516}
+main{display:grid;grid-template-columns:minmax(0, .86fr) minmax(470px,1fr);grid-template-areas:"sleeve details" "sleeve deck" "sleeve tracks";align-items:start;gap:20px 6%;margin:36px 0}
+#sleeve{grid-area:sleeve;align-self:start;position:sticky;top:20px}
+#art{display:block;width:100%;aspect-ratio:1}
+#modes{border-top:1px solid var(--line);gap:3px}
+#modes button{padding:13px 0}
+#details{grid-area:details}
+#date{font-size:clamp(34px,4.4vw,56px);margin:14px 0 7px}
+#review-note{font-size:11px;margin-top:9px}
+#back{min-height:32px;color:var(--pink)}
+#deck{grid-area:deck;background:#222123;border:1px solid #403b40;border-radius:9px;overflow:hidden}
+#transport{gap:8px;padding:6px;background:#191819}
+#transport button{border:1px solid #494549;border-radius:5px;width:44px;height:38px;display:grid;place-items:center;flex:none}
+#transport svg{width:16px;height:16px;fill:currentColor}
+#now{font-size:17px;letter-spacing:-.025em;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--pink)}
+#player{display:block;width:100%;height:188px;border:none;background:#28292b}
+#tracks{grid-area:tracks;max-height:min(42vh,390px);overflow:auto;scrollbar-width:thin;scrollbar-color:#675a61 transparent}
+#tracks .row{gap:8px}
+#tracks .row button:first-child{padding:12px 0}
+#tracks span{flex:1}
+.star{width:38px;justify-content:center;font-size:21px;color:#aaa5a2}
+.star[aria-pressed=true]{color:var(--pink)}
+.active{background:#281820;box-shadow:inset 2px 0 var(--pink)}
+.active :is(button:first-child,small,time){color:var(--pink)}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:15px 0;flex-wrap:wrap}
+#prefs{font-size:13px;color:#aca8a3;margin:0 0 20px;font-weight:400}
+@media(max-width:900px){
+header{padding:16px 0}
+main{grid-template-areas:"sleeve details" "modes modes" "deck deck" "tracks tracks";grid-template-columns:30% 1fr;align-items:center;gap:16px 5%;margin:18px auto;max-width:690px}
+#sleeve{position:static;align-self:center}
+#modes{grid-area:modes;justify-content:space-around;border:none}
+#modes button{padding:4px 0}
+#details{min-width:0}
+#date{font-size:clamp(30px,6vw,46px);margin:7px 0}
+#tracks{max-height:38vh}
+#review-note{margin-top:6px}
+#list button{grid-template-columns:124px 1fr auto;gap:12px}
+}
+@media(max-width:620px){
+#home{gap:8px;font-size:23px}#room{font-size:11px}
+#list button{grid-template-columns:1fr auto;gap:6px;padding:12px 0}
+#list span{grid-row:2;grid-column:1/-1;font-size:16px}
+#list b{font-size:17px}
+#filters .pill{padding:9px;font-size:11px}
+#library{margin:22px auto}
+#details .bar{flex-wrap:wrap;gap:0 8px}
+small,time,#back,#modes,#filters,.mono,footer{font-size:11px}
+#date{font-size:clamp(24px,6.7vw,37px)}h2{font-size:17px}
+#review-note{font-size:10px}
+#player{height:196px}
+main{gap:10px 4%}
+.row{padding:0 5px}
+#tracks .row button:first-child{gap:9px;font-size:15px}
+#tracks .row{gap:3px}
+#now{font-size:15px}
+}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
 <button id=room>Listening room</button></header>
 <section id=gate><small>MODEL COLLAPSE / PRIVATE</small><h1>Listening room</h1><p id=info>Open your personal link or paste it here.</p><form id=unlock><input type=password placeholder="Private link" aria-label="Private link" autocomplete=off required><button class=pill>Open room →</button></form></section>
 <section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
-<section><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
-<h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Only in your room · players unconfirmed</div><div id=tracks></div>
+<section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
+<h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
+<section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
 <iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
-<div class=bar><button id=prev class=pill>← Prev</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=next class=pill>Next →</button></div></section></main>
-<footer hidden><button id=save>Save sleeve ↓</button><button id=lock>Close room ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+</section></main>
+<footer hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Close room ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
 let current,groups=[],active,i=0,mode=0,owner=false,namespace='',prefs={},onlyStars=false,onlyReview=false
@@ -77,7 +157,7 @@ async function load(token){
 function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
 function sessions(){
  if(!gate.hidden)return
- player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#save').hidden=true
+ player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=true
  const list=$('#list');list.replaceChildren()
 
  $('#stars').setAttribute('aria-pressed',onlyStars);$('#review').setAttribute('aria-pressed',onlyReview)
@@ -101,7 +181,7 @@ $('#stars').onclick=()=>{onlyStars=!onlyStars;sessions()}
 $('#review').onclick=()=>{onlyReview=!onlyReview;sessions()}
 $('#clear').onclick=()=>{$('#find').value='';onlyReview=onlyStars=false;sessions()}
 function openSession(g,start=0){
- active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#save').hidden=false
+ active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=false
  $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=!g.review;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
  $('#tracks').replaceChildren()
  g.t.forEach((t,j)=>{let r=node('div','',$('#tracks'));r.className='row'
@@ -109,14 +189,15 @@ function openSession(g,start=0){
  let star=node('button','',r);star.className='star';star.setAttribute('aria-label','Favourite take '+(j+1))
  function update(){star.textContent=fav(t)?'★':'☆';star.setAttribute('aria-pressed',fav(t))}
  star.onclick=()=>{if(fav(t))delete prefs.stars[t.ref];else prefs.stars[t.ref]=true;save();update()};update()})
- select(start);scrollTo(0,0)
+ $('#tracks').scrollTop=0;select(start);scrollTo(0,0)
 }
 function select(j){
  i=j;current=active.t[j];let f=bytes(current.f);current.w=f.slice(0,384);current.z=f.slice(384)
  ;[...$('#tracks').children].forEach((r,n)=>r.classList.toggle('active',n===j))
  let item=$('#tracks').children[j],box=$('#tracks')
+ $('#now').textContent=current.title||'Take '+String(i+1).padStart(2,'0')
  let offset=item.getBoundingClientRect().top-box.getBoundingClientRect().top
- if(offset<0||offset+item.offsetHeight>box.clientHeight)box.scrollTop+=offset
+ if(offset<0)box.scrollTop+=offset;else if(offset+item.offsetHeight>box.clientHeight)box.scrollTop+=offset+item.offsetHeight-box.clientHeight
  prefs.last=current.ref;save();$('#prev').disabled=j===0;$('#next').disabled=j===active.t.length-1
  draw();let base='https://drive.google.com/file/d/'+current.id
  player.hidden=false;player.src=base+'/preview';$('#direct').href=base+'/view'
@@ -133,5 +214,8 @@ $('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sess
 $('#unlock').onsubmit=e=>{e.preventDefault();let val=$('#unlock input').value.trim().split('#').pop();$('#unlock input').value='';load(val)}
 $('#lock').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()}
 window.onhashchange=()=>location.reload()
+const compact=matchMedia('(max-width:900px)')
+function arrange(){if(compact.matches)$('#details').after($('#modes'));else $('#sleeve').append($('#modes'))}
+compact.addEventListener('change',arrange);arrange()
 if(location.hash)load(location.hash.slice(1))
 </script></html>
