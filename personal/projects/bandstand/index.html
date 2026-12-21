@@ -191,6 +191,20 @@ body:has(dialog[open]){overflow:hidden}
   .setTools button{padding-inline:.32rem;font-size:.86rem}
   #playlistBar button{padding-inline:.38rem}
 }
+#livePanel{margin:0 0 1.3rem;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:.65rem}
+.liveTools{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+#livePicker{flex:1 1 11rem}
+#livePanel a{font-size:.9rem}
+#liveStart{background:var(--ink);color:var(--paper);font-weight:600}
+#livePanel button{font-size:.95rem}
+#liveNote,#liveMessage,#position{overflow-wrap:anywhere}
+#liveNote:not(:empty),#liveMessage:not(:empty){margin-top:.45rem}
+#livePanel button:disabled{opacity:.55}
+#stage .stagehead button{flex:none}
+@media(max-width:540px){
+  #livePicker{flex-basis:100%;width:100%}
+  #livePanel button{flex:1;padding-inline:.2rem}
+}
 </style>
 </head>
 <body>
@@ -220,6 +234,16 @@ body:has(dialog[open]){overflow:hidden}
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
+      <section id="livePanel" aria-label="Live playlists">
+        <div class="line"><h2>Live sets</h2><a id="sheetLink" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/edit#gid=173205081">Edit in Sheets ↗</a></div>
+        <div class="liveTools">
+          <select id="livePicker" aria-label="Live set"><option>Loading sets…</option></select>
+          <button id="liveStart" disabled>Stage</button>
+          <button id="liveCopy" disabled>Copy live link</button>
+        </div>
+        <div class="small" id="liveNote" role="status"></div>
+        <div class="small" id="liveMessage" role="status"></div>
+      </section>
       <div id="sharedSet" hidden><button id="reopenSet">Open shared set</button><button id="keepShared">Save shared set</button><span id="setNote" class="small" role="status"></span></div>
       <div class="overview">
         <section><div class="line"><h2>This rehearsal</h2>
@@ -242,6 +266,7 @@ body:has(dialog[open]){overflow:hidden}
       </div>
       <section>
         <div class="line"><h2>Repertoire</h2><span id="count" class="small" aria-live="polite"></span></div>
+        <div class="small" style="margin-top:.8rem">On this device</div>
         <div class="setTools">
           <select id="setPicker" aria-label="Saved playlists"></select>
           <button id="newSet">New</button>
@@ -256,9 +281,13 @@ body:has(dialog[open]){overflow:hidden}
         <div id="playlistBar">
           <button id="editSet" aria-expanded="false" aria-controls="editor">Playlist</button>
           <button id="playSet" hidden>Start playlist</button>
-          <button id="shareSet" hidden>Copy link</button>
+          <button id="shareSet" hidden>Copy snapshot</button>
           <button id="reviewSet" hidden>Review</button>
           <div id="shareMessage" class="small" role="status"></div>
+        </div>
+        <div id="transfer" hidden>
+          <button id="copyColumn">Copy for Sheets</button>
+          <span class="small" id="transferNote" role="status"></span>
         </div>
         <div id="editor" hidden>
           <div class="small" id="pickHint">Tap + to add songs in order. Changes save in this browser.</div>
@@ -303,9 +332,9 @@ function statusText(level){
 const symbols=['👓','🪩','🍿','🎧'];
 const cacheKey='tasty-shapes.book.v11';
 let data,shown=[],queue=[],stageIndex=0,loading=false;
-async function read(range){
+async function read(range,gid='82965174'){
   const url=new URL(feed);
-  url.search=new URLSearchParams({gid:'82965174',headers:'0',range,tqx:'out:json',t:Date.now()});
+  url.search=new URLSearchParams({gid,headers:'0',range,tqx:'out:json',t:Date.now()});
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
     const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:controller.signal});
@@ -622,6 +651,8 @@ function updateSet(save=false){
   $('editor').hidden=!editing;
   $('playSet').hidden=!n;
   $('shareSet').hidden=!n;
+  $('transfer').hidden=!n||editing;
+  $('transferNote').replaceChildren();
   $('shareMessage').replaceChildren();
   $('playSet').textContent='Stage · '+n;
   $('reviewSet').hidden=!editing||!chosen.length;
@@ -676,10 +707,13 @@ function readSet(hash){
 }
 $('shareSet').onclick=async()=>{
   const url=setLink(playlist()),message=$('shareMessage');
+  await copyLink(url,message,'Snapshot copied. Later edits won’t change this link.');
+};
+async function copyLink(url,message,success){
   message.replaceChildren();
   try{
     await navigator.clipboard.writeText(url);
-    message.append('Link copied. Opens this order in Stage mode.');
+    message.append(success);
   }catch{
     const input=el('input');
     input.readOnly=true;input.value=url;input.setAttribute('aria-label','Playlist link');
@@ -687,6 +721,102 @@ $('shareSet').onclick=async()=>{
     input.focus();input.select();
   }
 };
+// Row 1 is a permanent link ID. Only row 2 and the ordered titles are editable.
+const liveGid='173205081',liveRange='B1:Z102';
+let liveSets=new Map(),liveQueue=[],playingId='',liveWarning='',liveSerial=0;
+function liveURL(id){return location.origin+location.pathname+'?v=live1#show='+id}
+function liveId(){return /^#show=(show-\d+)$/.exec(location.hash)?.[1]||''}
+function describeLive(){
+  const item=liveSets.get($('livePicker').value);
+  $('liveStart').disabled=!item?.songs.length;
+  $('liveStart').textContent=item?.songs.length?'Stage · '+item.songs.length:'Stage';
+  $('liveCopy').disabled=!item?.songs.length;
+  $('liveNote').textContent=item?item.warning:liveSets.size?'Select a live set.':'No live sets yet. Name a column in Playlists and add songs.';
+  $('sheetLink').href='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/edit#gid='+liveGid+(item?'&range='+item.col+'2':'');
+}
+function startLive(id){
+  const item=liveSets.get(id);
+  if(!item?.songs.length)return;
+  playingId=id;liveQueue=item.songs;liveWarning=item.warning;
+  openStage(0,liveQueue);
+}
+function updatePlaying(){
+  if(!stage.open||queue!==liveQueue)return;
+  const item=liveSets.get(playingId),current=queue[stageIndex];
+  const occurrence=queue.slice(0,stageIndex+1).filter(s=>s.title===current.title).length;
+  let count=0;
+  const at=item?.songs.findIndex(s=>s.title===current.title&&++count===occurrence)??-1;
+  if(at<0){
+    liveWarning='Current song removed or set unavailable. Close and reopen to load the new order.';
+  }else{
+    const changed=queue.length!==item.songs.length||queue.some((s,i)=>s.title!==item.songs[i]?.title);
+    liveQueue=queue=item.songs;stageIndex=at;
+    liveWarning=item.warning||(changed?'Order updated. Current chart kept in place.':'');
+  }
+  stageHeader();
+}
+async function syncLive(autoOpen=false){
+  if(!data)return;
+  const serial=++liveSerial;
+  try{
+    const rows=await read(liveRange,liveGid);
+    if(serial!==liveSerial)return;
+    const book=new Map(data.songs.map(s=>[s.title,s])),next=new Map();
+    if(!rows[0]?.some(id=>/^show-\d+$/.test(id)))throw Error('Missing live set IDs');
+    rows[0].forEach((id,i)=>{
+      const name=rows[1]?.[i];
+      if(!name||!/^show-\d+$/.test(id))return;
+      if(next.has(id))throw Error('Duplicate show ID');
+      const titles=rows.slice(2).map(row=>row[i]).filter(Boolean);
+      const songs=titles.map(t=>book.get(t)).filter(Boolean);
+      const missing=titles.filter(t=>!book.has(t));
+      next.set(id,{name,songs,col:String.fromCharCode(66+i),warning:missing.length?'Unavailable: '+missing.join(', '):!songs.length?'No songs yet.':''});
+    });
+    const picker=$('livePicker'),requested=autoOpen?liveId():'',preferred=requested||picker.value;
+    liveSets=next;
+    const options=[...next].map(([id,item])=>{
+      const opt=el('option','',item.name);opt.value=id;return opt;
+    });
+    if(!options.length||requested&&!next.has(requested)){
+      const opt=el('option','',requested?'Set unavailable':'No live sets');opt.value='';options.unshift(opt);
+    }
+    picker.replaceChildren(...options);
+    picker.value=next.has(preferred)?preferred:options[0].value;
+    describeLive();
+    if(requested&&!next.has(requested))$('liveNote').textContent='This set is no longer in Playlists.';
+    if(requested&&!stage.open)startLive(requested);
+    else updatePlaying();
+  }catch{
+    if(serial!==liveSerial)return;
+    $('liveNote').textContent='Cannot refresh live sets. Check your connection and tap Refresh.';
+    if(stage.open&&queue===liveQueue){liveWarning='Offline · keeping the last order';stageHeader()}
+  }
+}
+$('livePicker').onchange=()=>{$('liveMessage').replaceChildren();describeLive()};
+$('liveStart').onclick=()=>startLive($('livePicker').value);
+$('liveCopy').onclick=()=>copyLink(liveURL($('livePicker').value),$('liveMessage'),'Live link copied. This link follows changes in Sheets.');
+$('copyColumn').onclick=async()=>{
+  const note=$('transferNote');
+  note.replaceChildren();
+  const values=[activeName||'New set',...chosen].map(v=>v.replace(/[\r\n\t]+/g,' ').replace(/^([=+@-])/,"'$1")).join('\n');
+  try{await navigator.clipboard.writeText(values)}
+  catch{
+    const text=el('textarea');text.readOnly=true;text.value=values;
+    note.append('Copy this column. ',text);text.focus();text.select();
+  }
+  const a=el('a','','Open Playlists ↗');
+  a.href=$('sheetLink').href.split('&range=')[0];a.target='_blank';a.rel='noopener noreferrer';
+  note.append(' Paste into row 2 of an empty column, then refresh Bandstand. ',a);
+};
+window.addEventListener('hashchange',()=>{
+  if(stage.open&&queue===liveQueue)stage.close();
+  if(liveId())syncLive(true);
+});
+function pollLive(){
+  if(!document.hidden&&stage.open&&queue===liveQueue)syncLive();
+}
+setInterval(pollLive,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)syncLive(!stage.open&&!!liveId()&&!liveSets.size)});
 let shared=[],lastSetHash='';
 function loadShared(){
   if(!data)return;
@@ -745,18 +875,23 @@ function openStage(i,sequence=shown){
   heading.append(el('h2','',s.title),el('span','key',s.key));
   const feel=el('p');if(s.feel)feel.append(feelLabel(s.feel));
   $('chart').replaceChildren(heading,...(s.feel?[feel]:[]),cues(s),media(s));
+  stageHeader();
+  if(!$('stage').open)$('stage').showModal();
+  $('stage').scrollTop=0;
+}
+function stageHeader(){
+  const i=stageIndex,s=queue[i];
   $('next').textContent='Next →';
   const position=$('position');
   position.replaceChildren();
   const notice=$('stageNotice');
-  notice.textContent=queue===shared?$('setNote').textContent:'';
+  notice.textContent=queue===liveQueue?liveWarning:queue===shared?$('setNote').textContent:'';
   notice.hidden=!notice.textContent;
+  if(queue===liveQueue)position.append((liveSets.get(playingId)?.name||'Live set')+' · ');
   if(queue===shared)position.append('Shared set · ');
   if(s.taskLabel && s.taskLabel!==levels[s.level])position.append(s.taskLabel+' · ');
   position.append((i+1)+' / '+queue.length,statusText(s.level));
   $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
-  if(!$('stage').open)$('stage').showModal();
-  $('stage').scrollTop=0;
 }
 $('perform').onclick=()=>openStage(0);$('close').onclick=()=>$('stage').close();
 $('prev').onclick=()=>openStage(stageIndex-1,queue);$('next').onclick=()=>openStage(stageIndex+1,queue);
@@ -794,7 +929,7 @@ async function refresh(){
   }finally{loading=false;$('refresh').disabled=false}
   if(!data){$('status').textContent='Couldn’t reach the sheet. Try again.';return}
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-  $('book').hidden=false;overview();render();loadShared();
+  $('book').hidden=false;overview();render();loadShared();await syncLive(!!liveId());
 }
 $('refresh').onclick=refresh;
 refresh().then(()=>{if(location.hash==='#stretch')$('stretch').scrollIntoView({block:'center'});else if(requestedView&&view!=='Progress')$('total').closest('section').scrollIntoView({block:'center'})});
