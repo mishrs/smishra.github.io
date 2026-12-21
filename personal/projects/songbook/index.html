@@ -547,7 +547,7 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
         <button id="chartScope" hidden></button><div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
           <button id="sort" aria-pressed="false" aria-label="Sort alphabetically">A–Z</button>
-          <select id="level" aria-label="Filter by level"><option value="all">All songs</option><option value="active">Active songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="other">Other (levels 4–6)</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="all">All songs</option><option value="active">Active songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="other">Draft pool</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="resourcesFilter" role="group" aria-label="Filter by available resources"></div>
@@ -882,7 +882,7 @@ function breakdown(){
   const box=$('distribution'),legend=$('mixLegend'),songs=data.songs.map(chartValues);
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   box.replaceChildren();legend.replaceChildren();
-  const status=['Ready','Rehearse','Prep','Other'];
+  const status=['Ready','Rehearse','Prep','Draft pool'];
   const levelFor=i=>[1,2,3,'other'][i];
   const counts=group=>status.map((_,i)=>group.filter(s=>Math.min(4,s.level)===i+1).length);
   const amounts=counts(songs);
