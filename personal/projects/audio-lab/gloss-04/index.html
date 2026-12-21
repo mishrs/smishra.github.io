@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>’70s Gloss 04 · Audio Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#101018;color:#f9f6ff;font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0}main{max-width:660px;margin:8vh auto;padding:22px}small{font:bold 13px monospace;letter-spacing:2px;color:#c09aff}h1{font-size:clamp(44px,8vw,72px);letter-spacing:-.06em;margin:6px 0}p{color:#c9c5d9}section{background:#1c1b29;padding:clamp(14px,4vw,26px);border:1px solid #38374b;border-radius:26px}button{font:inherit;font-weight:650;color:inherit;background:#312e43;border:1px solid transparent;padding:13px 16px;border-radius:28px;cursor:pointer}button:hover{border-color:#fff}button:focus-visible{outline:3px solid orange}button[aria-pressed=true],#play,#open{background:var(--c,#b0ff72);color:#11101b}button[aria-pressed=false]{color:var(--c,#dac7ff);border-color:currentColor;background:transparent}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#base{--c:#58ecff}#finish{--c:#ff79be}#bands button{--c:#bd9aff}#mix button{padding:20px 8px;border-radius:18px;font-size:20px}progress{width:100%;height:9px;accent-color:#ffae58}kbd{font:13px monospace;background:#8883;border:1px solid #9998;padding:4px 8px;border-radius:8px}#clock{font:14px monospace;color:#ffae58}#hint{font-size:15px;margin-bottom:0}
+main{margin:3vh auto}h1{font-size:clamp(32px,6vw,44px)}#base{--c:#ff79be}#finish{--c:#58ecff}#mix button{font-size:clamp(16px,3vw,20px);line-height:1.25}#mix kbd{display:block;width:fit-content;margin:0 auto 10px;font-size:20px;font-weight:bold}#status{display:block;font-weight:650;margin:18px 0 4px}#bands button{font-size:15px;padding:9px 6px}#hint{text-align:center;margin:14px 0 20px}#play{width:100%}
+</style><main><small>TASTY SHAPES　 /　 ’70s GLOSS 04</small><h1>Does the tail help?</h1><p>Both use the Gloss 02 mix. B adds a quiet, longer reverb behind the band. Listen for how close Christine sounds and what lingers between lines.</p>
+<section id="load"><p id="msg">Open Gloss-04.json. Audio stays on this device.</p><button id="open">Local file</button><input id="file" hidden type=file accept=".json"></section>
+<section id="desk" hidden>
+<div class="row" id="mix"><button id="base"><kbd>A</kbd>Short plate only</button><button id="finish"><kbd>B</kbd>Short + long plate</button></div>
+<p id="hint">Click A or B to listen. Press <kbd>Space</kbd> to switch at the same point.</p>
+<div id="status" aria-live="polite"></div>
+<progress id="bar" max="20" value="0"></progress><div id="clock"></div>
+<div class="row"><button id="play">Play</button><button id="restart">Restart</button></div>
+<small>20-SECOND EXCERPT</small><div id="bands" class="row"><button id="b0">Vocal feature</button><button id="b1">Horn feature</button></div></section></main>
+<script>
+const $=id=>document.getElementById(id);
+let ctx,buf=[],nodes=[],gains=[],band=0,ref=true,offset=0,epoch=0;
+function time(){return nodes.length?(Math.max(0,ctx.currentTime-epoch)%20):offset}
+function index(){return ref?0:1}
+function paint(){
+ const mark=(id,x)=>$(id).setAttribute('aria-pressed',String(x));
+ mark('b0',band===0);mark('b1',band===1);mark('base',ref);mark('finish',!ref);
+ const msg=(nodes.length?'Playing ':offset?'Paused on ':'Ready to play ')+(ref?'A · Short plate only':'B · Short + long plate');
+ if($('status').textContent!==msg)$('status').textContent=msg;
+ $('status').style.color=ref?'#ff79be':'#58ecff';
+ $('play').textContent=nodes.length?'Pause':'Play';
+ $('clock').textContent='0:'+String(Math.floor(time())).padStart(2,'0')+' / 0:20';$('bar').value=time()
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{
+ const p=JSON.parse(await e.target.files[0].text());
+ if(p.id!=='gloss70-v4'||p.audio.length!==4)throw Error();
+ buf=p.audio.map(s=>{const raw=atob(s);if(raw.length!==3840000)throw Error();
+ const u=new Uint8Array(raw.length);for(let j=0;j<u.length;j++)u[j]=raw.charCodeAt(j);
+ const a=new Int16Array(u.buffer),b=new AudioBuffer({length:960000,numberOfChannels:2,sampleRate:48000});
+ for(let c=0;c<2;c++){const y=b.getChannelData(c);for(let i=0;i<y.length;i++)y[i]=a[i*2+c]/32768}return b});
+ $('load').hidden=true;$('desk').hidden=false;paint()
+ }catch{$('msg').textContent='Please select the original Gloss-04.json file.'}}
+function stop(){offset=time();nodes.forEach(n=>{n.stop();n.disconnect()});gains.forEach(g=>g.disconnect());nodes=[];gains=[];paint()}
+function start(){
+ ctx??=new AudioContext();ctx.resume();epoch=ctx.currentTime+.02-offset;
+ for(let i=0;i<2;i++){let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=buf[2*band+i];n.loop=true;g.gain.value=+(i===index());n.connect(g);g.connect(ctx.destination);n.start(epoch+offset,offset);nodes.push(n);gains.push(g)}paint()}
+function mix(compare=false){
+ ref=compare;if(!nodes.length)return start();gains.forEach((g,j)=>g.gain.setTargetAtTime(+(j===index()),ctx.currentTime,.005));paint()
+}
+function change(i){if(band===i)return;const playing=nodes.length;stop();offset=0;band=i;if(playing)start();paint()}
+$('b0').onclick=()=>change(0);$('b1').onclick=()=>change(1);
+$('base').onclick=()=>mix(true);$('finish').onclick=()=>mix(false);
+$('play').onclick=()=>nodes.length?stop():start();$('restart').onclick=()=>{stop();offset=0;start()};
+window.onkeydown=e=>{if(!buf.length||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(['Space','KeyA','KeyB'].includes(e.code)){e.preventDefault();if(!e.repeat)mix(e.code==='Space'?!ref:e.code==='KeyA')}
+};
+window.addEventListener('pagehide',stop);setInterval(()=>{if(nodes.length)paint()},100)
+</script></html>
