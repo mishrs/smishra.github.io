@@ -441,7 +441,7 @@ function normal(t){
  return t.trim().replace(/\((([#b♭♯]\d+)+)\)/g,'$1').replaceAll('♭','b').replaceAll('♯','#').replaceAll('♮','').replace(/^[a-g]/,a=>a.toUpperCase()).replace(/\/([a-g])$/,(m,c)=>'/'+c.toUpperCase())
  .replace(/^N\.?C\.?$/i,'N.C.').replace(/^w\//i,'/').replace(/6\/9/g,'69').replace('m/maj','mMaj')
  .replace(/^(\/?[A-G][#b]?)(.*)$/,(_,root,q)=>{
-  q=q.replace(/^aug/i,'aug').replace(/^dim/i,'dim').replace(/^maj/i,'maj').replace(/^min/i,'min').replace(/^(h|ø)7?(?=\/)/,'m7b5').replace(/^[-−]|^min/,'m').replace(/^(?:h|ø)(?:7)?$/,'m7b5').replace(/^([°o0])/,'dim').replace(/^\+/,'aug').replace(/^(?:M|Δ|\^)(?=\d|$|#|b|\+)/,'maj').replace(/^(m|dim|aug)(?:\/maj|maj|\^|Δ)/,'$1Maj').replace(/^(maj|mMaj|dimMaj)(?=$|#|b|\/)/,'$17').replace(/^alt$/,'7alt').replace(/^7\+$/,'7#5');
+  q=q.replace(/^m(?:aug|\+5?)/,'m#5').replace(/^mM(?=\d)/,'mMaj').replace(/^aug/i,'aug').replace(/^dim/i,'dim').replace(/^maj/i,'maj').replace(/^min/i,'min').replace(/^(h|ø)7?(?=\/)/,'m7b5').replace(/^[-−]|^min/,'m').replace(/^(?:h|ø)(?:7)?$/,'m7b5').replace(/^([°o0])/,'dim').replace(/^\+/,'aug').replace(/^(?:M|Δ|\^)(?=\d|$|#|b|\+)/,'maj').replace(/^(m|dim|aug)(?:\/maj|maj|\^|Δ)/,'$1Maj').replace(/^(maj|mMaj|dimMaj)(?=$|#|b|\/)/,'$17').replace(/^alt$/,'7alt').replace(/^7\+$/,'7#5');
   return root+q;
  });
 }
@@ -592,7 +592,7 @@ $('picker').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'||e.key==='Enter
 $('cancel').onclick=()=>$('picker').close();
 $('edit').onclick=()=>{editing=!editing;toggleKeys(false);draw()};
 function compact(ch){
- return pretty(ch.replace(/maj(?=\d)|Maj(?=\d)|M(?=\d)/g,'Δ').replace(/dim/g,'°').replace(/aug/g,'+').replace(/69/g,'6/9').replace(/m7b5/g,'ø7').replace(/([A-G][#b]?)(?:0|o|dim)(?=7|$|\/)/g,'$1°'));
+ return pretty(ch.replace(/maug/g,'m#5').replace(/maj(?=\d)|Maj(?=\d)|M(?=\d)/g,'Δ').replace(/dim/g,'°').replace(/aug/g,'+').replace(/69/g,'6/9').replace(/m7b5/g,'ø7').replace(/([A-G][#b]?)(?:0|o|dim)(?=7|$|\/)/g,'$1°'));
 }
 function renderHead(s,k,d,box){
  const groups=arrange(s);
