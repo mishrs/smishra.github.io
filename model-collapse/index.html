@@ -3,20 +3,34 @@
 *{box-sizing:border-box}body{background:#0a0a09;color:#f6f1e4;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin:auto;width:min(1240px,92%);--red:#ff619e;--line:#474642}button,input,a{color:inherit;font:inherit;background:none;border:none;text-decoration:none;padding:0;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{color:var(--red)}header,nav,.row,.bar,.controls,footer{display:flex;align-items:center;gap:18px}header,footer{padding:25px 0;border-bottom:1px solid #aaa69b;justify-content:space-between}header button:first-child{font-size:clamp(22px,3vw,40px);font-weight:850;line-height:.79;letter-spacing:-.075em;text-align:left;display:flex;align-items:center;gap:14px}svg{width:2.6em}small,footer,.mono,time{font:13px "SFMono-Regular",Menlo,monospace;color:#bdb8ae}main{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6%;margin:5vh 0}canvas{display:block;width:100%}#art{border:1px solid var(--line)}h1{font-size:clamp(36px,5vw,76px);letter-spacing:-.067em;margin:22px 0 4px;line-height:1}h2{font-size:clamp(19px,2vw,29px);letter-spacing:-.04em;margin:0 0 32px;font-weight:500}.row{border-top:1px solid var(--line);min-height:52px;padding:0 8px;gap:12px}.row button{display:flex;align-items:center;gap:14px;text-align:left;flex:1;padding:15px 0;min-width:0;overflow-wrap:anywhere}.row a{padding:10px 4px}.active{background:#231911}.active button,.active time,.active small{color:var(--red)}time{margin-left:auto}nav{justify-content:space-between;padding:15px 0;gap:8px;font-size:14px}#wave{height:78px;margin:22px 0 12px;cursor:crosshair}.controls{gap:14px}.controls button{font-size:18px}#play{background:var(--red);color:black;border-radius:50%;width:45px;height:45px;flex:none}input[type=range]{min-width:35px;width:100%;accent-color:var(--red)}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}#status{color:#d5cfc3;font-size:14px;line-height:1.45}#find,.pill{padding:10px 14px;border:1px solid #77736b;border-radius:6px}#find{width:100%;margin:20px 0;cursor:text}.bar{justify-content:space-between}#list button{width:100%;justify-content:space-between}#list{margin-bottom:40px}#list b{flex:1}#list small{text-align:right}#library{max-width:900px;margin:40px auto}#takes{max-height:310px;overflow:auto}[hidden]{display:none!important}#title{overflow-wrap:anywhere}#help{max-width:660px;line-height:1.55}#change{font-size:14px}#notice{min-height:16px}
 @media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:16px 0}#sleeve{width:min(100%,38vh);margin:auto}header{padding:18px 0;gap:6px}header button:first-child{gap:6px}header .pill{font-size:12px}nav{font-size:12px}h1{margin:10px 0 4px}h2{margin-bottom:16px}.row{min-height:43px}.row button{padding:12px 0;font-size:14px}#wave{height:50px;margin:10px 0}.controls{gap:8px}#list button{flex-wrap:wrap}#list b{min-width:52%}#list small{font-size:11px}footer{font-size:11px}}
 #gate{margin:12vh auto;max-width:680px}#gate input{cursor:text;width:100%;border:1px solid #555;padding:14px;margin:18px 0}h1{font-size:clamp(34px,4.6vw,68px)}.mono,small,time,footer,#modes,#back,.row small,.pill,#room{font:13px Menlo,monospace}#room{color:var(--red)}#player{width:100%;border:0;height:125px;background:#141414;display:block;margin-top:18px}#tracks{max-height:310px;overflow:auto}.active{background:#26171f}.row.active small{color:var(--red)}.row span{flex:1}.row a{font-size:18px}#list b{min-width:120px}#list small{margin-left:auto}#list .row{padding:8px}#art{border:0}#now{color:#aaa;margin:16px 0}#save{margin-top:12px}#lock{font:12px Menlo,monospace}footer{margin-top:30px}#player[hidden]{display:none}.bar{flex-wrap:wrap}#back{padding:10px 0}#sleeve{max-width:520px}#who{color:#ddd}#modes button{padding:8px 0}#modes{gap:4px}#logo{max-width:96px}#date{margin-top:14px}#library{margin-top:28px}@media(max-width:740px){#room{font-size:11px}#logo{max-width:50px}#modes{font-size:11px}#sleeve{width:min(100%,31vh)}#tracks{max-height:185px}#player{height:110px}#list b{min-width:105px}#list .row{padding:2px}#list button{gap:5px}#list small{font-size:10px}#list span{min-width:100px}header{padding:17px 0}}
+#tracks .star{flex:0 0 40px;justify-content:center;font-size:22px;padding:8px}#tracks .row{gap:4px}#tracks .star[aria-pressed=true],#stars[aria-pressed=true],#review[aria-pressed=true]{color:var(--red)}
+#filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}#filters button{font-size:12px}#last{color:var(--red)}#list span{line-height:1.45}#list em{display:block;font:12px Menlo,monospace;color:#c1bdb5;font-style:normal;margin-top:4px}#list button{display:grid;grid-template-columns:135px 1fr auto}#tracks .active{border-left:2px solid var(--red)}#tracks .active button:first-child{font-weight:600}#tracks .row button:first-child{font-size:17px}#tracks .row time{white-space:nowrap}#tracks .row button span{text-align:left}#total{font-size:12px}#prefs{margin:16px 0 30px;color:#aba69d;font-size:13px;line-height:1.5}#prev:disabled,#next:disabled{color:#888;cursor:default}#review-note{font:12px Menlo,monospace;color:var(--red);margin:-15px 0 16px}#tracks{overscroll-behavior:contain}#tracks button{min-height:44px}
+@media(max-width:640px){#list button{grid-template-columns:1fr auto}#list span{grid-column:1/-1;grid-row:2}#list .row button{padding:10px 0}#tracks .row button:first-child{font-size:15px}#tracks .row button{gap:8px}#tracks .row{padding:0 2px}#total{font-size:11px}#who{font-size:18px}#tracks .row small{font-size:11px}#filters .pill{padding:10px}#date{font-size:36px}#sleeve{width:min(100%,32vh)}}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
 <button id=room>Listening room</button></header>
 <section id=gate><small>MODEL COLLAPSE / PRIVATE</small><h1>Listening room</h1><p id=info>Open your personal link or paste it here.</p><form id=unlock><input type=password placeholder="Private link" aria-label="Private link" autocomplete=off required><button class=pill>Open room →</button></form></section>
-<section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Find a date or musician" aria-label="Filter sessions"><div id=list></div></section>
+<section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
 <section><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
-<h1 id=date></h1><h2 id=who></h2><div id=tracks></div>
+<h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Only in your room · players unconfirmed</div><div id=tracks></div>
 <iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
 <div class=bar><button id=prev class=pill>← Prev</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=next class=pill>Next →</button></div></section></main>
-<footer hidden><button id=save>Save sleeve ↓</button><button id=lock>Close room ×</button></footer>
+<footer hidden><button id=save>Save sleeve ↓</button><button id=lock>Close room ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
-let current,groups=[],active,i=0,mode=0
+let current,groups=[],active,i=0,mode=0,owner=false,namespace='',prefs={},onlyStars=false,onlyReview=false
+function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
+function remember(uid){
+ namespace='mc-prefs-v1-'+uid
+ try{prefs=JSON.parse(localStorage.getItem(namespace))||{}}catch{prefs={}}
+ prefs.stars??={};mode=[0,1,2,3].includes(prefs.mode)?prefs.mode:0
+}
+function clock(d){return (d>=3600?Math.floor(d/3600)+':':'')+String(Math.floor(d/60)%60).padStart(d>=3600?2:1,'0')+':'+String(d%60).padStart(2,'0')}
+function lengthOf(g){return clock(g.t.reduce((s,t)=>s+t.d,0))}
+function fav(t){return !!prefs.stars[t.ref]}
+async function refFor(id){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(hash).slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
 function draw(){
  let c=art.getContext('2d'),{w,z}=current;[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!w;
  c.fillStyle=['#0a0a09','#050c19','#100d13','#141210'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
@@ -37,7 +51,7 @@ function download(data,name){let l=document.createElement('a');l.href=data;l.dow
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
 window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
 
-;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;draw()})
+;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;prefs.mode=j;save();draw()})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 async function decrypt(data,key){
  const b=bytes(data),k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['decrypt'])
@@ -49,12 +63,15 @@ async function load(token){
  $('#info').textContent='Opening room…'
  const db=await (await fetch('./rooms.json',{cache:'no-store'})).json()
  let [name,entries]=await decrypt(db.rooms[uid],k)
- groups=await Promise.all(entries.map(async([id,key])=>{
+ owner=name==="Deep";remember(uid);groups=await Promise.all(entries.map(async([id,key])=>{
  let [d,p,t]=await decrypt(db.sealed[id],key)
- return {date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:[...p,'Deep'].join(' · '),t}
+ await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
+ return {iso:d,review:owner&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:[...p,'Deep'].join(' · '),t}
  }))
  gate.hidden=true;$('#room').textContent=name+' / Sessions';$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
- if(groups.length)openSession(groups[0]);else sessions()
+ $('#prefs').hidden=false;$('#review').hidden=!owner;$('#review').textContent='Check players ('+groups.filter(g=>g.review).length+')'
+ let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last))
+ if(last)openSession(last,last.t.findIndex(t=>t.ref===prefs.last));else if(groups.length)openSession(groups[0]);else sessions()
  }catch(e){$('#info').textContent='Room unavailable. Check the full link and your connection.'}
 }
 function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
@@ -62,28 +79,56 @@ function sessions(){
  if(!gate.hidden)return
  player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#save').hidden=true
  const list=$('#list');list.replaceChildren()
+
+ $('#stars').setAttribute('aria-pressed',onlyStars);$('#review').setAttribute('aria-pressed',onlyReview)
+ let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last));$('#last').hidden=!last
+ if(last)$('#last').onclick=()=>openSession(last,last.t.findIndex(t=>t.ref===prefs.last))
+ let q=$('#find').value.trim().toLowerCase().split(/\s+/)
  for(let g of groups){
- if(!(g.who+' '+g.date).toLowerCase().includes($('#find').value.toLowerCase().trim()))continue
+ if(onlyReview&&!g.review)continue
+ let tags=(g.who+' '+g.date+' '+g.iso).toLowerCase()
+ let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().includes(s)))
+ if(!found.length)continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
- node('b',g.date,b);node('span',g.who,b);node('small',g.t.length+' takes  ›',b);b.onclick=()=>openSession(g)
+ node('b',g.date,b);let desc=node('span',g.review?'Players unconfirmed':g.who,b)
+ let titles=found.map(t=>t.title).filter(Boolean)
+ if(titles.length)node('em',titles.slice(0,2).join('  /  ')+(titles.length>2?' …':''),desc)
+ node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g)+'  ›',b);b.onclick=()=>openSession(g,g.t.indexOf(found[0]))
  }
  if(!list.children.length)list.textContent=groups.length?'No matching sessions.':'No sessions assigned yet.'
 }
-function openSession(g){
+$('#stars').onclick=()=>{onlyStars=!onlyStars;sessions()}
+$('#review').onclick=()=>{onlyReview=!onlyReview;sessions()}
+$('#clear').onclick=()=>{$('#find').value='';onlyReview=onlyStars=false;sessions()}
+function openSession(g,start=0){
  active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#save').hidden=false
- $('#date').textContent=g.date;$('#who').textContent=g.who;$('#total').textContent=g.t.length+' TAKES'
+ $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=!g.review;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
  $('#tracks').replaceChildren()
  g.t.forEach((t,j)=>{let r=node('div','',$('#tracks'));r.className='row'
- let b=node('button','',r);node('small',String(j+1).padStart(2,'0'),b);node('span','Take '+String(j+1).padStart(2,'0'),b);node('time',Math.floor(t.d/60)+':'+String(t.d%60).padStart(2,'0'),b);b.onclick=()=>select(j)})
- select(0);$('#tracks').scrollTop=0;scrollTo(0,0)
+ let b=node('button','',r);node('small',String(j+1).padStart(2,'0'),b);node('span',t.title||'Take '+String(j+1).padStart(2,'0'),b);node('time',clock(t.d),b);b.onclick=()=>{if(j!==i)select(j)}
+ let star=node('button','',r);star.className='star';star.setAttribute('aria-label','Favourite take '+(j+1))
+ function update(){star.textContent=fav(t)?'★':'☆';star.setAttribute('aria-pressed',fav(t))}
+ star.onclick=()=>{if(fav(t))delete prefs.stars[t.ref];else prefs.stars[t.ref]=true;save();update()};update()})
+ select(start);scrollTo(0,0)
 }
 function select(j){
  i=j;current=active.t[j];let f=bytes(current.f);current.w=f.slice(0,384);current.z=f.slice(384)
  ;[...$('#tracks').children].forEach((r,n)=>r.classList.toggle('active',n===j))
+ let item=$('#tracks').children[j],box=$('#tracks')
+ let offset=item.getBoundingClientRect().top-box.getBoundingClientRect().top
+ if(offset<0||offset+item.offsetHeight>box.clientHeight)box.scrollTop+=offset
+ prefs.last=current.ref;save();$('#prev').disabled=j===0;$('#next').disabled=j===active.t.length-1
  draw();let base='https://drive.google.com/file/d/'+current.id
  player.hidden=false;player.src=base+'/preview';$('#direct').href=base+'/view'
 }
-$('#prev').onclick=()=>select((i+active.t.length-1)%active.t.length);$('#next').onclick=()=>select((i+1)%active.t.length)
+$('#prev').onclick=()=>select(i-1);$('#next').onclick=()=>select(i+1)
+document.addEventListener('keydown',e=>{
+ if(!gate.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return
+ if(e.key==='/'){e.preventDefault();sessions();$('#find').focus()}
+ if(main.hidden)return
+ if(e.key==='ArrowLeft')$('#prev').click()
+ if(e.key==='ArrowRight')$('#next').click()
+})
 $('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sessions
 $('#unlock').onsubmit=e=>{e.preventDefault();let val=$('#unlock input').value.trim().split('#').pop();$('#unlock input').value='';load(val)}
 $('#lock').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()}
