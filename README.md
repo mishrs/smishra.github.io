@@ -16,6 +16,9 @@ branch, so a push publishes. The concept library has its own notes in [library/R
 | `models/state-dependent-risk-taking/` | interactive version of the 2018 model |
 | `personal/`, `music/` | outside work |
 | `personal/projects/kitchen/` | household recipe applet; [Kitchen handoff and maintenance guide](personal/projects/kitchen/README.md) |
+| `personal/projects/songbook/` | Songbook, the Tasty Shapes rehearsal app. The previous personal Bandstand URL forwards query and fragment links here. |
+
+Songbook uses the shared theme and the existing sheet. Bump the shell version in songbook-sw.js when changing cached assets. Keep the song and show snapshot keys stable. The page is unlisted in search engines by request (noindex) and has no authentication.
 
 ## Shared parts
 
