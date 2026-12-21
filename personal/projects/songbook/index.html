@@ -35,7 +35,7 @@ h2{font-size:1.18rem}
 #agenda .num{background:var(--tone,var(--sel-bg));color:#25211d;font-weight:600;border-radius:50%;flex:0 0 1.65rem;line-height:1.65rem;text-align:center}
 #agenda .arrow{margin-left:auto;color:var(--link)}
 #agenda .task{font-size:.92rem}
-#agenda .task small{display:block;color:color-mix(in srgb,var(--ink) 85%,var(--paper));font-size:.82rem}
+
 .resources{display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:.4rem .8rem .8rem;font-size:.92rem}
 .resources:empty{display:none}
 .resources a{padding:.35rem 0}
@@ -708,18 +708,14 @@ function overview(){
   const startPlan=$('stretch');startPlan.disabled=!agenda.length;
   startPlan.onclick=()=>openStage(0,rehearsal);
   agenda.forEach((song,index)=>{
-    song=chartValues(song);const opening=song.title===jam?.title,closer=index===4&&song.level===1;
+    song=chartValues(song);
     const slot=index+1;
-    const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
-    const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
-    const detail=el('small');
-    detail.append(statusText(song.level),((taskLabel===levels[song.level]?'':taskLabel)+cue).replace(/^ · /,''));
-    task.append(el('b','',song.title),detail);
+    task.append(el('b','',song.chartTitle||song.title));
     const linkArrow=el('span','arrow');linkArrow.append(direction());
     button.append(el('span','num',slot||'♪'),task,linkArrow);
 
-    rehearsal.push({...song,taskLabel});
+    rehearsal.push({...song,rehearsal:true});
     hint(button,'Open '+song.title+' in Stage mode and follow this rehearsal’s order.');
     button.onclick=()=>openStage(index,rehearsal);
     li.append(button);$('agenda').append(li);
@@ -811,7 +807,7 @@ function cues(s){
     dl.append(row);
   }
   const next=s.next?.replace(/^\d+\s*·\s*/,'');
-  if(next&&next!=='—'){
+  if(!s.rehearsal&&next&&next!=='—'){
     const note=el('div','cue-note');
     note.append(hint(el('dt','','Next rehearsal'),'What to work on next time.'),sectionCue(next,false));dl.append(note);
   }
@@ -979,7 +975,6 @@ function stageHeader(){
   notice.textContent=queue===showQueue?showWarning:'';
   notice.hidden=!notice.textContent;
   if(queue===showQueue)position.append(showTitle+' · ');
-  if(s.taskLabel && s.taskLabel!==levels[s.level])position.append(s.taskLabel+' · ');
   position.append((i+1)+' / '+queue.length,statusText(s.level));
   hint($('prev'),i?'Previous · '+queue[i-1].title+' · Swipe right or press ←':'First song');
   hint($('next'),i<queue.length-1?'Next · '+queue[i+1].title+' · Swipe left or press →':'Last song');
