@@ -54,11 +54,11 @@ h2{font-size:1.18rem}
 input{grid-column:1/-1;width:100%}
 #list{border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);border-left:5px solid var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--paper))}
-summary{list-style:none;padding:.74rem .72rem;scroll-margin-top:1rem}
+summary{list-style:none;padding:.42rem .72rem;scroll-margin-top:1rem}
 summary::-webkit-details-marker{display:none}
 .summary:after{content:'+';display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;font:600 15px/1 var(--sans);background:#000;color:#fff}
 details[open] .summary:after{content:'−'}
-.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name{line-height:1.28;flex:1;min-width:0;overflow-wrap:anywhere}
 .name b{display:block;font-size:1.045rem}
 .name small{display:block;font-size:.83rem;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
 .key{min-width:2.7rem;text-align:center;background:var(--card);padding:.18rem .36rem;border-radius:.35rem}
@@ -92,7 +92,7 @@ body:has(dialog[open]){overflow:hidden}
 #stage .cue-step{padding-block:.48em}
 #stage .key{background:#fbe87d;color:#1f1c1a;font-size:1.55rem}
 #stage .pager{margin-top:auto}#stage .pager button{flex:1}
-@media(min-width:670px){.overview{grid-template-columns:1fr 1fr;gap:2.25rem}.tools{grid-template-columns:1fr auto auto}input{grid-column:auto}.intro{padding-top:2.5rem}.name{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.75rem}.name small{font-size:.91rem}summary{padding:.74rem 1rem}}
+@media(min-width:670px){.overview{grid-template-columns:1fr 1fr;gap:2.25rem}.tools{grid-template-columns:1fr auto auto}input{grid-column:auto}.intro{padding-top:2.5rem}.name small{font-size:.87rem}summary{padding-inline:1rem}}
 @media(max-width:500px){.top{align-items:center;gap:.15rem}.top nav ul{gap:.25rem .1rem;justify-content:center}.top nav a{padding:.3rem .4rem;font-size:.84rem}.wrap{padding:0 1rem}.intro{padding-top:1rem}.tools{font-size:1rem}.legend{gap:.6rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* Keep the targets larger than the visible icons. */
@@ -100,7 +100,9 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks:not(:has(a)){visibility:hidden}
 .songlinks:has(a:only-child){grid-template-columns:40px;justify-self:center;margin-inline:20px}
 #stageNotice{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
-.songlinks a{display:grid;place-items:center;height:44px;text-decoration:none;font-size:.85rem;border-radius:.45rem}
+.songlinks .mediaTip{position:absolute;left:0;bottom:100%;z-index:5;padding:.36rem .62rem;border-radius:.4rem;background:var(--ink);color:var(--paper);font:600 .85rem/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 6px #0002;pointer-events:none}
+.songlinks .mediaTip.below{bottom:auto;top:100%}
+.songlinks a{position:relative;display:grid;place-items:center;height:44px;text-decoration:none;font-size:.85rem;border-radius:.45rem}
 .songlinks a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .songlinks a:focus-visible{outline:2px solid var(--ink)}
 .songlinks .yt,.songlinks .take::before{width:28px;height:28px;border-radius:8px;grid-area:1/1}
@@ -154,7 +156,6 @@ body:has(dialog[open]){overflow:hidden}
   #stage .cue-step{padding-block:.32em}
   #stage .cue-step dd{line-height:1.42}
   #chart p{margin:.55rem 0}
-  .summary{padding-block:.55rem}
   .name b{font-size:1rem}
 }
 @media(max-width:360px){
@@ -407,8 +408,18 @@ function songLinks(s){
     const take=label==='Take',video=youtube(url),a=el('a',take?'take':video?'youtube':'',take||video?'':'Ref');
     if(video&&!take)a.prepend(el('span','yt'));
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-    a.title=(label==='Take'?'Tasty Shapes recording':s.video?'Band video':video?'YouTube reference':'Reference')+' · '+s.title;
-    a.setAttribute('aria-label',a.title);
+    const action=take?'Last take':s.video?'Band video':video?'YouTube reference':'Reference';
+    a.setAttribute('aria-label',action+' · '+s.title);
+    const tip=el('span','mediaTip',action);
+    tip.setAttribute('aria-hidden','true');tip.hidden=true;a.append(tip);
+    const showTip=()=>{
+      tip.classList.toggle('below',a.getBoundingClientRect().top<40);
+      tip.hidden=false;
+    };
+    a.onpointerenter=e=>{if(e.pointerType!=='touch')showTip()};
+    a.onfocus=()=>{if(a.matches(':focus-visible'))showTip()};
+    a.onpointerleave=a.onblur=()=>{tip.hidden=true};
+    a.onkeydown=e=>{if(e.key==='Escape')tip.hidden=true};
     a.onclick=e=>e.stopPropagation();
     links.append(a);
   }
