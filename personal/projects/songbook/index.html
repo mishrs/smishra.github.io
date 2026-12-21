@@ -10,6 +10,7 @@
 <meta name="referrer" content="no-referrer">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="./band-type.css">
 <style>
 main{font:400 1rem/1.45 var(--sans);padding-bottom:2.5rem}
 .top{padding-top:.75rem}
@@ -289,13 +290,13 @@ button.pencil:hover,#stage button.pencil:hover,button.pencil:focus-visible{opaci
 #songEdit .chooser input{flex:1;min-width:0;font-size:1rem}
 .slots{display:grid;gap:.38rem;grid-template-columns:minmax(0,1fr)}
 .chooser .slots{padding:.6rem 1rem 1rem}
-.pickRow{display:grid;grid-template-columns:minmax(0,1fr) 3.65rem auto;align-items:center;border-radius:.45rem;border-left:4px solid var(--category);background:color-mix(in srgb,var(--category) 11%,var(--paper));padding-right:.3rem}
+.pickRow{display:grid;grid-template-columns:minmax(0,1fr) 3.65rem auto;align-items:center;border-radius:.45rem;border-left:4px solid var(--tone);background:color-mix(in srgb,var(--tone) 11%,var(--paper));padding-right:.3rem}
 .pickTitle{background:transparent;border:none;display:flex;align-items:center;text-align:left;gap:.6rem;padding:.65rem .5rem;line-height:1.25}
-.pickTitle:hover,.pickTitle:focus-visible{background:color-mix(in srgb,var(--category) 12%,transparent)}
+.pickTitle:hover,.pickTitle:focus-visible{background:color-mix(in srgb,var(--tone) 12%,transparent)}
 .pickTitle small{font-size:.8rem;margin-top:.18rem}
 .pickTitle .slotNum{font-weight:600;min-width:1.5rem;line-height:1.5rem;text-align:center;background:var(--tone);border-radius:50%;color:#222;font-size:.84rem}
 .replace,.swap{opacity:.76}
-#agenda li{border-left-color:var(--category);background:color-mix(in srgb,var(--category) 10%,var(--paper));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-right:.25rem;border-bottom:1px solid var(--rule)}
+#agenda li{border-left-color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--paper));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-right:.25rem;border-bottom:1px solid var(--rule)}
 #agenda li button{border-bottom:0;gap:.5rem;padding:.45rem .45rem}
 #agenda .task small{display:block;font-size:.8rem;font-weight:400;opacity:.8;margin-top:.12rem}
 #agenda li .songlinks{grid-template-columns:repeat(3,32px)}
@@ -347,6 +348,81 @@ main,.intro{padding-top:0}
 .tsMast .theme[aria-pressed=true] .sun,.tsMast .theme[aria-pressed=false] .moon{display:none}
 @media(max-width:410px){.tsMast{gap:.4rem;padding-inline:.54rem}.tsMast .theme{width:30px}.tsMast #perform{padding-inline:.45rem}.tsMast h1{font-size:1.26rem}.tsMast h1 span{font-size:.8rem}}
 @media(max-width:335px){.tsMast{gap:.25rem}.tsMast #perform{font-size:.78rem}.tsMast h1{font-size:1.1rem}}
+:root,:root[data-theme=dark]{--sans:"Albert Sans","IBM Plex Sans",system-ui,sans-serif;--brand:"DM Sans",var(--sans)}
+body,button,input,select,textarea,footer{font-family:var(--sans)}
+h1,h2,h3,.tsMast h1,.tsMast h1 span,main h2,#songEdit h2,#stage h2,#reader #title,#picker h2,#fieldBox h3,.books a,.name b,.task b,#perform{font-family:var(--brand)}
+.tsMast h1,.name b,.task b,#reader #title{font-weight:700}
+.tsMast #perform{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:1.06rem;font-weight:750;min-height:48px;padding-inline:1.05rem;box-shadow:0 2px 0 #040611}
+#perform svg,.stageLaunch svg{width:22px;height:22px;flex:none;vertical-align:middle}
+.stageLaunch{display:inline-flex;align-items:center;gap:.45rem}
+#reader .bar{font-variant-numeric:lining-nums}
+#reader #toolbar{flex-wrap:wrap}
+#reader #shareBox,#reader #partEditor,#reader #fieldBox,#reader #picker,#songEdit{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#stage,#reader,dialog.bandReader{height:100dvh}
+#stage article{padding-top:max(.65rem,env(safe-area-inset-top));padding-bottom:max(.6rem,env(safe-area-inset-bottom))}
+#reader #toolbar{padding-top:env(safe-area-inset-top)}
+#reader #paging{padding-bottom:env(safe-area-inset-bottom)}
+#songEdit .editFoot{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .tsMast #perform{font-size:.92rem;gap:.35rem;padding-inline:.65rem}
+ .tsMast #perform svg{width:20px;height:20px}
+ #songEdit .editFoot small{font-size:.8rem;line-height:1.25}
+ #songEdit .editFoot .saveSong{min-width:7rem}
+ #songEdit .line{gap:.45rem;padding-inline:.65rem}
+ #stage .stageStrip{gap:.1rem}
+ .songlinks a,.songlinks.liveLinks a{min-height:44px}
+ button.pencil,#stage button.pencil{min-height:44px}
+}
+@media(max-width:410px){#perform .modeWord{display:none}.tsMast #perform{min-height:44px;font-size:.97rem}.tsMast h1{font-size:1.33rem}}
+@media(max-width:349px){.tsMast #perform{font-size:.86rem;padding-inline:.43rem}.tsMast h1{font-size:1.13rem}}
+@media(pointer:coarse),(max-width:768px){
+ input:not([type=range]),textarea,select,#fieldBox input,#partEditor input,#reader input:not([type=range]){font-size:max(16px,1rem)}
+ button,a,summary{touch-action:manipulation}
+ #reader #partEditor button,#reader #fieldBox button,#reader #bandSave button{min-height:42px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #stage .stagehead button{min-height:36px}
+ #reader #picker{max-height:97dvh}
+}
+button.pencil,#stage button.pencil{position:relative;opacity:1;color:#090f22;isolation:isolate}
+button.pencil:before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:6px;background:#ffdaa4;z-index:-1}
+button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678}
+#stage button.pencil:before{background:#ffb678}
+#reader #performance #edit[aria-pressed=false]{background:#ffb678;color:#090f22;border:1px solid #ffb678;opacity:1}
+#reader #performance #edit[aria-pressed=false]:hover{background:#ffdaa4;border-color:#ffb678}
+#reader #performance #edit[aria-pressed=true]{background:#83c9da;color:#090f22;border:1px solid #83c9da}
+#reader #performance :is(#edit,#night,#quickCount,#wide) svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#reader #performance :is(#edit,#night,#quickCount,#wide){border-radius:.55rem}
+#reader #performance #controls{font-weight:600}
+#reader #versions{gap:.45rem;margin:.45rem 0}
+#reader #versions button:first-child{border-color:var(--shapes);font-weight:600}
+#reader #publishBand{background:#ffb678;color:#090f22;border-color:transparent}
+#reader #bandSave{padding:.35rem .5rem;background:var(--wash);border-radius:.5rem}
+#sharedState{flex:1;min-width:7rem}
+#reader #bandSave:has(#publishBand[hidden]):has(#loadPrior[hidden]){padding:.18rem .4rem;font-size:.8rem}
+#reader #shareMsg:not(:empty){font-weight:600}
+#reader #toolbar #key{white-space:nowrap}
+#reader #toolbar button{touch-action:manipulation}
+@media(max-width:540px){#reader #performance{justify-content:flex-start}#reader #performance #controls{flex:1 0 auto}#reader #performance #title{flex-basis:62%}#reader #performance #tempoBtn{padding-inline:.34rem}#reader #bandSave button{padding-inline:.52rem}}
+@media(max-width:374px){#reader #performance #controls{font-size:.78rem;padding-inline:.3rem}#reader #toolbar #key{padding-inline:.2rem}}
+.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb678}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}
+#agenda button:is(:hover,:focus-visible) b,.pickTitle:is(:hover,:focus-visible) b,.summary:is(:hover,:focus-visible) .name b,.song:is(:hover,:focus-visible) .tuneTitle,#stage .pager button:is(:hover,:focus-visible) b,#stage h2:hover,#reader #title:hover{
+ text-decoration-line:underline;text-decoration-color:var(--tone,#557bd5);text-decoration-thickness:3px;text-underline-offset:.16em;text-decoration-skip-ink:none}
+#agenda li,.pickRow{border-left-color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,var(--paper))}
+.pickTitle:hover,.pickTitle:focus-visible{background:color-mix(in srgb,var(--tone) 20%,transparent)}
+#reader{--alt:#304577;--hot:#953253;--edit:#304577;--focusbar:#de5081}
+:root[data-theme=dark] #reader{--alt:#83c9da;--hot:#ffb678;--edit:#83c9da;--focusbar:#ffb678}
+:root{--edition:#304577;--pencil:#953253}
+:root[data-theme=dark]{--edition:#83c9da;--pencil:#ffb678}
+#list .listing .song .pending,#reader #versionBadge{color:var(--hot,#953253)}
+:root[data-theme=dark] #list .listing .song .pending{color:#ffb678}
+#stage .cue-step.edge,#stage .cue-note{background:#19294b}
+#stage .cue-step.edge dt{color:#83c9da}
+#stage .pager button{border-radius:.62rem}
+#stage #close,#stage .stagehead{color:#fff9e8}
+#songEdit .line.editFoot small{overflow-wrap:anywhere}
+#songEdit .line.editFoot .saveSong{flex-shrink:0}
+@media(max-width:410px){#songEdit .line.editFoot .saveSong{flex-shrink:1}}
 </style>
 </head>
 <body>
@@ -355,7 +431,7 @@ main,.intro{padding-top:0}
 
   <main>
     <section class="intro">
-      <div class="tsMast"><a href="https://tastyshapes.com/" aria-label="Tasty Shapes website"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="58" height="58" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><g transform="translate(0 0) scale(1)"><path fill="#FFF9E8" d="M34.8315 40.0000 L34.8315 33.2800 L41.9580 33.2800 L41.9580 40.0000 L46.8923 40.0000 L46.8923 46.2122 L41.9580 46.2122 L41.9580 54.8238 Q41.9580 56.4483 42.7170 57.1180 Q43.4760 57.7878 44.6179 57.8271 Q45.7598 57.8665 46.9245 57.6422 L46.9245 63.7435 Q44.4555 64.2078 42.2606 64.0236 Q40.0658 63.8395 38.4008 62.8465 Q36.7358 61.8535 35.7836 59.8836 Q34.8315 57.9138 34.8315 54.8238 L34.8315 46.2122 L31.4385 46.2122 L31.4385 40.0000 ZM54.1396 56.1100 Q54.3781 57.0640 54.9181 57.6059 Q55.4581 58.1478 56.2227 58.3956 Q56.9873 58.6435 57.8341 58.6435 Q59.3011 58.6435 60.1295 58.1020 Q60.9578 57.5605 60.9578 56.7325 Q60.9578 55.9518 60.3515 55.5291 Q59.7451 55.1065 58.7873 54.8432 Q57.8296 54.5800 56.7758 54.3415 Q55.5451 54.0700 54.0646 53.6702 Q52.5841 53.2705 51.2476 52.5190 Q49.9111 51.7675 49.0463 50.5026 Q48.1816 49.2377 48.1816 47.2998 Q48.1816 45.0760 49.3647 43.3630 Q50.5478 41.6500 52.7566 40.6570 Q54.9653 39.6640 58.0261 39.6640 Q61.7296 39.6640 64.0816 41.1947 Q66.4336 42.7255 67.4078 45.5117 L61.3096 47.0478 Q61.1033 46.4245 60.6095 46.0581 Q60.1156 45.6917 59.4305 45.5241 Q58.7453 45.3565 58.0598 45.3565 Q56.7998 45.3565 56.0847 45.8350 Q55.3696 46.3135 55.3696 47.0598 Q55.3696 47.5540 55.6808 47.8727 Q55.9921 48.1915 56.5430 48.3820 Q57.0938 48.5725 57.8446 48.7240 Q58.5953 48.8755 59.4413 49.0983 Q60.9121 49.4657 62.4241 49.9371 Q63.9361 50.4085 65.2328 51.2091 Q66.5296 52.0097 67.3223 53.3226 Q68.1151 54.6355 68.1781 56.7017 Q68.1781 58.8302 66.9781 60.5669 Q65.7781 62.3035 63.4891 63.3197 Q61.2001 64.3360 57.8693 64.3360 Q53.8793 64.3360 51.1973 62.6942 Q48.5153 61.0525 47.7653 57.6775 Z"/></g></svg></a><h1><span>tasty shapes</span>Songbook</h1><button id="perform" disabled>Stage mode</button><button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div>
+      <div class="tsMast"><a href="https://tastyshapes.com/" aria-label="Tasty Shapes website"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="58" height="58" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><g transform="translate(0 0) scale(1)"><path fill="#FFF9E8" d="M34.8315 40.0000 L34.8315 33.2800 L41.9580 33.2800 L41.9580 40.0000 L46.8923 40.0000 L46.8923 46.2122 L41.9580 46.2122 L41.9580 54.8238 Q41.9580 56.4483 42.7170 57.1180 Q43.4760 57.7878 44.6179 57.8271 Q45.7598 57.8665 46.9245 57.6422 L46.9245 63.7435 Q44.4555 64.2078 42.2606 64.0236 Q40.0658 63.8395 38.4008 62.8465 Q36.7358 61.8535 35.7836 59.8836 Q34.8315 57.9138 34.8315 54.8238 L34.8315 46.2122 L31.4385 46.2122 L31.4385 40.0000 ZM54.1396 56.1100 Q54.3781 57.0640 54.9181 57.6059 Q55.4581 58.1478 56.2227 58.3956 Q56.9873 58.6435 57.8341 58.6435 Q59.3011 58.6435 60.1295 58.1020 Q60.9578 57.5605 60.9578 56.7325 Q60.9578 55.9518 60.3515 55.5291 Q59.7451 55.1065 58.7873 54.8432 Q57.8296 54.5800 56.7758 54.3415 Q55.5451 54.0700 54.0646 53.6702 Q52.5841 53.2705 51.2476 52.5190 Q49.9111 51.7675 49.0463 50.5026 Q48.1816 49.2377 48.1816 47.2998 Q48.1816 45.0760 49.3647 43.3630 Q50.5478 41.6500 52.7566 40.6570 Q54.9653 39.6640 58.0261 39.6640 Q61.7296 39.6640 64.0816 41.1947 Q66.4336 42.7255 67.4078 45.5117 L61.3096 47.0478 Q61.1033 46.4245 60.6095 46.0581 Q60.1156 45.6917 59.4305 45.5241 Q58.7453 45.3565 58.0598 45.3565 Q56.7998 45.3565 56.0847 45.8350 Q55.3696 46.3135 55.3696 47.0598 Q55.3696 47.5540 55.6808 47.8727 Q55.9921 48.1915 56.5430 48.3820 Q57.0938 48.5725 57.8446 48.7240 Q58.5953 48.8755 59.4413 49.0983 Q60.9121 49.4657 62.4241 49.9371 Q63.9361 50.4085 65.2328 51.2091 Q66.5296 52.0097 67.3223 53.3226 Q68.1151 54.6355 68.1781 56.7017 Q68.1781 58.8302 66.9781 60.5669 Q65.7781 62.3035 63.4891 63.3197 Q61.2001 64.3360 57.8693 64.3360 Q53.8793 64.3360 51.1973 62.6942 Q48.5153 61.0525 47.7653 57.6775 Z"/></g></svg></a><h1><span>tasty shapes</span>Songbook</h1><button id="perform" aria-label="Stage mode" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="7.5" r="5"/><path d="M13 4l7 7M11.6 8.7 3 18l3 3 9.3-8.6M4.5 19.5 2 22"/></svg><span>Stage<span class="modeWord"> mode</span></span></button><button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div>
       <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html#tasty-shapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Offline ready</span><button id="refresh">Refresh</button></div>
     </section>
@@ -423,6 +499,7 @@ function dismiss(){
   target=null;tip.hidden=true;
 }
 function explain(node,mouseX){
+  if(node?.closest('#stage')||mouseX!=null&&matchMedia('(hover:none)').matches){dismiss();return}
   if(node===target)return;
   dismiss();
   if(!node)return;
@@ -512,7 +589,7 @@ function keyBadge(key){
   const badge=el('span','key');badge.innerHTML='<svg aria-hidden="true" class="keyMark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="5"/><path d="m11 11.5 10 10m-6-6 3-3m0 6 3-3"/></svg>';badge.append(key);badge.setAttribute('aria-label','Key · '+label);return hint(badge,key==='—'?'Key unconfirmed':'Key · '+label);
 }
 function songHeading(tag,s){
-  return hint(el(tag,'',s.chartTitle||s.title),'Song · '+s.title+' · '+levels[s.level]+' · '+s.type);
+  return hint(el(tag,'l'+s.level,s.chartTitle||s.title),'Song · '+s.title+' · '+levels[s.level]+' · '+s.type);
 }
 // Read only the band-facing list and rehearsal plan. Never render sheet text as markup.
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
@@ -565,7 +642,7 @@ const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3a
 async function latestBand(){
  if(!globalThis.location?.hostname||navigator.onLine===false)return null;
  try{
- const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(10000)});
  const raw=await r.text(),rows=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).table.rows;
  if(rows[0]?.c[0]?.v!=='ID')return null;
  const book={revision:0,charts:{},receipts:new Set(),aliases:{}};
@@ -589,15 +666,16 @@ function reviewUpdate(payload,done,notice){
  const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';
  link.href=publisher+'#'+btoa(str).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');link.click();
  notice('Review and save in Google. Waiting for confirmation…');
- let busy=false,n=0;
+ let busy=false,n=0,stopped=false;
  async function poll(){
- if(document.hidden||busy)return;
- busy=true;const book=await latestBand();busy=false;
+ if(document.hidden||busy||stopped)return;
+ busy=true;const book=await latestBand();busy=false;if(stopped)return;
  if(book?.receipts.has(uid)){stop();done(book)}
- else if(++n>=36){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
+ else if((book?.charts[payload.id]?.rev||0)>payload.rev){stop();notice('A newer version was saved. Your draft is still open. Reopen the latest version before retrying.')}
+ else if(++n>=48){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
  }
- function stop(){clearInterval(timer);window.removeEventListener('focus',poll)}
- const timer=setInterval(poll,4000);window.addEventListener('focus',poll);
+ function stop(){stopped=true;clearInterval(timer);window.removeEventListener('focus',poll);document.removeEventListener('visibilitychange',poll)}
+ const timer=setInterval(poll,3000);window.addEventListener('focus',poll);document.addEventListener('visibilitychange',poll);
  return stop;
 }
 
@@ -611,15 +689,20 @@ function acceptPublished(b){
  if(!b||published&&published.revision>=b.revision)return;
  const previous=published;published=b;
  for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
- if(data&&b.revision>(previous?.revision||0)){if($('stage').open)afterStage=true;else refresh();}
+ if(data&&previous&&b.revision>previous.revision){if($('stage').open)afterStage=true;else refresh();}
  if(!data||!b.revision)return;
  overview();const expanded=shown.find((v,i)=>$('list').children[i]?.open)?.title;
  render();
  const idx=shown.findIndex(s=>s.title===expanded);
  if(idx>=0)$('list').children[idx].open=true;
 }
-function refreshPublished(fresh){if(!document.hidden)latestBand(fresh).then(acceptPublished)}
-setInterval(()=>refreshPublished(false),60000);
+async function refreshPublished(fresh){
+ if(document.hidden)return;
+ const b=await latestBand();
+ if(b)acceptPublished(b);
+ if(fresh&&data&&Date.now()-data.time>30000&&!editor.open&&!stage.open&&!loading)refresh();
+}
+setInterval(()=>refreshPublished(false),20000);
 document.addEventListener('visibilitychange',()=>refreshPublished(true));
 refreshPublished(true);
 
@@ -721,7 +804,7 @@ function breakdown(){
   }
   const entries=[...groups];
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  const palette=['#208f92','#3783ce','#6866d7','#a456bc','#ce477f','#df6252'];
+  const palette=['#304577','#557bd5','#83c9da','#de5081','#ffb678','#ffdaa4'];
   for(const [i,[label,count]] of entries.entries()){
     const row=el('div','distrow'),bar=el('div','track');
     const share=count*100/songs.length;
@@ -786,7 +869,7 @@ function overview(){
     song=chartValues(song);
     const slot=index+1;
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
-    li.style.setProperty('--category',categoryColors[types.indexOf(song.type)]||'#999');
+
     task.append(el('b','',song.chartTitle||song.title));
     if(song.feel&&song.feel!=='—'){const sub=el('small');sub.append(feelLabel(song.feel));task.append(sub)}
     const linkArrow=el('span','arrow');linkArrow.append(direction());
@@ -988,7 +1071,7 @@ function render(){
     const disclosure=el('span','disclosure');
     disclosure.setAttribute('aria-hidden','true');
     summary.append(name,keyBadge(s.key),songLinks(s),disclosure);
-    const box=el('div','inside'),btn=el('button','','Stage mode');
+    const box=el('div','inside'),btn=el('button','stageLaunch','Stage mode');btn.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="7.5" r="5"/><path d="M13 4l7 7M11.6 8.7 3 18l3 3 9.3-8.6M4.5 19.5 2 22"/></svg>');
     hint(btn,'Start Stage mode here and follow the filtered song order.');
     btn.onclick=()=>openStage(i);box.append(btn,pencil('Edit '+s.title,()=>editSong(s)));row.append(summary,cues(s),media(s),box);$('list').append(row);
   });
@@ -1053,7 +1136,7 @@ function stageHeader(){
     const item=rawItem&&chartValues(rawItem),button=$(id);
     button.replaceChildren();
     if(item){
-     const meta=el('small','',label);
+     button.className='l'+item.level;const meta=el('small','',label);
      if(item.key&&item.key!=='—'){meta.insertAdjacentHTML('beforeend',' &nbsp; <svg aria-hidden="true" class="keyMark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="5"/><path d="m11 11.5 10 10m-6-6 3-3m0 6 3-3"/></svg>');meta.append(item.key)}
      button.append(meta,el('b','',item.chartTitle||item.title));
     }
@@ -1160,7 +1243,7 @@ function editSong(item){
  editor.oncancel=null;
  const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)];
  const song=data.songs.find(s=>s.title===item.title),base=published;
- if(!id||!base||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
+ if(navigator.onLine===false||!id||!base||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
  const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
  const payload={id,title,rev:base.charts[id]?.rev||0};
  const grid=el('div','editGrid'),head=el('div','line'),foot=el('div','line editFoot'),note=el('small','','Public update · Requires Google Sheets edit access'),close=el('button','','Cancel'),save=el('button','saveSong','Review in Google ↗');
@@ -1188,7 +1271,7 @@ function editSong(item){
  const toolbar=el('div','line');toolbar.append(back,search);chooser.append(toolbar,results);
  function row(s,i,choosing){
  const wrap=el('div','pickRow l'+s.level),button=el('button','pickTitle'),copy=el('span','name'),sub=el('small'),slot=picks.findIndex(p=>p.title===s.title);
- wrap.style.setProperty('--category',categoryColors[types.indexOf(s.type)]||'#999');
+
  const txt=s.chartTitle||s.title;
  sub.append(feelLabel(s.feel||'—'),document.createTextNode(' · '+s.type));
  copy.append(el('b','',txt),sub);
@@ -1245,12 +1328,14 @@ function editSong(item){
  return {changes};
  };
  }
- close.onclick=()=>editor.close();editor.onclose=()=>stopSong?.();
+ close.onclick=()=>editor.close();editor.onclose=()=>{stopSong?.();stopSong=null};
  save.onclick=()=>{
  try{
- stopSong?.();stopSong=reviewUpdate({...payload,...build()},book=>{
- editor.close();const seen=published?.revision>=book.revision;acceptPublished(book);if(stage.open)reloadStage();else if(seen)refresh();
- },msg=>note.textContent=msg);
+ const update={...payload,...build()};
+ if((published?.charts[id]?.rev||0)!==payload.rev)throw Error('A newer version is available. Reopen this editor to see it.');
+ stopSong?.();stopSong=reviewUpdate(update,book=>{
+ editor.close();$('status').textContent='Saved to Google Sheets';const seen=published?.revision>=book.revision;acceptPublished(book);if(stage.open)reloadStage();else if(seen)refresh();
+ },msg=>{note.textContent=msg;save.disabled=msg.includes('Waiting for confirmation');grid.inert=save.disabled;close.textContent=save.disabled?'Back':'Cancel'});
  }catch(e){note.textContent=e.message}
  };
  editor.showModal();
@@ -1267,8 +1352,10 @@ stage.addEventListener('close',()=>{if(afterStage){afterStage=false;refresh()}})
 $('stretch').before(pencil('Edit rehearsal order',()=>editSong('plan')));
 $('total').after(pencil('Edit category targets',()=>editSong('goals')));
 
+let refreshAgain=false;
 async function refresh(){
-  if(loading||$('stage').open)return;
+  if(loading){refreshAgain=true;return}
+  if($('stage').open)return;
   loading=true;$('refresh').disabled=true;$('status').textContent='Checking the rehearsal book…';
   let cached=false;
   try{
@@ -1279,10 +1366,12 @@ async function refresh(){
   }catch{
     cached=true;
     if(!data)try{data=JSON.parse(localStorage.getItem(cacheKey))}catch{}
-  }finally{loading=false;$('refresh').disabled=false}
+  }finally{loading=false;$('refresh').disabled=false;if(refreshAgain){refreshAgain=false;setTimeout(refresh,100)}}
   if(!data){$('status').textContent='Couldn’t reach the sheet. Try again.';return}
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const openTitle=shown.find((v,i)=>$('list').children[i]?.open)?.title;
   $('book').hidden=false;overview();render();
+  const keep=shown.findIndex(v=>v.title===openTitle);if(keep>=0)$('list').children[keep].open=true;
   const shows=!cached&&!location.hash.startsWith('#show=')?showRows().catch(()=>null):null;
   Promise.all([shellReady,shows]).then(([reg])=>{
     try{$('offline').hidden=!reg||!localStorage.getItem(cacheKey)}catch{}
