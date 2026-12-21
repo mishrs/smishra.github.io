@@ -598,7 +598,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 <span id="sharedState" role="status"></span><button id="loadPrior" hidden>Review older edits</button><button id="discardBand" hidden>Discard</button><button id="publishBand" hidden>Publish to band</button></div>
 <dialog id="shareBox" aria-labelledby="shareTitle"><h3 id="shareTitle">Publish to band</h3>
 <p id="shareSummary"></p><p>This updates the public Tasty Shapes version. The original chart stays intact.</p>
-<small>Review in Google with an account that can edit Bandstand. Return here after saving.</small><p id="shareMsg" role="alert"></p><div class="row between"><button id="cancelShare">Back</button><button id="sendShare">Review in Google ↗</button></div></dialog><div id="gigLine" hidden></div>
+<small>Only band editors can save.</small><p id="shareMsg" role="alert"></p><div class="row between"><button id="cancelShare">Back</button><button id="sendShare">Save for band</button></div></dialog><div id="gigLine" hidden></div>
 <div id="songTools" hidden><div class="row" id="versions" hidden></div><div id="arrangement"></div><div id="details" class="muted"></div>
 <div class="row"><button id="pin">Add to set</button><button id="print">Print chart</button><button id="cloneSong">Duplicate</button></div>
 <div class="row"><input id="memo" aria-label="Song cue" placeholder="Opening cue, feel or ending" maxlength="150"><button id="saveCue">Save cue</button></div>
@@ -647,7 +647,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 </dialog>
 <div class="row between" id="paging"><button id="prev">← Previous</button><button id="nextInfo" hidden></button><button id="reset">Original key</button><button id="next">Next →</button></div>
 </article></dialog>
-<script src="/theme.js"></script>
+<script src="./songbook-data.js?v=ac3a3535"></script><script src="/theme.js"></script>
 <script>
 'use strict';
 const extra=[["Água De Beber (Water To Drink)","AguaDeBeber","Antonio Carlos Jobim",14],["Alright, Okay, You Win","AlrightOkayYouWin","Mayme Watts and Sid Wyche",24],["Apple Honey","AppleHoney","Woody Herman",30],["Arise, Her Eyes",null,"",34],["Birdlike","leadsheets/transcriptions/RichPerry/BirdLikeRichPerry","Freddie Hubbard",64],["Black Diamond","BlackDiamond","Milton Sealey",46],["Blue Train (Blue Trane)","BlueTrain","John Coltrane",54],["Broad Way Blues",null,"",60],["Chelsea Bells",null,"",73],["Cherry Pink And Apple Blossom White","reharmStudy/CherryPinkAndAppleBlossomWhite-Orig","Marcel Louiguy",78],["Chippie","Chippie","Ornette Coleman",80],["Chitlins Con Carne","ChitlinsConCarne","Kenny Burrell",81],["Como En Vietnam",null,"",83],["Crescent","Crescent","John Coltrane",93],["D Natural Blues","DNaturalBlues","Wes Montgomery",95],["Deluge","Deluge","Wayne Shorter",106],["Desert Air","DesertAir","Chick Corea",110],["Dizzy Atmosphere","DizzyAtmosphere","Dizzy Gillespie",113],["Doin' The Pig",null,"",116],["Domino Biscuit",null,"",120],["Ecclusiastics","Ecclusiastics","Charles Mingus",129],["Equipoise","Equipoise","Stanley Cowell",134],["Follow Your Heart","FollowYourHeart","John McLaughlin",143],["Freedom Jazz Dance","FreedomJazzDance","Eddie Harris",152],["Gemini","Gemini","Jimmy Heath",156],["Golden Lady","GoldenLady","Stevie Wonder",161],["Good Evening Mr. And Mrs. America",null,"",162],["The Green Mountains",null,"",165],["Grow Your Own","GrowYourOwn","Keith Jarrett",167],["Guilty","Guilty","Gus Kahn, Richard Whiting and Harry Akst",168],["Gypsy In My Soul","GypsyInMySoul","Clay Boland and Moe Jaffe",169],["Heebie Jeebies","HeebieJeebies","Boyd Atkins",174],["Hot Toddy","HotToddy","Ralph Flanagan",178],["Hullo Bolinas","HulloBolinas","Steve Swallow",183],["I Got It Bad And That Ain't Good","IGotItBad","Duke Ellington and Paul Francis Webster",187],["I'm Your Pal",null,"",201],["Icarus","Icarus","Ralph Towner",202],["In The Mood","InTheMood","Joe Garland",208],["In Your Quiet Place","InYourQuietPlace","Keith Jarrett",211],["Indian Lady",null,"",213],["Jelly Roll","JellyRoll","Charles Mingus",226],["Journey To Recife","JourneyToRecife","Richard Evans and Norman Gimbel",228],["Jump Monk","JumpMonk","Charles Mingus",232],["June In January","JuneInJanuary","Leo Robin and Ralph Rainger",231],["Kelo",null,"",236],["Las Vegas Tango","LasVegasTango","Gil Evans",240],["Lines And Spaces","LinesAndSpaces","Joe Lovano",246],["The Magician In You","MagicianInYou","Keith Jarrett",257],["A Man And A Woman (Un Homme Et Une Femme)","ManAndAWoman","Francis Lai",262],["Man In The Green Shirt",null,"",264],["Michelle","Michelle","John Lennon and Paul McCartney",268],["Midwestern Nights Dream",null,"",270],["Miss Ann","MissAnn","Eric Dolphy",274],["Missouri Uncompromised","MissouriUncompromised","Pat Metheny",276],["Mysterious Traveller",null,"",294],["Night Train","NightTrain","Jimmy Forrest",304],["Once In Love With Amy","OnceInLoveWithAmy","Frank Loesser",312],["Orbits","Orbits","Wayne Shorter",316],["Pithecanthropus Erectus","PithecanthropusErectus","Charles Mingus",329],["Portsmouth Figurations",null,"",330],["Pussy Cat Dues","PussyCatDues","Charles Mingus",334],["Ring Dem Bells","RingDemBells","Duke Ellington",341],["Silver Hollow",null,"",358],["Sirabhorn","Sirabhorn","Pat Metheny",359],["Some Skunk Funk",null,"",370],["The Sphinx",null,"",379],["Standing On The Corner","StandingOnTheCorner","Frank Loesser",380],["Steps","Steps","Chick Corea",383],["A String Of Pearls","StringOfPearls","Jerry Gray",388],["Stuff",null,"",390],["Swedish Pastry","SwedishPastry","Barney Kessel",394],["Sweet Henry","SweetHenry","Steve Swallow and Jack Gregg",396],["Tame Thy Pen",null,"",400],["Think On Me","ThinkOnMe","George Cables",410],["Unchain My Heart","UnchainMyHeart","Agnes Jones and Freddy James",422],["Unquity Road",null,"",424],["What Am I Here For?","WhatAmIHereFor","Duke Ellington",437],["What Was","WhatWas","Chick Corea",438],["Whispering","Whispering","Richard Coburn, John Schonberger, and Vincent Rose",442],["Wives And Lovers (Hey, Little Girl)","WivesAndLovers","Burt Bacharach",448],["Woodchopper's Ball","WoodchoppersBall","Joe Bishop and Woody Herman",447],["The World Is Waiting For The Sunrise","WorldIsWaitingForTheSunrise","Ernest Seitz and Eugene Lockhart",451],["Yesterday","Yesterday","John Lennon and Paul McCartney",453],["You Are The Sunshine Of My Life","YouAreTheSunshineOfMyLife","Stevie Wonder",456],["You're Nobody 'til Somebody Loves You","YoureNobodyTilSomebodyLovesYou","Russ Morgan, Larry Stock, James Cavanaugh",462]];
@@ -2368,11 +2368,8 @@ async function refreshPerformance(force=false){
  if(navigator.onLine===false||!force&&Date.now()-cueTime<30000)return;
  const time=Date.now(),abort=new AbortController(),timer=setTimeout(()=>abort.abort(),10000);
  try{
-  const url='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=82965174&headers=0&range=A7:U&tqx=out:json&t='+time;
-  const res=await fetch(url,{signal:abort.signal,credentials:'omit',cache:'no-store'});
-  if(!res.ok)return;
-  const raw=await res.text(),data=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
-  const rows=data.table.rows.filter(r=>r.c[1]?.v&&r.c[2]?.v).map(r=>[2,4,5,20,6,7,8,9,16,17,18,19,13,3,1].map(i=>String(r.c[i]?.v??'').trim()));
+  const data=await SongbookService.get();
+  const rows=SongbookService.rows(data).map(r=>[2,4,5,20,6,7,8,9,16,17,18,19,13,3,1].map(i=>r[i]));
   if(rows.length&&time>=cueTime){write('performance',{rows,time});useCues(rows,time)}
  }catch{}finally{clearTimeout(timer)}
 }
@@ -2503,7 +2500,7 @@ function launchBand(){
  hits=ordered.includes(s)?ordered:[s];openChart(s);
  if(window.parent!==window)window.parent.postMessage('chart-ready',location.origin);
 }
-const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3aHcvHLVHIn4psBtlh42eyONcDDpVxx1IanoM9qiGA52ynew/exec';
+// Band data lives in the shared revision store.;
 // Only confirmed public revisions enter this cache. Drafts and Google receipts stay in memory.
 const publishedCache='tasty-shapes-published-v1';
 async function savedBand(){
@@ -2524,46 +2521,16 @@ async function rememberBand({revision,charts,aliases}){
  }catch{}
 }
 async function latestBand(){
- if(!globalThis.location?.hostname||navigator.onLine===false)return null;
  try{
- const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(10000)});
- const raw=await r.text(),rows=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).table.rows;
- if(rows[0]?.c[0]?.v!=='ID')return null;
- const book={revision:0,charts:{},receipts:new Set(),aliases:{}};
- for(const row of rows.slice(1)){
- const [id,title,,json,uid]=row.c.map(c=>c?.v);
- if(!id)continue;
- if(!/^(t\d+|goals|plan)$/.test(id)||!json||!uid)throw Error('Revision incomplete');
- const v=JSON.parse(json);
- v.rev=(book.charts[id]?.rev||0)+1;
- book.charts[id]=v;book.receipts.add(uid);book.revision++;
- if(id[0]==='t')book.aliases[title]=id;
- }
- rememberBand(book);return book;
+  const book=SongbookService.book(await SongbookService.get());
+  if(!book.cached)rememberBand(book);
+  return book;
  }catch{return null}
 }
 function reviewUpdate(payload,done,notice){
- if(navigator.onLine===false){notice('Offline. Reconnect to publish this draft.');return}
- const uid=crypto.randomUUID(),raw=JSON.stringify({...payload,uid});
- if(raw.length>46000){notice('Draft too large for this publisher.');return}
- const bytes=new TextEncoder().encode(raw);
- let str='';for(const b of bytes)str+=String.fromCharCode(b);
- const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';
- link.href=publisher+'#'+btoa(str).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');link.click();
- notice('Review and save in Google. Waiting for confirmation…');
- let busy=false,n=0,stopped=false;
- async function poll(){
- if(document.hidden||busy||stopped)return;
- busy=true;const book=await latestBand();busy=false;if(stopped)return;
- if(book?.receipts.has(uid)){stop();done(book)}
- else if((book?.charts[payload.id]?.rev||0)>payload.rev){stop();notice('A newer version was saved. Your draft is still open. Reopen the latest version before retrying.')}
- else if(++n>=48){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
- }
- function stop(){stopped=true;clearInterval(timer);window.removeEventListener('focus',poll);document.removeEventListener('visibilitychange',poll)}
- const timer=setInterval(poll,3000);window.addEventListener('focus',poll);document.addEventListener('visibilitychange',poll);
- return stop;
+ if(navigator.onLine===false){notice('Offline. Reconnect to save.');return}
+ return SongbookService.review(payload,b=>{rememberBand(b);done(b)},notice);
 }
-
 const bandStores={barEdits:edits,form2:marks,notes,keys,tonics,spelling:spellings};
 let sharedBook=null,sharedMessage='',publishing=false,queuedBook=null;
 const copyData=v=>JSON.parse(JSON.stringify(v));
@@ -2646,7 +2613,7 @@ let stopReview;
 $('publishBand').onclick=()=>{
  if(!dirtyBand()||!sharedBook||sharedBook.cached)return;
  $('shareSummary').textContent=displayTitle(current)+' · '+keyInfo(current).label+' · '+chartBars().length+' bars · revision '+bandRecord().rev;
- $('shareMsg').textContent='';shareDialog.showModal();
+ $('shareMsg').textContent='';$('sendShare').textContent=SongbookService.connected()?'Save for band':'Connect & save';shareDialog.showModal();
 };
 shareDialog.onkeydown=e=>e.stopPropagation();
 shareDialog.onclose=()=>{stopReview?.();publishing=false;$('sendShare').disabled=false;bandUI()};
@@ -2655,7 +2622,7 @@ $('sendShare').onclick=()=>{
  if(!dirtyBand())return;
  const id=current.id,chart=bandRecord(),title=sourceName(current),changes={},row=frozenCues?.id===id&&frozenCues.row?.length>=14?frozenCues.row:cuesBySong.get(norm(title));
  if(+id.slice(1)<=52){
- if(!row||row.length<14){$('shareMsg').textContent='Reconnect to load the current sheet before publishing.';refreshPerformance();return}
+ if(!row||row.length<14){$('shareMsg').textContent='Reconnect to load the latest arrangement.';refreshPerformance();return}
  cueFields.forEach((k,i)=>{
  const value=chart.data.barEdits?.fields?.[k];
  if(value!=null&&value!==row[i])changes[[2,4,5,20,6,7,8,9][i]]=[row[i],value];
@@ -2675,7 +2642,7 @@ $('sendShare').onclick=()=>{
    cuesBySong.set(norm(updated[0]),updated);updateBandHomes();
   }
   syncPitch(current);draw();refreshPerformance(true);
- },msg=>{$('shareMsg').textContent=msg;$('sendShare').disabled=msg.includes('Waiting for confirmation')});
+ },msg=>{$('shareMsg').textContent=msg;$('sendShare').disabled=msg.startsWith('Saving')||msg.startsWith('Connect in')});
 };
 if(globalThis.window?.addEventListener){
  window.addEventListener('beforeunload',e=>{if(dirtyBand()){e.preventDefault();e.returnValue=''}});
