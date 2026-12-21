@@ -67,13 +67,21 @@ dl div{flex-wrap:wrap;gap:6px}dd{text-align:left}#sleeves{margin:25px 0 10px}
 #gate .choices{max-width:300px;margin:0 0 14px}
 #library .choices{margin:0 0 14px auto;max-width:300px}
 @media(max-width:760px){.choices{font-size:11px;gap:12px}}
+@media(max-width:760px){
+.actions button,.choices button,#motion,footer a,.inline{min-height:44px;min-width:44px}
+.actions,.choices{gap:10px;font-size:12px}
+footer{flex-wrap:wrap}
+nav a{min-height:44px;display:flex;align-items:center}
+.project>div{min-width:0}
+}
+@media(max-width:355px){nav{font-size:13px}.actions,.choices{font-size:11px;gap:7px}}
 </style></head>
 <body>
 <header>
 <a id="brand" href="#home">Model Collapse</a>
 <nav aria-label="Main">
 <a href="#records">Records</a><a href="#collective">Collective</a><a href="#studios">Studios</a>
-<a href="sessions.html?v=figures2"><svg aria-hidden="true" viewBox="0 0 20 22" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="9" width="16" height="12" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v4"/></svg>Sessions</a>
+<a href="sessions.html?v=mobile3"><svg aria-hidden="true" viewBox="0 0 20 22" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="9" width="16" height="12" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v4"/></svg>Sessions</a>
 </nav></header>
 <main>
 <section class="hero" id="home">
@@ -84,7 +92,7 @@ dl div{flex-wrap:wrap;gap:6px}dd{text-align:left}#sleeves{margin:25px 0 10px}
 <figcaption><span id="figNo">FIG. 01</span><span class="actions"><button aria-pressed="true">Collapse</button><button aria-pressed="false">Phase</button><button aria-pressed="false">Drift</button></span></figcaption></figure>
 </section>
 <section id="records" hidden>
-<div class="line"><div><small class="kicker">Model Collapse Records</small><h1>Records</h1></div><p class="copy">No public releases yet. Session recordings are available to players in the <a style="color:var(--pink)" href="sessions.html?v=figures2">listening room ↗</a>.</p></div>
+<div class="line"><div><small class="kicker">Model Collapse Records</small><h1>Records</h1></div><p class="copy">No public releases yet. Session recordings are available to players in the <a style="color:var(--pink)" href="sessions.html?v=mobile3">listening room ↗</a>.</p></div>
 <div id="sleeves" aria-hidden="true"></div><small>Cover studies &nbsp; / &nbsp; 01–03</small>
 <a class="project" href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer"><div><h2>Tasty Shapes</h2><small>Guelph lounge band · Jazz, soul and retro pop</small></div><b aria-label="Visit Tasty Shapes">↗</b></a>
 </section>
