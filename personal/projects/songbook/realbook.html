@@ -648,7 +648,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 </dialog>
 <div class="row between" id="paging"><button id="prev">← Previous</button><button id="nextInfo" hidden></button><button id="reset">Original key</button><button id="next">Next →</button></div>
 </article></dialog>
-<script src="./arrangement.js?v=1"></script><script src="./songbook-data.js?v=editor2"></script><script src="/theme.js"></script>
+<script src="./arrangement.js?v=2"></script><script src="./songbook-data.js?v=editor2"></script><script src="/theme.js"></script>
 <script>
 'use strict';
 const extra=[["Água De Beber (Water To Drink)","AguaDeBeber","Antonio Carlos Jobim",14],["Alright, Okay, You Win","AlrightOkayYouWin","Mayme Watts and Sid Wyche",24],["Apple Honey","AppleHoney","Woody Herman",30],["Arise, Her Eyes",null,"",34],["Birdlike","leadsheets/transcriptions/RichPerry/BirdLikeRichPerry","Freddie Hubbard",64],["Black Diamond","BlackDiamond","Milton Sealey",46],["Blue Train (Blue Trane)","BlueTrain","John Coltrane",54],["Broad Way Blues",null,"",60],["Chelsea Bells",null,"",73],["Cherry Pink And Apple Blossom White","reharmStudy/CherryPinkAndAppleBlossomWhite-Orig","Marcel Louiguy",78],["Chippie","Chippie","Ornette Coleman",80],["Chitlins Con Carne","ChitlinsConCarne","Kenny Burrell",81],["Como En Vietnam",null,"",83],["Crescent","Crescent","John Coltrane",93],["D Natural Blues","DNaturalBlues","Wes Montgomery",95],["Deluge","Deluge","Wayne Shorter",106],["Desert Air","DesertAir","Chick Corea",110],["Dizzy Atmosphere","DizzyAtmosphere","Dizzy Gillespie",113],["Doin' The Pig",null,"",116],["Domino Biscuit",null,"",120],["Ecclusiastics","Ecclusiastics","Charles Mingus",129],["Equipoise","Equipoise","Stanley Cowell",134],["Follow Your Heart","FollowYourHeart","John McLaughlin",143],["Freedom Jazz Dance","FreedomJazzDance","Eddie Harris",152],["Gemini","Gemini","Jimmy Heath",156],["Golden Lady","GoldenLady","Stevie Wonder",161],["Good Evening Mr. And Mrs. America",null,"",162],["The Green Mountains",null,"",165],["Grow Your Own","GrowYourOwn","Keith Jarrett",167],["Guilty","Guilty","Gus Kahn, Richard Whiting and Harry Akst",168],["Gypsy In My Soul","GypsyInMySoul","Clay Boland and Moe Jaffe",169],["Heebie Jeebies","HeebieJeebies","Boyd Atkins",174],["Hot Toddy","HotToddy","Ralph Flanagan",178],["Hullo Bolinas","HulloBolinas","Steve Swallow",183],["I Got It Bad And That Ain't Good","IGotItBad","Duke Ellington and Paul Francis Webster",187],["I'm Your Pal",null,"",201],["Icarus","Icarus","Ralph Towner",202],["In The Mood","InTheMood","Joe Garland",208],["In Your Quiet Place","InYourQuietPlace","Keith Jarrett",211],["Indian Lady",null,"",213],["Jelly Roll","JellyRoll","Charles Mingus",226],["Journey To Recife","JourneyToRecife","Richard Evans and Norman Gimbel",228],["Jump Monk","JumpMonk","Charles Mingus",232],["June In January","JuneInJanuary","Leo Robin and Ralph Rainger",231],["Kelo",null,"",236],["Las Vegas Tango","LasVegasTango","Gil Evans",240],["Lines And Spaces","LinesAndSpaces","Joe Lovano",246],["The Magician In You","MagicianInYou","Keith Jarrett",257],["A Man And A Woman (Un Homme Et Une Femme)","ManAndAWoman","Francis Lai",262],["Man In The Green Shirt",null,"",264],["Michelle","Michelle","John Lennon and Paul McCartney",268],["Midwestern Nights Dream",null,"",270],["Miss Ann","MissAnn","Eric Dolphy",274],["Missouri Uncompromised","MissouriUncompromised","Pat Metheny",276],["Mysterious Traveller",null,"",294],["Night Train","NightTrain","Jimmy Forrest",304],["Once In Love With Amy","OnceInLoveWithAmy","Frank Loesser",312],["Orbits","Orbits","Wayne Shorter",316],["Pithecanthropus Erectus","PithecanthropusErectus","Charles Mingus",329],["Portsmouth Figurations",null,"",330],["Pussy Cat Dues","PussyCatDues","Charles Mingus",334],["Ring Dem Bells","RingDemBells","Duke Ellington",341],["Silver Hollow",null,"",358],["Sirabhorn","Sirabhorn","Pat Metheny",359],["Some Skunk Funk",null,"",370],["The Sphinx",null,"",379],["Standing On The Corner","StandingOnTheCorner","Frank Loesser",380],["Steps","Steps","Chick Corea",383],["A String Of Pearls","StringOfPearls","Jerry Gray",388],["Stuff",null,"",390],["Swedish Pastry","SwedishPastry","Barney Kessel",394],["Sweet Henry","SweetHenry","Steve Swallow and Jack Gregg",396],["Tame Thy Pen",null,"",400],["Think On Me","ThinkOnMe","George Cables",410],["Unchain My Heart","UnchainMyHeart","Agnes Jones and Freddy James",422],["Unquity Road",null,"",424],["What Am I Here For?","WhatAmIHereFor","Duke Ellington",437],["What Was","WhatWas","Chick Corea",438],["Whispering","Whispering","Richard Coburn, John Schonberger, and Vincent Rose",442],["Wives And Lovers (Hey, Little Girl)","WivesAndLovers","Burt Bacharach",448],["Woodchopper's Ball","WoodchoppersBall","Joe Bishop and Woody Herman",447],["The World Is Waiting For The Sunrise","WorldIsWaitingForTheSunrise","Ernest Seitz and Eugene Lockhart",451],["Yesterday","Yesterday","John Lennon and Paul McCartney",453],["You Are The Sunshine Of My Life","YouAreTheSunshineOfMyLife","Stevie Wonder",456],["You're Nobody 'til Somebody Loves You","YoureNobodyTilSomebodyLovesYou","Russ Morgan, Larry Stock, James Cavanaugh",462]];
@@ -2384,7 +2384,7 @@ async function refreshPerformance(force=false){
   if(rows.length&&time>=cueTime){write('performance',{rows,time});useCues(rows,time)}
  }catch{}finally{clearTimeout(timer)}
 }
-const partText=v=>String(v||'').replace(/🎸/gu,'Guitar').replace(/🎺/gu,'Trumpet').replace(/🎷/gu,'Sax').replace(/🥁/gu,'Drums').replace(/🎙️?/gu,'Vocal').trim();
+const partText=v=>String(v||'').replace(/🎹/gu,'Keys').replace(/🎶/gu,'Band').replace(/🎻/gu,'Strings').replace(/🪈/gu,'Flute').replace(/🎸/gu,'Guitar').replace(/🎺/gu,'Trumpet').replace(/🎷/gu,'Sax').replace(/🥁/gu,'Drums').replace(/🎙️?/gu,'Vocal').trim();
 function safe(raw){
   try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&/^(?:(?:drive|docs)\.google\.com|(?:[a-z0-9-]+\.)?youtube\.com|youtu\.be)$/i.test(u.hostname)?u.href:''}catch{return ''}
 }
@@ -2428,7 +2428,7 @@ function editArrangement(song,values,key){
  head.append(make('h2','',displayTitle(song)),cancel);foot.append(note,apply);modal.append(head,grid,foot);
  const cells=[],indices=[2,4,5,20,6,7,8,9];
  indices.forEach((n,i)=>cells[n]=values[i]||'');
- const build=BandArrangement.stageFields(modal,grid,cells,(name,value)=>{
+ const build=BandArrangement.withDraft(song.id,modal,grid,cells,(name,value)=>{
   const label=make('label','wide'),input=make('textarea','');input.value=value;input.maxLength=2500;
   label.append(make('span','',name),input);grid.append(label);return input;
  },true);
@@ -2468,7 +2468,9 @@ function showCues(s){
  toggle.title=foldCues?'Show performance notes':'Hide performance notes';
  if(!row)return;
  const values=row.map((v,i)=>i?fieldsFor(s)[cueFields[i]]??v:v);
- const [,feel,start,first,features,back,end,next]=values;
+ const draft=BandArrangement.suggest(s.id,values.slice(2,7));
+ const [,feel,start,first,features,back,end,next]=draft?[values[0],values[1],...draft.form,values[7]]:values;
+ if(draft)box.append(BandArrangement.label(draft));
  function cueEdit(el,cls,label){
   editTarget(el,label,()=>editArrangement(s,values,cls));
  }
@@ -2486,7 +2488,7 @@ function showCues(s){
   const solo=slot('Solos','solo');
   if(known(features)){
    const list=node('ol','');
-   for(const part of features.split(/\s*→\s*/)){
+   for(const part of features.split(/\s*→\s*(?=🎸|🎺|🎷|🎹|🥁|🎙|🎶|🎻|🪈|Bass|Guitar|Trumpet|Sax|Keys|Drums|Vocal)/u)){
     const item=node('li','');
     for(const word of partText(part).split(/(Guitar|Trumpet|Sax|Vocal|Keys|Bass|Drums)/i))if(word)item.append(node(/^(Guitar|Trumpet|Sax|Vocal|Keys|Bass|Drums)$/i.test(word)?'b':'span',word));
     list.append(item);
