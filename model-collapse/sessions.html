@@ -101,9 +101,18 @@ main{gap:10px 4%}
  .topnav,.shelf{display:flex;align-items:center;gap:20px;justify-content:space-between}
   #indexOrbit{width:clamp(82px,22vw,160px);flex:none}#orbit{overflow:visible}
   @media(max-width:480px){.topnav{gap:10px}#home{gap:6px;font-size:21px}#logo{width:1.8em}.topnav a{font-size:11px}.shelf h1{font-size:36px}}
-  </style>
+  
+.print{aspect-ratio:auto;overflow:visible;background:none;min-width:0}
+.print svg{aspect-ratio:1;overflow:hidden}
+.choices{display:flex;align-items:center;gap:clamp(10px,2vw,18px);font:400 13px/1.4 var(--code,var(--mono));color:var(--grey,var(--dim));letter-spacing:0;margin-top:10px}
+.choices span{margin-right:auto}
+.choices button{font:inherit;min-height:42px}
+#gate .choices{max-width:300px;margin:0 0 14px}
+#library .choices{margin:0 0 14px auto;max-width:300px}
+@media(max-width:760px){.choices{font-size:11px;gap:12px}}
+#modes:before{content:attr(data-figure);white-space:nowrap}@media(max-width:380px){#modes:before{display:none}}</style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
-<div class=topnav><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><button id=room hidden>Sessions</button><a id=private href="./" class=mono>← Home</a></div></header>
+<div class=topnav><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><button id=room hidden>Sessions</button><a id=private href="./?v=figures2" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
 <h1>Sessions</h1>
@@ -116,7 +125,7 @@ main{gap:10px 4%}
 <section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
 <iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
 </section></main>
-<footer hidden><a href="./">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+<footer hidden><a href="./?v=figures2">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
 let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false
@@ -132,7 +141,7 @@ function fav(t){return !!prefs.stars[t.ref]}
 async function refFor(id){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(hash).slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 let grain,coverClock=0
-function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
+function draw(){$('#modes').setAttribute('data-figure','FIG. 0'+(mode+1));[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
 function paintCover(seconds){
  coverClock=seconds
  let c=art.getContext('2d'),{w,z}=current;
@@ -283,40 +292,97 @@ function init(){
   el.addEventListener('pointerleave',()=>hover=0)
   el.addEventListener('pointerdown',()=>{impulse=1})
  }
+ const gallery={}
+ function figures(id,targets,after,names,draw){
+  const bar=document.createElement('div')
+  bar.className='choices'
+  bar.setAttribute('role','group')
+  bar.setAttribute('aria-label',id+' artwork')
+  after.after(bar)
+  const label=document.createElement('span')
+  bar.append(label)
+  const original=targets.map(svg=>[...svg.childNodes])
+  const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
+  const choices=names.split(' ').map((name,i)=>{
+   const button=document.createElement('button')
+   button.type='button';button.textContent=name
+   button.onclick=()=>choose(i)
+   bar.append(button);return button
+  })
+  let selected=-1,frames=[]
+  function choose(i){
+   if(i===selected)return
+   selected=i
+   choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+   label.textContent=(id==='Records'?'FIG. 0'+(3*i+1)+'–0'+(3*i+3):'FIG. 0'+(i+1))
+   frames=targets.map((svg,k)=>{
+    if(!i){
+     svg.replaceChildren(...original[k])
+     if(descriptions[k])svg.setAttribute('aria-label',descriptions[k])
+     return
+    }
+    svg.replaceChildren()
+    if(descriptions[k])svg.setAttribute('aria-label',choices[i].textContent+' · '+id+' abstract study')
+    return draw(svg,i,k)
+   })
+   if(i)frames.forEach(fn=>fn(t))
+   try{localStorage.setItem('mc-fig-'+id,i)}catch{}
+  }
+  let initial=0
+  try{initial=Number(localStorage.getItem('mc-fig-'+id))}catch{}
+  choose(choices[initial]?initial:0)
+  gallery[id]=()=>{if(!selected)return false;frames.forEach(fn=>fn(t));return true}
+ }
+ const rose='#ff72a9',paper='#f6f1e4',black='#100f12',cos=Math.cos
+ function make(parent,name,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',name)
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
+  parent.append(el);return el
+ }
+ const series=(n,fn)=>Array.from({length:n},(_,j)=>fn(j,j/(n-1)))
+ const dot=(p,cx,cy,r,fill=rose)=>make(p,'circle',{cx,cy,r,fill})
+ const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
+ const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
+ const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
+ function signal(svg,i){
+  const {width:w,height:h}=svg.viewBox.baseVal
+  if(svg.id==='indexOrbit'){
+   if(i===1){
+    const fan=series(21,(j,f)=>oval(svg,80,41,11+f*23,33-f*22,paper,.75))
+    dot(svg,80,41,5)
+    return s=>fan.forEach((el,j)=>turn(el,j*6+32*sin(s*.51+j*.18),80,41))
+   }
+   dot(svg,80,26,18)
+   const sea=series(13,()=>ink(svg,'',paper,.8))
+   return s=>sea.forEach((el,j)=>{
+    const y=44+j*2.45,b=18*sin(s+j*.25)
+    el.setAttribute('d','M4 '+y+' C57 '+(y+b)+' 103 '+(y-b)+' 156 '+y)
+   })
+  }
+  const rings=series(24,(j,f)=>i===1?oval(svg,w/2,h/2,w*(.45-.31*f),h*(.08+.26*f),paper,w/320):ink(svg,'',paper,w/320))
+  dot(svg,w/2,h/2,w*.018)
+  return s=>rings.forEach((el,j)=>{
+   if(i===1)turn(el,(h/w)*44*sin(s*.63+j*.18),w/2,h/2)
+   else{
+    const y=h*(.08+.84*j/23),b=h*.48*sin(s*.8+j*.14)
+    el.setAttribute('d','M4 '+y+' C'+w*.36+' '+(y+b)+' '+w*.64+' '+(y-b)+' '+(w-4)+' '+y)
+   }
+  })
+ }
+ if(loop){
+  const index=document.querySelector('#indexOrbit')
+  figures('Entrance',[loop],loop,'Pulse Halo Wave',signal)
+  figures('Archive',[index],index.parentElement,'Orbit Fan Tide',signal)
+ }
+
  function paint(){
   if(loop){
-   if(inView.has(loop))sequence('#orbit ellipse').forEach((el,j)=>turn(el,(2+2*j/23)*sin(.6*t-j*.15),304,56))
+   if(inView.has(loop)&&!gallery.Entrance())sequence('#orbit ellipse').forEach((el,j)=>turn(el,(2+2*j/23)*sin(.6*t-j*.15),304,56))
    if(inView.has(logo))sequence('#logo ellipse').forEach((el,j)=>turn(el,4*sin(.65*t+j*.58),119,34))
    const index=document.querySelector('#indexOrbit')
-   if(index&&inView.has(index))sequence('#indexOrbit ellipse').forEach((el,j)=>turn(el,12*sin(.46*t+j*.22),80,40))
+   if(index&&inView.has(index)&&!gallery.Archive())sequence('#indexOrbit ellipse').forEach((el,j)=>turn(el,12*sin(.46*t+j*.22),80,40))
    if(inView.has(art)&&!main.hidden&&current)paintCover(t)
    return
-  }
-  const page=cards.find(x=>!x.hidden)?.id
-  if(page==='home'){
-   const m=sequence('.actions button').findIndex(b=>b.getAttribute('aria-pressed')==='true')
-   sequence('#figure ellipse').forEach((el,j)=>{
-    const f=(38-j)/38
-    const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*Math.cos(8*f+.48*t)+3*sin(.45*t)
-    turn(el,angle,710,205)
-   })
-   document.querySelector('#figure circle').setAttribute('r',12+1.3*sin(t))
-  }else if(page==='records'){
-   const [a,b,c]=discs
-   pulse(a.firstElementChild,315,320,1+.08*sin(.48*t))
-   Array.from(b.firstElementChild.children).forEach((el,j)=>{
-    let h=31*sin(t*.55+j*.06)
-    el.setAttribute('d','M-10 '+(j*8-34)+' C100 '+(j*4+92+h)+' 180 '+(j*9-175-h)+' 315 '+(j*8+28))
-   })
-   turn(c.firstElementChild,10*sin(.54*t),150,150)
-  }else if(page==='collective'){
-   rings.forEach((el,j)=>turn(el,-64+j*9+5*sin(t*.32+j*.27),300,300))
-   turn(moons,11*sin(t*.38),300,300)
-   stars.setAttribute('opacity',.8+.2*Math.cos(t*.95))
-  }else if(page==='studios'){
-   shade.setAttribute('cy',270+19*sin(t*.46))
-   pulse(spark,300,266,.94+.13*sin(t*.92))
-   lines.forEach((el,j)=>set(el,'translate('+(7*sin(.94*t-j*.53))+' '+(1.8*sin(.82*t-j*.34))+')'))
   }
  }
  function tick(now){
