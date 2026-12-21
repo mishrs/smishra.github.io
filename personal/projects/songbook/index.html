@@ -843,11 +843,6 @@ function media(s){
     if(!url)continue;
     const a=hint(el('a','',label),'Open '+(label==='Band take'?'the last take':label.toLowerCase())+' in a new tab');a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
   }
-  if(auditionGroup(s)){
-    const link=el('a','','Search Robyn Adele Anderson');
-    link.href='https://www.youtube.com/results?search_query='+encodeURIComponent('Robyn Adele Anderson '+s.title);
-    link.target='_blank';link.rel='noopener noreferrer';link.append(direction());box.append(link);
-  }
   return box;
 }
 
