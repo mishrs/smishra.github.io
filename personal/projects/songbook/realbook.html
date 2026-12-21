@@ -246,7 +246,20 @@ const flat='C Db D Eb E F Gb G Ab A Bb B'.split(' '),sharp='C C# D D# E F F# G G
 const pc=n=>({Cb:11,'B#':0,Fb:4,'E#':5})[n]??(flat.includes(n)?flat:sharp).indexOf(n);
 const pretty=s=>s.replace(/#/g,'♯').replace(/([A-G\d])b/g,'$1♭').replace(/b(?=\d)/g,'♭');
 const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
-const shift=(ch,d,names,force=false)=>d||force?ch.replace(/(^|[(\/])([A-G])([b#]?)/g,(_,sep,n,a)=>sep+names[(pc(n)+(a==='b'?-1:a?1:0)+d+12)%12]):ch;
+const alphabet='CDEFGAB';
+function shift(ch,d,names,force=false,steps=null){
+ if(!d&&!force)return ch;
+ return ch.replace(/(^|[(\/])([A-G])([b#]?)/g,(_,sep,n,a)=>{
+  const pitch=(pc(n)+(a==='b'?-1:a?1:0)+d+12)%12;
+  // Preserve scale degree for roots, inversions and alternates when conventional.
+  if(!force&&steps!==null){
+   const letter=alphabet[(alphabet.indexOf(n)+steps+7)%7];
+   if(flat[pitch][0]===letter)return sep+flat[pitch];
+   if(sharp[pitch][0]===letter)return sep+sharp[pitch];
+  }
+  return sep+names[pitch];
+ });
+}
 const aliases={"35":"African Flower (Petite Fleur Africaine)","168":"The Blue Room","187":"Boplicity (Be Bop Lives)","246":"Cherokee (Indian Love Song)","270":"Quiet Nights Of Quiet Stars (Corcovado)","363":"Easy To Love (You'd Be So Easy To Love)","419":"(I Love You) For Sentimental Reasons","448":"The Girl From Ipanema (Garôta De Ipanema)","454":"God Bless' The Child","486":"Hello, Young Lovers","508":"How Insensitive (Insensatez)","622":"In A Mellow Tone","623":"In A Sentimental Mood","636":"The Inch Worm","642":"The Intrepid Fox","647":"Is You Is, Or Is You Ain't (Ma' Baby)","657":"It Don't Mean A Thing (If It Ain't Got That Swing)","774":"Long Ago (And Far Away)","808":"Black Orpheus","820":"Meditation (Meditação)","865":"The Most Beautiful Girl In The World","892":"Naima (Niema)","910":"The Night Has A Thousand Eyes","931":"(The Old Man From) The Old Country","944":"Once I Loved (Amor Em Paz) (Love In Peace)","953":"One Note Samba (Samba De Uma Nota Só)","1022":"Recorda Me","1036":"'Round Midnight","1042":"Poem For #15 (The Saga Of Harrison Crabfeathers)","1109":"Some Day My Prince Will Come","1118":"The Song Is You","1122":"The Sorcerer","1140":"The Star-Crossed Lovers","1168":"The Surrey With The Fringe On Top","1181":"Take The “A” Train","1201":"(There Is) No Greater Love","1277":"Upper Manhattan Medical Group (UMMG)","1301":"Well You Needn't (It's Over Now)","1341":"Woody 'n You"};
 const base='mikeoliphant/JazzStandards/47ca0d6b624514b065413ab3c480b36ed0c5b64e/JazzStandards.json';
 const imp='Impro-Visor/Impro-Visor/550bbb554962249aceb0e82a72142e3e5b3c0d4a/';
@@ -381,7 +394,8 @@ const hornNames={0:'Concert',2:'B♭',9:'E♭',7:'F',5:'G'};
 const pitchName=(s,d)=>keyInfo(s,d).label;
 function sounded(s,bar,num){
  const edit=edits[s.id]?.[num],d=offset(s),names=written(s).names,delta=(d-(edit?.pitch||0)+12)%12;
- return (edit?.chords||bar).split(',').map(ch=>shift(ch||'/',delta,names,spellings[s.id]&&spellings[s.id]!=='Auto'));
+ const steps=baseKey(s)?alphabet.indexOf(pitchName(s,d)[0])-alphabet.indexOf(pitchName(s,edit?.pitch||0)[0]):null;
+ return (edit?.chords||bar).split(',').map(ch=>shift(ch||'/',delta,names,spellings[s.id]&&spellings[s.id]!=='Auto',steps));
 }
 function button(parent,label,action,active){
  const b=node('button',label);b.type='button';b.onclick=action;
@@ -395,7 +409,7 @@ function line(parent,label){
 function keysPanel(s){
  const panel=$('keys'),d=keys[s.id]||0;
  panel.replaceChildren();
- const row=line(panel,baseKey(s)?'Concert key · original '+keyInfo(s,0).label:'Concert shift · semitones');
+ const row=line(panel,baseKey(s)?'Concert key '+keyInfo(s,d).label+' · original '+keyInfo(s,0).label:'Concert shift · semitones');
  for(let i=0;i<12;i++){
   const v=baseKey(s)?(i-pc(baseKey(s).replace('min',''))+12)%12:i;
   const b=button(row,keyInfo(s,v).label,()=>{transpose(v);toggleKeys(false)},v===d);
@@ -424,10 +438,10 @@ const qualitySets={
  Modify:['b5','#5','b9','#9','#11','b13','add2','add4','add9','add11','add13','no3','no5']
 };
 function normal(t){
- return t.trim().replaceAll('♭','b').replaceAll('♯','#').replaceAll('♮','').replace(/^[a-g]/,a=>a.toUpperCase()).replace(/\/([a-g])$/,(m,c)=>'/'+c.toUpperCase())
+ return t.trim().replace(/\((([#b♭♯]\d+)+)\)/g,'$1').replaceAll('♭','b').replaceAll('♯','#').replaceAll('♮','').replace(/^[a-g]/,a=>a.toUpperCase()).replace(/\/([a-g])$/,(m,c)=>'/'+c.toUpperCase())
  .replace(/^N\.?C\.?$/i,'N.C.').replace(/^w\//i,'/').replace(/6\/9/g,'69').replace('m/maj','mMaj')
  .replace(/^(\/?[A-G][#b]?)(.*)$/,(_,root,q)=>{
-  q=q.replace(/^(h|ø)7?(?=\/)/,'m7b5').replace(/^[-−]|^min/,'m').replace(/^(?:h|ø)(?:7)?$/,'m7b5').replace(/^([°o0])/,'dim').replace(/^\+/,'aug').replace(/^(?:M|Δ|\^)(?=\d|$|#|b|\+)/,'maj').replace(/^(m|dim|aug)(?:\/maj|maj|\^|Δ)/,'$1Maj').replace(/^(maj|mMaj|dimMaj)(?=$|#|b|\/)/,'$17').replace(/^alt$/,'7alt').replace(/^7\+$/,'7#5');
+  q=q.replace(/^aug/i,'aug').replace(/^dim/i,'dim').replace(/^maj/i,'maj').replace(/^min/i,'min').replace(/^(h|ø)7?(?=\/)/,'m7b5').replace(/^[-−]|^min/,'m').replace(/^(?:h|ø)(?:7)?$/,'m7b5').replace(/^([°o0])/,'dim').replace(/^\+/,'aug').replace(/^(?:M|Δ|\^)(?=\d|$|#|b|\+)/,'maj').replace(/^(m|dim|aug)(?:\/maj|maj|\^|Δ)/,'$1Maj').replace(/^(maj|mMaj|dimMaj)(?=$|#|b|\/)/,'$17').replace(/^alt$/,'7alt').replace(/^7\+$/,'7#5');
   return root+q;
  });
 }
@@ -519,7 +533,7 @@ function refreshSlot(){
  for(const c of Object.keys(qualitySets))button(cats,c,()=>{category=c;bass=false;refreshSlot()},category===c);
  const opts=$('qualities');opts.replaceChildren();
  for(const q of qualitySets[category]){
-  const b=button(opts,q?compact('C'+q).slice(1):'Major',()=>{
+  const b=button(opts,q?compact('C'+q).slice(1):'Maj triad',()=>{
    bass=false;let changed=q;
    if(category==='Modify'){const base=!suffix&&/^[b#]/.test(q)?'7':suffix;changed=base.includes(q)?base.replace(q,''):base+q;}
    put((root||'C')+changed+bottom);
@@ -555,7 +569,7 @@ function commitBar(step=0){
   const list=[];
   for(const [i,v] of draft.slots.entries()){
    const main=normal(v.main),alt=normal(v.alt);
-   if(!validSymbol(main)&&!(main===''&&alt)||alt&&!validSymbol(alt)){
+   if((!validSymbol(main)&&!(main===''&&alt))||(alt&&!validSymbol(alt))){
     index=i;alternate=validSymbol(main);bass=false;panel(false);refreshSlot();
     $('problem').textContent='Check chord '+(i+1)+'. Enter one symbol, e.g. F#m7, Bb7#9 or C/E. Use + Chord for the next change.';return;
    }
