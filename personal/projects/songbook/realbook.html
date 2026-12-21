@@ -285,7 +285,7 @@ main button,main input,#reader button{border-radius:.55rem}
 #bandCues .feel strong,#rehearsal strong{display:inline;margin-right:.45rem}
 #bandCues.brief{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 #bandCues.brief strong{display:inline;margin-right:.4rem}
-#reader.stage #rehearsal{display:none}
+
 @media(max-width:760px){
  #bandCues{grid-template-columns:1fr 1fr;font-size:.9rem}
  #bandCues>div{padding:.34rem .45rem}
@@ -443,7 +443,8 @@ main,.intro{padding-top:0}
 .tsMast .theme[aria-pressed=true] .sun,.tsMast .theme[aria-pressed=false] .moon{display:none}
 @media(max-width:410px){.tsMast{gap:.4rem;padding-inline:.54rem}.tsMast .theme{width:30px}.tsMast #perform{padding-inline:.45rem}.tsMast h1{font-size:1.26rem}.tsMast h1 span{font-size:.8rem}}
 @media(max-width:335px){.tsMast{gap:.25rem}.tsMast #perform{font-size:.78rem}.tsMast h1{font-size:1.1rem}}
-:root,:root[data-theme=dark]{--sans:"Albert Sans","IBM Plex Sans",system-ui,sans-serif;--brand:"DM Sans",var(--sans)}
+:root,:root[data-theme=dark]{--sans:"IBM Plex Sans",system-ui,sans-serif;--brand:var(--sans)}
+.tsMast{--brand:"DM Sans",var(--sans)}
 body,button,input,select,textarea,footer{font-family:var(--sans)}
 h1,h2,h3,.tsMast h1,.tsMast h1 span,main h2,#songEdit h2,#stage h2,#reader #title,#picker h2,#fieldBox h3,.books a,.name b,.task b,#perform{font-family:var(--brand)}
 .tsMast h1,.name b,.task b,#reader #title{font-weight:700}
@@ -647,7 +648,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 </dialog>
 <div class="row between" id="paging"><button id="prev">← Previous</button><button id="nextInfo" hidden></button><button id="reset">Original key</button><button id="next">Next →</button></div>
 </article></dialog>
-<script src="./songbook-data.js?v=editor2"></script><script src="/theme.js"></script>
+<script src="./arrangement.js?v=1"></script><script src="./songbook-data.js?v=editor2"></script><script src="/theme.js"></script>
 <script>
 'use strict';
 const extra=[["Água De Beber (Water To Drink)","AguaDeBeber","Antonio Carlos Jobim",14],["Alright, Okay, You Win","AlrightOkayYouWin","Mayme Watts and Sid Wyche",24],["Apple Honey","AppleHoney","Woody Herman",30],["Arise, Her Eyes",null,"",34],["Birdlike","leadsheets/transcriptions/RichPerry/BirdLikeRichPerry","Freddie Hubbard",64],["Black Diamond","BlackDiamond","Milton Sealey",46],["Blue Train (Blue Trane)","BlueTrain","John Coltrane",54],["Broad Way Blues",null,"",60],["Chelsea Bells",null,"",73],["Cherry Pink And Apple Blossom White","reharmStudy/CherryPinkAndAppleBlossomWhite-Orig","Marcel Louiguy",78],["Chippie","Chippie","Ornette Coleman",80],["Chitlins Con Carne","ChitlinsConCarne","Kenny Burrell",81],["Como En Vietnam",null,"",83],["Crescent","Crescent","John Coltrane",93],["D Natural Blues","DNaturalBlues","Wes Montgomery",95],["Deluge","Deluge","Wayne Shorter",106],["Desert Air","DesertAir","Chick Corea",110],["Dizzy Atmosphere","DizzyAtmosphere","Dizzy Gillespie",113],["Doin' The Pig",null,"",116],["Domino Biscuit",null,"",120],["Ecclusiastics","Ecclusiastics","Charles Mingus",129],["Equipoise","Equipoise","Stanley Cowell",134],["Follow Your Heart","FollowYourHeart","John McLaughlin",143],["Freedom Jazz Dance","FreedomJazzDance","Eddie Harris",152],["Gemini","Gemini","Jimmy Heath",156],["Golden Lady","GoldenLady","Stevie Wonder",161],["Good Evening Mr. And Mrs. America",null,"",162],["The Green Mountains",null,"",165],["Grow Your Own","GrowYourOwn","Keith Jarrett",167],["Guilty","Guilty","Gus Kahn, Richard Whiting and Harry Akst",168],["Gypsy In My Soul","GypsyInMySoul","Clay Boland and Moe Jaffe",169],["Heebie Jeebies","HeebieJeebies","Boyd Atkins",174],["Hot Toddy","HotToddy","Ralph Flanagan",178],["Hullo Bolinas","HulloBolinas","Steve Swallow",183],["I Got It Bad And That Ain't Good","IGotItBad","Duke Ellington and Paul Francis Webster",187],["I'm Your Pal",null,"",201],["Icarus","Icarus","Ralph Towner",202],["In The Mood","InTheMood","Joe Garland",208],["In Your Quiet Place","InYourQuietPlace","Keith Jarrett",211],["Indian Lady",null,"",213],["Jelly Roll","JellyRoll","Charles Mingus",226],["Journey To Recife","JourneyToRecife","Richard Evans and Norman Gimbel",228],["Jump Monk","JumpMonk","Charles Mingus",232],["June In January","JuneInJanuary","Leo Robin and Ralph Rainger",231],["Kelo",null,"",236],["Las Vegas Tango","LasVegasTango","Gil Evans",240],["Lines And Spaces","LinesAndSpaces","Joe Lovano",246],["The Magician In You","MagicianInYou","Keith Jarrett",257],["A Man And A Woman (Un Homme Et Une Femme)","ManAndAWoman","Francis Lai",262],["Man In The Green Shirt",null,"",264],["Michelle","Michelle","John Lennon and Paul McCartney",268],["Midwestern Nights Dream",null,"",270],["Miss Ann","MissAnn","Eric Dolphy",274],["Missouri Uncompromised","MissouriUncompromised","Pat Metheny",276],["Mysterious Traveller",null,"",294],["Night Train","NightTrain","Jimmy Forrest",304],["Once In Love With Amy","OnceInLoveWithAmy","Frank Loesser",312],["Orbits","Orbits","Wayne Shorter",316],["Pithecanthropus Erectus","PithecanthropusErectus","Charles Mingus",329],["Portsmouth Figurations",null,"",330],["Pussy Cat Dues","PussyCatDues","Charles Mingus",334],["Ring Dem Bells","RingDemBells","Duke Ellington",341],["Silver Hollow",null,"",358],["Sirabhorn","Sirabhorn","Pat Metheny",359],["Some Skunk Funk",null,"",370],["The Sphinx",null,"",379],["Standing On The Corner","StandingOnTheCorner","Frank Loesser",380],["Steps","Steps","Chick Corea",383],["A String Of Pearls","StringOfPearls","Jerry Gray",388],["Stuff",null,"",390],["Swedish Pastry","SwedishPastry","Barney Kessel",394],["Sweet Henry","SweetHenry","Steve Swallow and Jack Gregg",396],["Tame Thy Pen",null,"",400],["Think On Me","ThinkOnMe","George Cables",410],["Unchain My Heart","UnchainMyHeart","Agnes Jones and Freddy James",422],["Unquity Road",null,"",424],["What Am I Here For?","WhatAmIHereFor","Duke Ellington",437],["What Was","WhatWas","Chick Corea",438],["Whispering","Whispering","Richard Coburn, John Schonberger, and Vincent Rose",442],["Wives And Lovers (Hey, Little Girl)","WivesAndLovers","Burt Bacharach",448],["Woodchopper's Ball","WoodchoppersBall","Joe Bishop and Woody Herman",447],["The World Is Waiting For The Sunrise","WorldIsWaitingForTheSunrise","Ernest Seitz and Eugene Lockhart",451],["Yesterday","Yesterday","John Lennon and Paul McCartney",453],["You Are The Sunshine Of My Life","YouAreTheSunshineOfMyLife","Stevie Wonder",456],["You're Nobody 'til Somebody Loves You","YoureNobodyTilSomebodyLovesYou","Russ Morgan, Larry Stock, James Cavanaugh",462]];
@@ -2419,6 +2420,39 @@ function stageResources(box,s){
  return box;
 }
 
+function editArrangement(song,values,key){
+ const modal=document.createElement('dialog');modal.id='songEdit';modal.className='stageEdit';
+ modal.setAttribute('aria-label','Edit arrangement');
+ const make=(tag,cls,text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
+ const head=make('div','line'),cancel=make('button','','Cancel'),grid=make('div','editGrid'),foot=make('div','line editFoot'),note=make('small','','Draft until published to the band'),apply=make('button','saveSong','Apply');
+ head.append(make('h2','',displayTitle(song)),cancel);foot.append(note,apply);modal.append(head,grid,foot);
+ const cells=[],indices=[2,4,5,20,6,7,8,9];
+ indices.forEach((n,i)=>cells[n]=values[i]||'');
+ const build=BandArrangement.stageFields(modal,grid,cells,(name,value)=>{
+  const label=make('label','wide'),input=make('textarea','');input.value=value;input.maxLength=2500;
+  label.append(make('span','',name),input);grid.append(label);return input;
+ },true);
+ const archive=BandArrangement.historyFor(song.id);if(archive){archive.classList.add('wide');grid.append(archive)}
+ cancel.onclick=()=>modal.close();modal.onclose=()=>modal.remove();
+ modal.onkeydown=e=>e.stopPropagation();
+ apply.onclick=()=>{
+  try{
+   if(!editing||current.id!==song.id)return modal.close();
+   const {changes}=build(),before=snapshot();
+   if(!Object.keys(changes).length)return modal.close();
+   const f=(edits[song.id]??={}).fields??={};
+   for(const [n,pair] of Object.entries(changes))f[cueFields[indices.indexOf(Number(n))]]=pair[1];
+   if(!flush()){restore(before);note.textContent='Storage full. Free space to continue.';return}
+   historyEdits.push(before);if(historyEdits.length>60)historyEdits.shift();redoEdits=[];
+   modal.close();draw();
+  }catch(err){note.textContent=err.message}
+ };
+ document.body.append(modal);modal.showModal();
+ if(key==='feel')grid.querySelector('.tapPanel').open=true;
+ const target=({begin:0,finish:1,next:2})[key];
+ if(target!=null)grid.querySelectorAll('textarea')[target].focus();
+ else if(key!=='feel')grid.querySelector('.arrange').scrollIntoView({block:'center'});
+}
 function showCues(s){
  const media=$('stageMedia');media.replaceChildren();media.hidden=!stageOn||!s.band;
  if(!media.hidden){
@@ -2436,11 +2470,7 @@ function showCues(s){
  const values=row.map((v,i)=>i?fieldsFor(s)[cueFields[i]]??v:v);
  const [,feel,start,first,features,back,end,next]=values;
  function cueEdit(el,cls,label){
-  const v=values[cueFields.indexOf(cls)];
-  editTarget(el,label,e=>{
-   const li=e?.target?.closest?.('li');
-   fieldEditor(cls,label,v&&v!=='—'?partText(v):'',li?Array.from(li.parentNode.children).indexOf(li):0);
-  });
+  editTarget(el,label,()=>editArrangement(s,values,cls));
  }
  const known=v=>v&&v!=='—';
  const arranged=editing||[start,first,features,back,end].some(known);
@@ -2468,9 +2498,10 @@ function showCues(s){
   put('Finish',finish,'finish');
  }else put('Solos','Order unconfirmed','solo');
  if(editing||known(feel))put('Feel',feel,'feel');
- if(editing){cueEdit(after,'next','Next rehearsal');
+ const archive=BandArrangement.historyFor(s.id);if(archive)box.append(archive);
+ if(editing||known(next)){cueEdit(after,'next','Notes');
   after.hidden=foldCues;
-  after.append(node('strong','Next rehearsal '),node('span',partText(next).replace(/^\d+\s*·\s*/,'')));
+  after.append(node('strong','Notes '),node('span',known(next)?next:'Add a note'));
  }
 }
 $('editionFlag').onclick=()=>{foldCues=!foldCues;showCues(current)};
