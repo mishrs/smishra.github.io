@@ -10,6 +10,7 @@
 <meta name="referrer" content="no-referrer">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="./band-type.css">
 <style>
 .books{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.7rem 0 1rem}
 .books a{display:flex;align-items:center;justify-content:center;gap:.55rem;border:1.5px solid var(--ink);min-height:48px;border-radius:.55rem;font:600 1.05rem var(--sans);text-decoration:none;color:var(--ink)}
@@ -442,6 +443,81 @@ main,.intro{padding-top:0}
 .tsMast .theme[aria-pressed=true] .sun,.tsMast .theme[aria-pressed=false] .moon{display:none}
 @media(max-width:410px){.tsMast{gap:.4rem;padding-inline:.54rem}.tsMast .theme{width:30px}.tsMast #perform{padding-inline:.45rem}.tsMast h1{font-size:1.26rem}.tsMast h1 span{font-size:.8rem}}
 @media(max-width:335px){.tsMast{gap:.25rem}.tsMast #perform{font-size:.78rem}.tsMast h1{font-size:1.1rem}}
+:root,:root[data-theme=dark]{--sans:"Albert Sans","IBM Plex Sans",system-ui,sans-serif;--brand:"DM Sans",var(--sans)}
+body,button,input,select,textarea,footer{font-family:var(--sans)}
+h1,h2,h3,.tsMast h1,.tsMast h1 span,main h2,#songEdit h2,#stage h2,#reader #title,#picker h2,#fieldBox h3,.books a,.name b,.task b,#perform{font-family:var(--brand)}
+.tsMast h1,.name b,.task b,#reader #title{font-weight:700}
+.tsMast #perform{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:1.06rem;font-weight:750;min-height:48px;padding-inline:1.05rem;box-shadow:0 2px 0 #040611}
+#perform svg,.stageLaunch svg{width:22px;height:22px;flex:none;vertical-align:middle}
+.stageLaunch{display:inline-flex;align-items:center;gap:.45rem}
+#reader .bar{font-variant-numeric:lining-nums}
+#reader #toolbar{flex-wrap:wrap}
+#reader #shareBox,#reader #partEditor,#reader #fieldBox,#reader #picker,#songEdit{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+#stage,#reader,dialog.bandReader{height:100dvh}
+#stage article{padding-top:max(.65rem,env(safe-area-inset-top));padding-bottom:max(.6rem,env(safe-area-inset-bottom))}
+#reader #toolbar{padding-top:env(safe-area-inset-top)}
+#reader #paging{padding-bottom:env(safe-area-inset-bottom)}
+#songEdit .editFoot{padding-bottom:max(.7rem,env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .tsMast #perform{font-size:.92rem;gap:.35rem;padding-inline:.65rem}
+ .tsMast #perform svg{width:20px;height:20px}
+ #songEdit .editFoot small{font-size:.8rem;line-height:1.25}
+ #songEdit .editFoot .saveSong{min-width:7rem}
+ #songEdit .line{gap:.45rem;padding-inline:.65rem}
+ #stage .stageStrip{gap:.1rem}
+ .songlinks a,.songlinks.liveLinks a{min-height:44px}
+ button.pencil,#stage button.pencil{min-height:44px}
+}
+@media(max-width:410px){#perform .modeWord{display:none}.tsMast #perform{min-height:44px;font-size:.97rem}.tsMast h1{font-size:1.33rem}}
+@media(max-width:349px){.tsMast #perform{font-size:.86rem;padding-inline:.43rem}.tsMast h1{font-size:1.13rem}}
+@media(pointer:coarse),(max-width:768px){
+ input:not([type=range]),textarea,select,#fieldBox input,#partEditor input,#reader input:not([type=range]){font-size:max(16px,1rem)}
+ button,a,summary{touch-action:manipulation}
+ #reader #partEditor button,#reader #fieldBox button,#reader #bandSave button{min-height:42px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #stage .stagehead button{min-height:36px}
+ #reader #picker{max-height:97dvh}
+}
+button.pencil,#stage button.pencil{position:relative;opacity:1;color:#090f22;isolation:isolate}
+button.pencil:before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:6px;background:#ffdaa4;z-index:-1}
+button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678}
+#stage button.pencil:before{background:#ffb678}
+#reader #performance #edit[aria-pressed=false]{background:#ffb678;color:#090f22;border:1px solid #ffb678;opacity:1}
+#reader #performance #edit[aria-pressed=false]:hover{background:#ffdaa4;border-color:#ffb678}
+#reader #performance #edit[aria-pressed=true]{background:#83c9da;color:#090f22;border:1px solid #83c9da}
+#reader #performance :is(#edit,#night,#quickCount,#wide) svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#reader #performance :is(#edit,#night,#quickCount,#wide){border-radius:.55rem}
+#reader #performance #controls{font-weight:600}
+#reader #versions{gap:.45rem;margin:.45rem 0}
+#reader #versions button:first-child{border-color:var(--shapes);font-weight:600}
+#reader #publishBand{background:#ffb678;color:#090f22;border-color:transparent}
+#reader #bandSave{padding:.35rem .5rem;background:var(--wash);border-radius:.5rem}
+#sharedState{flex:1;min-width:7rem}
+#reader #bandSave:has(#publishBand[hidden]):has(#loadPrior[hidden]){padding:.18rem .4rem;font-size:.8rem}
+#reader #shareMsg:not(:empty){font-weight:600}
+#reader #toolbar #key{white-space:nowrap}
+#reader #toolbar button{touch-action:manipulation}
+@media(max-width:540px){#reader #performance{justify-content:flex-start}#reader #performance #controls{flex:1 0 auto}#reader #performance #title{flex-basis:62%}#reader #performance #tempoBtn{padding-inline:.34rem}#reader #bandSave button{padding-inline:.52rem}}
+@media(max-width:374px){#reader #performance #controls{font-size:.78rem;padding-inline:.3rem}#reader #toolbar #key{padding-inline:.2rem}}
+.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb678}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}
+#agenda button:is(:hover,:focus-visible) b,.pickTitle:is(:hover,:focus-visible) b,.summary:is(:hover,:focus-visible) .name b,.song:is(:hover,:focus-visible) .tuneTitle,#stage .pager button:is(:hover,:focus-visible) b,#stage h2:hover,#reader #title:hover{
+ text-decoration-line:underline;text-decoration-color:var(--tone,#557bd5);text-decoration-thickness:3px;text-underline-offset:.16em;text-decoration-skip-ink:none}
+#agenda li,.pickRow{border-left-color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,var(--paper))}
+.pickTitle:hover,.pickTitle:focus-visible{background:color-mix(in srgb,var(--tone) 20%,transparent)}
+#reader{--alt:#304577;--hot:#953253;--edit:#304577;--focusbar:#de5081}
+:root[data-theme=dark] #reader{--alt:#83c9da;--hot:#ffb678;--edit:#83c9da;--focusbar:#ffb678}
+:root{--edition:#304577;--pencil:#953253}
+:root[data-theme=dark]{--edition:#83c9da;--pencil:#ffb678}
+#list .listing .song .pending,#reader #versionBadge{color:var(--hot,#953253)}
+:root[data-theme=dark] #list .listing .song .pending{color:#ffb678}
+#stage .cue-step.edge,#stage .cue-note{background:#19294b}
+#stage .cue-step.edge dt{color:#83c9da}
+#stage .pager button{border-radius:.62rem}
+#stage #close,#stage .stagehead{color:#fff9e8}
+#songEdit .line.editFoot small{overflow-wrap:anywhere}
+#songEdit .line.editFoot .saveSong{flex-shrink:0}
+@media(max-width:410px){#songEdit .line.editFoot .saveSong{flex-shrink:1}}
 </style>
 </head>
 <body>
@@ -466,15 +542,15 @@ main,.intro{padding-top:0}
 <div class="row"><button id="down" aria-label="Down one semitone">−</button><button id="key" aria-expanded="false" aria-controls="keys">Key</button><button id="up" aria-label="Up one semitone">+</button></div>
 <div class="row"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="star" aria-label="Favourite">☆</button></div></div>
 <div class="row" id="keys" hidden></div>
-<div class="row" id="performance"><button id="editionFlag" hidden aria-controls="bandCues rehearsal" aria-label="Tasty Shapes performance notes"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><g transform="translate(0 0) scale(1)"><path fill="#FFF9E8" d="M34.8315 40.0000 L34.8315 33.2800 L41.9580 33.2800 L41.9580 40.0000 L46.8923 40.0000 L46.8923 46.2122 L41.9580 46.2122 L41.9580 54.8238 Q41.9580 56.4483 42.7170 57.1180 Q43.4760 57.7878 44.6179 57.8271 Q45.7598 57.8665 46.9245 57.6422 L46.9245 63.7435 Q44.4555 64.2078 42.2606 64.0236 Q40.0658 63.8395 38.4008 62.8465 Q36.7358 61.8535 35.7836 59.8836 Q34.8315 57.9138 34.8315 54.8238 L34.8315 46.2122 L31.4385 46.2122 L31.4385 40.0000 ZM54.1396 56.1100 Q54.3781 57.0640 54.9181 57.6059 Q55.4581 58.1478 56.2227 58.3956 Q56.9873 58.6435 57.8341 58.6435 Q59.3011 58.6435 60.1295 58.1020 Q60.9578 57.5605 60.9578 56.7325 Q60.9578 55.9518 60.3515 55.5291 Q59.7451 55.1065 58.7873 54.8432 Q57.8296 54.5800 56.7758 54.3415 Q55.5451 54.0700 54.0646 53.6702 Q52.5841 53.2705 51.2476 52.5190 Q49.9111 51.7675 49.0463 50.5026 Q48.1816 49.2377 48.1816 47.2998 Q48.1816 45.0760 49.3647 43.3630 Q50.5478 41.6500 52.7566 40.6570 Q54.9653 39.6640 58.0261 39.6640 Q61.7296 39.6640 64.0816 41.1947 Q66.4336 42.7255 67.4078 45.5117 L61.3096 47.0478 Q61.1033 46.4245 60.6095 46.0581 Q60.1156 45.6917 59.4305 45.5241 Q58.7453 45.3565 58.0598 45.3565 Q56.7998 45.3565 56.0847 45.8350 Q55.3696 46.3135 55.3696 47.0598 Q55.3696 47.5540 55.6808 47.8727 Q55.9921 48.1915 56.5430 48.3820 Q57.0938 48.5725 57.8446 48.7240 Q58.5953 48.8755 59.4413 49.0983 Q60.9121 49.4657 62.4241 49.9371 Q63.9361 50.4085 65.2328 51.2091 Q66.5296 52.0097 67.3223 53.3226 Q68.1151 54.6355 68.1781 56.7017 Q68.1781 58.8302 66.9781 60.5669 Q65.7781 62.3035 63.4891 63.3197 Q61.2001 64.3360 57.8693 64.3360 Q53.8793 64.3360 51.1973 62.6942 Q48.5153 61.0525 47.7653 57.6775 Z"/></g></svg><span id="versionBadge"></span></button><h2 id="title"></h2><button id="tempoBtn">Tempo</button><button id="controls" title="Versions, cues, setlists and printing">Chart tools</button><button id="quickCount" aria-label="Count in" title="Count in · tap again to stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h5l5 18H4L9 3ZM6 17h11M11 17l8-14M13 9l4 2"/></svg></button><button id="edit" title="Edit chart" aria-label="Edit chart" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pencil" d="M4 16 16.5 3.5q1.5-1.5 3 0l1 1q1.5 1.5 0 3L8 20l-5 1zM14 6l4 4M4 16l4 4"/><path class="tick" d="m4 13 5 5L21 5"/></svg></button><button id="night" aria-label="Dark mode">☾</button><button id="wide" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div><div id="bandSave" class="row" hidden>
+<div class="row" id="performance"><button id="editionFlag" hidden aria-controls="bandCues rehearsal" aria-label="Tasty Shapes performance notes"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><g transform="translate(0 0) scale(1)"><path fill="#FFF9E8" d="M34.8315 40.0000 L34.8315 33.2800 L41.9580 33.2800 L41.9580 40.0000 L46.8923 40.0000 L46.8923 46.2122 L41.9580 46.2122 L41.9580 54.8238 Q41.9580 56.4483 42.7170 57.1180 Q43.4760 57.7878 44.6179 57.8271 Q45.7598 57.8665 46.9245 57.6422 L46.9245 63.7435 Q44.4555 64.2078 42.2606 64.0236 Q40.0658 63.8395 38.4008 62.8465 Q36.7358 61.8535 35.7836 59.8836 Q34.8315 57.9138 34.8315 54.8238 L34.8315 46.2122 L31.4385 46.2122 L31.4385 40.0000 ZM54.1396 56.1100 Q54.3781 57.0640 54.9181 57.6059 Q55.4581 58.1478 56.2227 58.3956 Q56.9873 58.6435 57.8341 58.6435 Q59.3011 58.6435 60.1295 58.1020 Q60.9578 57.5605 60.9578 56.7325 Q60.9578 55.9518 60.3515 55.5291 Q59.7451 55.1065 58.7873 54.8432 Q57.8296 54.5800 56.7758 54.3415 Q55.5451 54.0700 54.0646 53.6702 Q52.5841 53.2705 51.2476 52.5190 Q49.9111 51.7675 49.0463 50.5026 Q48.1816 49.2377 48.1816 47.2998 Q48.1816 45.0760 49.3647 43.3630 Q50.5478 41.6500 52.7566 40.6570 Q54.9653 39.6640 58.0261 39.6640 Q61.7296 39.6640 64.0816 41.1947 Q66.4336 42.7255 67.4078 45.5117 L61.3096 47.0478 Q61.1033 46.4245 60.6095 46.0581 Q60.1156 45.6917 59.4305 45.5241 Q58.7453 45.3565 58.0598 45.3565 Q56.7998 45.3565 56.0847 45.8350 Q55.3696 46.3135 55.3696 47.0598 Q55.3696 47.5540 55.6808 47.8727 Q55.9921 48.1915 56.5430 48.3820 Q57.0938 48.5725 57.8446 48.7240 Q58.5953 48.8755 59.4413 49.0983 Q60.9121 49.4657 62.4241 49.9371 Q63.9361 50.4085 65.2328 51.2091 Q66.5296 52.0097 67.3223 53.3226 Q68.1151 54.6355 68.1781 56.7017 Q68.1781 58.8302 66.9781 60.5669 Q65.7781 62.3035 63.4891 63.3197 Q61.2001 64.3360 57.8693 64.3360 Q53.8793 64.3360 51.1973 62.6942 Q48.5153 61.0525 47.7653 57.6775 Z"/></g></svg><span id="versionBadge"></span></button><h2 id="title"></h2><button id="tempoBtn">Tempo</button><button id="controls" title="Versions, cues, setlists and printing" aria-controls="songTools">Versions &amp; more</button><button id="quickCount" aria-label="Count in" title="Count in · tap again to stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h5l5 18H4L9 3ZM6 17h11M11 17l8-14M13 9l4 2"/></svg></button><button id="edit" title="Edit chart" aria-label="Edit chart" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pencil" d="M4 16 16.5 3.5q1.5-1.5 3 0l1 1q1.5 1.5 0 3L8 20l-5 1zM14 6l4 4M4 16l4 4"/><path class="tick" d="m4 13 5 5L21 5"/></svg></button><button id="night" aria-label="Dark mode">☾</button><button id="wide" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div><div id="bandSave" class="row" hidden>
 <span id="sharedState" role="status"></span><button id="loadPrior" hidden>Review older edits</button><button id="discardBand" hidden>Discard</button><button id="publishBand" hidden>Publish to band</button></div>
 <dialog id="shareBox" aria-labelledby="shareTitle"><h3 id="shareTitle">Publish to band</h3>
 <p id="shareSummary"></p><p>This updates the public Tasty Shapes version. The original chart stays intact.</p>
 <small>Review in Google with an account that can edit Bandstand. Return here after saving.</small><p id="shareMsg" role="alert"></p><div class="row between"><button id="cancelShare">Back</button><button id="sendShare">Review in Google ↗</button></div></dialog><div id="gigLine" hidden></div>
-<div id="songTools" hidden><div id="arrangement"></div><div id="details" class="muted"></div>
+<div id="songTools" hidden><div class="row" id="versions" hidden></div><div id="arrangement"></div><div id="details" class="muted"></div>
 <div class="row"><button id="pin">Add to set</button><button id="print">Print chart</button><button id="cloneSong">Duplicate</button></div>
 <div class="row"><input id="memo" aria-label="Song cue" placeholder="Opening cue, feel or ending" maxlength="150"><button id="saveCue">Save cue</button></div>
-<div class="row" id="versions" hidden></div><div class="tiny" id="scope"></div></div>
+<div class="tiny" id="scope"></div></div>
 <div id="practice" hidden><div class="row" id="bpmPresets" aria-label="BPM presets"></div>
 <div class="row"><label>BPM <input id="speed" type="number" min="20" max="360"></label><button id="slower">−5</button><button id="faster">+5</button><button id="tap">Tap tempo</button><button id="clickSound" aria-pressed="false">Click off</button></div>
 <div class="row" id="phrases"></div>
@@ -624,7 +700,7 @@ function moveSong(s,delta){
  arr.splice(to,0,...arr.splice(idx,1));saveSets();render();
 }
 function listRow(b,s){
- const row=node('div','');row.className='listing';b.className='song';row.append(b);
+ const row=node('div','');row.className='listing';b.className='song '+readinessClass(s);row.append(b);
  const mini=(label,aria,fn,pressed)=>{
   const el=button(row,label,fn,pressed);el.className='mini';el.setAttribute('aria-label',aria+' · '+s.Title);el.title=aria;return el
  };
@@ -680,7 +756,7 @@ function stageMode(v){
 $('stageBtn').onclick=()=>stageMode(!stageOn);
 function syncDisplay(){
  const dark=document.documentElement?.dataset?.theme==='dark',wide=!!document.fullscreenElement;
- $('night').textContent=dark?'☀':'☾';
+ $('night').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>')+'</svg>';
  for(const [id,name,on] of [['night',dark?'Light mode':'Dark mode',dark],['wide',wide?'Exit full screen':'Full screen',wide]]){
   $(id).title=name;$(id).setAttribute('aria-label',name);$(id).setAttribute('aria-pressed',on);
  }
@@ -710,8 +786,9 @@ $('cloneSong').onclick=()=>{
 function updateGig(){
  if(!current)return;
  const cfg=config(current),i=hits.indexOf(current),next=hits[i+1];
+ for(let level=1;level<=6;level++)$('title').classList.toggle('l'+level,readinessClass(current)==='l'+level);
  $('pin').textContent=(entry(current)?'✓ ':'+ ')+activeSet().name;$('pin').disabled=!!entry(current);
- $('scope').textContent=inSet(current)?'Changes apply to '+activeSet().name+'.':current.band?'Publish changes to update this band version for everyone. The reference chart stays intact.':'Changes apply to this version on this device.';
+ $('scope').textContent=inSet(current)?'Key, tempo and cue apply to '+activeSet().name+'.'+(current.band?' Publish chart edits separately to the band.':''):current.band?'Publish changes to update this band version for everyone. The reference chart stays intact.':'Changes apply to this version on this device.';
  $('memo').value=cfg.cue||'';
  $('title').textContent=displayTitle(current);
  editTarget($('title'),'title',()=>fieldEditor('title','Title',displayTitle(current)));
@@ -933,7 +1010,7 @@ function render(){
 
  $('list').replaceChildren();if(mode===5&&hits.length<activeSet().songs.length&&!q)$('list').append(node('p','Some set entries are unavailable. Reconnect and retry before starting.'));if(mode===4&&!hits.length&&!q)$('list').append(node('p','Use Import iReal Pro to open a song or playlist HTML file. Imports stay in this browser.'));$('more').hidden=hits.length<=limit;
  for(const s of hits.slice(0,limit)){
-  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+(displayTitle(s)));if(s.band){const badge=node('span',[(mode===6?'':'TS'),tentative(s)?'Tentative':'',/^(Adam|Alternate|Dec 5)/.test(s.band.version)?s.band.version:''].filter(Boolean).join(' · '));badge.className='edition'+(tentative(s)?' pending':'');left.append(badge)}
+  const b=node(mode===3?'p':'button',''),left=node('span',''),tune=node('span',(fav.has(s.id)?'★ ':'')+displayTitle(s));tune.className='tuneTitle';left.append(tune);if(s.band){const badge=node('span',[(mode===6?'':'TS'),tentative(s)?'Tentative':'',/^(Adam|Alternate|Dec 5)/.test(s.band.version)?s.band.version:''].filter(Boolean).join(' · '));badge.className='edition'+(tentative(s)?' pending':'');left.append(badge)}
   if(mode===3){b.textContent=s.Title+' · PDF p. '+s.page}
   else{
    left.append(node('small',[s.Composer,fieldsFor(s).feel||s.Rhythm,mode===5&&config(s).bpm?config(s).bpm+' BPM':'',mode===5?config(s).cue:'',s.imported?'My charts':s.band?(s.band.key?'':'Key unset'):'Original'].filter(Boolean).join(' · ')));
@@ -1438,7 +1515,7 @@ function commitBar(step=0){
 $('savebar').onclick=()=>commitBar();$('backbar').onclick=()=>commitBar(-1);$('forwardbar').onclick=()=>commitBar(1);
 $('picker').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'||e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();commitBar()}e.stopPropagation()};
 $('cancel').onclick=()=>$('picker').close();
-$('edit').onclick=()=>{selection=null;outline=false;editing=!editing;if(editing)foldCues=false;practiceReady=false;$('songTools').hidden=$('practice').hidden=true;toggleKeys(false);draw()};
+$('edit').onclick=()=>{selection=null;outline=false;editing=!editing;if(editing)foldCues=false;else loadQueued();practiceReady=false;$('songTools').hidden=$('practice').hidden=true;toggleKeys(false);draw()};
 function compact(ch){
  return pretty(ch.replace(/maug/g,'m#5').replace(/maj(?=\d)|Maj(?=\d)|M(?=\d)/g,'Δ').replace(/dim/g,'°').replace(/aug/g,'+').replace(/69/g,'6/9').replace(/m7b5/g,'ø7').replace(/([A-G][#b]?)(?:0|o|dim)(?=7|$|\/)/g,'$1°'));
 }
@@ -1517,7 +1594,7 @@ async function openChart(s){
  }
 }
 $('close').onclick=()=>{if(abandon())dialog.close()};dialog.oncancel=e=>{if(!abandon())e.preventDefault()};
-dialog.onclose=()=>{if(current?.bandTitle||globalThis.window&&window.parent!==window){if(window.parent!==window)window.parent.postMessage('chart-close',location.origin);else history.replaceState(null,'',location.pathname+location.search)}stopBeat();current=null;stageMode(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
+dialog.onclose=()=>{if(current?.bandTitle||globalThis.window&&window.parent!==window){if(window.parent!==window)window.parent.postMessage('chart-close',location.origin);else history.replaceState(null,'',location.pathname+location.search)}stopBeat();current=null;editing=false;stageMode(false);loadQueued();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
 $('prev').onclick=()=>openChart(hits[hits.indexOf(current)-1]);
 $('next').onclick=()=>openChart(hits[hits.indexOf(current)+1]);
 dialog.onkeydown=e=>{if($('shareBox').open||$('fieldBox').open||$('picker').open||$('partEditor').open||e.target?.tagName==='INPUT')return;if(stageOn){pedal(e);return}if(e.key===' '&&beatTimer){e.preventDefault();stopBeat();return}if((e.ctrlKey||e.metaKey)&&e.key==='e'){e.preventDefault();$('edit').click();return}if(editing&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return}if(editing)return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
@@ -1913,9 +1990,13 @@ function updateBandHomes(){
  for(const s of songs.filter(x=>x.band&&+x.id.slice(1)<=52)){
  const r=cuesBySong.get(norm(sourceName(s)));
  if(!r||r.length<14)continue;
- s.home=bandView(s,r[13],r[0]).bandHome;s.Rhythm=r[1];s.alias='Tasty Shapes '+r[0];
+ const view=bandView(s,r[13],r[0]);
+ s.home=s.bandHome=view.bandHome;s.bandStatus=view.bandStatus;s.Rhythm=r[1];s.alias='Tasty Shapes '+r[0];
+ if(r[12])s.Composer=r[12];
  if(current?.id===s.id&&!editing&&!dirtyBand()&&!stageOn){
- current.home=s.home;if(current.bandTitle)current.sheetHome=s.home;syncPitch(current);
+ current.home=current.bandHome=s.home;current.bandStatus=s.bandStatus;
+ if(current.bandTitle){current.sheetHome=s.home;current.sheetStatus=s.bandStatus}
+ syncPitch(current);
  }
  }
 }
@@ -1925,8 +2006,8 @@ function installBand(){
   const original=def.ref&&songs.find(s=>s.id===def.ref);
   if(!def.parts&&!original)continue;
   const src=def.parts?{Key:def.Key,TimeSignature:def.TimeSignature,Composer:def.Composer,bpm:def.bpm,Sections:def.parts.map(([Label,Chords])=>({Label,MainSegment:{Chords}}))}:original;
-  const s={...src,id:def.id,vol:false,band:def,alias:'Tasty Shapes '+def.title,Title:def.parts?def.title:src.Title,Rhythm:def.feel};
-  s.home=bandView(s,def.key,def.title).bandHome;
+  const s={...structuredClone(src),id:def.id,vol:false,band:def,alias:'Tasty Shapes '+def.title,Title:def.parts?def.title:src.Title,Rhythm:def.feel};
+  s.home=s.bandHome=bandView(s,def.key,def.title).bandHome;
   copies.push(s);
  }
  songs.push(...copies);updateBandHomes();
@@ -1954,6 +2035,7 @@ function versionsUI(s){
 const cueSeed=[["Fly Me to the Moon","→ Bossa","Bass + drums → 🎸 AB","ABAB","🎸 AB ×1 → 🎺 AB ×2","Vocal AB","Extra “in other words” → “I love you”","Agree on shared length"],["All of Me","↑ NOLA","Bass + drums, then instrumental AB","Full form ×1","🎺 ×1 → 🎸 ×1","Vocal ×1","Coda","Agree on shared length"],["Autumn Leaves","→ Groove (half-time)","Last 4 bars","Full form ×1","🎺 ×1 → 🎸 ×1","Vocal ×1","Repeat last line twice, slow last","Cue the slowdown"],["Summertime","→ Groove","Instrumental verse","Full form ×1","🎸 ×2 → 🎺 ×2","Vocal ×2","Verse → fade on Dm","Choose a live cutoff"],["Day In The Life Of A Fool","→ Bossa","Instrumental form ×1","Full form ×1","🎸 ×1 → 🎺 ×1","Vocal ×1","Coda","Agree on shared length"],["Isn't She Lovely","→ Swing","🎸 Steve • melody AB","ABAB","🎺 AB","Vocal AB","—","Check Steve’s AB pickup over bass and drums, then settle the ending"],["I Second That Emotion","→ Shuffle","🎺 Lead · 4 bars","AB","🎺 Short fill → Vocal AB → 🎺 Long fill","B after long fill","Coda → Smooth Operator","Run both tunes together"],["Smooth Operator","↗ Bossa (backbeat)","Bass leads 2 cycles","ABCD","🎸 Solo","Vocal ABCD","Double chorus → 🎺 solo / outro jam","Cue return and cutoff"],["You Can't Hurry Love","→ Shuffle","—","","—","—","—","Chart intro, form and ending"],["50 Ways to Leave Your Lover","→ Groove","🥁 Intro → band 1 verse","2 verses + 2 choruses","🎺 Bridge arpeggio ×1","2 verses + 2 choruses","Instrumental verse","Check verse pickup"],["These Boots Are Made For Walking","↑ Swing (triplet)","—","","—","—","—","Try ending on the last vocal"],["Moondance","↑ Swing","—","","—","—","—","Choose intro and form"],["Girl From Ipanema","↓ Bossa","8 bars of A","AAB","🎺 A → 🎸 AA","Vocal BA","“But she doesn’t see” twice more","Confirm handoff"],["Lullaby of Birdland","↑ Swing","First 2 bars ×4","AABA","🎸 + 🎺 · AABA","Vocal ABA","Slow on “Flying high…”","Agree on AABA split"],["Dream a Little Dream of Me","↓ Swing","4 instrumental bars","AABA","🎸 + 🎺 · AA","Vocal BA","Repeat title twice, slow last","Recheck melody over steady pulse"],["Ain't Misbehavin'","↗ NOLA","—","","—","—","—","Choose intro and form"],["I Will Survive","↑ Groove","—","","—","—","—","Choose key + test phrasing"],["I Can See Clearly Now","→ Afro-Latin","—","","—","—","—","Choose a key for the Afro-Latin arrangement"],["Sway","↗ Afro-Latin","—","","—","—","—","Test an Afro-Latin feel under the vocal in Dm"],["Beyond The Sea","↑ NOLA","—","","—","—","—","Try swing intro in Bb"],["Night and Day","→ Afro-Latin","—","","—","—","—","Try an Afro-Latin feel in Ab"],["My Girl","→ Groove","—","","—","—","—","Try bass hook → vocal in C"],["Spooky","→ Bossa (backbeat)","—","","—","—","—","Try bossa under vocal"],["Cheek to Cheek","→ Swing","—","","—","—","—","Try the swing pickup and the bridge in one pass."],["My Cherie Amour","↗ Groove","—","","—","—","—","Find a comfortable key and test the chorus over a light groove"],["Killing Me Softly","↘ Groove","—","","—","—","—","Try a slow–mid groove in G"],["The Look of Love","↘ Bossa","—","","—","—","—","Try a quiet verse and chorus with space for the vocal"],["You Are the Sunshine of My Life","↗ Groove","—","","—","—","—","Try the opening and chorus with one lead voice"],["Lovefool","↑ Swing (triplet)","—","","—","—","—","Try triplet swing in C"],["You Make My Dreams Come True","→ Groove (half-time)","—","","—","—","—","Steve plays the opening hook • bass and drums carry the pulse"],["Walking on Sunshine","↑ Afro-Latin (swung)","—","","—","—","—","Replay Nov 17 • check key"],["At Last","↓ Shuffle (slow)","—","","—","—","—","Test a slow dance • choose key"],["Don't Dream It's Over","→ Groove","—","","—","—","—","Try the chorus with guitar chords only • check the vocal space"],["Walkin' After Midnight","↗ NOLA","—","","—","—","—","Test triplet pocket"],["Can't Help Falling in Love","↓ Swing (half-time)","—","","—","—","—","Try first dance in D"],["The Way You Look Tonight","→ NOLA","—","","—","—","—","Test New Orleans swing"],["La Vie En Rose","↓ Bossa (backbeat)","—","","—","—","—","Try bossa with vocal"],["Baby Love","↑ Shuffle","—","","—","—","—","Test the chorus with a light shuffle"],["Your Song","↓ Groove","—","","—","—","—","Try a slow groove under the vocal"],["Dream Lover","↗ Shuffle","—","","—","—","—","Test the hook in C over a shuffle"],["Leaving On A Jet Plane","↓ Groove","—","","—","—","—","Find a comfortable key, then try a slow guitar-led groove"],["Michelle","↘ Bossa","—","","—","—","—","Try the bridge in Fm. Does the bossa feel natural?"],["Feelin' Good","→ Shuffle","—","","—","—","—","Test shuffle + dynamics"],["The Tracks of My Tears","→ Groove","—","","—","—","—","Test the guitar hook into the verse, then check the chorus in a comfortable key"],["You Are the Best Thing","↗ Shuffle","—","","—","—","—","Try the chorus in a comfortable key with Steve on guitar only"],["Build Me Up Buttercup","→ Shuffle","—","","—","—","—","Test chorus with horns"],["Take Me Home, Country Roads","→ NOLA","—","","—","—","—","Does the NOLA feel preserve the singalong?"],["Sweet Love","↑ Groove","—","","—","—","—","Confirm the reference recording before auditioning"],["Midnight Train to Georgia","↘ Groove","—","","—","—","—","Test chorus + vocal range"],["Fever","→ Afro-Latin","—","","—","—","—","Try a sparse Afro-Latin groove"],["Lay All Your Love On Me","→ Groove (half-time)","—","","—","—","—","Reserve • try chorus with one guitar and no pads before reconsidering"],["I Want To Know What Love Is","→ Afro-Latin","—","","—","—","—","Reserve • test the chorus with one guitar and no sustained keyboard part"]];
 const bookCache='tasty-shapes.book.v11';
 let cuesBySong=new Map(),cueTime=0,foldCues=false;
+function readinessClass(s){const level=s.band&&cuesBySong.get(norm(sourceName(s)))?.[14];return /^[1-6]$/.test(level)?'l'+level:''}
 function useCues(rows,time){
  if(time<cueTime||!Array.isArray(rows)||!rows.length)return;
  const map=new Map();
@@ -1961,13 +2043,14 @@ function useCues(rows,time){
  if(!map.size)return;
  cuesBySong=map;cueTime=time;
  if(typeof songs!=='undefined'&&songs?.length&&time)updateBandHomes();
- if(current?.band)showCues(current);if(time&&songs.length&&!dialog.open)render();
+ if(current?.band&&!editing&&!dirtyBand()&&!stageOn&&!publishing&&!beatTimer&&!$('picker').open&&!$('fieldBox').open&&!$('partEditor').open&&dialog.open){draw()}
+ if(time&&songs.length&&!dialog.open)render();
 }
 function cachedCues(){
  try{
  const book=JSON.parse(localStorage.getItem(bookCache)),saved=read('performance');
  if(saved?.rows?.[0]?.length>=13)useCues(saved.rows,saved.time);
- if(book?.songs)useCues(book.songs.map(s=>[s.title,s.feel,s.start,s.first,s.features,s.back,s.end,s.next,s.score,s.ref,s.take,s.video,s.artist,s.key]),book.time);
+ if(book?.songs)useCues(book.songs.map(s=>[s.title,s.feel,s.start,s.first,s.features,s.back,s.end,s.next,s.score,s.ref,s.take,s.video,s.artist,s.key,s.level]),book.time);
  }catch{}
 }
 async function refreshPerformance(force=false){
@@ -1979,7 +2062,7 @@ async function refreshPerformance(force=false){
   const res=await fetch(url,{signal:abort.signal,credentials:'omit',cache:'no-store'});
   if(!res.ok)return;
   const raw=await res.text(),data=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
-  const rows=data.table.rows.filter(r=>r.c[1]?.v&&r.c[2]?.v).map(r=>[2,4,5,20,6,7,8,9,16,17,18,19,13,3].map(i=>String(r.c[i]?.v??'').trim()));
+  const rows=data.table.rows.filter(r=>r.c[1]?.v&&r.c[2]?.v).map(r=>[2,4,5,20,6,7,8,9,16,17,18,19,13,3,1].map(i=>String(r.c[i]?.v??'').trim()));
   if(rows.length&&time>=cueTime){write('performance',{rows,time});useCues(rows,time)}
  }catch{}finally{clearTimeout(timer)}
 }
@@ -2099,7 +2182,7 @@ function launchBand(){
  if(!p.has('band'))return;
  const source=songs.find(s=>s.id===p.get('band')&&(s.file||s.Sections));
  if(!source){$('status').textContent='Chart unavailable on this device. Connect to retry or import the band file.';return}
- const s=bandView(source,p.get('key')||'',p.get('title')?.slice(0,130));s.sheetHome=s.bandHome;s.sheetStatus=s.bandStatus;syncPitch(s);
+ const s=bandView(source,cuesBySong.get(norm(sourceName(source)))?.[13]||p.get('key')||'',p.get('title')?.slice(0,130));s.sheetHome=s.bandHome;s.sheetStatus=s.bandStatus;syncPitch(s);
  const order=(p.get('order')||'').split(',').slice(0,250),at=Number(p.get('at'));
  const ordered=order.map((pair,index)=>{
   const [id,key]=pair.split(':'),item=songs.find(v=>v.id===id&&v.band);
@@ -2114,7 +2197,7 @@ const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3a
 async function latestBand(){
  if(!globalThis.location?.hostname||navigator.onLine===false)return null;
  try{
- const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(10000)});
  const raw=await r.text(),rows=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).table.rows;
  if(rows[0]?.c[0]?.v!=='ID')return null;
  const book={revision:0,charts:{},receipts:new Set(),aliases:{}};
@@ -2138,15 +2221,16 @@ function reviewUpdate(payload,done,notice){
  const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';
  link.href=publisher+'#'+btoa(str).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');link.click();
  notice('Review and save in Google. Waiting for confirmation…');
- let busy=false,n=0;
+ let busy=false,n=0,stopped=false;
  async function poll(){
- if(document.hidden||busy)return;
- busy=true;const book=await latestBand();busy=false;
+ if(document.hidden||busy||stopped)return;
+ busy=true;const book=await latestBand();busy=false;if(stopped)return;
  if(book?.receipts.has(uid)){stop();done(book)}
- else if(++n>=36){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
+ else if((book?.charts[payload.id]?.rev||0)>payload.rev){stop();notice('A newer version was saved. Your draft is still open. Reopen the latest version before retrying.')}
+ else if(++n>=48){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
  }
- function stop(){clearInterval(timer);window.removeEventListener('focus',poll)}
- const timer=setInterval(poll,4000);window.addEventListener('focus',poll);
+ function stop(){stopped=true;clearInterval(timer);window.removeEventListener('focus',poll);document.removeEventListener('visibilitychange',poll)}
+ const timer=setInterval(poll,3000);window.addEventListener('focus',poll);document.addEventListener('visibilitychange',poll);
  return stop;
 }
 
@@ -2168,13 +2252,14 @@ function applyBand(id,record){
   if(record[k]!=null)map[id]=copyData(record[k]);else delete map[id];
  }
 }
+let frozenCues=null;
 function acceptBook(book){
  if(!book||sharedBook&&book.revision<=sharedBook.revision)return;
  if(current?.band&&(editing||dirtyBand()||publishing||beatTimer||stageOn||$('picker').open||$('fieldBox').open||$('partEditor').open)){
-  if(!queuedBook||queuedBook.revision<book.revision)queuedBook=book;
+  if(!queuedBook||queuedBook.revision<book.revision)queuedBook=book;bandUI();
   return;
  }
- const changed=current?.band&&JSON.stringify(rawBand(current.id))!==JSON.stringify(book.charts[current.id]?.data||{});
+ const changed=current?.band&&(!sharedBook||sharedBook.charts[current.id]?.rev!==book.charts[current.id]?.rev);
  sharedBook=book;queuedBook=null;
  if(book.revision&&songs.length)refreshPerformance(true);
  for(const def of bandData)applyBand(def.id,rawBand(def.id));
@@ -2191,12 +2276,20 @@ function syncPitch(s){
 function bandUI(){
  const s=current,box=$('bandSave');box.hidden=true;
  if(!s?.band)return;
+ const stale=(queuedBook?.charts[s.id]?.rev||0)>(sharedBook?.charts[s.id]?.rev||0);
  const old=collectBand(s.id,true),dirty=dirtyBand(),prior=editing&&!dirty&&Object.keys(old).length>0;
- box.hidden=stageOn||!(editing||dirty||sharedMessage||!sharedBook);
+ if(!dirty&&!editing)frozenCues=null;
+ if((dirty||editing)&&(!frozenCues||frozenCues.id!==s.id||!frozenCues.row?.[13]&&frozenCues.row?.length<14))frozenCues={id:s.id,row:cuesBySong.get(norm(sourceName(s)))?.slice()};
+ box.hidden=stageOn||!(editing||dirty||sharedMessage||!sharedBook||stale);
  $('publishBand').hidden=$('discardBand').hidden=!dirty;
- $('publishBand').disabled=!sharedBook||publishing;
+ $('publishBand').disabled=!sharedBook||publishing||stale;
  $('loadPrior').hidden=!prior;
- $('sharedState').textContent=!sharedBook?'Shared revision unavailable. Reconnect before publishing.':dirty?'Unpublished band edits':sharedMessage||'Band version · '+(sharedBook.charts[s.id]?.rev||0);
+ $('sharedState').textContent=stale?'New band version available. '+(dirty?'Discard to load it.':'Finish editing to load it.'):!sharedBook?'Shared revision unavailable. Reconnect before publishing.':dirty?'Unpublished band edits':sharedMessage||'Band version · '+(sharedBook.charts[s.id]?.rev||0);
+}
+function loadQueued(){
+ if(!queuedBook||dirtyBand()||publishing||editing||stageOn||beatTimer)return;
+ const book=queuedBook;acceptBook(book);
+ if(!queuedBook&&current?.band)draw();
 }
 function abandon(){
  if(publishing)return false;
@@ -2204,7 +2297,7 @@ function abandon(){
  if(!confirm('Discard unpublished changes to this band chart? Cancel to return and publish.'))return false;
  applyBand(current.id,rawBand(current.id));syncPitch(current);sharedMessage='';historyEdits=[];redoEdits=[];return true;
 }
-$('discardBand').onclick=()=>{if(abandon()){selection=null;practiceReady=false;draw()}};
+$('discardBand').onclick=()=>{if(abandon()){selection=null;practiceReady=false;editing=false;loadQueued();draw()}};
 $('loadPrior').onclick=()=>{
  if(!confirm('Preview the older edits from this browser in place of the shared version? Review them before publishing.'))return;
  applyBand(current.id,{...rawBand(current.id),...collectBand(current.id,true)});syncPitch(current);practiceReady=false;draw();
@@ -2221,11 +2314,11 @@ $('publishBand').onclick=()=>{
  $('shareMsg').textContent='';shareDialog.showModal();
 };
 shareDialog.onkeydown=e=>e.stopPropagation();
-shareDialog.onclose=()=>{stopReview?.();publishing=false};
+shareDialog.onclose=()=>{stopReview?.();publishing=false;$('sendShare').disabled=false;bandUI()};
 $('cancelShare').onclick=()=>shareDialog.close();
 $('sendShare').onclick=()=>{
  if(!dirtyBand())return;
- const id=current.id,chart=bandRecord(),title=sourceName(current),changes={},row=cuesBySong.get(norm(title));
+ const id=current.id,chart=bandRecord(),title=sourceName(current),changes={},row=frozenCues?.id===id&&frozenCues.row?.length>=14?frozenCues.row:cuesBySong.get(norm(title));
  if(+id.slice(1)<=52){
  if(!row||row.length<14){$('shareMsg').textContent='Reconnect to load the current sheet before publishing.';refreshPerformance();return}
  cueFields.forEach((k,i)=>{
@@ -2247,12 +2340,12 @@ $('sendShare').onclick=()=>{
    cuesBySong.set(norm(updated[0]),updated);updateBandHomes();
   }
   syncPitch(current);draw();refreshPerformance(true);
- },msg=>$('shareMsg').textContent=msg);
+ },msg=>{$('shareMsg').textContent=msg;$('sendShare').disabled=msg.includes('Waiting for confirmation')});
 };
 if(globalThis.window?.addEventListener){
  window.addEventListener('beforeunload',e=>{if(dirtyBand()){e.preventDefault();e.returnValue=''}});
- const check=async fresh=>{if(!document.hidden){if(queuedBook)acceptBook(queuedBook);acceptBook(await latestBand(fresh))}};
- setInterval(()=>check(false),60000);
+ const check=async fresh=>{if(!document.hidden){loadQueued();acceptBook(await latestBand(fresh));if(!editing&&!stageOn&&!dirtyBand()&&Date.now()-cueTime>60000)refreshPerformance()}};
+ setInterval(()=>check(false),20000);
  document.addEventListener('visibilitychange',()=>check(true));window.addEventListener('online',()=>check(true));
 }
 
