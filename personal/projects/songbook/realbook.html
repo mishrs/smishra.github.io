@@ -277,7 +277,7 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 </main></div>
 <dialog id="reader" aria-labelledby="title"><article>
 <div class="row between" id="toolbar">
-<button id="close">← List</button><button id="stageBtn">Stage</button>
+<button id="close">← List</button><button id="stageBtn" title="Swipe or use arrows for songs. Page Up and Page Down scroll first.">Stage</button>
 <div class="row"><button id="down" aria-label="Down one semitone">−</button><button id="key" aria-expanded="false" aria-controls="keys">Key</button><button id="up" aria-label="Up one semitone">+</button></div>
 <div class="row"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="star" aria-label="Favourite">☆</button></div></div>
 <div class="row" id="keys" hidden></div>
@@ -398,7 +398,7 @@ function pinSong(song){
   set.songs.push({id:song.id,key:keys[song.id]||0,...notes[song.id]});saveSets();
   $('status').textContent='Added '+song.Title+' to '+set.name+'.';
  }else if(confirm('Remove “'+song.Title+'” from '+set.name+'?')){
-  set.songs=set.songs.filter(v=>v.id!==song.id);saveSets();
+  set.songs=set.songs.filter(v=>v.id!==song.id);saveSets();$('status').textContent='Removed '+song.Title+' from '+set.name+'.';
  }
  render();
 }
@@ -470,14 +470,14 @@ $('pin').onclick=()=>{if(current&&!entry(current)){pinSong(current);updateGig()}
 $('memo').onkeydown=e=>{if(e.key==='Enter')$('saveCue').click()};
 $('saveCue').onclick=()=>{saveSettings({cue:$('memo').value.trim()});$('songTools').hidden=true};
 $('controls').onclick=()=>{$('songTools').hidden=!$('songTools').hidden;$('practice').hidden=true;toggleKeys(false)};
-$('tempoBtn').onclick=()=>{if(stageOn){begin(true);return}$('practice').hidden=!$('practice').hidden;$('songTools').hidden=true;toggleKeys(false)};
+$('tempoBtn').onclick=()=>{if(stageOn){begin(true);return}$('practice').hidden=!$('practice').hidden;if(!$('practice').hidden&&beatTimer)stopBeat();$('songTools').hidden=true;toggleKeys(false)};
 $('cloneSong').onclick=()=>{
  if(!current.Sections)return;
  const title=prompt('Name this independent copy',current.Title+' copy')?.trim();if(!title)return;
- const s={Title:title,Composer:current.Composer,TimeSignature:current.TimeSignature,Rhythm:current.Rhythm,Key:baseKey(current),imported:true,Sections:current.Sections};
+ const s={Title:title,Composer:current.Composer,TimeSignature:current.TimeSignature,Rhythm:current.Rhythm,Key:baseKey(current),imported:true,Sections:head(current).map(g=>({Label:g.label,MainSegment:{Chords:g.bars.join('|')}}))};
  const cp={...s,id:'u'+crypto.randomUUID()},id=cp.id;
  if(!write('imports',library.concat(cp))){$('scope').textContent='Could not save copy. Check browser storage.';return}
- library.push(cp);keys[id]=concert(current);notes[id]={bpm:tempo(current),cue:config(current).cue||''};
+ library.push(cp);keys[id]=concert(current);notes[id]={bpm:config(current).bpm||current.bpm,cue:config(current).cue||''};
  edits[id]=structuredClone(edits[current.id]||{});marks[id]=structuredClone(marks[current.id]||{});
  write('keys',keys);write('notes',notes);flush();refreshImports();setMode(4);openChart(cp);
 };
@@ -490,7 +490,7 @@ function updateGig(){
  $('gigLine').textContent=[inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
  $('gigLine').hidden=!$('gigLine').textContent;
  $('tempoBtn').textContent=(cfg.bpm||current.bpm?tempo(current)+' BPM':stageOn?'120 · default':'Tempo');
- $('speed').value=tempo(current);
+ $('speed').value=tempo(current);$('tempoBtn').title=stageOn?'Tap for a count-in':'Tap tempo, count in or loop a section';
  $('printKey').textContent='Key '+written(current).label+(cfg.bpm||current.bpm?' · '+tempo(current)+' BPM':'');
  $('nextInfo').textContent=(stageOn||mode===5)?(next?'Next · '+next.Title+' · '+written(next).label:'End of list'):'';
  $('nextInfo').hidden=!$('nextInfo').textContent;
@@ -522,8 +522,16 @@ function configurePractice(){
  $('to').max=$('from').max=total;range(1,total);
  const row=$('phrases');row.replaceChildren();
  button(row,'Whole chart',()=>range(1,total));
+ let first=0,last=groups.length-1;
+ while(first<=last&&/^(Intro|Verse)$/i.test(groups[first].label))first++;
+ while(last>=first&&/^(Coda|Tag|End|Outro)$/i.test(groups[last].label))last--;
+ if(last>=first&&(first||last<groups.length-1)){
+  const a=groups[first].bars[0].num+1,b=groups[last].bars.at(-1).num+1;
+  button(row,'Head · '+a+'–'+b,()=>range(a,b));
+ }
  for(const g of groups){
   const start=g.bars[0].num+1,end=g.bars[g.bars.length-1].num+1;
+  if(g.label==='Head'&&first===last)continue;
   button(row,g.label+' · '+start+'–'+end,()=>range(start,end));
  }
  $('practiceHint').textContent=(config(current).bpm||current.bpm?'':'120 BPM is a starting point. ')+pulseCount(current)+' beats per bar. Follow highlights each bar. No backing track.';
@@ -568,6 +576,7 @@ function begin(only){
  if(clickOn){
   try{ctx??=new AudioContext();ctx.resume().catch(()=>{})}catch{clickOn=false;$('clickSound').textContent='Click off';$('clickSound').setAttribute('aria-pressed',false)}
  }
+ if(!only){$('practice').hidden=true;dialog.scrollTop=0}
  const dots=$('beats');dots.replaceChildren();
  for(let i=0;i<beats;i++)dots.append(node('i',''));
  $('pulse').hidden=false;$('position').textContent='Ready';
@@ -694,6 +703,7 @@ $('more').onclick=()=>{limit+=60;render()};
 // Write the music in reading order, including each pass through a repeat.
 // Labels only. No harmonic material is generated for missing measures.
 const forms={
+ '500 Miles High':['Head','Coda'],
  'Girl From Ipanema, The':['A','B','A'],
  'All The Things You Are':['A','A′','B','A″'],
  'Wave':['A','B','A'],
