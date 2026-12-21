@@ -64,9 +64,9 @@ async function load(token){
  const db=await (await fetch('./rooms.json',{cache:'no-store'})).json()
  let [name,entries]=await decrypt(db.rooms[uid],k)
  owner=name==="Deep";remember(uid);groups=await Promise.all(entries.map(async([id,key])=>{
- let [d,p,t]=await decrypt(db.sealed[id],key)
+ let [d,p,t,label=""]=await decrypt(db.sealed[id],key)
  await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
- return {iso:d,review:owner&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:[...p,'Deep'].join(' · '),t}
+ return {label,iso:d,review:owner&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||[...p,'Deep'].join(' · '),t}
  }))
  gate.hidden=true;$('#room').textContent=name+' / Sessions';$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
  $('#prefs').hidden=false;$('#review').hidden=!owner;$('#review').textContent='Check players ('+groups.filter(g=>g.review).length+')'
@@ -86,11 +86,11 @@ function sessions(){
  let q=$('#find').value.trim().toLowerCase().split(/\s+/)
  for(let g of groups){
  if(onlyReview&&!g.review)continue
- let tags=(g.who+' '+g.date+' '+g.iso).toLowerCase()
+ let tags=(g.who+' '+g.who.replaceAll('-', ' · ')+' '+g.date+' '+g.iso).toLowerCase()
  let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().includes(s)))
  if(!found.length)continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
- node('b',g.date,b);let desc=node('span',g.review?'Players unconfirmed':g.who,b)
+ node('b',g.date,b);let desc=node('span',g.label||(g.review?'Players unconfirmed':g.who),b)
  let titles=found.map(t=>t.title).filter(Boolean)
  if(titles.length)node('em',titles.slice(0,2).join('  /  ')+(titles.length>2?' …':''),desc)
  node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g)+'  ›',b);b.onclick=()=>openSession(g,g.t.indexOf(found[0]))
