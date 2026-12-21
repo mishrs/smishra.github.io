@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Listening room</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Sessions</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
 :root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -85,10 +85,24 @@ main{gap:10px 4%}
 #tracks .row{gap:3px}
 #now{font-size:15px}
 }
+#gate{max-width:440px;margin:clamp(36px,10vh,120px) auto}
+#orbit{width:78%;max-width:300px;margin-bottom:12px}
+#gate h1{margin:0 0 28px;font-size:clamp(50px,9vw,82px)}
+#gate label,#info{font:13px/1.5 var(--mono);color:var(--dim)}
+.entry{display:flex;gap:10px;margin:10px 0 15px}
+#pass{margin:0;min-width:0;font:18px var(--mono)}
+#enter{border-radius:6px;background:var(--pink);color:#100c0e;white-space:nowrap;padding:0 20px;font-weight:700}
+#enter:disabled{opacity:.6}
+#info{color:var(--pink)}
+#lock{color:var(--pink)}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
-<button id=room>Listening room</button></header>
-<section id=gate><small>MODEL COLLAPSE / PRIVATE</small><h1>Listening room</h1><p id=info>Open your personal link or paste it here.</p><form id=unlock><input type=password placeholder="Private link" aria-label="Private link" autocomplete=off required><button class=pill>Open room →</button></form></section>
+<button id=room hidden>Sessions</button><small id=private>PRIVATE</small></header>
+<section id=gate>
+<svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
+<h1>Sessions</h1>
+<form id=unlock><label for=pass>Listening room password</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
+<p id=info role=status aria-live=polite></p></section>
 <section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
 <section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
@@ -96,10 +110,10 @@ main{gap:10px 4%}
 <section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
 <iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
 </section></main>
-<footer hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Close room ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+<footer hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
-let current,groups=[],active,i=0,mode=0,owner=false,namespace='',prefs={},onlyStars=false,onlyReview=false
+let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false
 function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
 function remember(uid){
  namespace='mc-prefs-v1-'+uid
@@ -133,26 +147,36 @@ window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURICompon
 
 ;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;prefs.mode=j;save();draw()})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
-async function decrypt(data,key){
- const b=bytes(data),k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['decrypt'])
- return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))
+async function openArchive(password,db){
+ if(db.v!==2)throw Error('version')
+ const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(db.salt),iterations:600000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['decrypt'])
+ const blob=bytes(db.payload)
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},key,blob.slice(12))
+ return JSON.parse(new TextDecoder().decode(plain))
 }
-async function load(token){
+async function load(password){
+ const enter=$('#enter')
+ if(enter.disabled)return
+ enter.disabled=true
  try{
- let [uid,k]=token.split('.')
- $('#info').textContent='Opening room…'
- const db=await (await fetch('./rooms.json',{cache:'no-store'})).json()
- let [name,entries]=await decrypt(db.rooms[uid],k)
- owner=name==="Deep";remember(uid);groups=await Promise.all(entries.map(async([id,key])=>{
- let [d,p,t,label=""]=await decrypt(db.sealed[id],key)
+ $('#info').textContent='Opening sessions…'
+ const response=await fetch('./rooms.json?v=2',{cache:'no-store'})
+ if(!response.ok)throw Error('network')
+ let archive=await openArchive(password,await response.json())
+ remember('sessions')
+ groups=await Promise.all(archive.map(async([d,p,t,label=''])=>{
  await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
- return {label,iso:d,review:owner&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||[...p,'Deep'].join(' · '),t}
+ return {label,iso:d,review:!label&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
- gate.hidden=true;$('#room').textContent=name+' / Sessions';$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
- $('#prefs').hidden=false;$('#review').hidden=!owner;$('#review').textContent='Check players ('+groups.filter(g=>g.review).length+')'
+ gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
+ $('#prefs').hidden=false;$('#review').hidden=true
  let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last))
- if(last)openSession(last,last.t.findIndex(t=>t.ref===prefs.last));else if(groups.length)openSession(groups[0]);else sessions()
- }catch(e){$('#info').textContent='Room unavailable. Check the full link and your connection.'}
+ sessions()
+ }catch(e){
+ $('#info').textContent=e.name==='OperationError'?'Incorrect password. Try again.':'Sessions unavailable. Reload and try again.'
+ $('#pass').focus()
+ }finally{enter.disabled=false}
 }
 function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
 function sessions(){
@@ -170,7 +194,7 @@ function sessions(){
  let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().includes(s)))
  if(!found.length)continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
- node('b',g.date,b);let desc=node('span',g.label||(g.review?'Players unconfirmed':g.who),b)
+ node('b',g.date,b);let desc=node('span',g.who,b)
  let titles=found.map(t=>t.title).filter(Boolean)
  if(titles.length)node('em',titles.slice(0,2).join('  /  ')+(titles.length>2?' …':''),desc)
  node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g)+'  ›',b);b.onclick=()=>openSession(g,g.t.indexOf(found[0]))
@@ -182,7 +206,7 @@ $('#review').onclick=()=>{onlyReview=!onlyReview;sessions()}
 $('#clear').onclick=()=>{$('#find').value='';onlyReview=onlyStars=false;sessions()}
 function openSession(g,start=0){
  active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=false
- $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=!g.review;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
+ $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=true;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
  $('#tracks').replaceChildren()
  g.t.forEach((t,j)=>{let r=node('div','',$('#tracks'));r.className='row'
  let b=node('button','',r);node('small',String(j+1).padStart(2,'0'),b);node('span',t.title||'Take '+String(j+1).padStart(2,'0'),b);node('time',clock(t.d),b);b.onclick=()=>{if(j!==i)select(j)}
@@ -211,11 +235,16 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')$('#next').click()
 })
 $('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sessions
-$('#unlock').onsubmit=e=>{e.preventDefault();let val=$('#unlock input').value.trim().split('#').pop();$('#unlock input').value='';load(val)}
-$('#lock').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()}
-window.onhashchange=()=>location.reload()
+$('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
+function lock(){player.removeAttribute('src');document.body.replaceChildren();location.replace(location.pathname)}
+$('#lock').onclick=lock
+if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+window.onhashchange=()=>history.replaceState(null,'',location.pathname+location.search)
+window.addEventListener('pagehide',()=>{if(!gate.hidden)return;player.removeAttribute('src');document.body.replaceChildren()})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+$('#orbit').innerHTML=Array.from({length:23},(_,i)=>{let f=(23-i)/23;return '<ellipse cx="'+(304-213*f)+'" cy="56" rx="'+(88*f)+'" ry="'+(52*f)+'" stroke="currentColor" stroke-width=".95" fill="none"/>'}).join('')+'<circle cx="304" cy="56" r="5" fill="#ff72a9"/>'
 const compact=matchMedia('(max-width:900px)')
 function arrange(){if(compact.matches)$('#details').after($('#modes'));else $('#sleeve').append($('#modes'))}
 compact.addEventListener('change',arrange);arrange()
-if(location.hash)load(location.hash.slice(1))
+
 </script></html>
