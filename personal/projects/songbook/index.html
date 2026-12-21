@@ -99,8 +99,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:500px){.top{align-items:center;gap:.15rem}.top nav ul{gap:.25rem .1rem;justify-content:center}.top nav a{padding:.3rem .4rem;font-size:.84rem}.wrap{padding:0 1rem}.intro{padding-top:1rem}.tools{font-size:1rem}.legend{gap:.6rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* Keep the targets larger than the visible icons. */
-.songlinks{display:grid;grid-template-columns:repeat(2,40px);column-gap:inherit}
-.songlinks a{grid-column:1;grid-row:1;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.songlinks{display:grid;grid-template-columns:repeat(3,40px);column-gap:inherit}
+.songlinks a{grid-column:3;grid-row:1;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .songlinks a.take{grid-column:2}
 #stageNotice,.screenMessage{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
 #bandTip{position:fixed;z-index:1000;width:max-content;max-width:min(19rem,calc(100vw - 20px));padding:.44rem .7rem;border-radius:.44rem;background:var(--ink);color:var(--paper);font:500 .89rem/1.35 var(--sans);text-align:left;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003;pointer-events:none}
@@ -223,13 +223,16 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:400px){.books a{gap:.3rem;font-size:.94rem}}
 
 
-.songlinks:has(.chartLink){grid-template-columns:repeat(3,40px)}
-.songlinks a.chartLink{grid-column:3}
-.chartLink svg{width:28px;height:28px;border-radius:8px;background:#00796f}
+
+.songlinks a.chartLink{grid-column:1}
+.chartLink svg{width:28px;height:28px;border-radius:8px;background:#00796f;color:white}
+.chartLink.draft svg{background:transparent;color:light-dark(#8a5000,#ffc562);color:var(--draft);outline:2px dashed currentColor;outline-offset:-2px}
+:root{--draft:#895300}:root[data-theme=dark]{--draft:#ffce71}
+.keyLegend{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin:.65rem 0;font-size:.82rem}.keyLegend span{display:inline-flex;align-items:center;gap:.35rem}.keyLegend span:before{content:"";width:12px;height:12px;border-radius:4px;background:#00796f}.keyLegend span+span:before{background:none;border:2px dashed var(--draft)}
 dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);overflow:hidden}
 .bandReader iframe{display:block;width:100%;height:100%;border:0}
 .bandReader button{position:absolute;top:8px;left:8px;z-index:1}
-@media(max-width:420px){.summary:has(.chartLink){grid-template-columns:minmax(0,1fr) 2.25rem auto;gap:.2rem}.summary:has(.chartLink) .disclosure{display:none}.songlinks:has(.chartLink){grid-template-columns:repeat(3,37px)}}
+@media(max-width:420px){.summary{grid-template-columns:minmax(0,1fr) 2.25rem auto;gap:.2rem}.summary .disclosure{display:none}.songlinks{grid-template-columns:repeat(3,37px)}}
 </style>
 </head>
 <body>
@@ -256,7 +259,7 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
     <section class="intro">
       <p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Tasty Shapes</p>
       <div class="mast"><h1>Songbook</h1><button id="perform" disabled>Stage mode</button></div>
-      <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
+      <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html#tasty-shapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Offline ready</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
@@ -287,7 +290,7 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
           <select id="level" aria-label="Filter by level"><option value="active">Target 45</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
-        <div id="list"></div>
+        <div class="keyLegend"><span>Band chart</span><span>Tentative</span></div><div id="list"></div>
         <p id="guide">🎸 Guitar &nbsp; 🎺 Trumpet &nbsp; 🎷 Saxophone &nbsp; 🥁 Drums<br>→ Next &nbsp; + Together &nbsp; × Repeat &nbsp; — Unconfirmed</p>
       </section>
     </div>
@@ -448,7 +451,8 @@ function safe(raw){
 }
 function youtube(raw){return !!safe(raw)&&/^(?:[a-z0-9-]+\.)?(?:youtube\.com|youtu\.be)$/i.test(new URL(raw).hostname)}
 
-const bandCatalog={"flymetomoon":"j409","allofme":"j62","autumnleaves":"j98","summertime":"j1164","dayinlifeoffool":"j808","moondance":"j853","girlfromipanema":"j448","lullabyofbirdland":"j794","dreamlittledreamofme":"j349","aintmisbehavin":"j45","sway":"j1169","beyondsea":"j140","nightandday":"j908","cheektocheek":"j240","lookoflove":"j777","youaresunshineofmylife":"i83","atlast":"j94","wayyoulooktonight":"j1295","lavieenrose":"j714","michelle":"i50","fever":"j400"};
+const bandCatalog={"flymetomoon":"t1","allofme":"t2","autumnleaves":"t3","summertime":"t4","dayinlifeoffool":"t5","isntshelovely":"t6","isecondthatemotion":"t7","smoothoperator":"t8","youcanthurrylove":"t9","50waystoleaveyourlover":"t10","thesebootsaremadeforwalking":"t11","moondance":"t12","girlfromipanema":"t13","lullabyofbirdland":"t14","dreamlittledreamofme":"t15","aintmisbehavin":"t16","icanseeclearlynow":"t18","sway":"t19","beyondsea":"t20","nightandday":"t21","mygirl":"t22","cheektocheek":"t24","lookoflove":"t27","youaresunshineofmylife":"t28","youmakemydreamscometrue":"t30","walkingonsunshine":"t31","atlast":"t32","wayyoulooktonight":"t36","lavieenrose":"t37","michelle":"t42","fever":"t50","iwillsurvive":"t17","spooky":"t23","mycherieamour":"t25","killingmesoftly":"t26","lovefool":"t29","dontdreamitsover":"t33","walkingaftermidnight":"t34","canthelpfallinginlove":"t35","babylove":"t38","yoursong":"t39","dreamlover":"t40","leavingonjetplane":"t41","feelingood":"t43","tracksofmytears":"t44","youarebestthing":"t45","buildmeupbuttercup":"t46","takemehomecountryroads":"t47","sweetlove":"t48","midnighttraintogeorgia":"t49","layallyourloveonme":"t51","iwanttoknowwhatloveis":"t52"};
+const drafts=new Set(["t3","t5","t106","t108","t12","t14","t15","t16","t19","t20","t21","t24","t27","t28","t32","t36","t37","t42","t50","t17","t23","t25","t26","t29","t33","t34","t35","t38","t39","t40","t41","t43","t44","t45","t46","t47","t48","t49","t51","t52"]);
 function tuneName(title){
  const n=title.normalize('NFD').toLowerCase().replace(/\b(the|an|a)\b/g,'').replace(/[^a-z0-9]/g,'');
  return ({manhadecarnavalblackorpheus:'dayinlifeoffool',manhadecarnaval:'dayinlifeoffool',blackorpheus:'dayinlifeoffool',blackorpheusmanhadecarnaval:'dayinlifeoffool',killingmesoftlywithhissong:'killingmesoftly',feelinggood:'feelingood',walkinaftermidnight:'walkingaftermidnight',quiensera:'sway',swayquiensera:'sway',garotadeipanema:'girlfromipanema',youmakemydreams:'youmakemydreamscometrue',countryroads:'takemehomecountryroads',canthurrylove:'youcanthurrylove'})[n]||n;
@@ -464,17 +468,26 @@ function updateTunes(){
  }catch{}
 }
 updateTunes();
-function refreshTunes(){updateTunes();if(data)render()}
-window.addEventListener('storage',e=>{if(e.key==='rb1:imports'||!e.key)refreshTunes()});
+function refreshTunes(){
+ updateTunes();if(!data)return;
+ for(const a of document.querySelectorAll('.chartLink')){
+  const title=a.getAttribute('aria-label').split(' · ').pop(),s=data.songs.find(v=>v.title===title);
+  if(s){const next=bandLink(s,!!a.querySelector('svg'));if(next)a.replaceWith(next)}
+ }
+}
+window.addEventListener('storage',e=>{if(e.key==='rb1:imports'||e.key==='rb1:notes'||!e.key)refreshTunes()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshTunes()});
 function bandLink(s,icon=false){
- const name=tuneName(s.title),id=myTunes.get(name)||bandCatalog[name];
+ const name=tuneName(s.title),id=bandCatalog[name]||myTunes.get(name);
  if(typeof id!=='string')return;
  const key=/^[A-G][#b♯♭]?m?$/.test(s.key)?s.key:'';
- const label='Chart · '+(key||'Original key')+(myTunes.get(name)?' · My charts':'');
+ let draft=drafts.has(id);
+ try{draft=JSON.parse(localStorage.getItem('rb1:notes')||'{}')[id]?.tentative??draft}catch{}
+ const label=(draft?'Tentative chart':'Chart')+' · '+(key||'Source key');
  const a=hint(el('a','chartLink',icon?'':label),label);
  a.setAttribute('aria-label',label+' · '+s.title);
- if(icon)a.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 28"><path stroke="white" stroke-width="1" opacity=".55" d="M4 8h20M4 12h20M4 16h20M4 20h20"/><path fill="white" d="M10 7l11-2v12a3.5 2.7 -20 1 1-2-2.6V9l-7 1.4v9a3.5 2.7 -20 1 1-2-2.6Z"/></svg>';
+ a.classList.toggle('draft',draft);a.dataset.songId=id;
+ if(icon)a.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 28"><path fill="currentColor" d="M13 5h8v4h-5v9c0 5-10 7-10 1 0-3 4-5 7-4Z"/></svg>';
  a.href='./realbook.html#'+new URLSearchParams({band:id,key,title:s.title});
  a.onclick=e=>{
   e.stopPropagation();
@@ -490,7 +503,7 @@ function bandLink(s,icon=false){
    if(event.data==='chart-close')modal.close();
   };
   window.addEventListener('message',receive);
-  modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove()};
+  modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove();refreshTunes()};
   modal.showModal();
  };
  return a;
@@ -644,7 +657,7 @@ function songLinks(s){
     a.onclick=e=>e.stopPropagation();
     links.append(a);
   }
-  const chartButton=bandLink(s,true);if(chartButton)links.append(chartButton);
+  const chartButton=bandLink(s,true);if(chartButton)links.prepend(chartButton);
   return links;
 }
 function direction(degrees=-45){
