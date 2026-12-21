@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mix decisions · Audio Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101018;color:#faf8ff;font:16px/1.42 "IBM Plex Sans",system-ui,sans-serif}main{max-width:720px;margin:auto;padding:clamp(12px,3vw,24px)}header,.line{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}small,#step{font:bold 12px monospace;letter-spacing:1px;color:#c69aff}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.04em;line-height:1.14;margin:14px 0 8px}p{color:#cac7db;margin:8px 0 14px}section{background:#1c1b29;border:1px solid #38374b;border-radius:23px;padding:clamp(12px,3vw,22px);margin:14px 0}button{cursor:pointer;background:#353248;color:#fff;font:inherit;font-weight:650;padding:10px 16px;border-radius:26px;border:1px solid transparent}button:hover{border-color:white}button:disabled{opacity:.4;cursor:default}button:focus-visible,textarea:focus-visible{outline:2px solid #ffad59;outline-offset:2px}.go{background:#b1ff70;color:#101018}progress{width:100%;height:7px;accent-color:#b1ff70}#track{accent-color:#ffa650}#opts{display:grid;gap:8px;margin-bottom:14px}.pick{display:flex;align-items:center;gap:14px;text-align:left;color:var(--tone);background:#141420;border-color:var(--tone);border-radius:16px;min-height:60px}.pick[aria-pressed=true]{background:var(--tone);color:#101018}.pick b{font-size:18px}.pick span{display:block;font-weight:450;font-size:14px}kbd{border-radius:8px;padding:4px 8px;border:1px solid #aaa9;background:#8882;font:bold 14px monospace}#clips button{font-size:14px;padding:6px 12px}#clips [aria-pressed=true]{background:#bc98ff;color:#101018}#status{font-weight:bold;margin-top:9px}textarea{width:100%;background:#101018;border:1px solid #625b79;color:white;font:inherit;border-radius:12px;resize:vertical;padding:9px 12px;margin:6px 0}label,#help,#saved{color:#c3bed5;font-size:14px}#next{flex:1}#transport{display:flex;gap:8px;flex-wrap:wrap}#transport button{font-size:14px;padding:7px 14px}#saved{margin-top:8px}#out{white-space:pre-wrap;overflow-wrap:anywhere}.pick i{font-style:normal;margin-left:auto}#bar{color:#ffa650;font:13px monospace}
+</style>
+<main><header><small>AUDIO LAB　/　GLOSS 07B</small><span id="step"></span></header>
+<section id="load"><h1>Final mix decisions</h1><p id="message">Open Mix-Decisions.json. Your recordings stay on this device.</p><button class="go" id="open">Local file</button><input type=file id="file" hidden accept=".json"></section>
+<div hidden id="desk"><progress id="progress"></progress>
+<h1 id="question"></h1><p id="listen"></p>
+<section>
+<div id="opts"></div>
+<div class="line"><div id="transport"><button id="pause">Play</button><button id="restart">Restart</button></div><div id="clips"><button id="voice">Vocal</button> <button id="brass">Horns</button></div></div>
+<div class="line"><div id="status" aria-live="polite"></div><span id="bar"></span></div><progress id="track"></progress>
+<p id="help">Click a choice to hear it. <kbd>Space</kbd> switches between A and your last alternative.</p>
+<label for="memo">Optional notes · Esc returns to shortcuts</label><textarea rows="1" id="memo" placeholder="What would you keep or change?"></textarea>
+<div class="line"><button id="back">Back</button><button class="go" id="next">Choose</button></div>
+</section></div>
+<section id="done" hidden><h1>Your mix decisions</h1><div id="out"></div><p>Copy the results into chat to review the settings and notes.</p><div class="line"><button id="review">Back</button><button id="save">Save JSON</button><button id="copy" class="go">Copy results</button></div></section>
+<div id="saved" role="status"></div></main>
+<script>
+const $=id=>document.getElementById(id), colors=['#ff83c4','#59efff','#ffaf55'],letters='ABC';
+const bands=['Tasty Shapes','Trio'],steps=[];
+for(let band=0;band<2;band++){
+ const add=(key,title,hint,options)=>steps.push({band,key,title,hint,options});
+ const lead=band?'guitar':'Christine';
+ add(0,'Where should the band sit?','Listen to the distance between '+lead+' and the players behind '+(band?'it.':'her.'),[['Current depth','Gloss 07B'],['Band farther back','More room around the backing instruments'],['Band closer','Drier, more immediate backing instruments']]);
+ add(1,'How steady should the bass be?','Listen for notes that disappear or jump out, and how the bass moves with the kick.',[['Natural bass','Keep the original dynamics'],['More even bass','Compress the bass on its own']]);
+ add(2,band?'How steady should the guitar be?':'How steady should Christine’s voice be?',band?'Compare the pick attack with the body of each note.':'Listen for quieter syllables and how freely the loud notes open up.',[['Current control','Original light compression blend'],['More control','Blend in more of the compressed signal']]);
+ if(!band)add(3,'How should the horns come through?','Listen for a clear attack without the brass jumping ahead of Christine.',[['Natural horns','Keep the original dynamics'],['More even horns','Compress sax and trumpet together']]);
+ add(4,'How wide should the band feel?','Follow the centre of the mix as you switch. Can you place each player?',[['Current width','Keep the Gloss 07B spread'],['Narrower','Bring the sides in'],['Wider','Spread the sides out']]);
+ add(5,'Which complete mix would you keep?','Compare the combined changes with the original. This choice sets the result for '+bands[band]+'.',[['Gloss 07B','Original reference'],['Your mix','Everything you chose for this band']])
+}
+let pack,state,ctx,nodes=[],gains=[],epoch=0,pos=0,duration=6,clip=0,choice=0,alt=1,options=[],buttons=[],current,stored=true;
+function store(){try{localStorage.setItem(pack.id,JSON.stringify(state));stored=true}catch{stored=false}
+ $('saved').textContent=stored?'Saved in this browser · '+state.log.length+' of '+steps.length+' decisions made.':'Browser storage unavailable. Keep this tab open.'}
+function recipe(band){let r=[0,0,0,0,0];state.log.forEach((x,i)=>{const t=steps[i];if(t.band===band&&t.key<5)r[t.key]=x.pick});return r}
+function key(r){return String(clip)+r.slice(0,4).join('')}
+function config(i){let r=recipe(current.band);if(current.key===5)return i?r:[0,0,0,0,0];r[current.key]=i;return r}
+function decode(r){
+ let k=key(r),s=atob(pack.audio[k]),bytes=new Uint8Array(s.length);for(let j=0;j<s.length;j++)bytes[j]=s.charCodeAt(j);
+ const z=new Int16Array(bytes.buffer),n=z.length/2,b=ctx.createBuffer(2,n,48000),l=b.getChannelData(0),right=b.getChannelData(1),w=[1,.8,1.2][r[4]],g=pack.levels[k][r[4]]/65536;
+ for(let j=0;j<n;j++){const m=z[2*j]+z[2*j+1],a=(z[2*j]-z[2*j+1])*w;l[j]=(m+a)*g;right[j]=(m-a)*g}return b
+}
+function now(){return nodes.length?Math.max(0,ctx.currentTime-epoch)%duration:pos}
+function stop(){pos=now();nodes.forEach(n=>{n.stop();n.disconnect()});gains.forEach(g=>g.disconnect());nodes=[];gains=[]}
+function start(){
+ ctx??=new AudioContext();ctx.resume();const buffers=options.map((_,i)=>decode(config(i)));epoch=ctx.currentTime+.025-pos;
+ buffers.forEach((b,i)=>{const n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=b;n.loop=true;g.gain.value=+(i===choice);n.connect(g);g.connect(ctx.destination);nodes.push(n);gains.push(g);n.start(epoch+pos,pos)});paint()
+}
+function tick(){if(!current)return;const x=now();$('track').value=x;$('bar').textContent=x.toFixed(1)+' / '+duration+' s'}
+setInterval(tick,80);
+function paint(){
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===choice));b.lastChild.textContent=i===choice?'✓':''});
+ $('pause').textContent=nodes.length?'Pause':'Play';
+ $('status').textContent=(nodes.length?'Playing ':pos?'Paused · ':'Selected ')+letters[choice]+' · '+options[choice][0];$('status').style.color=colors[choice];
+ $('next').textContent='Keep '+letters[choice]+(state.log.length===steps.length-1?' · Finish':' · Next →');
+ $('voice').setAttribute('aria-pressed',String(clip===0));$('brass').setAttribute('aria-pressed',String(clip===1));tick()
+}
+function choose(i){
+ if(i>=options.length)return;choice=i;if(i)alt=i;
+ if(!nodes.length)start();else{gains.forEach((g,j)=>g.gain.setTargetAtTime(+(i===j),ctx.currentTime,.005));paint()}
+}
+function passage(c){if(c===clip)return;const playing=nodes.length;stop();pos=0;clip=c;if(playing)start();else paint()}
+function show(resume=false){
+ stop();pos=0;const j=state.log.length;current=steps[j];$('desk').hidden=!current;$('done').hidden=!!current;
+ if(!current){finish();return}
+ options=current.options;const same=current.key===5&&!recipe(current.band).some(Boolean);
+ if(same)options=options.slice(0,1);
+ choice=state.pending??0;alt=choice||1;clip=current.band?4:current.key===3?1:0;duration=current.band?7:6;
+ $('progress').max=steps.length;$('progress').value=j+1;$('track').max=duration;
+ $('step').textContent=bands[current.band]+' · '+(j+1)+' / '+steps.length;
+ $('question').textContent=current.title;$('listen').textContent=same?'All your choices match Gloss 07B. Keep it or go back to revisit a choice.':current.hint;
+ $('clips').hidden=!!current.band;$('help').hidden=same;
+ $('memo').value=state.notes[j]||'';$('back').disabled=j===0;
+ $('opts').replaceChildren();buttons=options.map(([title,detail],i)=>{
+ const b=document.createElement('button');b.className='pick';b.style.setProperty('--tone',colors[i]);b.innerHTML='<kbd>'+letters[i]+'</kbd><div><b>'+title+'</b><span>'+detail+'</span></div><i></i>';b.onclick=()=>choose(i);$('opts').append(b);return b});
+ paint();if(resume)start()
+}
+function load(p){
+ if(p.id!=='decision-07b-v1'||Object.keys(p.audio).length!==60)throw Error();
+ pack=p;state=null;try{state=JSON.parse(localStorage.getItem(pack.id))}catch{}
+ state??={log:[],notes:{}};$('load').hidden=true;show();store()
+}
+$('open').onclick=()=>$('file').click();$('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch{$('message').textContent='Choose Mix-Decisions.json to open this round.'}};
+$('pause').onclick=()=>{if(nodes.length){stop();paint()}else start()};$('restart').onclick=()=>{stop();pos=0;start()};
+$('voice').onclick=()=>passage(0);$('brass').onclick=()=>passage(1);
+$('memo').oninput=()=>{state.notes[state.log.length]=$('memo').value;store()};
+$('next').onclick=()=>{
+ const playing=!!nodes.length;state.log.push({pick:choice,letter:letters[choice],selection:options[choice][0],passage:clip});
+ delete state.pending;store();show(playing)
+};
+function back(){if(!state.log.length)return;const playing=!!nodes.length;state.pending=state.log.pop().pick;store();show(playing)}
+$('back').onclick=$('review').onclick=back;
+window.onkeydown=e=>{
+ if(!current||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(e.target===$('memo')){if(e.key==='Escape')e.target.blur();return}
+ const i=['KeyA','KeyB','KeyC'].indexOf(e.code);if(e.code==='Space'||i>=0){e.preventDefault();if(!e.repeat)choose(i<0?(choice?0:alt):i)}
+};
+function report(){return {id:pack.id,reference:'Gloss 07B',decisions:state.log.map((x,i)=>({number:i+1,band:bands[steps[i].band],question:steps[i].title,...x,note:state.notes[i]||''})),final:bands.map((band,b)=>{const keep=state.log[steps.findIndex(t=>t.band===b&&t.key===5)].pick;const r=keep?recipe(b):[0,0,0,0,0];return {band,selection:keep?'Your mix':'Gloss 07B',settings:steps.filter(t=>t.band===b&&t.key<5).map(t=>t.options[r[t.key]][0])}})}}
+function finish(){
+ $('step').textContent='Complete';$('out').textContent=report().final.map(r=>r.band+' · '+r.selection+'\n'+r.settings.join(' · ')).join('\n\n')
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:'application/json'}));a.download='Mix-decisions-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(report(),null,2));$('saved').textContent='Results copied.'}catch{$('save').click()}};
+window.addEventListener('pagehide',()=>{stop();if(current)paint()})
+</script></html>
