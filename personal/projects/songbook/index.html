@@ -44,11 +44,10 @@ h2{font-size:1.18rem}
 
 
 
-#bars{margin-top:.6rem}
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
 .track{margin-top:.2rem;display:flex;border-radius:3px;overflow:hidden;background:var(--rule);height:.69rem}
-.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb574}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}
+.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb574}.l4,.l5,.l6{--tone:#b9bdc4}
 .track i,.dot{background:var(--tone,var(--rule))}
 .legend{display:flex;gap:.75rem;flex-wrap:wrap;font-size:.82rem;margin-top:.7rem}
 .dot{display:inline-block;width:.69rem;height:.69rem;border-radius:2px;margin-right:.26rem}
@@ -124,7 +123,7 @@ body:has(dialog[open]){overflow:hidden}
 .views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .legend{row-gap:.3rem}
-#progressLegend[hidden],#keyLegend[hidden],#distribution[hidden]{display:none}
+#distribution[hidden]{display:none}
 .distrow{display:grid;grid-template-columns:6.6rem minmax(2rem,1fr) 5.3rem;gap:.45rem;align-items:center;font-size:.86rem;margin:.44rem 0}
 .distrow .track{margin:0;height:.8rem}
 .distrow .track i{background:var(--tone,var(--ink))}
@@ -176,10 +175,6 @@ body:has(dialog[open]){overflow:hidden}
  #query{grid-column:1/3}
  #type{grid-column:2/4}
 }
-#keyLegend{align-items:center;gap:.65rem;margin-top:.3rem}
-#keyLegend button{background:none;border:none;padding:0;min-height:36px}
-#keyLegend button:hover{text-decoration:underline}
-#bars .track{overflow:visible}
 .track button{border:0;border-radius:0;min-height:0;padding:0;position:relative;background:var(--tone)}
 .track button:first-child{border-radius:3px 0 0 3px}
 .track button:after{content:"";position:absolute;inset:-6px 0}
@@ -401,7 +396,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 #reader #toolbar button{touch-action:manipulation}
 @media(max-width:540px){#reader #performance{justify-content:flex-start}#reader #performance #controls{flex:1 0 auto}#reader #performance #title{flex-basis:62%}#reader #performance #tempoBtn{padding-inline:.34rem}#reader #bandSave button{padding-inline:.52rem}}
 @media(max-width:374px){#reader #performance #controls{font-size:.78rem;padding-inline:.3rem}#reader #toolbar #key{padding-inline:.2rem}}
-.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb678}.l4{--tone:#ccb4f0}.l5{--tone:#b0becb}.l6{--tone:#b9b7b8}
+.l1{--tone:#8cdaa9}.l2{--tone:#fbe87d}.l3{--tone:#ffb678}.l4,.l5,.l6{--tone:#b9bdc4}
 #agenda button:is(:hover,:focus-visible) b,.pickTitle:is(:hover,:focus-visible) b,.summary:is(:hover,:focus-visible) .name b,.song:is(:hover,:focus-visible) .tuneTitle,#stage .pager button:is(:hover,:focus-visible) b,#stage h2:hover,#reader #title:hover{
  text-decoration-line:underline;text-decoration-color:var(--tone,#557bd5);text-decoration-thickness:3px;text-underline-offset:.16em;text-decoration-skip-ink:none}
 #agenda li,.pickRow{border-left-color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,var(--paper))}
@@ -480,6 +475,16 @@ body:not(.editingBand) button.pencil,body:not(.editingBand) #stage button.pencil
 @media(max-width:360px){#accountButton{font-size:.74rem;gap:.22rem}#accountButton svg{width:15px}}
 .tsMast .theme .sun,:root[data-theme=dark] .tsMast .theme .moon{display:none}
 :root[data-theme=dark] .tsMast .theme .sun{display:block}
+.counts{width:100%;border-collapse:collapse;font-size:clamp(.78rem,2.6vw,.94rem);font-variant-numeric:tabular-nums}
+.counts th{text-align:center;font-weight:500;padding:.25rem 0}
+.counts tbody th{text-align:left;white-space:nowrap}
+.counts .dot{display:inline-block;margin-right:.35rem}
+.counts td{text-align:center;padding:0}
+.counts button{font:inherit;border:0;background:transparent;color:var(--ink);width:100%;padding:.22rem;min-height:34px}
+.counts button:not(:disabled):hover{background:var(--rule)}
+.counts tr:last-child td,.counts tbody tr:last-child th{border-top:1px solid var(--rule);font-weight:600}
+.counts td:last-child button{font-weight:600}
+#book .views{display:flex;flex-wrap:wrap}
 </style>
 <style>
 .tsMast .modeGroup #perform{font:600 .92rem var(--brand);padding:.42rem .72rem;min-height:44px;box-shadow:none;border:1px solid #607295;background:#263960;color:#fff}
@@ -523,12 +528,12 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
           <button id="stretch" type="button" aria-label="Start rehearsal">Start →</button></div><ol id="agenda" aria-live="polite"></ol>
 
           </section>
-        <section><div class="line"><h2>Song mix</h2><span id="total" class="total"></span></div>
-          <div class="views" role="group" aria-label="Target breakdown">
-            <button type="button" data-view="Progress" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Active</button><button type="button" data-view="Category" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ready</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
+        <section><div class="line"><h2>Song count</h2><span id="total" class="total"></span></div>
+          <div class="views" role="group" aria-label="Count by">
+            <button type="button" data-view="Progress" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Type</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button>
           </div>
           <div id="distribution" aria-live="polite" hidden></div>
-          <div id="goalDetail" aria-label="Category mix"><div id="bars"></div><div id="keyLegend" class="legend"><button data-level="1"><i class="dot l1"></i>Ready</button><button data-level="2"><i class="dot l2"></i>Rehearse</button><button data-level="3"><i class="dot l3"></i>Prep</button><button data-level="4"><i class="dot l4"></i>Vibe check</button></div></div>
+          <div id="goalDetail"></div>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -537,7 +542,7 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
           <button id="sort" aria-pressed="false" aria-label="Sort alphabetically">A–Z</button>
-          <select id="level" aria-label="Filter by level"><option value="active">Active songs</option><option value="all">All songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="stretch">Stretch auditions</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="all">All songs</option><option value="active">Active songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="other">Other (levels 4–6)</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="resourcesFilter" role="group" aria-label="Filter by available resources"></div>
@@ -640,20 +645,15 @@ const tips={
 };
 for(const [id,text] of Object.entries(tips))hint($(id),text);
 const viewTips={
-  Progress:'Compare all active songs with the category targets.',
-  Category:'Compare performance-ready songs with the category targets.',
+  Progress:'Count all songs by type and readiness.',
   Feel:'Compare grooves such as swing, bossa and shuffle.',
   Tempo:'Compare speeds from slow to up-tempo.',
-  Level:'See how many active songs are at each readiness level.'
 };
 document.querySelectorAll('#book h2').forEach(n=>{
   const text={'This rehearsal':'Open a song below to follow the rehearsal order in Stage mode.',
-    'Song mix':'Compare each category’s share with its target. Reserves are excluded.',
+    'Song count':'All songs, including reserves. Select a count to filter the list.',
     Repertoire:'Select a song to see its arrangement, recordings and Stage mode.'}[n.textContent];
   if(text)hint(n,text);
-});
-document.querySelectorAll('#keyLegend button').forEach(b=>{
-  hint(b,'Show all '+b.textContent+' songs.').onclick=()=>quickFilter(b.dataset.level);
 });
 function quickFilter(level,type='all'){
   $('query').value='';$('level').value=String(level);$('type').value=type;render();
@@ -675,7 +675,6 @@ function songHeading(tag,s){
 // Read only the band-facing list and rehearsal plan. Never render sheet text as markup.
 // Read only legacy show links from the archived Playlists tab.
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
-const categoryColors=['#557bd5','#de5081','#ffb678','#89909d'];
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
 const levels=['','Ready','Rehearse','Prep','Vibe check','High potential','Riskier'];
 function statusText(level){
@@ -848,91 +847,83 @@ function media(s){
 
 async function getBook(){
   const snapshot=await SongbookService.get(),rows=SongbookService.rows(snapshot);
-  const head=snapshot.focus.map((title,i)=>({0:snapshot.ratios[i],2:title,10:snapshot.jam}));
+  const head=snapshot.focus.map((title,i)=>({2:title,10:snapshot.jam}));
   const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,first])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
     const entry=snapshot.songs.find(x=>x.title===title);
     return {title,audition:entry?.audition,auditionOrder:entry?.auditionOrder,editId:snapshot.aliases?.[title],cells:rows.find(r=>r[2]===title),artist:rows.find(r=>r[2]===title)?.[13]||'',level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
-  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||snapshot.ratios?.length!==3||snapshot.ratios.some(x=>!Number.isFinite(x)||x<0||x>1))throw Error('Incomplete book');
-  return {songs,ratios:snapshot.ratios,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
+  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length)throw Error('Incomplete book');
+  return {songs,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 const requestedView=new URLSearchParams(location.search).get('view');
-let view=['Category','Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Progress';
+let view=['Feel','Tempo'].find(name=>name.toLowerCase()===requestedView)||'Progress';
 const views=document.querySelectorAll('.views button');
 views.forEach(button=>hint(button,viewTips[button.dataset.view]).onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Progress")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
 function breakdown(){
   const box=$('distribution');
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  const mix=view==='Progress'||view==='Category',ready=view==='Category';
-  const pool=data.songs.filter(s=>ready?s.level===1:s.level<=4);
-  $('total').textContent=pool.length+(ready?' ready':' active');
-  $('goalDetail').hidden=!mix;
-  box.hidden=mix;
-  if(mix){
-    $('bars').replaceChildren();
-    $('keyLegend').hidden=ready;
-    data.ratios.forEach((ratio,i)=>{
-      const subset=pool.filter(s=>s.type===types[i]),n=subset.length;
-      const label=el('div','barline'),track=el('div','track'),goal=Math.round(100*ratio);
-      const pct=pool.length?(100*n/pool.length).toFixed(1)+'%':'—';
-      label.append(el('b','',types[i]+' · '+n),el('span','',pct+' / '+goal+'%'));
-      hint(label,types[i]+' · '+n+' of '+pool.length+' · target '+goal+'%');
-      track.style.position='relative';
-      for(const j of [1,2,3,4]){
-        const count=subset.filter(s=>s.level===j).length;
-        if(!count)continue;
-        const seg=el('button','l'+j),action='Show '+count+' '+levels[j]+' · '+types[i];
-        seg.setAttribute('aria-label',action);
-        hint(seg,action).onclick=()=>quickFilter(j,types[i]);
-        seg.style.width=(100*count/pool.length)+'%';track.append(seg);
+  const songs=data.songs;
+  $('total').textContent=songs.length+' songs';
+  $('goalDetail').hidden=view!=='Progress';
+  box.hidden=view==='Progress';
+  if(box.hidden){
+    const table=el('table','counts');
+    table.setAttribute('aria-label','Full song count by readiness and type');
+    const cols=types.filter((t,i)=>i<3||songs.some(s=>s.type===t));
+    const header=table.createTHead().insertRow();
+    for(const title of ['',...cols.map(t=>({'Motown / soul':'Soul','Pop surprises':'Pop'})[t]||t),'All']){
+      const th=el('th','',title);th.scope='col';header.append(th);
+    }
+    const body=table.createTBody();
+    for(const [i,label] of ['Ready','Rehearse','Prep','Other','All'].entries()){
+      const row=body.insertRow(),th=el('th','',label);th.scope='row';row.append(th);
+      if(i<4)th.prepend(el('i','dot l'+(i+1)));
+      if(i===3)hint(th,'Vibe check and both reserve levels');
+      const level=[1,2,3,'other','all'][i];
+      for(const type of [...cols,'all']){
+        const n=songs.filter(s=>(type==='all'||s.type===type)&&(level==='all'||(level==='other'?s.level>=4:s.level===level))).length;
+        const b=el('button','',String(n)),desc=label+' · '+(type==='all'?'All types':type)+' · '+n;
+        b.setAttribute('aria-label',desc);b.disabled=!n;
+        hint(b,desc).onclick=()=>quickFilter(level,type);
+        row.insertCell().append(b);
       }
-      const marker=el('i');
-      marker.style.cssText='position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);pointer-events:none;left:calc('+goal+'% - 1px)';
-      track.append(marker);$('bars').append(label,track);
-    });
-    return;
+    }
+    $('goalDetail').replaceChildren(table);return;
   }
   box.replaceChildren();
-  const songs=data.songs.filter(s=>s.level<=4);
   if(!songs.length){box.append(el('p','','No active songs'));return}
   const speeds=['↓ Slow','↘ Slow–mid','→ Mid','↗ Mid–up','↑ Up'];
-  const labels={Category:types.slice(0,3),Feel:[],Tempo:speeds,Level:levels.slice(1,5)};
+  const labels={Feel:[],Tempo:speeds,};
   const groups=new Map(labels[view].map(label=>[label,0]));
   for(const s of songs){
     const feel=s.feel.replace(/^[↓↘→↗↑]\s*/,'').split(' (')[0].trim();
-    const label=({Category:s.type,Feel:feel,Tempo:speeds.find(x=>x[0]===s.feel[0]),Level:levels[s.level]})[view]||'Unset';
+    const label=({Feel:feel,Tempo:speeds.find(x=>x[0]===s.feel[0]),})[view]||'Unset';
     groups.set(label,(groups.get(label)||0)+1);
   }
   const entries=[...groups];
   if(view==='Feel')entries.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  const palette=['#304577','#557bd5','#83c9da','#de5081','#ffb678','#ffdaa4'];
   for(const [i,[label,count]] of entries.entries()){
     const row=el('div','distrow'),bar=el('div','track');
     const share=count*100/songs.length;
     const fill=el('i');
-    fill.style.backgroundColor=view==='Category'?categoryColors[i]:palette[Math.round(i*5/Math.max(1,entries.length-1))];
+    fill.style.backgroundColor='#b9bdc4';
     fill.style.width=share+'%';bar.append(fill);
-    hint(row,label+' · '+count+' of '+songs.length+' active songs');
-    row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',Math.round(share)+'%'));
+    hint(row,label+' · '+count+' of '+songs.length+' songs');
+    row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',String(count)));
     box.append(row);
   }
 }
-function rehearsalFive(active,plan,jam,goals){
+function rehearsalFive(active,plan,jam){
  const picks=Array.from(new Set([jam,...plan].filter(Boolean))).slice(0,5);
  const closing=plan[3]?.level===1&&plan[3]!==jam?plan[3]:null;
- const gap=s=>{
-  const goal=goals[types.indexOf(s.type)];
-  const ready=active.filter(x=>x.level===1);
-  return (goal||0)-ready.filter(x=>x.type===s.type).length/Math.max(1,ready.length);
- };
  while(picks.length<5){
   const pool=active.filter(v=>!picks.includes(v));
   if(!pool.length)break;
   const priority=s=>s.level===2&&s.key&&s.key!=='—'?0:s.level===3&&s.key&&s.key!=='—'?1:s.level===2?2:s.level===1?3:4;
   const last=picks.length===4&&!closing;
-  pool.sort((a,b)=>Number(last&&b.level===1)-Number(last&&a.level===1)||priority(a)-priority(b)||gap(b)-gap(a));
+  pool.sort((a,b)=>Number(last&&b.level===1)-Number(last&&a.level===1)||priority(a)-priority(b));
   picks.splice(picks.length-Number(!!closing),0,pool[0]);
  }
  return picks;
@@ -942,7 +933,7 @@ function rehearsalOrder(){
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
   const manual=published?.charts.plan?.plan?.map(title=>data.songs.find(s=>s.title===title)||data.songs.find(s=>bandCatalog[tuneName(title)]&&bandCatalog[tuneName(title)]===bandCatalog[tuneName(s.title)]));
-  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.ratios);
+  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam);
   return agenda;
 }
 function overview(){
@@ -1191,7 +1182,7 @@ function resourceMatch(s){
  return (!filters.has('chart')||(id?!isDraft(id):!!s.score))&&(!filters.has('draft')||id&&isDraft(id))&&
  (!filters.has('take')||!!s.take)&&(!filters.has('video')||youtube(s.ref));
 }
-const auditionLabels={first:'Audition first',develop:'Development',stretch:'Stretch audition',last:'Lowest priority'};
+const auditionLabels={first:'Audition first',develop:'Development',last:'Lowest priority'};
 function auditionGroup(s){
   if(s.audition==='last')return s.level===6?'last':'';
   return s.level>=2&&s.level<=4&&auditionLabels[s.audition]?s.audition:'';
@@ -1199,7 +1190,7 @@ function auditionGroup(s){
 function render(){
  Array.from($('resourcesFilter').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(filters.has(choices[i][0]))));
   const q=clean($('query').value),l=$('level').value,t=$('type').value;
-  shown=data.songs.map(chartValues).filter(s=>resourceMatch(s)&&(l==='all'||auditionGroup(s)===l||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title+" "+(s.chartTitle||"")).includes(q));
+  shown=data.songs.map(chartValues).filter(s=>resourceMatch(s)&&(l==='all'||(l==='other'&&s.level>=4)||auditionGroup(s)===l||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title+" "+(s.chartTitle||"")).includes(q));
   if(!alphabetical&&auditionLabels[l])shown.sort((a,b)=>a.auditionOrder-b.auditionOrder);
   if(alphabetical)shown.sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true}));
   $('count').textContent=shown.length+(shown.length===1?' song':' songs');
@@ -1459,8 +1450,8 @@ function editSong(item,focusKey){
  editor.oncancel=null;
  const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)]||item.editId;
  const song=data.songs.find(s=>s.title===item.title),base=published;
- if(navigator.onLine===false||!id||!base||base.cached||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
- const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
+ if(navigator.onLine===false||!id||!base||base.cached||(!song&&typeof item!=='string')||song&&!song.cells){alert('Refresh the Songbook online before editing.');return}
+ const title=song?.title||(id==='plan'?'This rehearsal':'Song details');
  const payload={id,title,rev:base.charts[id]?.rev||0};
  const grid=el('div','editGrid'),head=el('div','line'),foot=el('div','line editFoot'),note=el('small','','Updates the shared Songbook'),close=el('button','','Cancel'),save=el('button','saveSong',SongbookService.connected()?'Save for band':'Connect & save');
  head.append(el('h2','',title),close);foot.append(note,save);editor.replaceChildren(head,grid,foot);
@@ -1474,11 +1465,7 @@ function editSong(item,focusKey){
  input.value=value;input.maxLength=2500;
  label.append(el('span','',name),input);grid.append(label);return input;
  }
- if(id==='goals'){
- const list=types.slice(0,3).map((t,i)=>field(t,String(Math.round(data.ratios[i]*100)),Array.from({length:11},(_,i)=>[String(i*10),i*10+'%']),true));
- const before=data.ratios;
- build=()=>{const goals=list.map(x=>Number(x.value));if(goals.reduce((a,b)=>a+b)!==100)throw Error('Targets must add up to 100%.');return {goals,before}};
- }else if(id==='plan'){
+ if(id==='plan'){
  const picks=agendaNow.map(chartValues),options=data.songs.map(chartValues).sort((a,b)=>a.title.localeCompare(b.title));
  const slots=el('div','wide slots'),auto=el('button','wide','Use automatic picks'),chooser=el('div','chooser'),search=el('input'),results=el('div','slots'),back=el('button','','← Back');
  let active=-1,automatic=false;
@@ -1580,7 +1567,6 @@ async function reloadStage(){
 }
 stage.addEventListener('close',()=>{if(afterStage){afterStage=false;refresh()}});
 $('stretch').before(pencil('Edit rehearsal order',()=>editSong('plan')));
-$('total').after(pencil('Edit category targets',()=>editSong('goals')));
 
 let refreshAgain=false;
 async function refresh(quiet=false){
