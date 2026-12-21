@@ -262,7 +262,7 @@ function stageFields(editor,grid,cells,field,chart=false){
   function update(){put(4,[tempo,feel,mod?'('+mod+')':''].filter(Boolean).join(' '))}
   const opts=group(groove);
   menu(opts,'Tempo',[['↓','↓ Slow'],['↘','↘ Relaxed'],['→','→ Medium'],['↗','↗ Brisk'],['↑','↑ Fast']],tempo,v=>{tempo=v;update()});
-  menu(opts,'Feel',['Swing','Bossa','Groove','Shuffle','NOLA','Afro-Latin','Funk','Ballad','Waltz','Latin','Rock','Soul','Pop'],feel,v=>{feel=v;update()});
+  menu(opts,'Feel',['Swing','Bossa','Groove','Shuffle','NOLA','Afro-Latin'],feel,v=>{feel=v;update()});
   menu(opts,'Variation',[['','Straight'],['half-time','Half-time'],['double-time','Double-time'],['triplet','Triplet'],['backbeat','Backbeat'],['swung','Swung'],['slow','Slow']],mod,v=>{mod=v;update()});
   btn(opts,'Reset',()=>{[tempo,feel,mod]=match.slice(1).map(v=>v||'');put(4,raw);paintGroove()});
  }
@@ -363,7 +363,7 @@ function stageFields(editor,grid,cells,field,chart=false){
  function select(a){active=active&&active.i===a.i&&active.k===a.k&&active.j===a.j?null:a;paint()}
  function paint(){
   board.replaceChildren();
-  const top=group(board);top.append(el('small','','Drag a block or tap for options'));
+  const top=group(board);top.append(el('strong','','Form'));
   btn(top,'↶ Undo',undo).disabled=!history.length;
   rows.forEach((r,i)=>{
    if(r.id===7){
@@ -391,6 +391,11 @@ function stageFields(editor,grid,cells,field,chart=false){
    if(r.repeat)btn(strip,r.repeat,()=>select({i,k:'add'}));
    if(!strip.children.length)strip.append(el('small','',r.raw==='No vocal'?'No vocal':'Empty'));
    btn(strip,'＋',()=>select({i,k:'add'}),active?.i===i&&active.k==='add','Add to '+title(i));
+   if(r.parts.length){
+    const mult=Number(r.repeat.slice(1))||1;
+    if(mult>1)btn(strip,'−',()=>change(()=>r.repeat=mult<=2?'':'×'+(mult-1)),undefined,'One fewer pass · '+title(i));
+    btn(strip,'+1 pass',()=>change(()=>r.repeat='×'+(mult+1)),undefined,'Repeat '+title(i)+' '+(mult+1)+' times').classList.add('repeatNext');
+   }
    if(active?.i===i)tools(box,i,r);
   });
  }
@@ -410,6 +415,7 @@ function stageFields(editor,grid,cells,field,chart=false){
    for(const v of 'ABCD'){
     const src={k:'parts',v},b=btn(actions,v,()=>move(src,i,r.parts.length),undefined,'Add '+v);b.className='part-'+v;drag(b,src);
    }
+   for(const v of ['Verse','Chorus'])btn(actions,v,()=>move({k:'parts',v},i,r.parts.length),undefined,'Add '+v);
    if(isSolo(i))btn(actions,'＋ Player',()=>select({i,k:'pick'}));
    const more=group(box);
    menu(more,'More sections',[['','More…'],'Verse','Pre-chorus','Chorus','Bridge','Riff','Break','Refrain','Instrumental break','Interlude','Vocalise','Call and response','Intro','Head','Coda','Tag','4 bars','8 bars','16 bars','Full form',...(isSolo(i)?['Short fill','Long fill','Bridge arpeggio','Solo']:['2 verses + 2 choruses','B after long fill'])],'',v=>{if(v)move({k:'parts',v},i,r.parts.length)});
@@ -426,6 +432,11 @@ function stageFields(editor,grid,cells,field,chart=false){
    remove(actions,'Delete solo',()=>change(()=>rows.splice(i,1)));return;
   }
   const list=r[k];
+  if(k==='parts'){
+   for(const v of ['A','B','C','D','Verse','Chorus']){
+    const b=btn(actions,v,()=>change(()=>list[j]=v),undefined,'Replace section with '+v);b.disabled=list[j]===v;if(v.length===1)b.className='part-'+v;
+   }
+  }
   if(k==='parts')btn(actions,'⧉',()=>change(()=>list.splice(j,0,list[j])),undefined,'Duplicate section');
   else btn(actions,'＋ Player',()=>select({i,k:'pick'}));
   if(k==='players'&&list.length===1){
@@ -435,12 +446,12 @@ function stageFields(editor,grid,cells,field,chart=false){
  }
  paint();
  typed(8,'Finish');
- const extra=el('details','moreSong'),caption=el('summary','',chart?'Notes':'Notes & song details');
+ const extra=el('details','moreSong'),caption=el('summary','',chart?'Notes':'Details & notes');
  extra.append(caption);grid.append(extra);
  typed(9,'Notes');
  extra.append(grid.lastElementChild);
  if(!chart){
- single(1,'Readiness',levels.slice(1).map((v,i)=>[String(i+1),v]));
+ single(1,'Readiness',levels.slice(1).map((v,i)=>[String(i+1),v]));extra.append(grid.lastElementChild);
  single(0,'Category',types.map((t,i)=>[symbols[i],t]));
  extra.append(grid.lastElementChild);grid.append(extra);
  }
@@ -487,6 +498,14 @@ function withDraft(id,editor,grid,raw,field,chart=false){
  };
 }
 style.textContent+=' .draftArrangement{grid-column:1/-1;font:600 .85rem/1.3 var(--sans);color:inherit;background:color-mix(in srgb,#9581e9 19%,transparent);border-left:3px solid #9271db;border-radius:.28rem;padding:.36rem .62rem;margin:.15rem 0 .35rem;overflow-wrap:anywhere} #songEdit .arrLane .strip button{max-width:100%;white-space:normal;overflow-wrap:anywhere}';
+style.textContent+=`
+#songEdit .arrange .repeatNext{background:transparent;border:1px dashed #83a8ba;color:inherit}
+#songEdit .arrange .strip .instTile,#songEdit .playerChip,.cues .playerChip,#songEdit .arrange .strip .instTile .playerChip{background:#fff0c9;color:#102541}
+#songEdit .arrange .strip .instTile .playerChip{box-shadow:none}
+#songEdit .arrange>.tapGroup:first-child{justify-content:space-between}
+#songEdit .arrLane>.tapGroup.context button[class^=part-]{color:#112444}
+#songEdit .moreSong>summary{border-top:1px solid var(--line)}
+`;
 function focusCue(editor,key){
  const index=({begin:0,finish:1,next:2})[key];
  let target;
