@@ -537,7 +537,7 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
           <button id="sort" aria-pressed="false" aria-label="Sort alphabetically">A–Z</button>
-          <select id="level" aria-label="Filter by level"><option value="active">Target 45</option><option value="all">All songs</option><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Target 45</option><option value="all">All songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="stretch">Stretch auditions</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="resourcesFilter" role="group" aria-label="Filter by available resources"></div>
@@ -843,6 +843,11 @@ function media(s){
     if(!url)continue;
     const a=hint(el('a','',label),'Open '+(label==='Band take'?'the last take':label.toLowerCase())+' in a new tab');a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
   }
+  if(auditionGroup(s)){
+    const link=el('a','','Search Robyn Adele Anderson');
+    link.href='https://www.youtube.com/results?search_query='+encodeURIComponent('Robyn Adele Anderson '+s.title);
+    link.target='_blank';link.rel='noopener noreferrer';link.append(direction());box.append(link);
+  }
   return box;
 }
 
@@ -853,7 +858,8 @@ async function getBook(){
   const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,first])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
-    return {title,cells:rows.find(r=>r[2]===title),artist:rows.find(r=>r[2]===title)?.[13]||'',level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
+    const entry=snapshot.songs.find(x=>x.title===title);
+    return {title,audition:entry?.audition,auditionOrder:entry?.auditionOrder,editId:snapshot.aliases?.[title],cells:rows.find(r=>r[2]===title),artist:rows.find(r=>r[2]===title)?.[13]||'',level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
   // Allocate whole slots in category order, matching the workbook.
   let points=0;
@@ -1190,10 +1196,16 @@ function resourceMatch(s){
  return (!filters.has('chart')||(id?!isDraft(id):!!s.score))&&(!filters.has('draft')||id&&isDraft(id))&&
  (!filters.has('take')||!!s.take)&&(!filters.has('video')||youtube(s.ref));
 }
+const auditionLabels={first:'Audition first',develop:'Development',stretch:'Stretch audition',last:'Lowest priority'};
+function auditionGroup(s){
+  if(s.audition==='last')return s.level===6?'last':'';
+  return s.level>=2&&s.level<=4&&auditionLabels[s.audition]?s.audition:'';
+}
 function render(){
  Array.from($('resourcesFilter').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(filters.has(choices[i][0]))));
   const q=clean($('query').value),l=$('level').value,t=$('type').value;
-  shown=data.songs.map(chartValues).filter(s=>resourceMatch(s)&&(l==='all'||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title+" "+(s.chartTitle||"")).includes(q));
+  shown=data.songs.map(chartValues).filter(s=>resourceMatch(s)&&(l==='all'||auditionGroup(s)===l||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title+" "+(s.chartTitle||"")).includes(q));
+  if(!alphabetical&&auditionLabels[l])shown.sort((a,b)=>a.auditionOrder-b.auditionOrder);
   if(alphabetical)shown.sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true}));
   $('count').textContent=shown.length+(shown.length===1?' song':' songs');
   $('perform').disabled=!shown.length;
@@ -1212,6 +1224,8 @@ function render(){
     const detail=el('small');
     detail.append(statusText(s.level),feelLabel(s.feel||s.type));
     hint(detail,s.feel?'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/,''):'Category · '+s.type);
+    const group=auditionGroup(s);
+    if(group)detail.prepend(el('strong','',auditionLabels[group]+' · '));
     name.append(songHeading('b',s),detail);
     const disclosure=el('span','disclosure');
     disclosure.setAttribute('aria-hidden','true');
@@ -1448,7 +1462,7 @@ function editSong(item,focusKey){
  if(!editingBand||!access.connected()){setEditMode(false);modeButton.click();return}
  editor.classList.toggle('stageEdit',typeof item!=='string');
  editor.oncancel=null;
- const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)];
+ const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)]||item.editId;
  const song=data.songs.find(s=>s.title===item.title),base=published;
  if(navigator.onLine===false||!id||!base||base.cached||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
  const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
