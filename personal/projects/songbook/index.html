@@ -38,12 +38,6 @@ h2{font-size:1.18rem}
 #agenda .arrow{margin-left:auto;color:var(--link)}
 #agenda .task{font-size:.92rem}
 
-.resources{display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:.4rem .8rem .8rem;font-size:.92rem}
-.resources:empty{display:none}
-.resources a{padding:.35rem 0}
-
-
-
 .barline{font-size:.91rem;margin-top:.55rem}
 .barline span,.total,.key{font-variant-numeric:tabular-nums;font-weight:600}
 .track{margin-top:.2rem;display:flex;border-radius:3px;overflow:hidden;background:var(--rule);height:.69rem}
@@ -80,7 +74,10 @@ details[open] .disclosure::after{transform:translateY(2px) rotate(225deg)}
 .cue-note dt{font-size:.9em;margin-bottom:.15em}
 @media(max-width:540px){.cue-step{grid-template-columns:1fr;padding-left:1.95em;gap:.23em}.cue-number{position:absolute;left:0}.cue-step dd{line-height:1.7}}
 dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
-.inside{padding:0 .8rem .85rem}
+.inside{display:flex;align-items:center;justify-content:flex-end;padding:.2rem .6rem .4rem}
+.inside .songlinks{margin-right:auto}
+#list .cues{background:#eef5ff;color:#112444;padding:.6rem;border-radius:.55rem;margin:.15rem .5rem;color-scheme:light}
+#list .cues dt{color:#142d53;font-weight:600}
 details[open]{background:color-mix(in srgb,var(--tone) 16%,var(--paper))}
 #stage{border:0;inset:0;padding:0;width:100%;height:100%;max-height:none;max-width:none;background:#1f1c1a;color:#faf8f4;font:400 1.22rem/1.42 var(--sans)}
 body:has(dialog[open]){overflow:hidden}
@@ -100,25 +97,15 @@ body:has(dialog[open]){overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* Keep the targets larger than the visible icons. */
 
-
-
 #stageNotice,.screenMessage{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
 #bandTip{position:fixed;z-index:1000;width:max-content;max-width:min(19rem,calc(100vw - 20px));padding:.44rem .7rem;border-radius:.44rem;background:var(--ink);color:var(--paper);font:500 .89rem/1.35 var(--sans);text-align:left;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003;pointer-events:none}
 #stage #bandTip{background:#faf8f4;color:#1f1c1a}
 
-
-
-
-
-
-
-
-.resources .yt{display:inline-block;border-block:.42rem solid transparent;border-left:.75rem solid #ef0931;margin-right:.4rem}
 #stage{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
 @media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem;grid-template-columns:minmax(0,1fr) 2.3rem auto 20px}.summary .key{min-width:0;padding-inline:.12rem}}
 .direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
 .tempo{max-width:100%;display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
-.resources .direction{margin-left:.2em}
+
 .views{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
 .views button{font-size:.81rem;line-height:1.2;padding:.34rem .55rem;min-height:30px;border-radius:.42rem;background:transparent;color:var(--ink)}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -152,8 +139,7 @@ body:has(dialog[open]){overflow:hidden}
 #stage h2,#agenda .task{min-width:0;overflow-wrap:anywhere}
 #stage .key,.summary .key{flex:none}
 #stage .pager button{padding-inline:.3rem}
-#stage .resources a{color:#aee1ff}
-#stage .resources{margin-inline:0}
+
 @media(max-width:540px){
   #stage article{gap:.65rem}
   #stage .cue-step{padding-block:.32em}
@@ -185,8 +171,7 @@ body:has(dialog[open]){overflow:hidden}
 #chart h2{font-size:calc(clamp(1.65rem,5vw,2.4rem) * var(--zoom));line-height:1.1;margin:.15em 0}
 #chart p{margin:.35em 0}
 #chart .cues{font-size:1em}
-#chart .edge{background:#89f0c411;border-radius:.3rem}
-#chart .edge dt{color:#89f0c4;font-weight:600}
+
 #position{flex:1;min-width:0;font-size:.9rem;line-height:1.2}
 #stage .stagehead{gap:.3rem}
 #stage .stagehead button{padding:.3rem;min-width:42px;min-height:44px}
@@ -198,12 +183,12 @@ body:has(dialog[open]){overflow:hidden}
 .pager b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 @media(orientation:landscape) and (min-width:560px){
  #stage article{max-width:74rem;padding:.35rem max(1rem,env(safe-area-inset-left)) max(.35rem,env(safe-area-inset-bottom));gap:.3rem}
- #chart .cues{columns:2;column-gap:1.3em}
- #chart .cues>div{break-inside:avoid}
- #chart .cue-step{grid-template-columns:1fr;gap:.1em;padding:.24em .25em .24em 1.95em}
- #chart .cue-step:after{display:none}
- #chart .cue-number{position:absolute;left:.15em}
- #chart .cue-step dd{line-height:1.35}
+ :is(#chart,#list) .cues{columns:2;column-gap:1.3em}
+ :is(#chart,#list) .cues>div{break-inside:avoid}
+ :is(#chart,#list) .cue-step{grid-template-columns:1fr;gap:.1em;padding:.24em .25em .24em 1.95em}
+ :is(#chart,#list) .cue-step:after{display:none}
+ :is(#chart,#list) .cue-number{position:absolute;left:.15em}
+ :is(#chart,#list) .cue-step dd{line-height:1.35}
 }
 @media(orientation:landscape) and (max-height:500px){
  #chart{font-size:calc(1rem * var(--zoom))}
@@ -218,32 +203,10 @@ body:has(dialog[open]){overflow:hidden}
 .books svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 @media(max-width:400px){.books a{gap:.3rem;font-size:.94rem}}
 
-
-
-
-
-
-
-
 dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);overflow:hidden}
 .bandReader iframe{display:block;width:100%;height:100%;border:0}
 .bandReader button{position:absolute;top:8px;left:8px;z-index:1}
 @media(max-width:420px){.summary{grid-template-columns:minmax(0,1fr) 2.25rem auto;gap:.2rem}.summary .disclosure{display:none}.songlinks{grid-template-columns:repeat(3,37px)}}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #stage .stageStrip{flex-wrap:wrap;gap:.4rem;margin:.4rem 0}#stage .stageStrip p{margin:0}#stretch{width:auto;min-height:38px;height:auto;padding:.28rem .64rem;font-weight:600}
 #songEdit{font:1rem/1.4 var(--sans);color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:min(94vw,640px);width:100%;padding:0;max-height:91dvh;overscroll-behavior:contain}#songEdit::backdrop{background:#120b2699}
@@ -258,11 +221,11 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
 .songlinks.liveLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0}
 .songlinks a .mediaMark{display:block;width:21px;height:21px;padding:1px;box-sizing:border-box;border-radius:5px;outline:0;background:var(--tile);color:white;opacity:.82}
 .songlinks a.draft .mediaMark{background:transparent;color:inherit;outline:1.5px solid currentColor;outline-offset:-1.5px;--tile:var(--paper);opacity:.74}
-.songlinks a.lookup .mediaMark{background:none;color:inherit;opacity:.68}
+
 .songlinks a.bandVideo:after{content:"TS";position:absolute;right:0;bottom:3px;font:600 9px/1.15 var(--sans,sans-serif);border-radius:3px;padding:1px;background:var(--paper);color:var(--ink)}
 .songlinks a:hover,.songlinks a:focus-visible{background:color-mix(in srgb,currentColor 9%,transparent)}
 .songlinks a:hover .mediaMark,.songlinks a:focus-visible .mediaMark{opacity:1}
-[data-theme=dark] .songlinks a:not(.draft,.lookup) .mediaMark,#stage .songlinks a:not(.draft,.lookup) .mediaMark{--tile:#f5f5f5;color:#151515}
+[data-theme=dark] .songlinks a:not(.draft) .mediaMark,#stage .songlinks a:not(.draft) .mediaMark{--tile:#f5f5f5;color:#151515}
 .keyMark{display:inline-block;flex:none;vertical-align:-.12em;width:.94em;height:.94em;opacity:.75}
 button.pencil,#stage button.pencil{background:none;color:inherit;opacity:.66;border:0;padding:0;display:inline-grid;place-items:center;flex:none;min-height:36px;width:36px;height:36px;border-radius:.42rem}
 button.pencil svg,#stage button.pencil svg{width:15px;height:15px}
@@ -407,8 +370,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 :root[data-theme=dark]{--edition:#83c9da;--pencil:#ffb678}
 #list .listing .song .pending,#reader #versionBadge{color:var(--hot,#953253)}
 :root[data-theme=dark] #list .listing .song .pending{color:#ffb678}
-#stage .cue-step.edge,#stage .cue-note{background:#19294b}
-#stage .cue-step.edge dt{color:#83c9da}
+
 #stage .pager button{border-radius:.62rem}
 #stage #close,#stage .stagehead{color:#fff9e8}
 #songEdit .line.editFoot small{overflow-wrap:anywhere}
@@ -420,8 +382,6 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 #stage #stageNotice{color:#ffdaa4}
 .chartWait{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;background:var(--paper);color:var(--muted);pointer-events:none}
 @media(max-width:430px){.sync{gap:.3rem .6rem;font-size:.8rem}.sync #refresh{padding-inline:.12rem}.sync #offline{margin-right:auto}}
-
-
 
 .moveGrip{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .moveGrip:hover{outline:2px solid #e58532;outline-offset:1px}
@@ -439,7 +399,6 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 
 .blockFloat{position:fixed;transform:translate(-50%,-100%);background:#1b335a;color:white;font:700 1.12rem var(--sans);padding:.48rem .7rem;border-radius:8px;z-index:10001;pointer-events:none;max-width:160px;box-shadow:0 4px 10px #0004}
 .justMoved{outline:3px solid #e6883a!important;outline-offset:-2px;border-radius:6px}
-
 
 #reader.placingBlocks .sectionTools.dropZone button:not(.moveGrip){visibility:hidden}
 #reader.placingBlocks .dropZone{cursor:crosshair}
@@ -507,10 +466,7 @@ body:not(.editingBand) button.pencil,body:not(.editingBand) #stage button.pencil
  #resourcesFilter button{min-height:44px;justify-content:flex-start;padding-inline:.64rem}
  .tsMast .modeGroup #perform{padding-inline:.2rem}
 }
-.cueJump{display:none}
-.editingBand .cue-step{border-radius:.4rem;box-shadow:inset -3px 0 #83c9da;cursor:pointer}
-.editingBand .cue-step:hover,.editingBand .cue-step:focus-within{outline:2px solid #83c9da}
-.editingBand .cue-step button.cueJump,body.editingBand #stage .cue-step button.cueJump{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;margin:0;z-index:1;background:none;border:0;box-shadow:none;cursor:pointer}
+
 body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!important}
 #stage .stageStrip button.pencil{min-height:44px;min-width:42px}
 #stage .stageStrip button.pencil svg{width:18px;height:18px}
@@ -524,21 +480,20 @@ body:not(.editingBand) .inside button.pencil{display:inline-grid!important;min-w
 #stage{--paper:#eef5ff;--ink:#112444;--rule:#b3c6df;--line:#b3c6df;color-scheme:light;background:var(--paper);color:var(--ink)}
 #stage #chart h2,#stage #close,#stage .stagehead,#stage .key,#stage .stageStrip,#stage .cue-step.edge dt,#stage dt,#stage .pager small,#stage #stageNotice,#stage .screenMessage{color:#142d53}
 #stage #close{background:transparent}
-#stage .cue-step.edge,#stage .cue-note{background:#dae9fa;color:#162c49;border-radius:.45rem}
+:is(#stage,#list) .cue-step.edge,:is(#stage,#list) .cue-note{background:#dae9fa;color:#162c49;border-radius:.45rem}
 #stage button:not(.pencil,#close,.cueJump){background:#fffefa;border:1px solid #bacde4;color:#142d53}
 #stage .songlinks{--paper:#eef5ff;--ink:#112444}
-#stage .songlinks a:not(.draft,.lookup) .mediaMark{--tile:#162d50;color:#f9fcff}
-#stage .songlinks a:is(.draft,.lookup) .mediaMark{color:#162d50}
-#stage .cue-step button.cueJump{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer;z-index:1}
-#stage .cue-step:has(.cueJump:focus-visible),#stage .cue-step:hover{outline:2px solid #759aca;border-radius:.4rem}
-#stage .cue-step:after{pointer-events:none}
-#stage .draftArrangement{color:#142d53}
+#stage .songlinks a:not(.draft) .mediaMark{--tile:#162d50;color:#f9fcff}
+#stage .songlinks a.draft .mediaMark{color:#162d50}
+:is(#stage,#list) .cue-step button.cueJump{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer;z-index:1}
+:is(#stage,#list) .cue-step:has(.cueJump:focus-visible),:is(#stage,#list) .cue-step:hover{outline:2px solid #759aca;border-radius:.4rem}
+:is(#stage,#list) .cue-step:after{pointer-events:none}
+:is(#stage,#list) .draftArrangement{color:#142d53}
 #stage .stageStrip button.pencil:before{background:#ffc88c}
 #stage #chart .playerChip{background:#fff0c9}
 </style></head>
 <body>
 <div class="wrap">
-
 
   <main>
     <section class="intro">
@@ -816,22 +771,22 @@ function refreshTunes(){
  updateTunes();if(!data)return;
  for(const a of document.querySelectorAll('.chartLink')){
   const title=a.getAttribute('aria-label').split(' · ').pop(),s=data.songs.find(v=>v.title===title);
-  if(s){const next=bandLink(s,!!a.querySelector('svg'));if(next)a.replaceWith(next)}
+  if(s){const next=bandLink(s);if(next)a.replaceWith(next)}
  }
 }
 window.addEventListener('storage',e=>{if(e.key==='rb1:imports'||e.key==='rb1:notes'||!e.key)refreshTunes()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshTunes()});
-function bandLink(s,icon=false){
+function bandLink(s){
  s=chartValues(s);
  const name=tuneName(s.title),id=bandCatalog[name]||myTunes.get(name);
  if(typeof id!=='string')return;
  const key=/^[A-G][#b♯♭]?m?$/.test(s.key)?s.key:'';
  const draft=isDraft(id);
  const label=(draft?'Tentative chart':'Chart')+' · '+(key||'Source key');
- const a=hint(el('a','chartLink',icon?'':label),label);
+ const a=hint(el('a','chartLink',''),label);
  a.setAttribute('aria-label',label+' · '+s.title);
  a.classList.toggle('draft',draft);a.dataset.songId=id;
- if(icon)a.innerHTML=mediaMark('chart');
+ a.innerHTML=mediaMark('chart');
  a.href='./realbook.html?v=session4#'+new URLSearchParams({band:id,key,title:s.title});
  a.onclick=e=>{
   e.stopPropagation();
@@ -864,16 +819,6 @@ function bandLink(s,icon=false){
  };
  return a;
 }
-function media(s){
-  const box=el('div','resources'),chartButton=bandLink(s);if(chartButton)box.append(chartButton);
-  for(const [label,url] of [['Chart',s.score],['Band take',s.take],['Band video',s.video],[youtube(s.ref)?'YouTube reference':'Reference',s.ref]]){
-    if(!url)continue;
-    const a=hint(el('a','',label),'Open '+(label==='Band take'?'the last take':label.toLowerCase())+' in a new tab');a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
-  }
-  return box;
-}
-
-
 async function getBook(){
   const snapshot=await SongbookService.get(),rows=SongbookService.rows(snapshot);
   const head=snapshot.focus.map((title,i)=>({2:title,10:snapshot.jam}));
@@ -991,23 +936,33 @@ function overview(){
     li.append(button,songLinks(song));$('agenda').append(li);
   });
 
-
   if(!$('agenda').children.length)$('agenda').append(el('li','small','No priorities set yet.'));
 }
-function songLinks(s){
-  const links=el('span','songlinks');
-  for(const [label,url] of [['YouTube',s.ref||s.video],['Take',s.take]]){
-    if(!url)continue
-    const take=label==='Take',video=youtube(url),a=el('a',take?'take':video?'youtube':'',take||video?'':'Ref');
-    if(take||video)a.innerHTML=mediaMark(take?'take':'video');
+function songLinks(s,mode='summary'){
+  const links=el('span',mode==='summary'?'songlinks':'songlinks liveLinks');
+  const seen=new Set();
+  function add(url,kind,label){
+    if(!url||seen.has(url))return;
+    seen.add(url);
+    const a=hint(el('a',kind),label);
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-    const action=take?'Last take':!s.ref&&s.video?'Band video':video?'YouTube reference':'Reference';
-    a.setAttribute('aria-label',action+' · '+s.title);
-    hint(a,action);
+    a.setAttribute('aria-label',label+' · '+s.title);
+    if(kind==='score'||kind==='ref')a.textContent=kind==='score'?'PDF':'Ref';
+    else a.innerHTML=mediaMark(kind);
     a.onclick=e=>e.stopPropagation();
     links.append(a);
   }
-  const chartButton=bandLink(s,true);if(chartButton)links.prepend(chartButton);
+  if(mode!=='extras'){
+    const chart=bandLink(s);
+    if(chart)links.append(chart);
+    add(s.take,'take','Last take');
+    if(s.ref)add(s.ref,youtube(s.ref)?'youtube':'ref',youtube(s.ref)?'YouTube reference':'Reference');
+    else add(s.video,'bandVideo','Band video');
+  }
+  if(mode!=='summary'){
+    if(s.ref&&s.video!==s.ref&&s.video!==s.take)add(s.video,'bandVideo','Band video');
+    if(![s.take,s.ref,s.video].includes(s.score))add(s.score,'score','Sheet music');
+  }
   return links;
 }
 function direction(degrees=-45){
@@ -1245,7 +1200,7 @@ function render(){
     summary.append(name,keyBadge(s.key),songLinks(s),disclosure);
     const box=el('div','inside'),btn=el('button','stageLaunch');btn.setAttribute('aria-label','Stage · '+s.title);btn.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="7.5" r="5"/><path d="M13 4l7 7M11.6 8.7 3 18l3 3 9.3-8.6M4.5 19.5 2 22"/></svg>');
     hint(btn,'Start Stage mode here and follow the filtered song order.');
-    btn.onclick=()=>openStage(i);box.append(btn,pencil('Edit '+s.title,()=>sessionEdit(s)));row.append(summary,cues(s),media(s),box);$('list').append(row);
+    btn.onclick=()=>openStage(i);box.append(songLinks(s,'extras'),btn,pencil('Edit '+s.title,()=>sessionEdit(s)));row.append(summary,cues(s),box);$('list').append(row);
   });
   if(!shown.length){
     const all=el('button','','Search all songs');all.onclick=()=>{chartScope=null;$('level').value='all';$('type').value='all';render();$('query').focus()};
@@ -1260,29 +1215,11 @@ function mediaMark(kind){
  const shapes={
  chart:'<path d="M7 4h7l4 4v12H7z" fill="currentColor"/><path d="M14 4v5h4M9 12h7M9 15h5" stroke="var(--tile)" fill="none" stroke-width="1.45"/>',
  take:'<circle cx="12" cy="12" r="8.5" fill="currentColor"/><circle cx="12" cy="12" r="2.6" stroke="var(--tile)" stroke-width="1.3" fill="none"/><path d="M14.6 8.4 17 5.3M9.4 15.6 7 18.7" stroke="var(--tile)" stroke-width="1.6"/>',
- video:'<rect x="3" y="6" width="18" height="12" rx="3.7" fill="currentColor"/><path d="M10 8.5v7l6-3.5z" fill="var(--tile)"/>',
- lookup:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></g><path d="M8.5 7v6l5-3z" fill="currentColor"/>'
+ video:'<rect x="3" y="6" width="18" height="12" rx="3.7" fill="currentColor"/><path d="M10 8.5v7l6-3.5z" fill="var(--tile)"/>'
+
  };
  return '<svg class="mediaMark" aria-hidden="true" viewBox="0 0 24 24">'+(shapes[kind]||shapes.video)+'</svg>';
 }
-function stageResources(box,s){
- box.classList.add('liveLinks');
- const add=(url,kind,label)=>{
-  if(!url)return;
-  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.title=label;a.className=kind;
-  a.setAttribute('aria-label',label+' · '+s.title);
-  if(kind==='score'||kind==='ref')a.textContent=kind==='score'?'PDF':'Ref';
-  else a.innerHTML=mediaMark(kind)
-  box.append(a);
- };
- add(s.take,'take','Last recording');
- if(s.video)add(s.video,'bandVideo','Band video');
- if(s.ref&&s.ref!==s.video)add(s.ref,youtube(s.ref)?'youtube':'ref',youtube(s.ref)?'YouTube reference':'Reference');
- if(!s.video&&!youtube(s.ref))add('https://www.youtube.com/results?search_query='+encodeURIComponent([s.title,s.artist].filter(Boolean).join(' ')),'lookup','Search YouTube');
- if(s.score)add(s.score,'score','Sheet music');
- return box;
-}
-
 function openStage(i,sequence=shown){
   queue=sequence;
   if(i<0||i>=queue.length)return;
@@ -1290,9 +1227,8 @@ function openStage(i,sequence=shown){
   stageIndex=i;const s=chartValues(queue[i]),heading=el('div','line');
   heading.append(songHeading('h2',s),keyBadge(s.key));
   const feel=el('p');if(s.feel)hint(feel,'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/, '')).append(feelLabel(s.feel));
-  const icons=el('span','songlinks'),chartButton=bandLink(s,true);
-  if(chartButton)icons.append(chartButton);
-  const strip=el('div','line stageStrip');strip.append(feel,stageResources(icons,s),pencil('Edit '+s.title,()=>sessionEdit(s)));
+
+  const strip=el('div','line stageStrip');strip.append(feel,songLinks(s,'stage'),pencil('Edit '+s.title,()=>sessionEdit(s)));
   $('chart').replaceChildren(heading,strip,cues(s));
   stageHeader();
   const chart=$('chart');
