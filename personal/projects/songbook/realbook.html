@@ -247,6 +247,27 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 #filters button:not(:first-child):not(#bandTab){order:1}
 #bandOverview{font-size:.9rem;margin:.6rem 0}
 #versions{gap:.38rem}
+:root{--shapes:#6742a5;--wash:#f4effb}
+:root[data-theme=dark]{--shapes:#ceb3ff;--wash:#2b223c}
+main button,main input,#reader button{border-radius:.55rem}
+#reader #toolbar :is(#sm,#lg,#star){width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border-radius:50%}
+@media(max-width:540px){#reader #toolbar :is(#sm,#lg,#star){width:34px;height:34px;min-width:34px;min-height:34px}}
+#bandTab,.books a[href="./"]{border-color:var(--shapes);color:var(--shapes);background:var(--wash)}
+#bandTab[aria-pressed=true],#bandTab:hover,.books a[href="./"]:hover,#reader.shapes #key{background:var(--shapes);color:var(--paper);border-color:var(--shapes)}
+#list .listing:has(.edition){border-inline-start:4px solid var(--shapes);background:color-mix(in srgb,var(--wash) 75%,var(--paper));padding-inline:.45rem}
+#list .listing .song .edition{display:inline-block;margin-left:.55rem;font-size:.76rem;color:var(--shapes)}
+#list .listing .song .edition.pending,#reader #editionFlag.pending{color:var(--pencil,#955000)}
+#reader.shapes #toolbar{border-bottom:2px solid var(--shapes)}
+#reader.shapes #title{color:var(--shapes)}
+#reader #editionFlag{color:var(--shapes);background:var(--wash);border-radius:.42rem;font:600 .78rem/1.2 var(--sans);padding:.33rem .45rem;white-space:nowrap}
+#reader #editionFlag.pending{background:color-mix(in srgb,var(--pencil,#955000) 10%,var(--paper))}
+#reader #performance{margin:.38rem 0;gap:.45rem}
+#reader #title{margin:0}
+#reader #details,#reader #arrangement{font-size:.9rem;line-height:1.35;margin:.32rem 0}
+#reader #arrangement{font-weight:600}
+#status:empty,#arrangement:empty,#bandOverview{display:none}
+#filters{gap:.4rem}
+@media(max-width:560px){#reader #performance{gap:.3rem}#reader #performance button{padding-inline:.48rem;font-size:.9rem}#reader #title{flex-basis:65%}#reader #editionFlag{order:1}}
 </style>
 </head>
 <body>
@@ -273,7 +294,7 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 <div class="muted"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Charts</div>
 <h1>Songbook</h1>
 <div class="books" aria-label="Songbook categories"><a href="./">Tasty Shapes</a><a href="./realbook.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
-<div class="row between"><h2>Charts</h2><div class="row"><button id="save">Save offline</button><button id="upload">Import iReal Pro</button><input hidden id="files" type="file" accept=".html,.htm,.txt,.ireal,.irealb" multiple></div></div>
+<div class="row"><div class="row"><button id="save">Save offline</button><button id="upload">Import iReal Pro</button><input hidden id="files" type="file" accept=".html,.htm,.txt,.ireal,.irealb" multiple></div></div>
 <input id="find" type="search" aria-label="Search titles, composers or styles" placeholder="Search titles, composers or styles" autocomplete="off">
 <div class="row" id="filters"><button>All charts</button><button>Vol. I · 6th ed.</button><button>Favourites</button><button>Index only</button><button id="mine">My charts</button><button id="setTab">Sets</button><button id="bandTab">Tasty Shapes</button></div><div id="bandOverview" hidden></div><div id="nowSet"></div><div id="sets" hidden><div class="row" id="setNames"></div><div class="row"><input id="setName" aria-label="Set name" maxlength="55"><button id="renameSet">Rename</button><button id="newSet">New set</button><button id="copySet">Duplicate</button><button id="dropSet">Delete set</button></div><div class="row"><button id="browse">Add charts</button><button id="startSet">Start set</button></div><p class="tiny" id="setGuide"></p></div>
 <p id="status" role="status">Loading charts…</p>
@@ -288,8 +309,8 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 <div class="row"><button id="down" aria-label="Down one semitone">−</button><button id="key" aria-expanded="false" aria-controls="keys">Key</button><button id="up" aria-label="Up one semitone">+</button></div>
 <div class="row"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="star" aria-label="Favourite">☆</button></div></div>
 <div class="row" id="keys" hidden></div>
-<div class="row" id="performance"><h2 id="title"></h2><button id="tempoBtn">Tempo</button><button id="controls">Song</button></div><div id="details" class="muted"></div><div id="gigLine" hidden></div>
-<div id="songTools" hidden>
+<div class="row" id="performance"><h2 id="title"></h2><span id="editionFlag" hidden></span><button id="tempoBtn">Tempo</button><button id="controls">Song</button></div><div id="gigLine" hidden></div>
+<div id="songTools" hidden><div id="arrangement"></div><div id="details" class="muted"></div>
 <div class="row"><button id="pin">Add to set</button><button id="print">Print chart</button><button id="wide">Full screen</button><button id="cloneSong">Duplicate</button></div>
 <div class="row"><input id="memo" aria-label="Song cue" placeholder="Opening cue, feel or ending" maxlength="150"><button id="saveCue">Save cue</button></div>
 <div class="row" id="versions" hidden></div><div class="tiny" id="scope"></div></div>
@@ -431,7 +452,7 @@ function listRow(b,s){
 }
 function setsUI(){
  $('sets').hidden=mode!==5;
- $('nowSet').hidden=mode===5||mode===3;
+ $('nowSet').hidden=mode===5||mode===3||mode===6;
  $('nowSet').textContent='+ adds to '+activeSet().name+' · '+activeSet().songs.length+' in set';
  $('setTab').textContent='Sets · '+activeSet().songs.length;
  if(mode!==5)return;
@@ -494,9 +515,15 @@ function updateGig(){
  $('pin').textContent=(entry(current)?'✓ ':'+ ')+activeSet().name;$('pin').disabled=!!entry(current);
  $('scope').textContent=inSet(current)?'Changes apply to '+activeSet().name+'.':current.band?'Edits, cues and status stay on this device and affect only this version.':'Changes apply to this version on this device.';
  $('memo').value=cfg.cue||'';
- $('gigLine').textContent=[current.band?versionText(current)+' · '+(current.bandStatus||(current.band.key?'Band key '+pretty(current.band.key):'Band key unset')):current.bandTitle?'Tasty Shapes · '+current.bandStatus+' · My charts':'',current.band?.guide,inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
+ const band=current.band,flag=$('editionFlag');
+ dialog.classList.toggle('shapes',!!band);
+ flag.hidden=!band;
+ flag.textContent=band?(tentative(current)?'TS · Tentative':'Tasty Shapes'):'';
+ flag.classList.toggle('pending',!!band&&tentative(current));
+ $('arrangement').textContent=[band?versionText(current):'',band?.guide].filter(Boolean).join(' · ');
+ $('gigLine').textContent=[prefs.horn?'Concert '+keyInfo(current).label+' · '+hornNames[prefs.horn]+' part':'',current.bandStatus?.startsWith('Check')?current.bandStatus:(current.bandStatus==='Band key unset'||band&&!current.bandStatus&&!band.key)?'Band key unset':'',inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join(' · ');
  versionsUI(current);
- $('gigLine').classList.toggle('pending',!!current.band&&tentative(current));
+
  $('gigLine').hidden=!$('gigLine').textContent;
  $('tempoBtn').textContent=(cfg.bpm||current.bpm?tempo(current)+' BPM':stageOn?'120 · default':'Tempo');
  $('speed').value=tempo(current);$('tempoBtn').title=stageOn?'Tap for a count-in':'Tap tempo, count in or loop a section';
@@ -692,17 +719,13 @@ function render(){
  hits=mode===5?activeSet().songs.map(v=>songs.find(s=>s.id===v.id)).filter(s=>s&&norm([s.Title,s.Composer,s.Rhythm,config(s).cue].join(' ')).includes(q)):songs.filter(s=>(mode===3?!s.file&&!s.Sections:(s.file||s.Sections)&&(mode===0||mode===1&&s.vol||mode===2&&fav.has(s.id)||mode===4&&s.imported||mode===6&&s.band))&&norm([s.Title,s.Composer,s.Rhythm,s.alias].join(' ')).includes(q));
  [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  $('count').textContent=hits.length.toLocaleString('en-CA')+(mode===3?(hits.length===1?' title without a chord chart':' titles without chord charts'):(hits.length===1?' chart':' charts'))+(hits.length>limit?' · showing '+limit:'');
- $('bandOverview').hidden=mode!==6;
- if(mode===6){
-  const all=songs.filter(v=>v.band),count=new Set(all.map(v=>v.band.title)).size;
-  $('bandOverview').textContent=count+' songs · '+all.filter(v=>!tentative(v)).length+' band charts · '+all.filter(tentative).length+' tentative versions. Use Song to compare versions, save cues or change status on this device.';
- }
+
  $('list').replaceChildren();if(mode===5&&hits.length<activeSet().songs.length&&!q)$('list').append(node('p','Some set entries are unavailable. Reconnect and retry before starting.'));if(mode===4&&!hits.length&&!q)$('list').append(node('p','Use Import iReal Pro to open a song or playlist HTML file. Imports stay in this browser.'));$('more').hidden=hits.length<=limit;
  for(const s of hits.slice(0,limit)){
-  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+(s.band?.title||s.Title));if(s.band){const badge=node('span',versionText(s));badge.className='edition'+(tentative(s)?' pending':'');left.append(badge)}
+  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+(s.band?.title||s.Title));if(s.band){const badge=node('span',[(mode===6?'':'TS'),tentative(s)?'Tentative':'',/^(Adam|Alternate|Dec 5)/.test(s.band.version)?s.band.version:''].filter(Boolean).join(' · '));badge.className='edition'+(tentative(s)?' pending':'');left.append(badge)}
   if(mode===3){b.textContent=s.Title+' · PDF p. '+s.page}
   else{
-   left.append(node('small',[s.Composer,s.Rhythm,mode===5&&config(s).bpm?config(s).bpm+' BPM':'',mode===5?config(s).cue:'',s.imported?'My charts':s.band?(s.band.key?'':'Band key unset'):'Original'].filter(Boolean).join(' · ')));
+   left.append(node('small',[s.Composer,s.Rhythm,mode===5&&config(s).bpm?config(s).bpm+' BPM':'',mode===5?config(s).cue:'',s.imported?'My charts':s.band?(s.band.key?'':'Key unset'):'Original'].filter(Boolean).join(' · ')));
    b.append(left,node('strong',written(s).label+(prefs.horn?' · '+hornNames[prefs.horn]:'')+' ›'));b.onclick=()=>openChart(s);
   }
   $('list').append(mode===3?b:listRow(b,s));
@@ -1510,7 +1533,7 @@ async function init(){
   // This pinned export omits the default key C. Volume membership uses indices in this exact export.
   const primary=data.map((s,i)=>({...s,alias:aliases[i],id:'j'+i,vol:volume.has(i),Key:i===794?'Fmin':s.Key||'C'}));
   songs=primary.concat(supplement);
-  $('status').textContent='Choose a chart or import an iReal Pro HTML export. Imports stay in this browser.';
+  $('status').textContent='';
   $('save').disabled=false;
  }catch{songs=supplement.slice();$('status').textContent='Main collection unavailable. Showing supplementary titles.';$('retry').hidden=false}
  installBand();refreshImports();if(globalThis.location?.hash==='#tasty-shapes')mode=6;render();launchBand();
