@@ -316,7 +316,7 @@ button.pencil:hover,#stage button.pencil:hover,button.pencil:focus-visible{opaci
 }
 @media(max-width:380px){.pickRow{grid-template-columns:minmax(0,1fr) auto}.pickRow .pickTitle{grid-column:1/-1;padding-bottom:0}.pickRow .key{justify-self:start;margin-left:.55rem}}
 
-:root{--paper:#fff9e8;--card:#fffdf6;--ink:#090f22;--title:var(--ink);--muted:#515870;--label:var(--muted);--line:#c9c5bc;--rule:#e7e1d4;--link:#304577;--link-ul:#557bd5;--focus:#304577;--shapes:#304577;--wash:#edf0f9;--sel-bg:#ffdaa4}
+:root{--paper:#fff;--card:#fff;--ink:#090f22;--title:var(--ink);--muted:#515870;--label:var(--muted);--line:#c9c5bc;--rule:#e7e1d4;--link:#304577;--link-ul:#557bd5;--focus:#304577;--shapes:#304577;--wash:#edf0f9;--sel-bg:#ffdaa4}
 :root[data-theme=dark]{--paper:#090f22;--card:#111e39;--ink:#fff9e8;--title:var(--ink);--muted:#bbc5dc;--label:var(--muted);--line:#394d73;--rule:#19294b;--link:#a7c7ff;--link-ul:#83c9da;--focus:#ffb678;--shapes:#adc6ff;--wash:#19294b;--sel-bg:#304577}
 .intro{padding-top:.7rem}
 .tsMast{position:relative;display:flex;align-items:center;gap:.85rem;padding:1rem 1.15rem 1.25rem;margin:.65rem 0 .8rem;background:#090f22;color:#fff9e8;border-radius:16px;overflow:hidden}
@@ -427,6 +427,8 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 #songEdit .editGrid .wide input{min-width:0}
 #songEdit .editGrid label:has(textarea) textarea{line-height:1.35}
 #stage #stageNotice{color:#ffdaa4}
+.chartWait{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;background:var(--paper);color:var(--muted);pointer-events:none}
+@media(max-width:430px){.sync{gap:.3rem .6rem;font-size:.8rem}.sync #refresh{padding-inline:.12rem}.sync #offline{margin-right:auto}}
 </style>
 </head>
 <body>
@@ -437,7 +439,7 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
     <section class="intro">
       <div class="tsMast"><a href="https://tastyshapes.com/" aria-label="Tasty Shapes website"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="58" height="58" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><g transform="translate(0 0) scale(1)"><path fill="#FFF9E8" d="M34.8315 40.0000 L34.8315 33.2800 L41.9580 33.2800 L41.9580 40.0000 L46.8923 40.0000 L46.8923 46.2122 L41.9580 46.2122 L41.9580 54.8238 Q41.9580 56.4483 42.7170 57.1180 Q43.4760 57.7878 44.6179 57.8271 Q45.7598 57.8665 46.9245 57.6422 L46.9245 63.7435 Q44.4555 64.2078 42.2606 64.0236 Q40.0658 63.8395 38.4008 62.8465 Q36.7358 61.8535 35.7836 59.8836 Q34.8315 57.9138 34.8315 54.8238 L34.8315 46.2122 L31.4385 46.2122 L31.4385 40.0000 ZM54.1396 56.1100 Q54.3781 57.0640 54.9181 57.6059 Q55.4581 58.1478 56.2227 58.3956 Q56.9873 58.6435 57.8341 58.6435 Q59.3011 58.6435 60.1295 58.1020 Q60.9578 57.5605 60.9578 56.7325 Q60.9578 55.9518 60.3515 55.5291 Q59.7451 55.1065 58.7873 54.8432 Q57.8296 54.5800 56.7758 54.3415 Q55.5451 54.0700 54.0646 53.6702 Q52.5841 53.2705 51.2476 52.5190 Q49.9111 51.7675 49.0463 50.5026 Q48.1816 49.2377 48.1816 47.2998 Q48.1816 45.0760 49.3647 43.3630 Q50.5478 41.6500 52.7566 40.6570 Q54.9653 39.6640 58.0261 39.6640 Q61.7296 39.6640 64.0816 41.1947 Q66.4336 42.7255 67.4078 45.5117 L61.3096 47.0478 Q61.1033 46.4245 60.6095 46.0581 Q60.1156 45.6917 59.4305 45.5241 Q58.7453 45.3565 58.0598 45.3565 Q56.7998 45.3565 56.0847 45.8350 Q55.3696 46.3135 55.3696 47.0598 Q55.3696 47.5540 55.6808 47.8727 Q55.9921 48.1915 56.5430 48.3820 Q57.0938 48.5725 57.8446 48.7240 Q58.5953 48.8755 59.4413 49.0983 Q60.9121 49.4657 62.4241 49.9371 Q63.9361 50.4085 65.2328 51.2091 Q66.5296 52.0097 67.3223 53.3226 Q68.1151 54.6355 68.1781 56.7017 Q68.1781 58.8302 66.9781 60.5669 Q65.7781 62.3035 63.4891 63.3197 Q61.2001 64.3360 57.8693 64.3360 Q53.8793 64.3360 51.1973 62.6942 Q48.5153 61.0525 47.7653 57.6775 Z"/></g></svg></a><h1><span>tasty shapes</span>Songbook</h1><button id="perform" aria-label="Stage mode" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="7.5" r="5"/><path d="M13 4l7 7M11.6 8.7 3 18l3 3 9.3-8.6M4.5 19.5 2 22"/></svg><span>Stage<span class="modeWord"> mode</span></span></button><button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Switch light or dark theme"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div>
       <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html#tasty-shapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
-      <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Offline ready</span><button id="refresh">Refresh</button></div>
+      <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Setlist cached</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
       <div class="overview">
@@ -545,7 +547,7 @@ for(const event of ['focusout','pointerdown','scroll','close'])document.addEvent
 window.addEventListener('resize',dismiss);
 window.addEventListener('blur',dismiss);
 const tips={
-  offline:'This device has the songbook and arrangements. Recordings need internet.',
+  offline:'Songs and performance notes are saved for offline reading. Use Save offline in Charts for the full library. Recordings need internet.',
   smaller:'Reduce chart text size.',larger:'Enlarge chart text.',
   sort:'Toggle between alphabetical and sheet order.',
   perform:'Open the filtered song list in Stage mode, starting with the first song.',
@@ -643,6 +645,25 @@ function updateTunes(){
 }
 updateTunes();
 const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3aHcvHLVHIn4psBtlh42eyONcDDpVxx1IanoM9qiGA52ynew/exec';
+// Only confirmed public revisions enter this cache. Drafts and Google receipts stay in memory.
+const publishedCache='tasty-shapes-published-v1';
+async function savedBand(){
+ try{
+  const cache=await caches.open(publishedCache),r=await cache.match('./published-book');
+  if(!r)return null;
+  const b=await r.json();
+  if(Number.isSafeInteger(b.revision)&&b.charts&&b.aliases)return {...b,cached:true,receipts:new Set()};
+ }catch{}
+ return null;
+}
+async function rememberBand({revision,charts,aliases}){
+ try{
+  const stored=await savedBand();
+  if(stored&&stored.revision>=revision)return;
+  const cache=await caches.open(publishedCache);
+  await cache.put('./published-book',new Response(JSON.stringify({revision,charts,aliases}),{headers:{'Content-Type':'application/json'}}));
+ }catch{}
+}
 async function latestBand(){
  if(!globalThis.location?.hostname||navigator.onLine===false)return null;
  try{
@@ -659,10 +680,11 @@ async function latestBand(){
  book.charts[id]=v;book.receipts.add(uid);book.revision++;
  if(id[0]==='t')book.aliases[title]=id;
  }
- return book;
+ rememberBand(book);return book;
  }catch{return null}
 }
 function reviewUpdate(payload,done,notice){
+ if(navigator.onLine===false){notice('Offline. Reconnect to publish this draft.');return}
  const uid=crypto.randomUUID(),raw=JSON.stringify({...payload,uid});
  if(raw.length>46000){notice('Draft too large for this publisher.');return}
  const bytes=new TextEncoder().encode(raw);
@@ -690,7 +712,9 @@ function chartValues(s){
  return {...s,key:rec.key||s.key,chartTitle:f?.title||s.title,feel:f?.feel??s.feel,start:f?.begin??s.start,first:f?.vocal??s.first,features:f?.solo??s.features,back:f?.return??s.back,end:f?.finish??s.end,next:f?.next??s.next};
 }
 function acceptPublished(b){
- if(!b||published&&published.revision>=b.revision)return;
+ if(!b)return;
+ if(published&&published.revision===b.revision){if(!b.cached)published=b;return}
+ if(published&&published.revision>b.revision)return;
  const previous=published;published=b;
  for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
  if(data&&previous&&b.revision>previous.revision){
@@ -706,10 +730,12 @@ async function refreshPublished(fresh){
  if(document.hidden)return;
  const b=await latestBand();
  if(b)acceptPublished(b);
+ else if(!published)acceptPublished(await savedBand());
  if(data&&Date.now()-data.time>(fresh?30000:60000)&&!editor.open&&!stage.open&&!loading&&!document.querySelector('dialog.bandReader[open]'))refresh(!fresh);
 }
 setInterval(()=>refreshPublished(false),20000);
 document.addEventListener('visibilitychange',()=>refreshPublished(true));
+window.addEventListener('online',()=>{refreshPublished(true);if(!stage.open&&!editor.open)refresh()});
 refreshPublished(true);
 
 function refreshTunes(){
@@ -738,18 +764,22 @@ function bandLink(s,icon=false){
   e.stopPropagation();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();dismiss();
-  const modal=el('dialog','bandReader'),frame=el('iframe'),back=el('button','','← Songbook');
+  const modal=el('dialog','bandReader'),frame=el('iframe'),back=el('button','','← Back');
+  modal.setAttribute('aria-label',s.title+' · Chart');
   frame.title=s.title+' · Chart';const target=new URL(a.href);
   if(stage.open){
    const list=queue.map(v=>[bandCatalog[tuneName(v.title)],v.key].join(':')).join(',');
    const params=new URLSearchParams(target.hash.slice(1));params.set('order',list);params.set('at',stageIndex);target.hash=params;
   }
   frame.src=target.href;
+  const waiting=el('div','chartWait','Opening '+s.title+'…');
+  waiting.setAttribute('role','status');modal.append(waiting);
+  frame.onload=()=>{waiting.remove()};
   back.onclick=()=>modal.close();
   modal.append(back,frame);document.body.append(modal);
   const receive=event=>{
    if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
-   if(event.data==='chart-ready'){back.hidden=true;frame.focus()}
+   if(event.data==='chart-ready'){waiting.remove();back.hidden=true;frame.focus()}
    if(event.data?.type==='band-position'&&stage.open&&Number.isInteger(event.data.index)&&queue[event.data.index])openStage(event.data.index,queue);
    if(event.data==='chart-close')modal.close();
    if(event.data?.type==='band-published'){refreshPublished(true).then(()=>{if(stage.open)reloadStage()})}
@@ -1249,7 +1279,7 @@ function editSong(item){
  editor.oncancel=null;
  const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)];
  const song=data.songs.find(s=>s.title===item.title),base=published;
- if(navigator.onLine===false||!id||!base||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
+ if(navigator.onLine===false||!id||!base||base.cached||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
  const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
  const payload={id,title,rev:base.charts[id]?.rev||0};
  const grid=el('div','editGrid'),head=el('div','line'),foot=el('div','line editFoot'),note=el('small','','Public update · Requires Google Sheets edit access'),close=el('button','','Cancel'),save=el('button','saveSong','Review in Google ↗');
@@ -1385,8 +1415,13 @@ async function refresh(quiet=false){
   $('book').hidden=false;overview();render();
   const keep=shown.findIndex(v=>v.title===openTitle);if(keep>=0)$('list').children[keep].open=true;
   const shows=!cached&&!location.hash.startsWith('#show=')?showRows().catch(()=>null):null;
-  Promise.all([shellReady,shows]).then(([reg])=>{
-    try{$('offline').hidden=!reg||!localStorage.getItem(cacheKey)}catch{}
+  Promise.all([shellReady,shows]).then(async ([reg])=>{
+    try{
+     const cachedCharts=reg&&['main','i83','i50'].every(k=>localStorage.getItem('rb1:'+k))&&await savedBand();
+     $('offline').hidden=!reg||!localStorage.getItem(cacheKey);
+     $('offline').textContent=cachedCharts?'Band charts cached':'Setlist cached';
+     if(cachedCharts)hint($('offline'),'Published band charts and notes are available offline. Reconnect to publish or open media.');
+    }catch{}
   });
   await loadShow();
 }
