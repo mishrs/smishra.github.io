@@ -56,8 +56,9 @@ input{grid-column:1/-1;width:100%}
 details{border-bottom:1px solid var(--line);border-left:5px solid var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--paper))}
 summary{list-style:none;padding:.42rem .72rem;scroll-margin-top:1rem}
 summary::-webkit-details-marker{display:none}
-.summary:after{content:'+';display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;font:600 15px/1 var(--sans);background:#000;color:#fff}
-details[open] .summary:after{content:'−'}
+.disclosure{display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;font:600 15px/1 var(--sans);background:#000;color:#fff}
+.disclosure::after{content:'+'}
+details[open] .disclosure::after{content:'−'}
 .name{line-height:1.28;flex:1;min-width:0;overflow-wrap:anywhere}
 .name b{display:block;font-size:1.045rem}
 .name small{display:block;font-size:.83rem;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
@@ -100,8 +101,8 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks:not(:has(a)){visibility:hidden}
 .songlinks:has(a:only-child){grid-template-columns:40px;justify-self:center;margin-inline:20px}
 #stageNotice{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
-.songlinks .mediaTip{position:absolute;left:0;bottom:100%;z-index:5;padding:.36rem .62rem;border-radius:.4rem;background:var(--ink);color:var(--paper);font:600 .85rem/1.3 var(--sans);white-space:nowrap;box-shadow:0 2px 6px #0002;pointer-events:none}
-.songlinks .mediaTip.below{bottom:auto;top:100%}
+#bandTip{position:fixed;z-index:1000;width:max-content;max-width:min(19rem,calc(100vw - 20px));padding:.44rem .7rem;border-radius:.44rem;background:var(--ink);color:var(--paper);font:500 .89rem/1.35 var(--sans);text-align:left;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003;pointer-events:none}
+#stage #bandTip{background:#faf8f4;color:#1f1c1a}
 .songlinks a{position:relative;display:grid;place-items:center;height:44px;text-decoration:none;font-size:.85rem;border-radius:.45rem}
 .songlinks a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .songlinks a:focus-visible{outline:2px solid var(--ink)}
@@ -195,7 +196,7 @@ body:has(dialog[open]){overflow:hidden}
     <div id="book" hidden>
       <div class="overview">
         <section><div class="line"><h2>This rehearsal</h2>
-          <button id="stretch" type="button" aria-label="Stretch goal" title="Stretch goal" aria-pressed="false" aria-controls="agenda" disabled>
+          <button id="stretch" type="button" aria-label="Stretch goal" aria-pressed="false" aria-controls="agenda" disabled>
             <svg width="20" height="18" viewBox="0 0 24 22" aria-hidden="true" fill="currentColor">
               <path d="M17 0.8C18.1 5.7 18.8 6.4 23.6 7.5C18.8 8.6 18.1 9.3 17 14.2C15.9 9.3 15.2 8.6 10.4 7.5C15.2 6.4 15.9 5.7 17 .8Z"/>
               <path d="M1.5 17.5Q4.3 11.7 11.8 10M6 20.4Q8.3 15.5 13.2 13.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -243,6 +244,102 @@ function el(tag,cls,text){
   if(text!=null)n.textContent=text;
   return n;
 }
+// A single tooltip follows mouse and keyboard focus, including inside the modal.
+function hint(node,text){
+  node.dataset.hint=text;
+  return node;
+}
+const tip=el('div');
+tip.id='bandTip';tip.hidden=true;tip.setAttribute('role','tooltip');
+let target=null,delay;
+function dismiss(){
+  clearTimeout(delay);
+  if(target)target.removeAttribute('aria-describedby');
+  target=null;tip.hidden=true;
+}
+function explain(node,mouseX){
+  if(node===target)return;
+  dismiss();
+  if(!node)return;
+  target=node;
+  delay=setTimeout(()=>{
+    if(!node.isConnected||!node.getClientRects().length)return dismiss();
+    const rect=node.getBoundingClientRect();
+    const summary=node.closest('summary');
+    const message=node.matches('summary,.disclosure')
+      ?(summary.parentElement.open?'Collapse song details':'Expand song details')
+      :node.dataset.hint;
+    if(!message)return dismiss();
+    (node.closest('dialog')||document.body).append(tip);
+    tip.textContent=message;
+    tip.style.left='0px';tip.style.top='0px';tip.hidden=false;
+    const center=rect.width>180&&mouseX!=null?mouseX:rect.left+rect.width/2;
+    const x=Math.max(10,Math.min(center-tip.offsetWidth/2,innerWidth-tip.offsetWidth-10));
+    const above=rect.top-tip.offsetHeight-7;
+    const y=above>=6?above:Math.min(rect.bottom+7,innerHeight-tip.offsetHeight-6);
+    tip.style.left=Math.round(x)+'px';tip.style.top=Math.max(6,Math.round(y))+'px';
+    node.setAttribute('aria-describedby',tip.id);
+  },mouseX==null?0:230);
+}
+const hintTarget=node=>node?.closest?.('[data-hint],summary,.disclosure');
+document.addEventListener('pointerover',e=>{
+  if(e.pointerType==='mouse')explain(hintTarget(e.target),e.clientX);
+});
+document.addEventListener('pointerout',e=>{
+  if(e.pointerType==='mouse'&&hintTarget(e.relatedTarget)!==target)dismiss();
+});
+document.addEventListener('focusin',e=>{
+  if(e.target.matches(':focus-visible'))explain(hintTarget(e.target));
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!tip.hidden){e.preventDefault();e.stopPropagation()}
+  dismiss();
+},true);
+for(const event of ['focusout','pointerdown','scroll','close'])document.addEventListener(event,dismiss,true);
+window.addEventListener('resize',dismiss);
+window.addEventListener('blur',dismiss);
+const tips={
+  perform:'Open the filtered song list in Stage mode, starting with the first song.',
+  refresh:'Reload songs and rehearsal notes from the band sheet.',
+  status:'When the songbook was last checked. An offline copy may be out of date.',
+  total:'Songs ready to perform out of the 45-song target.',
+  count:'Songs matching the current search and filters.',
+  query:'Search song titles within the current filters.',
+  level:'Filter by readiness. Target 45 includes Ready through Vibe check.',
+  type:'Filter by repertoire category.',
+  position:'Current song and total songs. Swipe left for next or right for previous.',
+  close:'Return to the songbook. You can also press Esc.',
+  guide:'Read arrangement cues from left to right.'
+};
+for(const [id,text] of Object.entries(tips))hint($(id),text);
+const viewTips={
+  Progress:'Compare ready songs with each category target.',
+  Category:'See the share of active songs in each category.',
+  Feel:'Compare grooves such as swing, bossa and shuffle.',
+  Tempo:'Compare speeds from slow to up-tempo.',
+  Level:'See how many active songs are at each readiness level.'
+};
+document.querySelectorAll('#book h2').forEach(n=>{
+  const text={'This rehearsal':'Open a song below to follow the rehearsal order in Stage mode.',
+    'Target 45':'The goal is 45 performance-ready songs. Choose a view to explore the mix.',
+    Repertoire:'Select a song to see its arrangement, recordings and Stage mode.'}[n.textContent];
+  if(text)hint(n,text);
+});
+document.querySelectorAll('#keyLegend span').forEach((n,i)=>hint(n,[
+  'Ready to perform.','Needs more rehearsal.','Needs preparation before rehearsal.','Target slots still unfilled.'
+][i]));
+document.querySelectorAll('.house,.theme').forEach(n=>{
+  hint(n,n.classList.contains('house')?'Go to the home page':'Switch between light and dark mode');
+  n.removeAttribute('title');
+});
+function keyBadge(key){
+  const match=/^([A-G])([b#]?)(m?)$/.exec(key);
+  const label=match?match[1]+({b:' flat','#':' sharp'}[match[2]]||'')+(match[3]?' minor':' major'):key;
+  return hint(el('span','key',key),key==='—'?'Key unconfirmed':'Key · '+label);
+}
+function songHeading(tag,s){
+  return hint(el(tag,'',s.title),'Song · '+s.title+' · '+levels[s.level]+' · '+s.type);
+}
 // Read only the band-facing list and rehearsal plan. Never render sheet text as markup.
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
 const types=['Standards','Motown / soul','Pop surprises','Undecided'];
@@ -274,7 +371,7 @@ function media(s){
   const box=el('div','resources');
   for(const [label,url] of [['Chart',s.score],['Band take',s.take],['Band video',s.video],[youtube(s.ref)?'YouTube reference':'Reference',s.ref]]){
     if(!url)continue;
-    const a=el('a','',label);a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
+    const a=hint(el('a','',label),'Open '+(label==='Band take'?'the last take':label.toLowerCase())+' in a new tab');a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
   }
   return box;
 }
@@ -300,7 +397,7 @@ async function getBook(){
 const requestedView=new URLSearchParams(location.search).get('view');
 let view=['Category','Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Progress';
 const views=document.querySelectorAll('.views button');
-views.forEach(button=>button.onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Progress")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
+views.forEach(button=>hint(button,viewTips[button.dataset.view]).onclick=()=>{view=button.dataset.view;breakdown();const url=new URL(location.href);if(view==="Progress")url.searchParams.delete("view");else url.searchParams.set("view",view.toLowerCase());history.replaceState(null,"",url.href)});
 function breakdown(){
   const box=$('distribution');
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
@@ -327,7 +424,7 @@ function breakdown(){
     const fill=el('i');
     fill.style.backgroundColor=palette[Math.round(i*5/Math.max(1,entries.length-1))];
     fill.style.width=share+'%';bar.append(fill);
-    row.title=count+' of '+songs.length+' songs';
+    hint(row,label+' · '+count+' of '+songs.length+' active songs');
     row.append(view==='Tempo'?feelLabel(label):el('span','',label),bar,el('strong','',Math.round(share)+'%'));
     box.append(row);
   }
@@ -356,7 +453,7 @@ function overview(){
       seg.style.width=(goal?100*n/goal:0)+'%';left-=n;track.append(seg);
     });
     const info=tally.map((n,j)=>n+' '+levels[j+1].toLowerCase()).concat(left+' open').join(', ');
-    track.title=info;track.setAttribute('role','img');track.setAttribute('aria-label',info);
+    hint(label,types[i]+' · '+tally[0]+' ready out of '+goal);hint(track,info);track.setAttribute('role','img');track.setAttribute('aria-label',info);
     $('bars').append(label,track);
   });
   breakdown();
@@ -369,10 +466,10 @@ function overview(){
   if(!extra||stretchTitle!==extra.title)stretchTitle='';
   toggle.disabled=!extra;
   toggle.onclick=null;
-  toggle.title='Stretch goal — available for a three- or four-song plan with another rehearsal song in a known key';
+  hint(toggle,'Add an extra song when the plan has three or four songs and another rehearsal song has a confirmed key.');
   toggle.setAttribute('aria-pressed',String(!!stretchTitle));
   if(extra){
-    toggle.title='Stretch goal — '+(stretchTitle?'Remove ':'Add ')+extra.title;
+    hint(toggle,stretchTitle?'Remove '+extra.title+' from this rehearsal':'Add '+extra.title+' as an optional rehearsal song');
     toggle.onclick=()=>{stretchTitle=stretchTitle?'':extra.title;overview()};
     if(stretchTitle){
       const last=agenda[agenda.length-1];
@@ -394,6 +491,7 @@ function overview(){
     button.append(el('span','num',slot||'♪'),task,linkArrow);
 
     rehearsal.push({...song,taskLabel});
+    hint(button,'Open '+song.title+' in Stage mode and follow this rehearsal’s order.');
     button.onclick=()=>openStage(index,rehearsal);
     li.append(button);$('agenda').append(li);
   });
@@ -410,16 +508,7 @@ function songLinks(s){
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';
     const action=take?'Last take':s.video?'Band video':video?'YouTube reference':'Reference';
     a.setAttribute('aria-label',action+' · '+s.title);
-    const tip=el('span','mediaTip',action);
-    tip.setAttribute('aria-hidden','true');tip.hidden=true;a.append(tip);
-    const showTip=()=>{
-      tip.classList.toggle('below',a.getBoundingClientRect().top<40);
-      tip.hidden=false;
-    };
-    a.onpointerenter=e=>{if(e.pointerType!=='touch')showTip()};
-    a.onfocus=()=>{if(a.matches(':focus-visible'))showTip()};
-    a.onpointerleave=a.onblur=()=>{tip.hidden=true};
-    a.onkeydown=e=>{if(e.key==='Escape')tip.hidden=true};
+    hint(a,action);
     a.onclick=e=>e.stopPropagation();
     links.append(a);
   }
@@ -437,15 +526,15 @@ function direction(degrees=-45){
   svg.append(path);return svg;
 }
 function feelLabel(feel){
-  const labels={'↑':'Up','↗':'Mid to up','→':'Mid','↘':'Slow to mid','↓':'Slow'};
+  const labels={'↑':'Up-tempo','↗':'Medium to fast','→':'Medium','↘':'Slow to medium','↓':'Slow'};
   const match=/^([↑↗→↘↓])\s+(.+)$/.exec(feel);
   if(!match)return document.createTextNode(feel);
   const holder=el('span','tempo'),arrow=el('span');
   arrow.append(direction({'↑':-90,'↗':-45,'→':0,'↘':45,'↓':90}[match[1]]));
-  arrow.title=labels[match[1]];
+  hint(arrow,'Tempo · '+labels[match[1]]);
   arrow.setAttribute('role','img');
-  arrow.setAttribute('aria-label',arrow.title);
-  holder.append(arrow,el('span','',match[2]));
+  arrow.setAttribute('aria-label',labels[match[1]]);
+  holder.append(arrow,hint(el('span','',match[2]),'Feel · '+match[2]));
   return holder;
 }
 function sectionCue(value,allowSingle=true){
@@ -460,6 +549,7 @@ function sectionCue(value,allowSingle=true){
     )))continue;
     line.append(value.slice(last,hit.index));
     const group=el('span','form-sequence');
+    hint(group,'Play '+(token.length===1?'section '+token:'these sections in order · '+[...token].join(' → ')));
     group.setAttribute('role','img');
     group.setAttribute('aria-label','Section'+(token.length>1?'s ':' ')+[...token].join(', '));
     for(const letter of token)group.append(el('span','part part-'+letter,letter));
@@ -477,7 +567,13 @@ function cues(s){
     const blank=el('div','cue-note');blank.append(el('dt','','Arrangement'),el('dd','','Not charted yet'));dl.append(blank);
   }else for(const [label,v] of parts){
     const row=el('div','cue-step');
-    const heading=el('dt');
+    const heading=hint(el('dt'),{
+      Start:'How the band begins the song.',
+      'First vocal':'Where the singer enters and what to sing first.',
+      Features:'Who takes the solos and how long each lasts.',
+      Return:'Where the band comes back in after the features.',
+      Finish:'How to end the song together.'
+    }[label]);
     const marker=el('span','cue-number',String(++step));
     marker.setAttribute('aria-hidden','true');
     heading.append(marker,label);
@@ -487,7 +583,7 @@ function cues(s){
   const next=s.next?.replace(/^\d+\s*·\s*/,'');
   if(next&&next!=='—'){
     const note=el('div','cue-note');
-    note.append(el('dt','','Next rehearsal'),sectionCue(next,false));dl.append(note);
+    note.append(hint(el('dt','','Next rehearsal'),'What to work on next time.'),sectionCue(next,false));dl.append(note);
   }
   return dl;
 }
@@ -562,15 +658,20 @@ function render(){
     const row=el('details','l'+s.level),summary=el('summary','summary'),name=el('span','name');
     const detail=el('small');
     detail.append(statusText(s.level),feelLabel(s.feel||s.type));
-    name.append(el('b','',s.title),detail);
+    hint(detail,s.feel?'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/,''):'Category · '+s.type);
+    name.append(songHeading('b',s),detail);
     summary.append(songLinks(s));
-    summary.append(name,el('span','key',s.key));
+    const disclosure=el('span','disclosure');
+    disclosure.setAttribute('aria-hidden','true');
+    summary.append(name,keyBadge(s.key),disclosure);
     const box=el('div','inside'),btn=el('button','','Stage mode');
+    hint(btn,'Start Stage mode here and follow the filtered song order.');
     btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
   });
   if(!shown.length){
     const all=el('button','','Search all songs');all.onclick=()=>{$('level').value='all';$('type').value='all';render();$('query').focus()};
     if(l==='all'&&t==='all'){all.textContent='Clear search';all.onclick=()=>{$('query').value='';render();$('query').focus()}}
+    hint(all,l==='all'&&t==='all'?'Remove the search text.':'Look for this title across all levels and categories.');
     $('list').append(el('p','','No matches in this selection.'),all);
   }
 }
@@ -578,8 +679,8 @@ function openStage(i,sequence=shown){
   queue=sequence;
   if(i<0||i>=queue.length)return;
   stageIndex=i;const s=queue[i],heading=el('div','line');
-  heading.append(el('h2','',s.title),el('span','key',s.key));
-  const feel=el('p');if(s.feel)feel.append(feelLabel(s.feel));
+  heading.append(songHeading('h2',s),keyBadge(s.key));
+  const feel=el('p');if(s.feel)hint(feel,'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/, '')).append(feelLabel(s.feel));
   $('chart').replaceChildren(heading,...(s.feel?[feel]:[]),cues(s),media(s));
   stageHeader();
   if(!$('stage').open)$('stage').showModal();
@@ -596,6 +697,8 @@ function stageHeader(){
   if(queue===showQueue)position.append(showTitle+' · ');
   if(s.taskLabel && s.taskLabel!==levels[s.level])position.append(s.taskLabel+' · ');
   position.append((i+1)+' / '+queue.length,statusText(s.level));
+  hint($('prev'),i?'Previous · '+queue[i-1].title+' · Swipe right or press ←':'First song');
+  hint($('next'),i<queue.length-1?'Next · '+queue[i+1].title+' · Swipe left or press →':'Last song');
   $('prev').disabled=i===0;$('next').disabled=i===queue.length-1;
 }
 $('perform').onclick=()=>openStage(0);$('close').onclick=()=>$('stage').close();
