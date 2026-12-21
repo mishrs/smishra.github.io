@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realbook · Songbook | Sandeep Mishra</title>
+<meta name="description" content="Search and transpose jazz chord charts.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css?v=4">
+<style>
+.books{display:flex;gap:.25rem;margin:.8rem 0}.books a{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.4rem .95rem;min-height:44px;border-radius:2rem;font:600 1rem var(--sans);text-decoration:none;color:var(--ink)}.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
+main,dialog{font:400 1rem/1.45 var(--sans);color:var(--ink)}
+.top{padding-top:.75rem}
+main{padding:1.45rem 0 3rem}
+main h1{margin:.5rem 0}
+small,.muted,footer{color:var(--muted);font-size:.9rem}
+button,input{border-radius:1.6rem;padding:.45rem .85rem;border:1px solid var(--line);background:var(--paper);color:inherit;font:inherit;min-height:44px;cursor:pointer}
+input{width:100%;cursor:text;margin:.6rem 0}
+button:hover,button:focus-visible{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.between{justify-content:space-between}
+#list{margin:.65rem 0}
+#list button{display:flex;width:100%;justify-content:space-between;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;align-items:center;gap:.7rem;padding:.68rem .35rem}
+#list button:hover,.bar:hover{background:var(--rule)}
+#list small{display:block}
+#list strong{white-space:nowrap}
+footer{margin:1rem 0}
+body:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;background:var(--paper);width:100%;height:100%;max-height:none;max-width:none;border:0;padding:0;margin:0;overscroll-behavior:contain}
+article{max-width:75rem;margin:auto;padding:clamp(.65rem,2vw,1.6rem)}
+#toolbar{position:sticky;top:0;background:var(--paper);padding:.45rem 0;z-index:1;border-bottom:1px solid var(--line)}
+#toolbar button,#keys button{min-width:44px;padding:.35rem .6rem}
+#keys{margin:.55rem 0}
+#keys[hidden]{display:none}
+#music{margin:1rem 0}
+#music h3{font:600 1rem var(--sans);margin:.8rem 0 .3rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.bar{display:flex;gap:.18em .55em;flex-wrap:wrap;align-items:center;align-content:center;padding:.38em .42em;min-height:2.35em;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:600 var(--size,1.42rem)/1.25 var(--sans);letter-spacing:-.025em}
+.bar span{overflow-wrap:anywhere}
+#music.large .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:740px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#music.large .grid{grid-template-columns:1fr}.bar{font-size:calc(var(--size,1.42rem)*.85)}}
+@media(max-width:460px){#toolbar{gap:.2rem}#toolbar button{padding:.3rem .4rem}#toolbar .row{gap:.15rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="house" href="/" aria-label="Home" title="Home">
+      <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M1.6 8.8 9.5 1.9l7.9 6.9M3.8 7.4v9.7h11.4V7.4M7.6 17.1v-5h3.8v5"/></svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/research/">Research</a></li>
+        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a><a href="/teaching/#tradeoff-library">Tradeoff Library</a></div></div></li>
+        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/personal/" aria-current="page">Personal</a></li>
+        </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header>
+
+  <main>
+<div class="muted"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Realbook</div>
+<h1>Songbook</h1>
+<div class="books" aria-label="Songbook categories"><a href="./">Tasty Shapes</a><a href="./realbook.html" aria-current="page">Realbook</a></div>
+<div class="row between"><h2>Realbook</h2><button id="save">Save for offline use</button></div>
+<input id="find" type="search" aria-label="Search titles, composers or styles" placeholder="Search titles, composers or styles" autocomplete="off">
+<div class="row" id="filters"><button>All charts</button><button>Vol. I · 6th ed.</button><button>Favourites</button><button>Index only</button></div>
+<p id="status" role="status">Loading charts…</p>
+<div class="row between"><small id="count"></small><button id="retry" hidden>Retry</button></div>
+<div id="list"></div>
+<button id="more">Show more</button>
+<footer>Chord changes from <a href="https://github.com/mikeoliphant/JazzStandards">Mike Oliphant’s JazzStandards</a> and <a href="https://github.com/Impro-Visor/Impro-Visor">Impro-Visor</a>. Arrangements may differ from the printed book. <a href="https://github.com/aspiers/book-indices/blob/master/RealBk1-6th-ed.csv">Volume I index</a> numbers refer to PDF pages. Keys and favourites stay on this device.</footer>
+</main></div>
+<dialog id="reader" aria-labelledby="title"><article>
+<div class="row between" id="toolbar">
+<button id="close">← List</button>
+<div class="row"><button id="down" aria-label="Down one semitone">−</button><button id="key" aria-expanded="false" aria-controls="keys">Key</button><button id="up" aria-label="Up one semitone">+</button></div>
+<div class="row"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="star" aria-label="Favourite">☆</button></div></div>
+<div class="row" id="keys" hidden></div>
+<h2 id="title"></h2><div id="details" class="muted"></div>
+<div id="music"></div>
+<div class="row between"><button id="prev">← Previous</button><button id="reset">Original key</button><button id="next">Next →</button></div>
+</article></dialog>
+<script src="/theme.js"></script>
+<script>
+'use strict';
+const extra=[["Água De Beber (Water To Drink)","AguaDeBeber","Antonio Carlos Jobim",14],["Alright, Okay, You Win","AlrightOkayYouWin","Mayme Watts and Sid Wyche",24],["Apple Honey","AppleHoney","Woody Herman",30],["Arise, Her Eyes",null,"",34],["Birdlike","leadsheets/transcriptions/RichPerry/BirdLikeRichPerry","Freddie Hubbard",64],["Black Diamond","BlackDiamond","Milton Sealey",46],["Blue Train (Blue Trane)","BlueTrain","John Coltrane",54],["Broad Way Blues",null,"",60],["Chelsea Bells",null,"",73],["Cherry Pink And Apple Blossom White","reharmStudy/CherryPinkAndAppleBlossomWhite-Orig","Marcel Louiguy",78],["Chippie","Chippie","Ornette Coleman",80],["Chitlins Con Carne","ChitlinsConCarne","Kenny Burrell",81],["Como En Vietnam",null,"",83],["Crescent","Crescent","John Coltrane",93],["D Natural Blues","DNaturalBlues","Wes Montgomery",95],["Deluge","Deluge","Wayne Shorter",106],["Desert Air","DesertAir","Chick Corea",110],["Dizzy Atmosphere","DizzyAtmosphere","Dizzy Gillespie",113],["Doin' The Pig",null,"",116],["Domino Biscuit",null,"",120],["Ecclusiastics","Ecclusiastics","Charles Mingus",129],["Equipoise","Equipoise","Stanley Cowell",134],["Follow Your Heart","FollowYourHeart","John McLaughlin",143],["Freedom Jazz Dance","FreedomJazzDance","Eddie Harris",152],["Gemini","Gemini","Jimmy Heath",156],["Golden Lady","GoldenLady","Stevie Wonder",161],["Good Evening Mr. And Mrs. America",null,"",162],["The Green Mountains",null,"",165],["Grow Your Own","GrowYourOwn","Keith Jarrett",167],["Guilty","Guilty","Gus Kahn, Richard Whiting and Harry Akst",168],["Gypsy In My Soul","GypsyInMySoul","Clay Boland and Moe Jaffe",169],["Heebie Jeebies","HeebieJeebies","Boyd Atkins",174],["Hot Toddy","HotToddy","Ralph Flanagan",178],["Hullo Bolinas","HulloBolinas","Steve Swallow",183],["I Got It Bad And That Ain't Good","IGotItBad","Duke Ellington and Paul Francis Webster",187],["I'm Your Pal",null,"",201],["Icarus","Icarus","Ralph Towner",202],["In The Mood","InTheMood","Joe Garland",208],["In Your Quiet Place","InYourQuietPlace","Keith Jarrett",211],["Indian Lady",null,"",213],["Jelly Roll","JellyRoll","Charles Mingus",226],["Journey To Recife","JourneyToRecife","Richard Evans and Norman Gimbel",228],["Jump Monk","JumpMonk","Charles Mingus",232],["June In January","JuneInJanuary","Leo Robin and Ralph Rainger",231],["Kelo",null,"",236],["Las Vegas Tango","LasVegasTango","Gil Evans",240],["Lines And Spaces","LinesAndSpaces","Joe Lovano",246],["The Magician In You","MagicianInYou","Keith Jarrett",257],["A Man And A Woman (Un Homme Et Une Femme)","ManAndAWoman","Francis Lai",262],["Man In The Green Shirt",null,"",264],["Michelle","Michelle","John Lennon and Paul McCartney",268],["Midwestern Nights Dream",null,"",270],["Miss Ann","MissAnn","Eric Dolphy",274],["Missouri Uncompromised","MissouriUncompromised","Pat Metheny",276],["Mysterious Traveller",null,"",294],["Night Train","NightTrain","Jimmy Forrest",304],["Once In Love With Amy","OnceInLoveWithAmy","Frank Loesser",312],["Orbits","Orbits","Wayne Shorter",316],["Pithecanthropus Erectus","PithecanthropusErectus","Charles Mingus",329],["Portsmouth Figurations",null,"",330],["Pussy Cat Dues","PussyCatDues","Charles Mingus",334],["Ring Dem Bells","RingDemBells","Duke Ellington",341],["Silver Hollow",null,"",358],["Sirabhorn","Sirabhorn","Pat Metheny",359],["Some Skunk Funk",null,"",370],["The Sphinx",null,"",379],["Standing On The Corner","StandingOnTheCorner","Frank Loesser",380],["Steps","Steps","Chick Corea",383],["A String Of Pearls","StringOfPearls","Jerry Gray",388],["Stuff",null,"",390],["Swedish Pastry","SwedishPastry","Barney Kessel",394],["Sweet Henry","SweetHenry","Steve Swallow and Jack Gregg",396],["Tame Thy Pen",null,"",400],["Think On Me","ThinkOnMe","George Cables",410],["Unchain My Heart","UnchainMyHeart","Agnes Jones and Freddy James",422],["Unquity Road",null,"",424],["What Am I Here For?","WhatAmIHereFor","Duke Ellington",437],["What Was","WhatWas","Chick Corea",438],["Whispering","Whispering","Richard Coburn, John Schonberger, and Vincent Rose",442],["Wives And Lovers (Hey, Little Girl)","WivesAndLovers","Burt Bacharach",448],["Woodchopper's Ball","WoodchoppersBall","Joe Bishop and Woody Herman",447],["The World Is Waiting For The Sunrise","WorldIsWaitingForTheSunrise","Ernest Seitz and Eugene Lockhart",451],["Yesterday","Yesterday","John Lennon and Paul McCartney",453],["You Are The Sunshine Of My Life","YouAreTheSunshineOfMyLife","Stevie Wonder",456],["You're Nobody 'til Somebody Loves You","YoureNobodyTilSomebodyLovesYou","Russ Morgan, Larry Stock, James Cavanaugh",462]];
+const volume=new Set([35,37,41,47,51,53,57,58,62,63,65,74,78,81,82,85,86,89,96,97,98,120,121,129,138,142,152,153,154,808,161,164,166,168,176,181,182,187,200,202,208,211,220,223,224,225,229,233,234,244,245,246,9,258,261,262,264,265,269,273,274,275,285,289,293,295,301,303,306,307,309,313,315,318,325,329,330,334,337,343,349,351,359,361,363,367,369,375,376,355,389,390,392,397,11,3,4,413,414,415,419,421,423,426,429,435,440,447,448,452,454,464,468,471,479,483,486,487,503,507,508,511,517,518,521,544,547,548,551,553,556,566,574,576,580,583,617,620,622,623,632,636,640,641,642,643,644,647,651,653,654,657,672,692,694,695,702,716,718,721,729,730,750,754,757,759,766,774,775,779,784,792,794,797,801,802,820,821,825,827,837,868,840,841,842,847,852,865,870,871,872,873,884,885,887,888,890,892,894,898,900,904,909,910,18,916,917,920,931,934,935,944,948,953,954,959,962,968,972,973,975,979,982,983,989,991,996,1004,1006,965,270,1016,1022,1023,1025,1026,1030,1036,1038,1042,1049,1054,1055,1056,1070,1071,1079,1084,1097,1099,1102,1103,1109,1106,1108,1112,1115,1118,1121,1122,1129,1140,1142,1143,1147,1157,25,1168,1172,1180,1181,1187,1191,1195,1201,1202,1203,1210,1223,1224,1232,1238,1246,1248,1256,1259,1260,1263,1273,1275,1277,1278,1279,1282,1284,1290,1294,1299,1301,1303,1312,1316,1319,1331,1334,1335,1341,1347,1349,1351,1354,1357,1364,1377,1144]);
+
+const $=id=>document.getElementById(id);
+const node=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n};
+const read=k=>{try{return JSON.parse(localStorage.getItem('rb1:'+k))}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem('rb1:'+k,JSON.stringify(v));return true}catch{return false}};
+const flat='C Db D Eb E F Gb G Ab A Bb B'.split(' '),sharp='C C# D D# E F F# G G# A A# B'.split(' ');
+const pc=n=>(flat.indexOf(n)>=0?flat:sharp).indexOf(n);
+const pretty=s=>s.replace(/#/g,'♯').replace(/([A-G\d])b/g,'$1♭').replace(/b(?=\d)/g,'♭');
+const norm=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const shift=(ch,d,names)=>d?ch.replace(/(^|[(\/])([A-G])([b#]?)/g,(_,sep,n,a)=>sep+names[(pc(n)+(a==='b'?-1:a?1:0)+d+12)%12]):ch;
+const aliases={"35":"African Flower (Petite Fleur Africaine)","168":"The Blue Room","187":"Boplicity (Be Bop Lives)","246":"Cherokee (Indian Love Song)","270":"Quiet Nights Of Quiet Stars (Corcovado)","363":"Easy To Love (You'd Be So Easy To Love)","419":"(I Love You) For Sentimental Reasons","448":"The Girl From Ipanema (Garôta De Ipanema)","454":"God Bless' The Child","486":"Hello, Young Lovers","508":"How Insensitive (Insensatez)","622":"In A Mellow Tone","623":"In A Sentimental Mood","636":"The Inch Worm","642":"The Intrepid Fox","647":"Is You Is, Or Is You Ain't (Ma' Baby)","657":"It Don't Mean A Thing (If It Ain't Got That Swing)","774":"Long Ago (And Far Away)","808":"Black Orpheus","820":"Meditation (Meditação)","865":"The Most Beautiful Girl In The World","892":"Naima (Niema)","910":"The Night Has A Thousand Eyes","931":"(The Old Man From) The Old Country","944":"Once I Loved (Amor Em Paz) (Love In Peace)","953":"One Note Samba (Samba De Uma Nota Só)","1022":"Recorda Me","1036":"'Round Midnight","1042":"Poem For #15 (The Saga Of Harrison Crabfeathers)","1109":"Some Day My Prince Will Come","1118":"The Song Is You","1122":"The Sorcerer","1140":"The Star-Crossed Lovers","1168":"The Surrey With The Fringe On Top","1181":"Take The “A” Train","1201":"(There Is) No Greater Love","1277":"Upper Manhattan Medical Group (UMMG)","1301":"Well You Needn't (It's Over Now)","1341":"Woody 'n You"};
+const base='mikeoliphant/JazzStandards/47ca0d6b624514b065413ab3c480b36ed0c5b64e/JazzStandards.json';
+const imp='Impro-Visor/Impro-Visor/550bbb554962249aceb0e82a72142e3e5b3c0d4a/';
+async function source(path){
+ for(const url of ['https://raw.githubusercontent.com/'+path,'https://cdn.jsdelivr.net/gh/'+path.replace(/^([^/]+\/[^/]+)\//,'$1@')]){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
+  try{const res=await fetch(url,{signal:ctrl.signal,referrerPolicy:'no-referrer'});if(res.ok)return await res.text()}catch{}finally{clearTimeout(timeout)}
+ }
+ throw Error('Source unavailable');
+}
+function parseLS(raw){
+ const lines=raw.split('(type chords)')[1].split('(part')[0].split('\n').filter(l=>l.includes('|'));
+ const bars=lines.join(' ').split('|').map(b=>b.trim().replace(/\s+/g,',')).filter(Boolean);
+ if(!bars.length)throw Error('Empty chart');
+ return {Sections:[{MainSegment:{Chords:bars.join('|')}}],TimeSignature:raw.match(/\(meter (\d+) (\d+)\)/)?.slice(1).join('/'),Rhythm:raw.match(/\(style ([^\s)]+)/)?.[1]};
+}
+// Reference tonics for the supplementary changes. Use semitone offsets for ambiguous tonality.
+const known={0:'Dmin',1:'Eb',2:'Bb',4:'G',5:'Dmin',6:'Eb',9:'Eb',10:'F',11:'C',13:'Cmin',14:'D',15:'Ebmin',17:'Ab',20:'F',21:'A',22:'E',23:'Bb',24:'Eb',25:'Eb',28:'F',29:'Bb',30:'Eb',31:'G',32:'F',33:'Amin',34:'G',36:'G',37:'Ab',38:'G',40:'Ab',41:'Eb',42:'Fmin',43:'Eb',45:'Emin',48:'D',50:'Fmin',52:'C',53:'A',55:'Bb',56:'G',58:'Fmin',61:'Bb',63:'C',66:'F',67:'Cmin',68:'C',70:'Bb',71:'D',74:'Amin',76:'Bb',78:'Eb',79:'Eb',80:'Db',81:'C',82:'F',83:'C',84:'G'};
+const supplement=extra.map(([Title,file,Composer,page],i)=>({Title,file,Composer,page,id:'i'+i,Key:known[i],vol:true,...read('i'+i)}));
+async function getChart(s){
+ if(!s.Sections){
+  const data=parseLS(await source(imp+(s.file.includes('/')?'':'leadsheets/imaginary-book/')+s.file+'.ls'));
+  Object.assign(s,data);write(s.id,data);
+ }
+}
+let songs=[],hits=[],current,mode=0,limit=60,size=read('size')||1.42;
+const fav=new Set(read('stars')||[]),keys=read('keys')||{};
+function keyInfo(s,d=keys[s.id]||0){
+ const minor=s.Key?.endsWith('min'),root=s.Key?.replace('min',''),pitch=root?(pc(root)+d)%12:d;
+ const names=(minor?[1,4,6,8,11]:[2,4,7,9,11]).includes(pitch)?sharp:flat;
+ return {names,label:root?pretty((d?names[pitch]:root)+(minor?'m':'')):d?(d>6?d-12:'+'+d)+' st':'Original'};
+}
+function render(){
+ const q=norm($('find').value);
+ hits=songs.filter(s=>(mode===3?!s.file&&!s.Sections:(s.file||s.Sections)&&(mode===0||mode===1&&s.vol||mode===2&&fav.has(s.id)))&&norm([s.Title,s.Composer,s.Rhythm,s.alias].join(' ')).includes(q));
+ [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ $('count').textContent=hits.length+(mode===3?' titles without chord charts':' charts')+(hits.length>limit?' · showing '+limit:'');
+ $('list').replaceChildren();$('more').hidden=hits.length<=limit;
+ for(const s of hits.slice(0,limit)){
+  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+s.Title);
+  if(mode===3){b.textContent=s.Title+' · PDF p. '+s.page}
+  else{
+   left.append(node('small',[s.Composer,s.Rhythm].filter(Boolean).join(' · ')));
+   b.append(left,node('strong',keyInfo(s).label+' ›'));b.onclick=()=>openChart(s);
+  }
+  $('list').append(b);
+ }
+}
+function filter(){limit=60;render()}
+$('find').oninput=filter;
+[...$('filters').children].forEach((b,i)=>b.onclick=()=>{mode=i;filter()});
+$('more').onclick=()=>{limit+=60;render()};
+const dialog=$('reader');
+function draw(){
+ const s=current,d=keys[s.id]||0,k=keyInfo(s),box=$('music');
+ $('key').textContent=k.label+' ▾';$('reset').disabled=!d;
+ $('star').textContent=fav.has(s.id)?'★':'☆';$('star').setAttribute('aria-pressed',fav.has(s.id));
+ $('details').textContent=[s.Composer,s.Rhythm,s.TimeSignature,s.file?'Impro-Visor':'JazzStandards',s.alias&&norm(s.alias)!==norm(s.Title)?s.alias:'',s.Key?(s.file?'Reference ':'Original ')+keyInfo(s,0).label:'Shift in semitones'].filter(Boolean).join(' · ');
+ $('keys').replaceChildren();
+ for(let i=0;i<12;i++){
+  const v=s.Key?(i-pc(s.Key.replace('min',''))+12)%12:i;
+  const b=node('button',keyInfo(s,v).label);b.setAttribute('aria-pressed',v===d);b.onclick=()=>{toggleKeys(false);transpose(v)};$('keys').append(b);
+ }
+ box.style.setProperty('--size',size+'rem');box.classList.toggle('large',size>1.9);
+ if(!s.Sections)return;
+ box.replaceChildren();
+ function section(label,chords){
+  if(!chords)return;
+  if(label)box.append(node('h3',label));
+  const grid=node('div','');grid.className='grid';
+  for(const bar of chords.split('|')){
+   const cell=node('div','');cell.className='bar';
+   for(const ch of bar.split(','))cell.append(node('span',pretty(shift(ch||'/',d,k.names))));
+   grid.append(cell);
+  }
+  box.append(grid);
+ }
+ let last={};
+ for(const part of s.Sections){
+  const label=part.Label||'',music=part.MainSegment.Chords,ends=part.Endings||[];
+  if(music)last[label]=music;
+  const times=Math.max((part.Repeats||0)+1,ends.length);
+  section([label,times>1?'×'+times:''].filter(Boolean).join('  '),music||(!ends.length&&last[label]));
+  ends.forEach((e,i)=>section((label?label+' · ':'')+(ends.length===1?'Ending':'Ending '+(i+1)),e.Chords));
+ }
+}
+function toggleKeys(show){$('keys').hidden=!show;$('key').setAttribute('aria-expanded',show)}
+function transpose(v){keys[current.id]=(v+12)%12;write('keys',keys);draw()}
+async function openChart(s){
+ if(!s)return;
+ current=s;toggleKeys(false);$('title').textContent=s.Title;
+ $('prev').disabled=s===hits[0];$('next').disabled=s===hits[hits.length-1];
+ $('music').textContent='Loading chart…';draw();
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ if(!s.Sections)try{await getChart(s);if(current===s)draw()}catch{
+  if(current!==s)return;
+  const retry=node('button','Retry');retry.onclick=()=>openChart(s);
+  $('music').replaceChildren('Chart unavailable. Connect to load it. ',retry);
+ }
+}
+$('close').onclick=()=>dialog.close();
+dialog.onclose=()=>{render();current=null};
+$('prev').onclick=()=>openChart(hits[hits.indexOf(current)-1]);
+$('next').onclick=()=>openChart(hits[hits.indexOf(current)+1]);
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
+$('star').onclick=()=>{const id=current.id;fav.has(id)?fav.delete(id):fav.add(id);write('stars',[...fav]);draw()};
+$('key').onclick=()=>toggleKeys($('keys').hidden);
+$('up').onclick=()=>transpose((keys[current.id]||0)+1);
+$('down').onclick=()=>transpose((keys[current.id]||0)-1);
+$('reset').onclick=()=>transpose(0);
+for(const [id,delta] of [['sm',-.16],['lg',.16]])$(id).onclick=()=>{size=Math.min(2.7,Math.max(1,size+delta));write('size',size);draw()};
+const ready=navigator.serviceWorker?.register('./songbook-sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
+async function init(){
+ $('retry').hidden=true;$('save').disabled=true;
+ let data=read('main');
+ try{
+  if(!data){data=JSON.parse((await source(base)).replace(/^\uFEFF/,''));if(data.length!==1382)throw Error();write('main',data)}
+  // This pinned export omits the default key C. Volume membership uses indices in this exact export.
+  const primary=data.map((s,i)=>({...s,alias:aliases[i],id:'j'+i,vol:volume.has(i),Key:s.Key||'C'}));
+  songs=primary.concat(supplement);
+  $('status').textContent='Choose a chart. Tap its key to transpose.';
+  $('save').disabled=false;
+ }catch{songs=supplement.slice();$('status').textContent='Main collection unavailable. Showing supplementary titles.';$('retry').hidden=false}
+ songs.sort((a,b)=>a.Title.localeCompare(b.Title,'en'));render();
+}
+$('retry').onclick=init;
+$('save').onclick=async()=>{
+ $('save').disabled=true;
+ const queue=supplement.filter(s=>s.file);let done=0;
+ await Promise.all(Array.from({length:4},async()=>{while(queue.length){
+  const s=queue.pop();try{await getChart(s)}catch{}
+  $('status').textContent='Saving supplementary charts · '+(++done)+' / 64';
+ }}));
+ const count=(read('main')?.length||0)+supplement.filter(s=>read(s.id)).length;
+ const cached=await Promise.race([ready,new Promise(r=>setTimeout(r,5000))]).then(async reg=>reg&&await caches.match(new URL('./realbook.html',location.href).href)).catch(()=>null);
+ $('status').textContent=count+' of 1,446 charts saved on this device.'+(cached?'':' Offline page unavailable.');
+ $('save').disabled=false;
+};
+init();
+</script>
+</body></html>
