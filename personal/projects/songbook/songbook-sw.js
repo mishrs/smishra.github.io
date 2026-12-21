@@ -1,5 +1,5 @@
 // Only the Songbook page and its local dependencies. Sheet snapshots live in localStorage.
-const cacheName='songbook-shell-v5';
+const cacheName='songbook-shell-v6';
 const root=new URL('./',self.location.href).href;
 const assets=['./realbook.html','/style.css?v=4','/theme.js',
   ...['sans-latin-400-normal','sans-latin-400-italic','sans-latin-600-normal',
