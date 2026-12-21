@@ -9,13 +9,15 @@
 <link rel="stylesheet" href="/style.css?v=3">
 <style>
 .music-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:0 0 1.6rem}
-.music-previews a,.project-preview{display:block;width:12rem;max-width:100%}
-.music-previews svg,.project-preview svg{display:block;width:12rem;max-width:100%;margin:.55rem 0 .7rem;aspect-ratio:12/5;height:auto;border-radius:.75rem;overflow:hidden}
+.music-previews a,.project-preview{display:block;width:fit-content;max-width:100%}
+.music-previews svg,.project-preview svg{display:block;width:5rem;max-width:100%;margin:.55rem 0 .7rem;aspect-ratio:1;height:auto;border-radius:.75rem;overflow:hidden}
 .music-previews p{margin:.35rem 0 0}
 @media(max-width:700px){.music-previews{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
 .project-preview .accent{transition:transform .4s ease}
 .project-preview:is(:hover,:focus-visible) .accent{transform:translateY(-6px)}
+.music-previews .vinyl{transform-origin:100px 100px;transition:rotate .55s ease}
+.music-previews a:is(:hover,:focus-visible) .vinyl{rotate:-8deg}
 .music-previews .grooves{transform-origin:176px 100px;transition:transform .75s ease}
 .music-previews a:is(:hover,:focus-visible) .grooves{transform:rotate(-10deg) scaleY(.8)}
 }
@@ -59,10 +61,9 @@
             <div>
               <a href="/model-collapse/?v=9cd538f6" target="_blank" rel="noopener noreferrer" aria-label="Model Collapse (opens in a new tab)">
                 <strong>Model Collapse ↗</strong>
-                <svg viewBox="0 0 480 200" aria-hidden="true" style="background:#0a0a09">
+                <svg viewBox="0 0 200 200" aria-hidden="true" style="background:#0a0a09">
                   <g fill="none" stroke="#f6f1e4" stroke-width="1.5" class="grooves"><ellipse cx="100" cy="100" rx="76" ry="65" transform="rotate(0 176 100)"/><ellipse cx="104" cy="100" rx="72" ry="61" transform="rotate(2 176 100)"/><ellipse cx="108" cy="100" rx="68" ry="57" transform="rotate(4 176 100)"/><ellipse cx="112" cy="100" rx="64" ry="54" transform="rotate(6 176 100)"/><ellipse cx="116" cy="100" rx="60" ry="50" transform="rotate(7 176 100)"/><ellipse cx="120" cy="100" rx="56" ry="47" transform="rotate(8 176 100)"/><ellipse cx="124" cy="100" rx="52" ry="43" transform="rotate(8 176 100)"/><ellipse cx="128" cy="100" rx="48" ry="39" transform="rotate(8 176 100)"/><ellipse cx="132" cy="100" rx="44" ry="36" transform="rotate(7 176 100)"/><ellipse cx="136" cy="100" rx="40" ry="32" transform="rotate(6 176 100)"/><ellipse cx="140" cy="100" rx="36" ry="29" transform="rotate(4 176 100)"/><ellipse cx="144" cy="100" rx="32" ry="25" transform="rotate(2 176 100)"/><ellipse cx="148" cy="100" rx="28" ry="21" transform="rotate(0 176 100)"/><ellipse cx="152" cy="100" rx="24" ry="18" transform="rotate(-2 176 100)"/><ellipse cx="156" cy="100" rx="20" ry="14" transform="rotate(-4 176 100)"/><ellipse cx="160" cy="100" rx="16" ry="11" transform="rotate(-6 176 100)"/><ellipse cx="164" cy="100" rx="12" ry="7" transform="rotate(-7 176 100)"/><ellipse cx="168" cy="100" rx="8" ry="3" transform="rotate(-8 176 100)"/></g>
                   <circle cx="176" cy="100" r="7" fill="#ff72a9"/>
-                  <text x="211" y="92" font-family="Arial,sans-serif" font-size="57" letter-spacing="-3.5" font-weight="700" fill="#f6f1e4">Model<tspan x="211" dy="53">Collapse</tspan></text>
                 </svg>
               </a>
               <p>I record the musicians I play with in my basement studio in Guelph. Each take generates its own animated record sleeve in our private listening room.</p>
@@ -70,23 +71,21 @@
             <div>
               <a href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer" aria-label="Tasty Shapes (opens in a new tab)">
                 <strong>Tasty Shapes ↗</strong>
-                <svg viewBox="0 0 480 200" aria-hidden="true" style="background:#101936;font-family:'DM Sans',Arial,sans-serif">
-                  <g transform="translate(30 22) scale(1.56)" class="vinyl">
+                <svg viewBox="0 0 200 200" aria-hidden="true" style="background:#101936;font-family:'DM Sans',Arial,sans-serif">
+                  <g transform="translate(22 22) scale(1.56)" class="vinyl">
                     <circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><text x="49" y="64" text-anchor="middle" fill="#FFF9E8" font-size="48" font-weight="800" letter-spacing="-2">ts</text>
                   </g>
-                  <text x="214" y="90" font-size="67" font-weight="800" letter-spacing="-4" fill="#fff9e8">tasty<tspan x="214" dy="59">shapes</tspan></text>
                 </svg>
               </a>
               <p>I play drums in this seven-piece lounge band. Listen to our versions of jazz standards, soul and retro pop, or see where we’re playing next.</p>
             </div>
           </div>
           <a class="project-preview" href="/personal/projects/songbook/?v=ed5b557d" target="_blank" rel="noopener" aria-label="Songbook (opens in a new tab)"><strong>Songbook</strong>
-            <svg viewBox="0 0 480 200" width="192" height="80" aria-hidden="true" style="background:#271f42">
+            <svg viewBox="0 0 200 200" width="80" height="80" aria-hidden="true" style="background:#271f42">
               <path fill="#d0bafb" d="M22 55Q57 42 99 62Q140 42 176 55V160Q141 150 99 169Q57 150 22 160Z"/>
 <path fill="#fff8e7" d="M30 38Q68 33 96 52V157Q63 139 30 146ZM168 38Q130 33 102 52V157Q135 139 168 146Z"/>
 <path d="M44 68l38 5m-38 13 38 5m-38 13 38 5m-38 13 38 5" stroke="#6c568c" stroke-width="5" stroke-linecap="round"/>
 <g class="accent" fill="#402958"><path d="M119 119V76l35-9v43h-6V81l-23 6v32Z"/><ellipse cx="115" cy="120" rx="10" ry="8"/><ellipse cx="144" cy="111" rx="10" ry="8"/></g>
-              <g fill="#fff9ed" font-family="Arial,sans-serif" font-weight="700" letter-spacing="-2.5"><text x="194" y="119" font-size="56">Songbook</text></g>
             </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">What key are we in? Who takes the solo? How do we end it? We use Songbook to read our rehearsal notes on our phones.</p>
         </div>
@@ -95,11 +94,10 @@
         <h3 class="yr">Cooking</h3>
         <div>
           <a class="project-preview" href="/personal/projects/kitchen/"><strong>Kitchen</strong>
-            <svg viewBox="0 0 480 200" width="192" height="80" aria-hidden="true" style="background:#153b33">
+            <svg viewBox="0 0 200 200" width="80" height="80" aria-hidden="true" style="background:#153b33">
               <g class="accent" fill="none" stroke="#fff4d5" stroke-width="6" stroke-linecap="round"><path d="M72 63c14-14-13-19 0-34M99 58c14-14-13-19 0-34M126 63c14-14-13-19 0-34"/></g>
 <path d="M20 113h158" stroke="#ffd57d" stroke-width="13" stroke-linecap="round"/><path fill="#ff9163" d="M36 103h126v25q0 39-39 39H75q-39 0-39-39Z"/>
 <path d="M88 78q0-16 11-16t11 16" fill="#ff9163"/><path fill="#ffd57d" d="M29 95q13-20 70-20t70 20Z"/><path d="M54 121q0 25 23 28" fill="none" stroke="#fff4d5" stroke-width="7" stroke-linecap="round"/>
-              <g fill="#fff9ed" font-family="Arial,sans-serif" font-weight="700" letter-spacing="-2.5"><text x="194" y="119" font-size="67">Kitchen</text></g>
             </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">Our recipe book, with tried and untried meals, checkable ingredients, and a large-text cooking mode.</p>
         </div>
@@ -108,11 +106,10 @@
         <h3 class="yr">Consulting</h3>
         <div>
           <a class="project-preview" href="/consulting/#simulations"><strong>Consulting simulations</strong>
-            <svg viewBox="0 0 480 200" width="192" height="80" aria-hidden="true" style="background:#102c4b">
+            <svg viewBox="0 0 200 200" width="80" height="80" aria-hidden="true" style="background:#102c4b">
               <path stroke="#345470" stroke-width="2" d="M32 45H166M32 99H166M32 153H166M44 30V169M99 30V169M154 30V169"/>
 <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M34 148C93 148 80 51 162 51" stroke="#64dacf"/><path d="M34 53C96 53 98 146 162 146" stroke="#ffa975"/></g>
 <g class="accent" stroke="#102c4b" stroke-width="5"><circle cx="99" cy="99" r="13" fill="#f9f6e8"/><circle cx="162" cy="51" r="12" fill="#64dacf"/><circle cx="162" cy="146" r="12" fill="#ffa975"/></g>
-              <g fill="#fff9ed" font-family="Arial,sans-serif" font-weight="700" letter-spacing="-2.5"><text x="193" y="91" font-size="48">Consulting<tspan x="193" dy="49">simulations</tspan></text></g>
             </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">Interactive models for exploring decision tradeoffs, including <a href="/models/sales-timing/">the ecology of sales performance</a>.</p>
         </div>
