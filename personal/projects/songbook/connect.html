@@ -1,14 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Connect · Tasty Shapes</title><style>body{color:#172747;background:#fff;font:18px/1.45 system-ui;margin:12vh auto;padding:1rem;max-width:25rem}small{color:#97502c;font-weight:bold}a,button{display:inline-block;background:#273c67;color:white;padding:.75rem 1rem;font:inherit;border:0;border-radius:10px;text-decoration:none;cursor:pointer;margin:.2rem}#off{background:#edf1fa;color:#273c67}</style><small>TASTY SHAPES</small><h1>Songbook</h1><p role="status" id="status">Checking connection…</p><div id="actions"></div><script src="songbook-data.js?v=editor2"></script><script>
-(async()=>{
- const s=SongbookService,msg=document.querySelector('#status'),box=document.querySelector('#actions');
- const fragment=location.hash.slice(1);history.replaceState(null,'',location.pathname);
- const btn=(label,action,id)=>{const b=document.createElement('button');b.textContent=label;b.onclick=action;b.id=id||'';box.append(b)};
- try{
- if(fragment){await s.exchange(fragment);if(sessionStorage.getItem('ts.return')){location.replace('./');return}
- msg.textContent='Signed in until '+new Date(s.until()).toLocaleString()+'. Return to your Songbook tab.';btn('Return to Songbook',()=>{window.close();setTimeout(()=>location.replace('./'),250)});return}
- const b=await s.get();msg.textContent=b.songs.length+' songs · Revision '+b.revision+(b.live?' · Live':' · Preview')+(s.connected()?' · Connected':'');
- if(!s.connected())btn('Sign in with Google',()=>{sessionStorage.setItem('ts.return','view');s.login(true)});else btn('Sign out',async()=>{await s.disconnect();location.reload()},'off');
- }catch(e){msg.textContent='Could not connect. Open the Songbook in your usual browser and try again.'}
- const a=document.createElement('a');a.href='./';a.textContent='Open Songbook';box.append(a);
-})();
-</script></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><title>Songbook · Tasty Shapes</title>
+<style>body{margin:12vh auto;padding:1rem;max-width:32rem;background:#fff9e8;color:#090f22;font:17px/1.5 system-ui}button,a{display:inline-block;padding:.7rem 1rem;background:#19294b;color:#fff9e8;border:0;border-radius:12px;font:inherit;cursor:pointer}</style></head>
+<body><main><h1>Songbook</h1><a rel="noreferrer" href="https://tastyshapes.com/songbook/connect">Open on Tasty Shapes</a></main>
+<script>
+location.replace('https://tastyshapes.com/songbook/connect'+location.search+location.hash);
+</script></body></html>
