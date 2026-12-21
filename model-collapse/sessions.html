@@ -95,15 +95,21 @@ main{gap:10px 4%}
 #enter:disabled{opacity:.6}
 #info{color:var(--pink)}
 #lock{color:var(--pink)}
-</style>
+#motion{font:400 12px/1.25 var(--mono);color:var(--dim,var(--grey));background:none;border:0;cursor:pointer;padding:10px 0;white-space:nowrap;letter-spacing:0}
+ #motion:hover,#motion:focus-visible{color:var(--pink)}
+ @media(max-width:460px){#motion{font-size:11px}footer{gap:8px}}
+ .topnav,.shelf{display:flex;align-items:center;gap:20px;justify-content:space-between}
+  #indexOrbit{width:clamp(82px,22vw,160px);flex:none}#orbit{overflow:visible}
+  @media(max-width:480px){.topnav{gap:10px}#home{gap:6px;font-size:21px}#logo{width:1.8em}.topnav a{font-size:11px}.shelf h1{font-size:36px}}
+  </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
-<button id=room hidden>Sessions</button><a id=private href="./" class=mono>← Home</a></header>
+<div class=topnav><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><button id=room hidden>Sessions</button><a id=private href="./" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
 <h1>Sessions</h1>
 <form id=unlock><label for=pass>Listening room password</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<section hidden id=library><div class=shelf><div><small id=count></small><h1>Sessions</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
 <section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -125,21 +131,24 @@ function lengthOf(g){return clock(g.t.reduce((s,t)=>s+t.d,0))}
 function fav(t){return !!prefs.stars[t.ref]}
 async function refFor(id){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(hash).slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
-function draw(){
- let c=art.getContext('2d'),{w,z}=current;[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!w;
+let grain,coverClock=0
+function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
+function paintCover(seconds){
+ coverClock=seconds
+ let c=art.getContext('2d'),{w,z}=current;
  c.fillStyle=['#0a0a09','#050c19','#100d13','#141210'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
  if(!w){c.font='bold 74px Helvetica';c.fillText('Take '+(i+1),90,600);return}
  const oval=(x,y,r,s,b=0,fill=false)=>{c.beginPath();c.ellipse(x,y,r,s,b,0,2*pi);fill?c.fill():c.stroke()};
  let avg=(v,j)=>v.slice(j*8,j*8+8).reduce((a,b)=>a+b,0)/2040;
- let phase=avg(z,13)*7+avg(w,25)*5;
+ let phase=avg(z,13)*7+avg(w,25)*5+.34*Math.sin(seconds*.49);
  if(mode<2){
  if(mode)for(let j=0;j<384;j++)oval((j*103+z[j]*7)%1200,(j*47+w[j]*3)%1200,0.5+w[j]/170,0.5+w[j]/170,0,true);
  for(let j=0;j<48;j++){let f=(48-j)/48,r=520*f,e=avg(w,j),q=avg(z,j),angle=(mode?1.32:.38)*Math.sin(phase+j*.074)*(.25+q),x=1100-r*Math.cos(angle),y=600-r*Math.sin(angle);c.lineWidth=1+e*2;c.strokeStyle=mode?'#c9d6efab':'#f6f1e4';oval(x,y,r,f*(220+245*e+42*Math.sin(j*.11+phase)),angle)}
  c.fillStyle='#ff619e';oval(1100,600,16,16,0,true)
  }else if(mode===2){
  for(let j=-24;j<76;j++){let m=(j+48)%48,e=avg(w,m),q=avg(z,m);c.strokeStyle=['#ff935e','#c980ae','#a382de','#ed613e','#ffd3b1'][Math.floor((j+25)/7)%5];c.lineWidth=5+e*14;c.beginPath();for(let x=0;x<1210;x+=4){let y=j*24+160*Math.sin(x/242+j*.092+phase)+85*Math.cos(x/128-j*.08+q*.45)+e*14;c.lineTo(x,y)}c.stroke()}
- }else{c.fillStyle='#df377a';oval(600,600,515,515,0,true);for(let j=0;j<24;j++){let k=j*2,b=j<12,y=32+j*48,l=145+avg(w,k)*625;c.fillStyle=b?'#f1e6cf':'#141210';c.fillRect(b?1200-l:0,y,l,9+avg(z,k)*26)}
- let seed=1;c.fillStyle='#0003';for(let j=0;j<95000;j++){seed=seed*16807%2147483647;c.fillRect(seed%1200,(seed>>12)%1200,2,2)}}
+ }else{c.fillStyle='#df377a';oval(600,600,515,515,0,true);for(let j=0;j<24;j++){let k=j*2,b=j<12,y=32+j*48,l=145+avg(w,k)*625+48*Math.sin(seconds*.82+j*.37);c.fillStyle=b?'#f1e6cf':'#141210';c.fillRect(b?1200-l:0,y,l,9+avg(z,k)*26)}
+ if(!grain){grain=document.createElement('canvas');grain.width=grain.height=1200;let ink=grain.getContext('2d'),seed=1;ink.fillStyle='#0003';for(let j=0;j<95000;j++){seed=seed*16807%2147483647;ink.fillRect(seed%1200,(seed>>12)%1200,2,2)}}c.drawImage(grain,0,0)}
 }
 function download(data,name){let l=document.createElement('a');l.href=data;l.download=name;l.click()}
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
@@ -247,4 +256,96 @@ const compact=matchMedia('(max-width:900px)')
 function arrange(){if(compact.matches)$('#details').after($('#modes'));else $('#sleeve').append($('#modes'))}
 compact.addEventListener('change',arrange);arrange()
 
+
+;// A single clock advances only the artwork in view.
+(()=>{
+const toggle=document.querySelector('#motion'),pref=matchMedia('(prefers-reduced-motion: reduce)')
+const setting='mc-motion-v1',sin=Math.sin
+let running=!pref.matches,frame=0,last=0,t=0,hover=0,impulse=0,delta=0
+try{if(localStorage.getItem(setting)==='off')running=false}catch{}
+const sequence=s=>Array.from(document.querySelectorAll(s))
+const set=(el,x)=>el.setAttribute('transform',x)
+const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
+const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
+function init(){
+ const discs=sequence('#sleeves svg')
+ const rings=sequence('#collective .print svg>g:first-of-type ellipse'),moons=document.querySelector('.orb')
+ const stars=document.querySelector('#collective .print svg>path:last-child')
+ const shade=document.querySelector('#studios .print svg>circle:last-of-type'),spark=document.querySelector('#studios .print svg>path:first-of-type')
+ const lines=sequence('#studios .print svg>g:last-child path[stroke="#ff72a9"]')
+ const loop=document.querySelector('#orbit'),logo=document.querySelector('#logo')
+ const cards=sequence('main>section[id]')
+ const inView=new Set()
+ const watch=new IntersectionObserver(items=>{for(const item of items)item.isIntersecting?inView.add(item.target):inView.delete(item.target);schedule()})
+ for(const el of sequence('#figure, .print, #sleeves, #orbit, #art, #logo, #indexOrbit')){
+  watch.observe(el)
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=1})
+  el.addEventListener('pointerleave',()=>hover=0)
+  el.addEventListener('pointerdown',()=>{impulse=1})
+ }
+ function paint(){
+  if(loop){
+   if(inView.has(loop))sequence('#orbit ellipse').forEach((el,j)=>turn(el,(2+2*j/23)*sin(.6*t-j*.15),304,56))
+   if(inView.has(logo))sequence('#logo ellipse').forEach((el,j)=>turn(el,4*sin(.65*t+j*.58),119,34))
+   const index=document.querySelector('#indexOrbit')
+   if(index&&inView.has(index))sequence('#indexOrbit ellipse').forEach((el,j)=>turn(el,12*sin(.46*t+j*.22),80,40))
+   if(inView.has(art)&&!main.hidden&&current)paintCover(t)
+   return
+  }
+  const page=cards.find(x=>!x.hidden)?.id
+  if(page==='home'){
+   const m=sequence('.actions button').findIndex(b=>b.getAttribute('aria-pressed')==='true')
+   sequence('#figure ellipse').forEach((el,j)=>{
+    const f=(38-j)/38
+    const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*Math.cos(8*f+.48*t)+3*sin(.45*t)
+    turn(el,angle,710,205)
+   })
+   document.querySelector('#figure circle').setAttribute('r',12+1.3*sin(t))
+  }else if(page==='records'){
+   const [a,b,c]=discs
+   pulse(a.firstElementChild,315,320,1+.08*sin(.48*t))
+   Array.from(b.firstElementChild.children).forEach((el,j)=>{
+    let h=31*sin(t*.55+j*.06)
+    el.setAttribute('d','M-10 '+(j*8-34)+' C100 '+(j*4+92+h)+' 180 '+(j*9-175-h)+' 315 '+(j*8+28))
+   })
+   turn(c.firstElementChild,10*sin(.54*t),150,150)
+  }else if(page==='collective'){
+   rings.forEach((el,j)=>turn(el,-64+j*9+5*sin(t*.32+j*.27),300,300))
+   turn(moons,11*sin(t*.38),300,300)
+   stars.setAttribute('opacity',.8+.2*Math.cos(t*.95))
+  }else if(page==='studios'){
+   shade.setAttribute('cy',270+19*sin(t*.46))
+   pulse(spark,300,266,.94+.13*sin(t*.92))
+   lines.forEach((el,j)=>set(el,'translate('+(7*sin(.94*t-j*.53))+' '+(1.8*sin(.82*t-j*.34))+')'))
+  }
+ }
+ function tick(now){
+  frame=0
+  if(!running||document.hidden||!inView.size)return
+  if(now-last>=1000/(loop?24:30)-1){
+   const dt=last?Math.min((now-last)/1000,.1):0;last=now
+   impulse=Math.max(0,impulse-dt*.55)
+   delta+=(hover+impulse*2-delta)*Math.min(1,dt*4)
+   t+=dt*(1+delta*1.9)
+   paint()
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ function schedule(){
+  if(!running||document.hidden||!inView.size){cancelAnimationFrame(frame);frame=0;last=0}
+  else if(!frame)frame=requestAnimationFrame(tick)
+ }
+ function render(){
+  toggle.textContent=running?'Ⅱ Pause':'▷ Motion'
+  toggle.setAttribute('aria-label',running?'Pause artwork':'Play artwork')
+  schedule()
+ }
+ toggle.onclick=()=>{running=!running;try{localStorage.setItem(setting,running?'on':'off')}catch{}render()}
+ pref.addEventListener('change',e=>{if(e.matches){running=false;render()}})
+ document.addEventListener('visibilitychange',schedule)
+ window.addEventListener('storage',e=>{if(e.key===setting){running=e.newValue!=='off'&&!pref.matches;render()}})
+ render()
+}
+init()
+})()
 </script></html>
