@@ -240,6 +240,13 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
  #reader .cue,#reader .above,#reader #gigLine{color:#323232!important}
 }
 
+#list .listing .song .edition{display:block;font-size:.8rem;font-weight:600;color:var(--edition,#007468)}
+:root[data-theme=dark]{--edition:#70dbc7;--pencil:#ffce71}
+#list .listing .song .edition.pending,#reader #gigLine.pending{color:var(--pencil,#955000)}
+#bandTab{order:0;border:2px solid var(--edition,#007468)}
+#filters button:not(:first-child):not(#bandTab){order:1}
+#bandOverview{font-size:.9rem;margin:.6rem 0}
+#versions{gap:.38rem}
 </style>
 </head>
 <body>
@@ -268,7 +275,7 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 <div class="books" aria-label="Songbook categories"><a href="./">Tasty Shapes</a><a href="./realbook.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Charts</a></div>
 <div class="row between"><h2>Charts</h2><div class="row"><button id="save">Save offline</button><button id="upload">Import iReal Pro</button><input hidden id="files" type="file" accept=".html,.htm,.txt,.ireal,.irealb" multiple></div></div>
 <input id="find" type="search" aria-label="Search titles, composers or styles" placeholder="Search titles, composers or styles" autocomplete="off">
-<div class="row" id="filters"><button>All charts</button><button>Vol. I · 6th ed.</button><button>Favourites</button><button>Index only</button><button id="mine">My charts</button><button id="setTab">Sets</button></div><div id="nowSet"></div><div id="sets" hidden><div class="row" id="setNames"></div><div class="row"><input id="setName" aria-label="Set name" maxlength="55"><button id="renameSet">Rename</button><button id="newSet">New set</button><button id="copySet">Duplicate</button><button id="dropSet">Delete set</button></div><div class="row"><button id="browse">Add charts</button><button id="startSet">Start set</button></div><p class="tiny" id="setGuide"></p></div>
+<div class="row" id="filters"><button>All charts</button><button>Vol. I · 6th ed.</button><button>Favourites</button><button>Index only</button><button id="mine">My charts</button><button id="setTab">Sets</button><button id="bandTab">Tasty Shapes</button></div><div id="bandOverview" hidden></div><div id="nowSet"></div><div id="sets" hidden><div class="row" id="setNames"></div><div class="row"><input id="setName" aria-label="Set name" maxlength="55"><button id="renameSet">Rename</button><button id="newSet">New set</button><button id="copySet">Duplicate</button><button id="dropSet">Delete set</button></div><div class="row"><button id="browse">Add charts</button><button id="startSet">Start set</button></div><p class="tiny" id="setGuide"></p></div>
 <p id="status" role="status">Loading charts…</p>
 <div class="row between"><small id="count"></small><button id="retry" hidden>Retry</button></div>
 <div id="list"></div>
@@ -285,7 +292,7 @@ article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
 <div id="songTools" hidden>
 <div class="row"><button id="pin">Add to set</button><button id="print">Print chart</button><button id="wide">Full screen</button><button id="cloneSong">Duplicate</button></div>
 <div class="row"><input id="memo" aria-label="Song cue" placeholder="Opening cue, feel or ending" maxlength="150"><button id="saveCue">Save cue</button></div>
-<div class="tiny" id="scope"></div></div>
+<div class="row" id="versions" hidden></div><div class="tiny" id="scope"></div></div>
 <div id="practice" hidden>
 <div class="row"><label>BPM <input id="speed" type="number" min="20" max="360"></label><button id="slower">−5</button><button id="faster">+5</button><button id="tap">Tap tempo</button><button id="clickSound" aria-pressed="false">Click off</button></div>
 <div class="row" id="phrases"></div>
@@ -367,7 +374,7 @@ const supplement=extra.map(([Title,file,Composer,page],i)=>({Title,file,Composer
 async function getChart(s){
  if(!s.Sections){
   const data=parseLS(await source(imp+(s.file.includes('/')?'':'leadsheets/imaginary-book/')+s.file+'.ls'));
-  Object.assign(s,data);write(s.id,data);
+  Object.assign(s,data);write(s.band?.ref||s.id,data);
  }
 }
 let songs=[],hits=[],current,mode=0,limit=60,size=read('size')||1.42;
@@ -377,7 +384,7 @@ const setData=read('sets')||{active:0,items:[{name:'Set 1',songs:[]}]},notes=rea
 const activeSet=()=>setData.items[setData.active];
 const entry=s=>activeSet().songs.find(x=>x.id===s.id);
 const inSet=s=>mode===5&&entry(s);
-const concert=s=>s.bandPitch??inSet(s)?.key??keys[s.id]??0;
+const concert=s=>s.bandPitch??inSet(s)?.key??keys[s.id]??s.home??0;
 const config=s=>inSet(s)||notes[s.id]||{};
 const tempo=s=>config(s).bpm||s.bpm||120;
 function saveSets(){
@@ -485,9 +492,11 @@ function updateGig(){
  if(!current)return;
  const cfg=config(current),i=hits.indexOf(current),next=hits[i+1];
  $('pin').textContent=(entry(current)?'✓ ':'+ ')+activeSet().name;$('pin').disabled=!!entry(current);
- $('scope').textContent=inSet(current)?'Changes apply to '+activeSet().name+'.':'Changes apply to the library version.';
+ $('scope').textContent=inSet(current)?'Changes apply to '+activeSet().name+'.':current.band?'Edits, cues and status stay on this device and affect only this version.':'Changes apply to this version on this device.';
  $('memo').value=cfg.cue||'';
- $('gigLine').textContent=[current.bandTitle?'Tasty Shapes · '+current.bandStatus+(current.imported?' · My charts':''):'',inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
+ $('gigLine').textContent=[current.band?versionText(current)+' · '+(current.bandStatus||(current.band.key?'Band key '+pretty(current.band.key):'Band key unset')):current.bandTitle?'Tasty Shapes · '+current.bandStatus+' · My charts':'',current.band?.guide,inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
+ versionsUI(current);
+ $('gigLine').classList.toggle('pending',!!current.band&&tentative(current));
  $('gigLine').hidden=!$('gigLine').textContent;
  $('tempoBtn').textContent=(cfg.bpm||current.bpm?tempo(current)+' BPM':stageOn?'120 · default':'Tempo');
  $('speed').value=tempo(current);$('tempoBtn').title=stageOn?'Tap for a count-in':'Tap tempo, count in or loop a section';
@@ -625,7 +634,7 @@ $('restore').onclick=()=>$('backupFile').click();
 function checkBackup(pack){
  const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
  const text=v=>typeof v==='string'&&v.length<=16000;
- const id=v=>text(v)&&/^(?:[ij]\d+|u[\w-]+)$/.test(v);
+ const id=v=>text(v)&&/^(?:[ijt]\d+|u[\w-]+)$/.test(v);
  const check=ok=>{if(!ok)throw Error('Invalid backup')};
  check(pack?.format==='SongbookCharts-1'&&obj(pack.data));const d=pack.data;
  for(const k of personal)check(Object.hasOwn(d,k));
@@ -680,15 +689,20 @@ function keyInfo(s,d=concert(s)){
 function render(){
  const q=norm($('find').value);
  setsUI();
- hits=mode===5?activeSet().songs.map(v=>songs.find(s=>s.id===v.id)).filter(s=>s&&norm([s.Title,s.Composer,s.Rhythm,config(s).cue].join(' ')).includes(q)):songs.filter(s=>(mode===3?!s.file&&!s.Sections:(s.file||s.Sections)&&(mode===0||mode===1&&s.vol||mode===2&&fav.has(s.id)||mode===4&&s.imported))&&norm([s.Title,s.Composer,s.Rhythm,s.alias].join(' ')).includes(q));
+ hits=mode===5?activeSet().songs.map(v=>songs.find(s=>s.id===v.id)).filter(s=>s&&norm([s.Title,s.Composer,s.Rhythm,config(s).cue].join(' ')).includes(q)):songs.filter(s=>(mode===3?!s.file&&!s.Sections:(s.file||s.Sections)&&(mode===0||mode===1&&s.vol||mode===2&&fav.has(s.id)||mode===4&&s.imported||mode===6&&s.band))&&norm([s.Title,s.Composer,s.Rhythm,s.alias].join(' ')).includes(q));
  [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  $('count').textContent=hits.length.toLocaleString('en-CA')+(mode===3?(hits.length===1?' title without a chord chart':' titles without chord charts'):(hits.length===1?' chart':' charts'))+(hits.length>limit?' · showing '+limit:'');
+ $('bandOverview').hidden=mode!==6;
+ if(mode===6){
+  const all=songs.filter(v=>v.band),count=new Set(all.map(v=>v.band.title)).size;
+  $('bandOverview').textContent=count+' songs · '+all.filter(v=>!tentative(v)).length+' band charts · '+all.filter(tentative).length+' tentative versions. Use Song to compare versions, save cues or change status on this device.';
+ }
  $('list').replaceChildren();if(mode===5&&hits.length<activeSet().songs.length&&!q)$('list').append(node('p','Some set entries are unavailable. Reconnect and retry before starting.'));if(mode===4&&!hits.length&&!q)$('list').append(node('p','Use Import iReal Pro to open a song or playlist HTML file. Imports stay in this browser.'));$('more').hidden=hits.length<=limit;
  for(const s of hits.slice(0,limit)){
-  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+s.Title);
+  const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+(s.band?.title||s.Title));if(s.band){const badge=node('span',versionText(s));badge.className='edition'+(tentative(s)?' pending':'');left.append(badge)}
   if(mode===3){b.textContent=s.Title+' · PDF p. '+s.page}
   else{
-   left.append(node('small',[s.Composer,s.Rhythm,mode===5&&config(s).bpm?config(s).bpm+' BPM':'',mode===5?config(s).cue:'',s.imported?"iReal Pro":""].filter(Boolean).join(' · ')));
+   left.append(node('small',[s.Composer,s.Rhythm,mode===5&&config(s).bpm?config(s).bpm+' BPM':'',mode===5?config(s).cue:'',s.imported?'My charts':s.band?(s.band.key?'':'Band key unset'):'Original'].filter(Boolean).join(' · ')));
    b.append(left,node('strong',written(s).label+(prefs.horn?' · '+hornNames[prefs.horn]:'')+' ›'));b.onclick=()=>openChart(s);
   }
   $('list').append(mode===3?b:listRow(b,s));
@@ -720,7 +734,7 @@ const forms={
 };
 const barList=str=>str?str.split('|'):[];
 function head(song){
- const form=song.imported?null:forms[song.Title];
+ const form=song.imported||song.band?.parts?null:forms[song.Title];
  let parts=song.Sections.slice(),out=[],seen={},alpha=0,number=0;
  if(!song.imported&&song.Title==='Dream A Little Dream Of Me'&&parts[0].Endings?.length===1){
   parts.splice(0,2,{...parts[0],Endings:[parts[0].Endings[0],parts[1].MainSegment]});
@@ -1032,7 +1046,7 @@ function transpose(v){const d=(v+12)%12;if(current.bandPitch!=null)current.bandP
 async function openChart(s){
  if(!s)return;
  practiceReady=false;taps=[];stopBeat();$('practice').hidden=$('songTools').hidden=true;
- historyEdits=[];redoEdits=[];current=s;$('remove').hidden=!s.imported;editing=false;$('note').textContent='';$('route').replaceChildren();$('edit').disabled=true;toggleKeys(false);$('title').textContent=s.bandTitle||s.Title; $('close').textContent=s.bandTitle&&window.parent!==window?'← Songbook':'← List';
+ historyEdits=[];redoEdits=[];current=s;$('remove').hidden=!s.imported;editing=false;$('note').textContent='';$('route').replaceChildren();$('edit').disabled=true;toggleKeys(false);$('title').textContent=s.bandTitle||s.band?.title||s.Title; $('close').textContent=globalThis.window&&window.parent!==window?'← Songbook':'← List';
  $('prev').hidden=$('next').hidden=!!s.bandTitle;$('prev').disabled=!!s.bandTitle||s===hits[0];$('next').disabled=!!s.bandTitle||s===hits[hits.length-1];
  $('music').textContent='Loading chart…';draw();
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
@@ -1043,7 +1057,7 @@ async function openChart(s){
  }
 }
 $('close').onclick=()=>dialog.close();
-dialog.onclose=()=>{if(current?.bandTitle){if(window.parent!==window)window.parent.postMessage('chart-close',location.origin);else history.replaceState(null,'',location.pathname+location.search)}stopBeat();current=null;stageMode(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
+dialog.onclose=()=>{if(current?.bandTitle||globalThis.window&&window.parent!==window){if(window.parent!==window)window.parent.postMessage('chart-close',location.origin);else history.replaceState(null,'',location.pathname+location.search)}stopBeat();current=null;stageMode(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
 $('prev').onclick=()=>openChart(hits[hits.indexOf(current)-1]);
 $('next').onclick=()=>openChart(hits[hits.indexOf(current)+1]);
 dialog.onkeydown=e=>{if($('picker').open||e.target?.tagName==='INPUT')return;if(stageOn){pedal(e);return}if(e.key===' '&&beatTimer){e.preventDefault();stopBeat();return}if((e.ctrlKey||e.metaKey)&&e.key==='e'){e.preventDefault();$('edit').click();return}if(editing&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return}if(editing)return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
@@ -1198,6 +1212,7 @@ function setTimeSignature(match) {
 
 function pushNull() {
   if (measures.length === 0) measures.push([]);
+  if(pending){measures[measures.length-1].part=pending;pending=null}
   measures[measures.length - 1].push(null);
 }
 
@@ -1321,7 +1336,9 @@ function removeEmptyMeasures(measures){
 function parseChart(raw) {
   resetVars();
   if(raw.length>16000)throw Error('Chart too long');
-  parse(raw.replace(/\* \*XyQ/g,'XyQ'));
+  // iReal also wraps custom chord qualities in asterisks.
+  const cleaned=raw.replace(/([A-GW][#b]?)\*(sus7|sus4|sus2|m|maj7|m7|dim7|aug)\*/g,(_,root,q)=>root+({sus7:'7sus',m:'-',m7:'-7',maj7:'^7',dim7:'o7',aug:'+'}[q]||q));
+  parse(cleaned.replace(/\* \*XyQ/g,'XyQ'));
   return { measures: removeEmptyMeasures(measures), timeSignature, raw };
 }
 
@@ -1382,7 +1399,7 @@ function readExport(text){
 let library=read('imports')||[];
 function refreshImports(){
  songs=songs.filter(s=>!s.imported).concat(library);
- songs.sort((a,b)=>a.Title.localeCompare(b.Title,'en'));
+ songs.sort((a,b)=>(a.band?.title||a.Title).localeCompare(b.band?.title||b.Title,'en'));
  $('mine').textContent='My charts'+(library.length?' · '+library.length:'');
 }
 function importSongs(batch){
@@ -1430,6 +1447,39 @@ $('remove').onclick=()=>{
 };
 
 
+const bandData=[{"id":"t1","title":"Fly Me to the Moon","key":"G","ref":"j409","feel":"Bossa","version":"Band arrangement","guide":"Second ending into coda","parts":[["A","Am7|Dm7|G7|Cmaj7|Fmaj7|Bm7b5|E7b9|Am7,A7b9"],["B","Dm7|G7|Cmaj7|A7b9|Dm7|G7|Cmaj7|Bm7b5,E7b9"],["A","Am7|Dm7|G7|Cmaj7|Fmaj7|Bm7b5|E7b9|Am7,A7b9"],["C","Dm7|D#o7|Em7b5|A7b9|Dm7|G7|Cmaj7|Bm7b5,E7b9"],["Coda","Dm7|G7|Fm7|Bb7|Dm7|G7|Cmaj7|Bbmaj7|Cmaj7|Bbmaj7|Cmaj7"]],"Key":"C","bpm":140,"Composer":"Howard Bart","TimeSignature":"4/4","tentative":false},{"id":"t2","title":"All of Me","key":"G","ref":"j62","feel":"NOLA","version":"Band arrangement","guide":"A B A C · alternate passing chords","parts":[["A","Cmaj7|Cmaj7|E7|E7|A7|A7|Dm7|Dm7"],["B","E7|E7|Am7|Am7|D7|D7|Dm7|G7"],["A","Cmaj7|Cmaj7|E7|E7|A7|A7|Dm7|Dm7"],["C","Fmaj7|Fm6(F#o7)|Cmaj7(Cmaj7/G),Em7|A7|Dm7|G7|C6,Ebo7|Dm7,G7"]],"Key":"C","bpm":170,"Composer":"Marks Gerald","TimeSignature":"4/4","tentative":false},{"id":"t3","title":"Autumn Leaves","key":"Cm","ref":"j98","feel":"Groove (half-time)","version":"Reference copy","tentative":true},{"id":"t4","title":"Summertime","key":"Dm","ref":"j1164","feel":"Groove","version":"Band arrangement","parts":[["A","Am7|Bm7b5,E7b13|Am7|A7b9|Dm7|F7|Bm7b5|E7b13|Am7|Bm7b5,E7b13|Am7|D7,G7|Cmaj7,Am7|Bm7b5,E7b13|Am7|Bm7b5,E7b13"]],"Key":"Amin","bpm":60,"Composer":"Gershwin George","TimeSignature":"4/4","tentative":false},{"id":"t5","title":"Day In The Life Of A Fool","key":"Em","ref":"j808","feel":"Bossa","version":"Reference copy","tentative":true},{"id":"t6","title":"Isn't She Lovely","key":"E","feel":"Swing","version":"Adam","guide":"Adam · B7sus to E6","parts":[["A","C#m7|F#7|B7sus|E6|C#m7|F#7|B7sus|E6"],["B","Amaj7|G#7b13|C#m7|F#7|B7sus|B7sus|E6|E6"]],"Key":"E","bpm":130,"Composer":"Stevie Wonder","TimeSignature":"4/4","tentative":false},{"id":"t106","title":"Isn't She Lovely","key":"E","feel":"Swing","version":"Alternate · funk","guide":"Verse and chorus · A/B to E","parts":[["Verse","C#m7|F#9|A/B|E|C#m7|F#9|A/B|E"],["C","Amaj7|G#7#5|C#m7|F#13|A/B|A/B|E|E"]],"Key":"E","bpm":100,"Composer":"Stevie Wonder","TimeSignature":"4/4","tentative":true},{"id":"t7","title":"I Second That Emotion","key":"D","feel":"Shuffle","version":"Band arrangement","guide":"Intro · verse · chorus · tag · verse · chorus · bridge · chorus · D","parts":[["Intro","A,G|D|D"],["Verse","D|D"],["Verse","D|D"],["Verse","D|D|G,A|D"],["C","G|D"],["C","G|D|D|A,G|G|D|D|A,G|G|D|A,G"],["B","A,G|D"],["B","A,G|G|D"],["Coda","A,G|D"],["Coda","A,G|D"]],"Key":"D","Composer":"Smokey Robinson","TimeSignature":"4/4","tentative":false},{"id":"t8","title":"Smooth Operator","key":"Dm","feel":"Bossa (backbeat)","version":"Dec 5 · Dm–Am sax figure","guide":"A intro & verse · B pre-chorus · C bass solo · D sax solo","parts":[["A","Dm,Am|Gm,Am"],["B","Gm|Am|Dm|Dm"],["C","Dm|Gm|Am"],["C","Dm|Gm|Am"],["D","Dm,Am|Gm,Am"]],"Key":"Dmin","Composer":"Sade","TimeSignature":"4/4","tentative":false},{"id":"t108","title":"Smooth Operator","key":"Dm","feel":"Bossa (backbeat)","version":"Alternate · Dm–C sax figure","guide":"A intro & verse · B pre-chorus · C bass solo · D sax solo","parts":[["A","Dm,Am|Gm,Am"],["B","Gm|Am|Dm|Dm"],["C","Dm|Gm|Am"],["C","Dm|Gm|Am"],["D","Dm,C|Gm,Am"]],"Key":"Dmin","Composer":"Sade","TimeSignature":"4/4","tentative":true},{"id":"t9","title":"You Can't Hurry Love","key":"Bb","feel":"Shuffle","version":"Band arrangement","guide":"Intro · A ×3 · B · A ×2 · B · A ×2 · C · A ×5","parts":[["Intro","Bb|Bb|Bb"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["B","Dm|Dm|Gm|Gm|Eb6|Eb6|F,Dm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["B","Dm|Dm|Gm|Gm|Eb6|Eb6|F,Dm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["C","Bb"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"],["A","Bb|Eb,Bb|Dm,Gm|Eb,F7"]],"Key":"Bb","Composer":"Supremes","TimeSignature":"4/4","tentative":false},{"id":"t10","title":"50 Ways to Leave Your Lover","key":"Em","feel":"Groove","version":"Band arrangement","guide":"Drums only · guitar and bass join · D.S. al Fine · drum coda","parts":[["Intro","N.C.|N.C.|N.C.|N.C.|N.C.|N.C."],["Verse","G6,Bm7/D|Em/C,Am6/B|Em,F#o/D#|B7/F#,B7#5|G6/E,Bm7/D|Em/C,Am6/B|Em,Am7|Em"],["A","G6,Bm7/D|Em/C,Am6/B|Em,F#o/D#|B7/F#,B7#5|G6/E,Bm7/D|Em/C,Am6/B|Em,Am7|Em"],["A","G6,Bm7/D|Em/C,Am6/B|Em,F#o/D#|B7/F#,B7#5|G6/E,Bm7/D|Em/C,Am6/B|Em,Am7|Em|Em,Am7|Em"],["B","G|Bb|C|G|G|Bb|C|G"],["B","G|Bb|C|G|G|Bb|C|G"],["Break","N.C."],["Coda","N.C.|N.C.|N.C.|N.C."]],"Key":"Emin","bpm":99,"Composer":"Simon Paul","TimeSignature":"4/4","tentative":false},{"id":"t11","title":"These Boots Are Made For Walking","key":"E","feel":"Swing (triplet)","version":"Band arrangement","guide":"Descending bass intro · interlude · fade","parts":[["Intro","F/F,F/Eb|F/D,F/Db|F/C,F/Bb|F/A,F/G"],["Intro","F/F,F/Eb|F/D,F/Db|F/C,F/Bb|F/A,F/G"],["A","F|F|F|F|F|F|F|F7|Bb|Bb|Bb|Bb7|F|F|F|F"],["B","Ab|F|Ab|F|Ab|F,N.C.|F/C,F/Bb,F/Ab,F/G|F"],["Interlude","F/F,F/Eb|F/D,F/Db|F/C,F/Bb|F/A,F/G"],["Coda","F|F"],["Coda","F|F"]],"Key":"F","bpm":180,"Composer":"Hazlewood Lee","TimeSignature":"4/4","tentative":false},{"id":"t12","title":"Moondance","key":"Dm","ref":"j853","feel":"Swing","version":"Reference copy","tentative":true},{"id":"t13","title":"Girl From Ipanema","key":"Db","ref":"j448","feel":"Bossa","version":"Band arrangement","parts":[["A","Fmaj7|Fmaj7|G7#11|G7#11|Gm7|Gb7#11|Fmaj7|Gb7"],["A","Fmaj7|Fmaj7|G7#11|G7#11|Gm7|Gb7#11|Fmaj7|Fmaj7"],["B","F#maj7|F#maj7|B7|B7|F#m7|F#m7|D7|D7|Gm7|Gm7|Eb7|Eb7|Am7|D7b9b5|Gm7|C7b9b5"],["A","Fmaj7|Fmaj7|G7#11|G7#11|Gm7|Gb7#11|Fmaj7|Gb7"]],"Key":"F","Composer":"Jobim Antonio-Carlos","TimeSignature":"4/4","tentative":false},{"id":"t14","title":"Lullaby of Birdland","key":"Cm","ref":"j794","feel":"Swing","version":"Reference copy","tentative":true},{"id":"t15","title":"Dream a Little Dream of Me","key":"C","ref":"j349","feel":"Swing","version":"Reference copy","tentative":true},{"id":"t16","title":"Ain't Misbehavin'","key":"G","ref":"j45","feel":"NOLA","version":"Reference copy","tentative":true},{"id":"t18","title":"I Can See Clearly Now","key":"","feel":"Afro-Latin","version":"Band arrangement","guide":"Second pass to coda · export ends during final A","parts":[["A","D|G|D|D|D|G|A7|A7|D|G|D|D|C|G|D|D|C|G|D|D"],["A","D|G|D|D|D|G|A7|A7|D|G|D|D|C|G|D|D|C|G|D|D"],["B","F|F|C|C|F|F|A7|A7|C#m|G|C#m|G|C|Bm|A|A"],["A","D|G|D|D|D|G|A|A|D|G|D|D"]],"Key":"D","Composer":"Nash Johnny","TimeSignature":"4/4","tentative":false},{"id":"t19","title":"Sway","key":"Dm","ref":"j1169","feel":"Afro-Latin","version":"Reference copy","tentative":true},{"id":"t20","title":"Beyond The Sea","key":"Bb","ref":"j140","feel":"NOLA","version":"Reference copy","tentative":true},{"id":"t21","title":"Night and Day","key":"Ab","ref":"j908","feel":"Afro-Latin","version":"Reference copy","tentative":true},{"id":"t22","title":"My Girl","key":"C","feel":"Groove","version":"Band arrangement","guide":"Intro · modulation up a whole step","parts":[["Intro","C|C|C|C"],["A","C|F|C|F|C|F|C|F"],["B","C,Dm7|F,G7|C,Dm7|F,G7|C|C|Dm7|G7"],["A","C|F|C|F|C|F|C|F"],["B","C,Dm7|F,G7|C,Dm7|F,G7|C|C|Dm7|G7"],["C","C|C|C|C|C|F|C|F|Dm7|G7|Em7|A7"],["A","D|G|D|G"],["A","D|G|D|G"],["B","D,Em7|G,A7|D,Em7|G,A7|D|D|Em7|A7|D|D|E|E"]],"Key":"C","bpm":75,"Composer":"The Temptations (Robinson, White)","TimeSignature":"4/4","tentative":false},{"id":"t24","title":"Cheek to Cheek","key":"","ref":"j240","feel":"Swing","version":"Reference copy","tentative":true},{"id":"t27","title":"The Look of Love","key":"","ref":"j777","feel":"Bossa","version":"Reference copy","tentative":true},{"id":"t28","title":"You Are the Sunshine of My Life","key":"","ref":"i83","feel":"Groove","version":"Reference copy","tentative":true},{"id":"t30","title":"You Make My Dreams Come True","key":"","feel":"Groove (half-time)","version":"Band arrangement","guide":"Piano solo · return to chorus","parts":[["Intro","F5|F5,Fsus|F5|F5,Fsus"],["Verse","F5|F5|F5|F5|F5|F/G,F/A|Bb|Bb"],["Verse","F5|F5|F5|F5|F5|F/G,F/A|Bb|Bb"],["C","Gm7|Gm7|C7sus|F,Bb/F,F|Bb/F,F|F|F"],["C","Bb|Bb|C|C|F|F|F|Bb,F"],["C","Bb|Bb|C|C|F|F|F|Bb,F"],["B","Eb,Eb,N.C.|Bb,Bb,N.C.|F|Eb,Eb,N.C."],["B","Eb,Eb,N.C.|Bb,Bb,N.C.|F|Eb,Eb,N.C.|D,D,N.C.|Gm|Gm/A|Bb|Bb"],["Solo","F/C,Gm/C,Am/C,Gm/C|Gm/C"],["C","Gm7|Gm7|Bb|C|F,Bb/F,F|Bb/F,F"]],"Key":"F","Composer":"Hall And Oats","TimeSignature":"4/4","tentative":false},{"id":"t31","title":"Walking on Sunshine","key":"","feel":"Afro-Latin (swung)","version":"Band arrangement","guide":"B ×3","parts":[["Intro","Bb|Eb|F7|Eb"],["Intro","Bb|Eb|F7|Eb"],["A","Bb|Eb|F7|Eb|Bb|Eb|F7|Eb"],["A","Bb|Eb|F7|Eb|Bb|Eb|F7|Eb"],["B","F|F|Eb|Eb"],["B","F|F|Eb|Eb"],["B","F|F|Eb|Eb"],["A","Bb|Eb|F7|Eb|Bb|Eb|F7|Eb"]],"Key":"Bb","Composer":"Katrina And The Waves","TimeSignature":"4/4","tentative":false},{"id":"t32","title":"At Last","key":"","ref":"j94","feel":"Shuffle (slow)","version":"Reference copy","tentative":true},{"id":"t36","title":"The Way You Look Tonight","key":"","ref":"j1295","feel":"NOLA","version":"Reference copy","tentative":true},{"id":"t37","title":"La Vie En Rose","key":"","ref":"j714","feel":"Bossa (backbeat)","version":"Reference copy","tentative":true},{"id":"t42","title":"Michelle","key":"Fm","ref":"i50","feel":"Bossa","version":"Reference copy","tentative":true},{"id":"t50","title":"Fever","key":"","ref":"j400","feel":"Afro-Latin","version":"Reference copy","tentative":true},{"title":"I Will Survive","id":"t17","Key":"Amin","key":"","Composer":"Gloria Gaynor","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Eight-bar cycle · repeat under verse and chorus","parts":[["Intro","E7sus4|E7"],["Verse","Am7|Dm7|G7|Cmaj7|Fmaj7|Bm7b5|E7sus4|E7"],["Chorus","Am|Dm7|G7|Cmaj7|Fmaj7|Bm7b5|E7sus4|E7"]]},{"title":"Spooky","id":"t23","Key":"Amin","key":"","Composer":"Dusty Springfield","feel":"Bossa (backbeat)","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Two-chord vamp · check turnaround and modulation","parts":[["Intro","Am7|D6|Am7|D6"],["A","Am7|D6|Am7|D6|Am7|D6|Am7|D6"],["B","Am7|D6|Am7|D6|D#dim7|E7|Am7|E7"]]},{"title":"My Cherie Amour","id":"t25","Key":"Db","key":"","Composer":"Stevie Wonder","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Check pickup and final lift to D","parts":[["Intro","Gbmaj7|Cbmaj7|Dbmaj7|Ab7"],["A","Dbmaj7|Gb7|Cbmaj7|Ab7|Dbmaj7|Gb7|Cbmaj7|Ab7"],["B","Gbmaj7|Ab13|Fm7|Bb9|Eb9|Ab13|Dbmaj7|Ab7"],["Tag","Gbmaj7|Cbmaj7|Dbmaj7|A7"]]},{"title":"Killing Me Softly","id":"t26","Key":"G","key":"G","Composer":"Robyn Adele","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"G / Em · check Robyn Adele changes and breaks","parts":[["Chorus","Em|Am7|D7|G|Em|A7|D|C|G|C|Fmaj7|Fmaj7|E7sus4|E7"],["Verse","Am7|D7|G|C|Am7|D7|Em|Em|Am7|D7|G|B7"]]},{"title":"Lovefool","id":"t29","Key":"C","key":"C","Composer":"Cardigans","feel":"Swing (triplet)","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"C major chorus assumed · verify minor verse against vocal","parts":[["Verse","Cm7|Fm7|Bb7|Ebmaj7|Cm7|Fm7|Bb7|Ebmaj7"],["Pre","Ebmaj7|Edim7|Fm7|F#dim7|G7|G7"],["Chorus","Cmaj7|Fmaj7|Dm7|G7|Cmaj7|Fmaj7|Dm7|G7|Am7|G7"]]},{"title":"Don't Dream It's Over","id":"t33","Key":"Eb","key":"","Composer":"Crowded House","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Suspended intro · repeat chorus to cue","parts":[["Intro","Ebsus2|Ebsus2"],["Verse","Eb|Cm|Ab|G7|Eb|Cm|Ab|G7"],["Chorus","Ab,Bb|Eb,Cm|Ab,Bb|Eb,Cm|Ab,Bb|Eb,Cm|Ab|Ab"],["Solo","Eb|Cm|Ab|G7"]]},{"title":"Walkin' After Midnight","id":"t34","Key":"C","key":"","Composer":"Patsy Cline","feel":"NOLA","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"A A B A · check chromatic turnaround","parts":[["A","C|C7|F|F|C|Ab7,G7|C|G7"],["A","C|C7|F|F|C|Ab7,G7|C|C7"],["B","F|F|C|C7|F|F|C|G7"],["A","C|C7|F|F|C|Ab7,G7|C|C"]]},{"title":"Can't Help Falling in Love","id":"t35","Key":"D","key":"D","Composer":"Elvis","feel":"Swing (half-time)","TimeSignature":"6/8","version":"Rehearsal draft","tentative":true,"guide":"Two groups of three · A A B A","parts":[["A","D,F#m|Bm|G,D|A|G,A|Bm|G,D|A,D"],["A","D,F#m|Bm|G,D|A|G,A|Bm|G,D|A,D"],["B","F#m|C#7|F#m|C#7|F#m|C#7|F#m|B7|Em|A7"],["A","D,F#m|Bm|G,D|A|G,A|Bm|G,D|A,D"],["Tag","G,D|A,D"]]},{"title":"Baby Love","id":"t38","Key":"C","key":"","Composer":"The Supremes","feel":"Shuffle","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Check later key changes and turnaround","parts":[["Intro","Dm|Bb|G|G7"],["Verse","C|C7/Bb|A7|A7|Dm|Dm|C|F|C|F|C|F,C/E|Dm7|G7"],["Turn","C|F|C|G7"]]},{"title":"Your Song","id":"t39","Key":"Eb","key":"","Composer":"Elton John","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Piano pickup · verify bass walk and chorus length","parts":[["Intro","Eb|Ab/Eb|Bb/Eb|Ab/Eb"],["Verse","Eb|Abmaj7|Bb/D|Gm|Cm|Cm/Bb|Cm/A|Abmaj7|Eb/Bb|Bb|G7/B|Cm|Eb/Bb|Fm7|Ab|Bb"],["Chorus","Bb/D|Cm|Fm7|Ab|Bb/D|Cm|Fm|Ab|Cm|Eb/Bb|Ab|Eb/G|Fm7|Ab|Eb|Ab/Eb"]]},{"title":"Dream Lover","id":"t40","Key":"C","key":"C","Composer":"Bobby Darin","feel":"Shuffle","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"A A B A · check final lift","parts":[["Intro","C|Am|C|Am"],["A","C|C|Am|Am|C|C|Am|Am|C|C7|F|F|C,Am|Dm,G7|C|G7"],["B","F|F|C|C|D7|D7|G|G7"],["Tag","C,Am|Dm,G7|C|C"]]},{"title":"Leaving On A Jet Plane","id":"t41","Key":"G","key":"","Composer":"John Denver","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Verse and chorus share the same cycle","parts":[["Verse","G|C|G|C|G|C|D|D7|G|C|G|C|G|C|D|D7"],["Chorus","G|C|G|C|G|C|D|D7"],["Tag","G|C|G|G"]]},{"title":"Feelin' Good","id":"t43","Key":"Gmin","key":"","Composer":"(Standard)","feel":"Shuffle","TimeSignature":"12/8","version":"Rehearsal draft","tentative":true,"guide":"Free vocal opening · confirm meter and hits","parts":[["Intro","N.C."],["A","Gm,F|Eb,D7|Gm,F|Eb,D7|Gm,F|Eb,C7"],["Turn","Gm,F|Eb,D7|Gm,F|Eb,D7"],["Solo","Gm|F|Eb|D7"]]},{"title":"The Tracks of My Tears","id":"t44","Key":"G","key":"","Composer":"Smokey Robinson & the Miracles","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Guitar pickup · check bridge length","parts":[["Intro","G,C|C,D|G,C|C,G"],["Verse","G,C|C,D|G,C|C,G|G,C|C,D|G,C|C,D"],["Chorus","G,C|C,D|G,C|C,G|G,C|C,D|G,C|C,G"],["Bridge","C|G|C|G|C|G|Em|D7"]]},{"title":"You Are the Best Thing","id":"t45","Key":"Bb","key":"","Composer":"Ray LaMontagne","feel":"Shuffle","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Check bridge and horn stops","parts":[["Intro","Bb,F|Gm,Eb|Bb,F|Gm,Eb"],["Verse","Bb|F|Gm|Eb|Bb|F|Gm|Eb|Bb|F|Gm|F"],["Chorus","Bb|D7|Gm,F|Eb,F|Bb|D7|Gm,F|Eb,F"],["Bridge","Dm|Gm|Eb|F"]]},{"title":"Build Me Up Buttercup","id":"t46","Key":"C","key":"","Composer":"The Foundations","feel":"Shuffle","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Chorus first · confirm pre-chorus stops","parts":[["Intro","C|E7|F|G7"],["Chorus","C|G|Bb|F|C|G|Bb|F|C|G|C7|F|C|G|F|C"],["Verse","C,G|Bb,F|C|G|C,G|Bb,F|C|G"],["Pre","Dm|G7|Em|A7|Dm|F|G|G7"]]},{"title":"Take Me Home, Country Roads","id":"t47","Key":"A","key":"","Composer":"John Denver","feel":"NOLA","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Check final chorus repeat and tag","parts":[["Verse","A|F#m|E|D,A|A|F#m|E|D,A"],["Chorus","A|E|F#m|D|A|E|D|A"],["Bridge","F#m,E|A|D,A|E|F#m,G|D,A|E|E7"],["Tag","E|A|E|A"]]},{"title":"Sweet Love","id":"t48","Key":"C","key":"","Composer":"Stephen Sanchez","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Four-bar cycle · confirm breaks and ending","parts":[["Intro","C|Am|F|G"],["Verse","C|Am|F|G|C|Am|F|G"],["Chorus","C|Am|F|G|C|Am|F|G"],["Tag","F|G|C|C"]]},{"title":"Midnight Train to Georgia","id":"t49","Key":"Db","key":"","Composer":"Gladys Knight","feel":"Groove","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Check backing vocal responses and coda","parts":[["Intro","Db,Fm7|Gb,Ab|Db,Fm7|Gb,Ab"],["Verse","Db|Fm7|Gb|Ab|Db|Fm7|Gb,Eb7|Ab7|Db|Fm7|Gb|Ab|Db|Fm7|Gb,Eb7|Ab7"],["Chorus","Db|Fm7|Gb|Ab|Db|Fm7|Gb,Eb7|Ab7|Db|Fm7|Gb|Ab|Bbm|Eb7|Gb|Ab"]]},{"title":"Lay All Your Love On Me","id":"t51","Key":"Dmin","key":"","Composer":"ABBA","feel":"Groove (half-time)","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Pedal bass · confirm verse phrasing","parts":[["Intro","Dm|A/D|Dm|A/D"],["Verse","Dm|C|Dm|C|Dm|A7/C#|Dm|A7"],["Pre","Dm/F|G|Bb|A7"],["Chorus","Dm|A/D|Dm|A/D|Dm|A7|Dm|Bb,A7|Dm,C/E|F|Bb6,C|F|A7|A7"]]},{"title":"I Want To Know What Love Is","id":"t52","Key":"Dmin","key":"Dm","Composer":"Foreigner","feel":"Afro-Latin","TimeSignature":"4/4","version":"Rehearsal draft","tentative":true,"guide":"Verse in D minor · chorus resolves to F","parts":[["Intro","Dm,C|F|Bb|Dm"],["Verse","Dm,C|F|Bb|Dm|Dm,C|F|Bb|Dm|Dm,C|F|Bb|Dm|Dm,C|F|Bb|Dm"],["Pre","Bb/G|Gm|Bb/G|Gm|Bb/G|Gm|C|F,C"],["Chorus","F|Dm|C|Gm|Dm|C|F|C|F|Dm|C|Gm|Dm|C|C7|Dm"]]}];
+
+function installBand(){
+ const copies=[];
+ for(const def of bandData){
+  const original=def.ref&&songs.find(s=>s.id===def.ref);
+  if(!def.parts&&!original)continue;
+  const src=def.parts?{Key:def.Key,TimeSignature:def.TimeSignature,Composer:def.Composer,bpm:def.bpm,Sections:def.parts.map(([Label,Chords])=>({Label,MainSegment:{Chords}}))}:original;
+  const s={...src,id:def.id,vol:false,band:def,alias:'Tasty Shapes '+def.title,Title:def.parts?def.title:src.Title,Rhythm:def.feel};
+  s.home=bandView(s,def.key,def.title).bandHome;
+  copies.push(s);
+ }
+ songs.push(...copies);
+}
+const tentative=s=>notes[s.id]?.tentative??s.band?.tentative;
+function versionText(s){
+ return s.band?'Tasty Shapes · '+(tentative(s)?'Tentative · ':notes[s.id]?.tentative===false?'Finalized · ':'')+s.band.version:s.imported?'My charts':'Original';
+}
+function versionsUI(s){
+ const box=$('versions');box.replaceChildren();
+ const peers=songs.filter(v=>v.id!==s.id&&(s.band&&v.id===s.band.ref||v.band&&(v.band.ref===s.id||v.band.title===s.band?.title)));
+ box.hidden=!s.band&&!peers.length;
+ if(s.band){
+  button(box,tentative(s)?'Mark finalized':'Mark tentative',()=>{
+   const next={...notes[s.id],tentative:!tentative(s)};
+   if(!write('notes',{...notes,[s.id]:next}))return;
+   notes[s.id]=next;updateGig();
+  });
+ }
+ for(const v of peers)button(box,'View '+(v.band?'Tasty Shapes · '+v.band.version:'original'),()=>{
+   if(!hits.includes(v))hits=[v];openChart(v);
+ });
+}
 function bandView(source,target,title){
  const s={...source,bandPitch:0,bandHome:0,bandTitle:title||source.Title};
  const match=/^([A-G][b#]?)(m?)$/.exec(target.replace('♯','#').replace('♭','b'));
@@ -1463,7 +1513,7 @@ async function init(){
   $('status').textContent='Choose a chart or import an iReal Pro HTML export. Imports stay in this browser.';
   $('save').disabled=false;
  }catch{songs=supplement.slice();$('status').textContent='Main collection unavailable. Showing supplementary titles.';$('retry').hidden=false}
- refreshImports();render();launchBand();
+ installBand();refreshImports();if(globalThis.location?.hash==='#tasty-shapes')mode=6;render();launchBand();
 }
 $('retry').onclick=init;
 $('save').onclick=async()=>{
@@ -1475,7 +1525,7 @@ $('save').onclick=async()=>{
  }}));
  const count=(read('main')?.length||0)+supplement.filter(s=>read(s.id)).length;
  const cached=await Promise.race([ready,new Promise(r=>setTimeout(r,5000))]).then(async reg=>reg&&await caches.match(new URL('./realbook.html',location.href).href)).catch(()=>null);
- $('status').textContent=count.toLocaleString('en-CA')+' of 1,446 charts saved on this device.'+(cached?'':' Offline page unavailable.');
+ $('status').textContent=count.toLocaleString('en-CA')+' of 1,446 reference charts saved on this device.'+(cached?'':' Offline page unavailable.');
  $('save').disabled=false;
 };
 init();
