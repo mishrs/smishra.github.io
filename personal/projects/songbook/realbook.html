@@ -377,7 +377,7 @@ const setData=read('sets')||{active:0,items:[{name:'Set 1',songs:[]}]},notes=rea
 const activeSet=()=>setData.items[setData.active];
 const entry=s=>activeSet().songs.find(x=>x.id===s.id);
 const inSet=s=>mode===5&&entry(s);
-const concert=s=>inSet(s)?.key??keys[s.id]??0;
+const concert=s=>s.bandPitch??inSet(s)?.key??keys[s.id]??0;
 const config=s=>inSet(s)||notes[s.id]||{};
 const tempo=s=>config(s).bpm||s.bpm||120;
 function saveSets(){
@@ -395,7 +395,7 @@ function setMode(i){
 function pinSong(song){
  const set=activeSet();
  if(!entry(song)){
-  set.songs.push({id:song.id,key:keys[song.id]||0,...notes[song.id]});saveSets();
+  set.songs.push({id:song.id,key:concert(song),...notes[song.id]});saveSets();
   $('status').textContent='Added '+song.Title+' to '+set.name+'.';
  }else if(confirm('Remove “'+song.Title+'” from '+set.name+'?')){
   set.songs=set.songs.filter(v=>v.id!==song.id);saveSets();$('status').textContent='Removed '+song.Title+' from '+set.name+'.';
@@ -487,7 +487,7 @@ function updateGig(){
  $('pin').textContent=(entry(current)?'✓ ':'+ ')+activeSet().name;$('pin').disabled=!!entry(current);
  $('scope').textContent=inSet(current)?'Changes apply to '+activeSet().name+'.':'Changes apply to the library version.';
  $('memo').value=cfg.cue||'';
- $('gigLine').textContent=[inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
+ $('gigLine').textContent=[current.bandTitle?'Tasty Shapes · '+current.bandStatus+(current.imported?' · My charts':''):'',inSet(current)?activeSet().name+' · '+(i+1)+' / '+hits.length:'',cfg.cue].filter(Boolean).join('   ·   ');
  $('gigLine').hidden=!$('gigLine').textContent;
  $('tempoBtn').textContent=(cfg.bpm||current.bpm?tempo(current)+' BPM':stageOn?'120 · default':'Tempo');
  $('speed').value=tempo(current);$('tempoBtn').title=stageOn?'Tap for a count-in':'Tap tempo, count in or loop a section';
@@ -806,7 +806,7 @@ function keysPanel(s){
  for(const h of [0,2,9,7,5])button(parts,hornNames[h],()=>{prefs.horn=h;write('display2',prefs);draw()},(prefs.horn||0)===h);
  const spelling=line(panel,'Chord spelling · this chart');
  for(const v of ['Auto','♭ Flats','♯ Sharps'])button(spelling,v,()=>{spellings[s.id]=v;write('spelling',spellings);draw()},v===(spellings[s.id]||'Auto'));
- if(editing||!baseKey(s)){
+ if(!s.bandTitle&&(editing||!baseKey(s))){
  const original=line(panel,'Correct original key · leaves the chords unchanged');
  const set=k=>{if(k)tonics[s.id]=k;else delete tonics[s.id];write('tonics',tonics);draw()};
  for(const n of 'C Db D Eb E F Gb G Ab A Bb B'.split(' '))button(original,pretty(n),()=>set(n),baseKey(s)===n);
@@ -1018,7 +1018,7 @@ function renderHead(s,k,d,box){
 function draw(){
  stopBeat();updateGig();
  const s=current,d=concert(s),k=keyInfo(s),box=$('music');
- $('key').textContent=written(s).label+' ▾';$('reset').disabled=!d;
+ $('key').textContent=written(s).label+' ▾';$('reset').disabled=d===(s.bandHome??0);$('reset').textContent=s.bandHome?'Band key':'Original key';
  $('star').textContent=fav.has(s.id)?'★':'☆';$('star').setAttribute('aria-pressed',fav.has(s.id));
  $('details').textContent=[s.Composer,s.Rhythm,s.TimeSignature,prefs.horn?'Concert '+k.label+' · '+hornNames[prefs.horn]+' part '+written(s).label:'',baseKey(s)?(s.file?'Reference ':'Original ')+keyInfo(s,0).label:'Shift in semitones'].filter(Boolean).join(' · ');
  keysPanel(s);
@@ -1028,12 +1028,12 @@ function draw(){
  if(!practiceReady){configurePractice();practiceReady=true}
 }
 function toggleKeys(show){if(show){$('songTools').hidden=$('practice').hidden=true;}$('keys').hidden=!show;$('key').setAttribute('aria-expanded',show)}
-function transpose(v){const d=(v+12)%12;if(inSet(current)){entry(current).key=d;saveSets()}else{keys[current.id]=d;write('keys',keys)}draw()}
+function transpose(v){const d=(v+12)%12;if(current.bandPitch!=null)current.bandPitch=d;else if(inSet(current)){entry(current).key=d;saveSets()}else{keys[current.id]=d;write('keys',keys)}draw()}
 async function openChart(s){
  if(!s)return;
  practiceReady=false;taps=[];stopBeat();$('practice').hidden=$('songTools').hidden=true;
- historyEdits=[];redoEdits=[];current=s;$('remove').hidden=!s.imported;editing=false;$('note').textContent='';$('route').replaceChildren();$('edit').disabled=true;toggleKeys(false);$('title').textContent=s.Title;
- $('prev').disabled=s===hits[0];$('next').disabled=s===hits[hits.length-1];
+ historyEdits=[];redoEdits=[];current=s;$('remove').hidden=!s.imported;editing=false;$('note').textContent='';$('route').replaceChildren();$('edit').disabled=true;toggleKeys(false);$('title').textContent=s.bandTitle||s.Title; $('close').textContent=s.bandTitle&&window.parent!==window?'← Songbook':'← List';
+ $('prev').hidden=$('next').hidden=!!s.bandTitle;$('prev').disabled=!!s.bandTitle||s===hits[0];$('next').disabled=!!s.bandTitle||s===hits[hits.length-1];
  $('music').textContent='Loading chart…';draw();
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
  if(!s.Sections)try{await getChart(s);if(current===s)draw()}catch{
@@ -1043,7 +1043,7 @@ async function openChart(s){
  }
 }
 $('close').onclick=()=>dialog.close();
-dialog.onclose=()=>{stopBeat();current=null;stageMode(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
+dialog.onclose=()=>{if(current?.bandTitle){if(window.parent!==window)window.parent.postMessage('chart-close',location.origin);else history.replaceState(null,'',location.pathname+location.search)}stopBeat();current=null;stageMode(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render()};
 $('prev').onclick=()=>openChart(hits[hits.indexOf(current)-1]);
 $('next').onclick=()=>openChart(hits[hits.indexOf(current)+1]);
 dialog.onkeydown=e=>{if($('picker').open||e.target?.tagName==='INPUT')return;if(stageOn){pedal(e);return}if(e.key===' '&&beatTimer){e.preventDefault();stopBeat();return}if((e.ctrlKey||e.metaKey)&&e.key==='e'){e.preventDefault();$('edit').click();return}if(editing&&(e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return}if(editing)return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
@@ -1051,7 +1051,7 @@ $('star').onclick=()=>{const id=current.id;fav.has(id)?fav.delete(id):fav.add(id
 $('key').onclick=()=>toggleKeys($('keys').hidden);
 $('up').onclick=()=>transpose((concert(current))+1);
 $('down').onclick=()=>transpose((concert(current))-1);
-$('reset').onclick=()=>transpose(0);
+$('reset').onclick=()=>transpose(current.bandHome??0);
 for(const [id,delta] of [['sm',-.16],['lg',.16]])$(id).onclick=()=>{size=Math.min(2.7,Math.max(1,size+delta));write('size',size);draw()};
 const ready=navigator.serviceWorker?.register('./songbook-sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null);
 /* ireal-reader 1.3.2 • https://github.com/pianosnake/ireal-reader
@@ -1429,18 +1429,41 @@ $('remove').onclick=()=>{
  refreshImports();dialog.close();$('status').textContent='Chart removed from this browser.';
 };
 
+
+function bandView(source,target,title){
+ const s={...source,bandPitch:0,bandHome:0,bandTitle:title||source.Title};
+ const match=/^([A-G][b#]?)(m?)$/.exec(target.replace('♯','#').replace('♭','b'));
+ const root=baseKey(s);
+ s.bandStatus=match?'Check source key':'Band key unset';
+ if(match&&root&&pc(root.replace('min',''))>=0){
+  if(Boolean(match[2])===root.endsWith('min')){
+   s.bandPitch=s.bandHome=(pc(match[1])-pc(root.replace('min',''))+12)%12;
+   s.bandStatus='Band key '+pretty(target);
+  }else s.bandStatus='Check mode · band '+pretty(target);
+ }
+ return s;
+}
+function launchBand(){
+ const p=new URLSearchParams(globalThis.location?.hash?.slice(1)||'');
+ if(!p.has('band'))return;
+ const source=songs.find(s=>s.id===p.get('band')&&(s.file||s.Sections));
+ if(!source){$('status').textContent='Chart unavailable on this device. Connect to retry or import the band file.';return}
+ const s=bandView(source,p.get('key')||'',p.get('title')?.slice(0,130));
+ hits=[s];openChart(s);
+ if(window.parent!==window)window.parent.postMessage('chart-ready',location.origin);
+}
 async function init(){
  $('retry').hidden=true;$('save').disabled=true;
  let data=read('main');
  try{
   if(!data){data=JSON.parse((await source(base)).replace(/^\uFEFF/,''));if(data.length!==1382)throw Error();write('main',data)}
   // This pinned export omits the default key C. Volume membership uses indices in this exact export.
-  const primary=data.map((s,i)=>({...s,alias:aliases[i],id:'j'+i,vol:volume.has(i),Key:s.Key||'C'}));
+  const primary=data.map((s,i)=>({...s,alias:aliases[i],id:'j'+i,vol:volume.has(i),Key:i===794?'Fmin':s.Key||'C'}));
   songs=primary.concat(supplement);
   $('status').textContent='Choose a chart or import an iReal Pro HTML export. Imports stay in this browser.';
   $('save').disabled=false;
  }catch{songs=supplement.slice();$('status').textContent='Main collection unavailable. Showing supplementary titles.';$('retry').hidden=false}
- refreshImports();render();
+ refreshImports();render();launchBand();
 }
 $('retry').onclick=init;
 $('save').onclick=async()=>{
