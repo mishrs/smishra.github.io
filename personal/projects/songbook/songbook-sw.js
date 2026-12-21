@@ -1,7 +1,7 @@
 // Only the Songbook page and its local dependencies. Sheet snapshots live in localStorage.
-const cacheName='songbook-shell-v16';
+const cacheName='songbook-shell-v17';
 const root=new URL('./',self.location.href).href;
-const assets=['./realbook.html','/style.css?v=4','/theme.js',
+const assets=['./realbook.html','./band-type.css','/style.css?v=4','/theme.js',
   ...['sans-latin-400-normal','sans-latin-400-italic','sans-latin-600-normal',
       'serif-latin-400-normal','serif-latin-400-italic','serif-latin-600-normal','serif-latin-600-italic']
     .map(font=>'/fonts/ibm-plex-'+font+'.woff2')
