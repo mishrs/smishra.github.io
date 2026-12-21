@@ -536,6 +536,12 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 .blockFloat{position:fixed;transform:translate(-50%,-100%);background:#1b335a;color:white;font:700 1.12rem var(--sans);padding:.48rem .7rem;border-radius:8px;z-index:10001;pointer-events:none;max-width:160px;box-shadow:0 4px 10px #0004}
 .justMoved{outline:3px solid #e6883a!important;outline-offset:-2px;border-radius:6px}
 
+#songEdit.placingBlocks .editFoot>*,#songEdit.placingBlocks .context>*,#songEdit.placingBlocks .tapTrash{visibility:hidden}
+#songEdit.placingBlocks .arrLane.dropZone{cursor:crosshair}
+#songEdit.placingBlocks .line:first-child>*{visibility:hidden}
+#reader.placingBlocks .sectionTools.dropZone button:not(.moveGrip){visibility:hidden}
+#reader.placingBlocks .dropZone{cursor:crosshair}
+
 #reader #moveMenu{inset:0;margin:auto;height:fit-content;width:min(24rem,94vw);max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:1rem;padding:1rem;box-shadow:0 14px 40px #0003}
 #moveMenu::backdrop{background:#0a132b66}
 #moveTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.75rem}
@@ -1447,7 +1453,7 @@ function placeBlocks(host,source,name,zones,apply,tap=false,discard){
  const badge=document.createElement('button');
  badge.type='button';badge.className='dropGuide';badge.setAttribute('aria-live','polite');
  const hint=tap?'Tap a dashed area to place '+name+' · Cancel ×':'Drag '+name+' to a dashed area';
- badge.textContent=hint;host.append(badge);
+ badge.textContent=hint;host.append(badge);host.classList.add('placingBlocks');
  let mark,chosen,side,frame,X,Y,closed=false;
  let preview;
  if(!tap){preview=document.createElement('span');preview.className='blockFloat';preview.textContent=name;host.append(preview)}
@@ -1490,7 +1496,7 @@ function placeBlocks(host,source,name,zones,apply,tap=false,discard){
   if(!where.swap)mark.classList.add(vertical?((where.after??side)?'dropBottom':'dropTop'):(local?side===local.length:(where.after??side))?'dropRight':'dropLeft');
   badge.textContent=name+' → '+where.label+(tap?' · Cancel ×':'');
  }
- function clear(){for(const z of zones)z.el.classList.remove('dropHere')}
+ function clear(){mark?.closest('.dropHere')?.classList.remove('dropHere')}
  function check(x,y){X=x;Y=y;if(preview){preview.style.left=Math.max(42,Math.min(innerWidth-48,x))+'px';preview.style.top=Math.max(55,y-16)+'px'}clear();probe()}
  function scroll(){
   const rect=host.getBoundingClientRect();
@@ -1508,12 +1514,12 @@ function placeBlocks(host,source,name,zones,apply,tap=false,discard){
   }
   host.removeEventListener('click',place,true);host.removeEventListener('keydown',keys,true);
   host.removeEventListener('close',cancel);host.removeEventListener('cancel',escape);
-  trash?.remove();preview?.remove();
+  host.classList.remove('placingBlocks');trash?.remove();preview?.remove();
   if(commit&&chosen){
    const at=chosen.where;
    chosen.del?discard():apply(...chosen.args);
    if(at){
-    const dest=at();
+    const dest=at(...chosen.args);
     if(dest){dest.classList.add('justMoved');if(tap)dest.focus({preventScroll:true});setTimeout(()=>dest.classList.remove('justMoved'),1200)}
    }
   }
@@ -1628,7 +1634,10 @@ function chartMover(source,k,n,j,tap){
    const to=Number(el.dataset.number)-1;
    if(bar&&to===n)continue;
    const label='Bar '+(to+1);
-   const where=()=>$('music').querySelector('.bar[data-number="'+(to+1)+'"]');
+   const where=(_,after)=>{
+    const dest=bar?to+Number(after)-Number(n<to):to;
+    return $('music').querySelector('.bar[data-number="'+(dest+1)+'"]');
+   };
    if(bar)zones.push({el,where,name:label,locate:after=>({args:[to,after],label:(after?'After ':'Before ')+label})});
    else{
     const items=()=>[...el.querySelectorAll('.chord')];
@@ -1839,7 +1848,7 @@ function renderHead(s,k,d,box){
   grid.classList.toggle('out',['Tag','Coda','End'].includes(g.label));
   grid.setAttribute('data-section',label);grid.setAttribute('data-tone',g.shade||tone(label));sectionRow(box,groups,g);
   if(editing&&outline)continue;
-  if(editing)grid.onclick=e=>{if(e.target===grid)editPart(groups.indexOf(g),'edit')};
+
   grid.setAttribute('role','group');grid.setAttribute('aria-label',label+' · '+g.bars.length+' bars');
   for(const {bar,num,ending,first} of g.bars){
    const cell=node(editing&&selection?'button':'div','');cell.className='bar';
