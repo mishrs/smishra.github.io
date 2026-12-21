@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>’70s Gloss 05 · Audio Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#101018;color:#f9f6ff;font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0}main{max-width:660px;margin:8vh auto;padding:22px}small{font:bold 13px monospace;letter-spacing:2px;color:#c09aff}h1{font-size:clamp(44px,8vw,72px);letter-spacing:-.06em;margin:6px 0}p{color:#c9c5d9}section{background:#1c1b29;padding:clamp(14px,4vw,26px);border:1px solid #38374b;border-radius:26px}button{font:inherit;font-weight:650;color:inherit;background:#312e43;border:1px solid transparent;padding:13px 16px;border-radius:28px;cursor:pointer}button:hover{border-color:#fff}button:focus-visible{outline:3px solid orange}button[aria-pressed=true],#play,#open{background:var(--c,#b0ff72);color:#11101b}button[aria-pressed=false]{color:var(--c,#dac7ff);border-color:currentColor;background:transparent}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#base{--c:#58ecff}#finish{--c:#ff79be}#bands button{--c:#bd9aff}#mix button{padding:20px 8px;border-radius:18px;font-size:20px}progress{width:100%;height:9px;accent-color:#ffae58}kbd{font:13px monospace;background:#8883;border:1px solid #9998;padding:4px 8px;border-radius:8px}#clock{font:14px monospace;color:#ffae58}#hint{font-size:15px;margin-bottom:0}
+main{margin:3vh auto}h1{font-size:clamp(32px,6vw,44px)}#base{--c:#ff79be}#finish{--c:#58ecff}#mix button{font-size:clamp(16px,3vw,20px);line-height:1.25}#mix kbd{display:block;width:fit-content;margin:0 auto 10px;font-size:20px;font-weight:bold}#status{display:block;font-weight:650;margin:18px 0 4px}#bands button{font-size:15px;padding:9px 6px}#hint{text-align:center;margin:14px 0 20px}#play{width:100%}
+#mix button{padding:13px 6px}#mix kbd{margin-bottom:6px;font-size:16px}#mix span{display:block;font-size:14px;font-weight:450;margin-top:4px}#m0{--c:#ff79be}#m1{--c:#58ecff}#m2{--c:#ffad55}#m3{--c:#c09aff}#m4{grid-column:1/-1;--c:#bbff91}#b4{grid-column:1/-1}main{margin:1vh auto}section{padding:16px}#hint{margin:10px 0}#status{margin:8px 0}
+</style><main><small>AUDIO LAB　 /　 ’70s GLOSS 05</small><h1>How long should it linger?</h1><p id="desc">A is the mix you loved in Gloss 04. Only the second plate changes.</p>
+<section id="load"><p id="msg">Open Gloss-05.json. Audio stays on this device.</p><button id="open">Local file</button><input id="file" hidden type=file accept=".json"></section>
+<section id="desk" hidden>
+<div class="row" id="mix">
+<button id="m0"><kbd>A</kbd>Reference<span>1.4 s · original level</span></button>
+<button id="m1"><kbd>B</kbd>Stronger<span>1.4 s · +2 dB</span></button>
+<button id="m2"><kbd>C</kbd>Longer<span>1.8 s · original level</span></button>
+<button id="m3"><kbd>D</kbd>Longer + softer<span>2.2 s · −2 dB</span></button>
+<button id="m4" hidden>Original trio · short plate only</button></div>
+<p id="hint">Click a mix to listen. <kbd>Space</kbd> switches between A and your last alternative.</p>
+<div id="status" aria-live="polite"></div>
+<progress id="bar" max="20" value="0"></progress><div id="clock"></div>
+<div class="row"><button id="play">Play</button><button id="restart">Restart</button></div>
+<small>CHOOSE A PASSAGE</small><div id="bands" class="row"><button id="b0">Vocal feature</button><button id="b1">Horn feature</button><button id="b2">New passage 1</button><button id="b3">New passage 2</button><button id="b4">Trio</button></div></section></main>
+<script>
+const $=id=>document.getElementById(id);
+let ctx,buf=[],nodes=[],gains=[],band=0,choice=0,alt=1,offset=0,epoch=0;
+const lengths=[20,20,15,15,20],labels=['A · Reference','B · Stronger','C · Longer','D · Longer + softer','Original trio · short plate only'];
+function time(){return nodes.length?(Math.max(0,ctx.currentTime-epoch)%lengths[band]):offset}
+function index(){return choice}
+function paint(){
+ const mark=(id,x)=>$(id).setAttribute('aria-pressed',String(x));
+ for(let i=0;i<5;i++){mark('b'+i,i===band);mark('m'+i,i===choice)}
+ $('m4').hidden=band!==4;
+ $('desc').textContent=band===4?'A applies the Gloss 04 treatment to guitar. Compare it with the original trio below.':'A uses the Gloss 04B mix. Only the second plate changes.';
+ const msg=(nodes.length?'Playing ':offset?'Paused on ':'Ready to play ')+labels[choice];
+ if($('status').textContent!==msg)$('status').textContent=msg;
+ $('status').style.color=['#ff79be','#58ecff','#ffad55','#c09aff','#bbff91'][choice];
+ $('bar').max=lengths[band];
+$('play').textContent=nodes.length?'Pause':'Play';
+ $('clock').textContent='0:'+String(Math.floor(time())).padStart(2,'0')+' / 0:'+lengths[band];$('bar').value=time()
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{
+ const p=JSON.parse(await e.target.files[0].text());
+ if(p.id!=='gloss70-v5'||p.audio.length!==21)throw Error();
+ buf=p.audio.map((s,k)=>{const raw=atob(s),frames=48000*lengths[Math.min(4,Math.floor(k/4))];if(raw.length!==4*frames)throw Error();
+ const u=new Uint8Array(raw.length);for(let j=0;j<u.length;j++)u[j]=raw.charCodeAt(j);
+ const a=new Int16Array(u.buffer),b=new AudioBuffer({length:frames,numberOfChannels:2,sampleRate:48000});
+ for(let c=0;c<2;c++){const y=b.getChannelData(c);for(let i=0;i<y.length;i++)y[i]=a[i*2+c]/32768}return b});
+ $('load').hidden=true;$('desk').hidden=false;paint()
+ }catch{$('msg').textContent='Please select the original Gloss-05.json file.'}}
+function stop(){offset=time();nodes.forEach(n=>{n.stop();n.disconnect()});gains.forEach(g=>g.disconnect());nodes=[];gains=[];paint()}
+function start(){
+ ctx??=new AudioContext();ctx.resume();epoch=ctx.currentTime+.02-offset;
+ for(let i=0;i<(band===4?5:4);i++){let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=buf[4*band+i];n.loop=true;g.gain.value=+(i===index());n.connect(g);g.connect(ctx.destination);n.start(epoch+offset,offset);nodes.push(n);gains.push(g)}paint()}
+function mix(i){
+ choice=i;if(i)alt=i;if(!nodes.length)return start();gains.forEach((g,j)=>g.gain.setTargetAtTime(+(j===index()),ctx.currentTime,.005));paint()
+}
+function change(i){if(band===i)return;const playing=nodes.length;stop();offset=0;band=i;if(choice===4)choice=0;if(alt===4)alt=1;if(playing)start();paint()}
+for(let i=0;i<5;i++){$('b'+i).onclick=()=>change(i);$('m'+i).onclick=()=>mix(i)}
+$('play').onclick=()=>nodes.length?stop():start();$('restart').onclick=()=>{stop();offset=0;start()};
+window.onkeydown=e=>{if(!buf.length||e.altKey||e.ctrlKey||e.metaKey)return;
+ const i=['KeyA','KeyB','KeyC','KeyD'].indexOf(e.code);
+ if(i>=0||e.code==='Space'){e.preventDefault();if(!e.repeat)mix(i>=0?i:choice?0:alt)}
+};
+window.addEventListener('pagehide',stop);setInterval(()=>{if(nodes.length)paint()},100)
+</script></html>
