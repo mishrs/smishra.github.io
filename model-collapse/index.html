@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Listening room</title>
+<style>
+*{box-sizing:border-box}body{background:#0a0a09;color:#f6f1e4;font:16px "Helvetica Neue",Helvetica,Arial,sans-serif;margin:auto;width:min(1240px,92%);--red:#ff619e;--line:#474642}button,input,a{color:inherit;font:inherit;background:none;border:none;text-decoration:none;padding:0;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{color:var(--red)}header,nav,.row,.bar,.controls,footer{display:flex;align-items:center;gap:18px}header,footer{padding:25px 0;border-bottom:1px solid #aaa69b;justify-content:space-between}header button:first-child{font-size:clamp(22px,3vw,40px);font-weight:850;line-height:.79;letter-spacing:-.075em;text-align:left;display:flex;align-items:center;gap:14px}svg{width:2.6em}small,footer,.mono,time{font:13px "SFMono-Regular",Menlo,monospace;color:#bdb8ae}main{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6%;margin:5vh 0}canvas{display:block;width:100%}#art{border:1px solid var(--line)}h1{font-size:clamp(36px,5vw,76px);letter-spacing:-.067em;margin:22px 0 4px;line-height:1}h2{font-size:clamp(19px,2vw,29px);letter-spacing:-.04em;margin:0 0 32px;font-weight:500}.row{border-top:1px solid var(--line);min-height:52px;padding:0 8px;gap:12px}.row button{display:flex;align-items:center;gap:14px;text-align:left;flex:1;padding:15px 0;min-width:0;overflow-wrap:anywhere}.row a{padding:10px 4px}.active{background:#231911}.active button,.active time,.active small{color:var(--red)}time{margin-left:auto}nav{justify-content:space-between;padding:15px 0;gap:8px;font-size:14px}#wave{height:78px;margin:22px 0 12px;cursor:crosshair}.controls{gap:14px}.controls button{font-size:18px}#play{background:var(--red);color:black;border-radius:50%;width:45px;height:45px;flex:none}input[type=range]{min-width:35px;width:100%;accent-color:var(--red)}footer{border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap}#status{color:#d5cfc3;font-size:14px;line-height:1.45}#find,.pill{padding:10px 14px;border:1px solid #77736b;border-radius:6px}#find{width:100%;margin:20px 0;cursor:text}.bar{justify-content:space-between}#list button{width:100%;justify-content:space-between}#list{margin-bottom:40px}#list b{flex:1}#list small{text-align:right}#library{max-width:900px;margin:40px auto}#takes{max-height:310px;overflow:auto}[hidden]{display:none!important}#title{overflow-wrap:anywhere}#help{max-width:660px;line-height:1.55}#change{font-size:14px}#notice{min-height:16px}
+@media(max-width:740px){main{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:16px 0}#sleeve{width:min(100%,38vh);margin:auto}header{padding:18px 0;gap:6px}header button:first-child{gap:6px}header .pill{font-size:12px}nav{font-size:12px}h1{margin:10px 0 4px}h2{margin-bottom:16px}.row{min-height:43px}.row button{padding:12px 0;font-size:14px}#wave{height:50px;margin:10px 0}.controls{gap:8px}#list button{flex-wrap:wrap}#list b{min-width:52%}#list small{font-size:11px}footer{font-size:11px}}
+#gate{margin:12vh auto;max-width:680px}#gate input{cursor:text;width:100%;border:1px solid #555;padding:14px;margin:18px 0}h1{font-size:clamp(34px,4.6vw,68px)}.mono,small,time,footer,#modes,#back,.row small,.pill,#room{font:13px Menlo,monospace}#room{color:var(--red)}#player{width:100%;border:0;height:125px;background:#141414;display:block;margin-top:18px}#tracks{max-height:310px;overflow:auto}.active{background:#26171f}.row.active small{color:var(--red)}.row span{flex:1}.row a{font-size:18px}#list b{min-width:120px}#list small{margin-left:auto}#list .row{padding:8px}#art{border:0}#now{color:#aaa;margin:16px 0}#save{margin-top:12px}#lock{font:12px Menlo,monospace}footer{margin-top:30px}#player[hidden]{display:none}.bar{flex-wrap:wrap}#back{padding:10px 0}#sleeve{max-width:520px}#who{color:#ddd}#modes button{padding:8px 0}#modes{gap:4px}#logo{max-width:96px}#date{margin-top:14px}#library{margin-top:28px}@media(max-width:740px){#room{font-size:11px}#logo{max-width:50px}#modes{font-size:11px}#sleeve{width:min(100%,31vh)}#tracks{max-height:185px}#player{height:110px}#list b{min-width:105px}#list .row{padding:2px}#list button{gap:5px}#list small{font-size:10px}#list span{min-width:100px}header{padding:17px 0}}
+</style>
+<header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
+<button id=room>Listening room</button></header>
+<section id=gate><small>MODEL COLLAPSE / PRIVATE</small><h1>Listening room</h1><p id=info>Open your personal link or paste it here.</p><form id=unlock><input type=password placeholder="Private link" aria-label="Private link" autocomplete=off required><button class=pill>Open room →</button></form></section>
+<section hidden id=library><small id=count></small><h1>Sessions</h1><input id=find type=search placeholder="Find a date or musician" aria-label="Filter sessions"><div id=list></div></section>
+<main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
+<section><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
+<h1 id=date></h1><h2 id=who></h2><div id=tracks></div>
+<iframe id=player title="Google Drive audio player" allow="autoplay" referrerpolicy=no-referrer hidden></iframe>
+<div class=bar><button id=prev class=pill>← Prev</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=next class=pill>Next →</button></div></section></main>
+<footer hidden><button id=save>Save sleeve ↓</button><button id=lock>Close room ×</button></footer>
+<script>
+const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
+let current,groups=[],active,i=0,mode=0
+function draw(){
+ let c=art.getContext('2d'),{w,z}=current;[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!w;
+ c.fillStyle=['#0a0a09','#050c19','#100d13','#141210'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
+ if(!w){c.font='bold 74px Helvetica';c.fillText('Take '+(i+1),90,600);return}
+ const oval=(x,y,r,s,b=0,fill=false)=>{c.beginPath();c.ellipse(x,y,r,s,b,0,2*pi);fill?c.fill():c.stroke()};
+ let avg=(v,j)=>v.slice(j*8,j*8+8).reduce((a,b)=>a+b,0)/2040;
+ let phase=avg(z,13)*7+avg(w,25)*5;
+ if(mode<2){
+ if(mode)for(let j=0;j<384;j++)oval((j*103+z[j]*7)%1200,(j*47+w[j]*3)%1200,0.5+w[j]/170,0.5+w[j]/170,0,true);
+ for(let j=0;j<48;j++){let f=(48-j)/48,r=520*f,e=avg(w,j),q=avg(z,j),angle=(mode?1.32:.38)*Math.sin(phase+j*.074)*(.25+q),x=1100-r*Math.cos(angle),y=600-r*Math.sin(angle);c.lineWidth=1+e*2;c.strokeStyle=mode?'#c9d6efab':'#f6f1e4';oval(x,y,r,f*(220+245*e+42*Math.sin(j*.11+phase)),angle)}
+ c.fillStyle='#ff619e';oval(1100,600,16,16,0,true)
+ }else if(mode===2){
+ for(let j=-24;j<76;j++){let m=(j+48)%48,e=avg(w,m),q=avg(z,m);c.strokeStyle=['#ff935e','#c980ae','#a382de','#ed613e','#ffd3b1'][Math.floor((j+25)/7)%5];c.lineWidth=5+e*14;c.beginPath();for(let x=0;x<1210;x+=4){let y=j*24+160*Math.sin(x/242+j*.092+phase)+85*Math.cos(x/128-j*.08+q*.45)+e*14;c.lineTo(x,y)}c.stroke()}
+ }else{c.fillStyle='#df377a';oval(600,600,515,515,0,true);for(let j=0;j<24;j++){let k=j*2,b=j<12,y=32+j*48,l=145+avg(w,k)*625;c.fillStyle=b?'#f1e6cf':'#141210';c.fillRect(b?1200-l:0,y,l,9+avg(z,k)*26)}
+ let seed=1;c.fillStyle='#0003';for(let j=0;j<95000;j++){seed=seed*16807%2147483647;c.fillRect(seed%1200,(seed>>12)%1200,2,2)}}
+}
+function download(data,name){let l=document.createElement('a');l.href=data;l.download=name;l.click()}
+$('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
+window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
+
+;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;draw()})
+const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+async function decrypt(data,key){
+ const b=bytes(data),k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['decrypt'])
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))
+}
+async function load(token){
+ try{
+ let [uid,k]=token.split('.')
+ $('#info').textContent='Opening room…'
+ const db=await (await fetch('./rooms.json',{cache:'no-store'})).json()
+ let [name,entries]=await decrypt(db.rooms[uid],k)
+ groups=await Promise.all(entries.map(async([id,key])=>{
+ let [d,p,t]=await decrypt(db.sealed[id],key)
+ return {date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:[...p,'Deep'].join(' · '),t}
+ }))
+ gate.hidden=true;$('#room').textContent=name+' / Sessions';$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
+ if(groups.length)openSession(groups[0]);else sessions()
+ }catch(e){$('#info').textContent='Room unavailable. Check the full link and your connection.'}
+}
+function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+function sessions(){
+ if(!gate.hidden)return
+ player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#save').hidden=true
+ const list=$('#list');list.replaceChildren()
+ for(let g of groups){
+ if(!(g.who+' '+g.date).toLowerCase().includes($('#find').value.toLowerCase().trim()))continue
+ let r=node('div','',list);r.className='row';let b=node('button','',r)
+ node('b',g.date,b);node('span',g.who,b);node('small',g.t.length+' takes  ›',b);b.onclick=()=>openSession(g)
+ }
+ if(!list.children.length)list.textContent=groups.length?'No matching sessions.':'No sessions assigned yet.'
+}
+function openSession(g){
+ active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#save').hidden=false
+ $('#date').textContent=g.date;$('#who').textContent=g.who;$('#total').textContent=g.t.length+' TAKES'
+ $('#tracks').replaceChildren()
+ g.t.forEach((t,j)=>{let r=node('div','',$('#tracks'));r.className='row'
+ let b=node('button','',r);node('small',String(j+1).padStart(2,'0'),b);node('span','Take '+String(j+1).padStart(2,'0'),b);node('time',Math.floor(t.d/60)+':'+String(t.d%60).padStart(2,'0'),b);b.onclick=()=>select(j)})
+ select(0);$('#tracks').scrollTop=0;scrollTo(0,0)
+}
+function select(j){
+ i=j;current=active.t[j];let f=bytes(current.f);current.w=f.slice(0,384);current.z=f.slice(384)
+ ;[...$('#tracks').children].forEach((r,n)=>r.classList.toggle('active',n===j))
+ draw();let base='https://drive.google.com/file/d/'+current.id
+ player.hidden=false;player.src=base+'/preview';$('#direct').href=base+'/view'
+}
+$('#prev').onclick=()=>select((i+active.t.length-1)%active.t.length);$('#next').onclick=()=>select((i+1)%active.t.length)
+$('#home').onclick=$('#back').onclick=$('#room').onclick=$('#find').oninput=sessions
+$('#unlock').onsubmit=e=>{e.preventDefault();let val=$('#unlock input').value.trim().split('#').pop();$('#unlock input').value='';load(val)}
+$('#lock').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()}
+window.onhashchange=()=>location.reload()
+if(location.hash)load(location.hash.slice(1))
+</script></html>
