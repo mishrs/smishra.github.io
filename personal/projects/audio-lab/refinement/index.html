@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Refinement · Audio Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#101018;color:#f6f4ff;font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;margin:0}main{max-width:690px;margin:5vh auto;padding:20px}small{font:bold 12px monospace;letter-spacing:2px;color:#bf98ff}h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.055em;margin:7px 0}h2{font-size:23px}p{color:#c4c1d4}section{background:#1b1b28;border:1px solid #38374b;padding:clamp(14px,3vw,28px);border-radius:25px;margin:20px 0}button{font:inherit;font-weight:650;cursor:pointer;color:inherit;background:#302e42;border:1px solid #524f6b;border-radius:99px;padding:12px 17px;touch-action:manipulation}button:disabled{opacity:.44;cursor:default}button:hover:enabled{filter:brightness(1.14)}button:focus-visible{outline:3px solid white;outline-offset:3px}.go{background:#b3fa62;color:#17181b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.vote{background:var(--tone);color:#15141c;font-size:clamp(20px,4vw,30px);padding:22px 4px;border-radius:18px}.a{--tone:#ff78b7}.b{--tone:#57e8fa}.drop{color:#ffb16b;background:transparent;border-color:#885f48;padding:11px 4px}kbd{display:inline-block;padding:2px 9px;border-radius:8px;background:#100f1d;color:white;font:bold 14px monospace;vertical-align:middle}progress{accent-color:#b3fa62;width:100%;height:10px}#track{accent-color:#ae84ff}#cue{font-size:25px;font-weight:bold;color:var(--tone,#b3fa62)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}#counts{color:#bd9aff;font-weight:600}#note{color:#ffb16b}#rank div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #38374b}#rank button{padding:5px 11px}#rank div:first-child{color:#b3fa62}[hidden]{display:none!important}
+#tie{grid-column:1/-1;color:#dcc6ff;background:#37294f;border-color:#a577eb;border-radius:15px;padding:11px;font-weight:650}#tie kbd{margin-left:8px}.heart{padding:8px 2px;border:1px solid var(--tone);color:var(--tone);background:transparent;font-size:clamp(14px,3vw,17px)}.heart[aria-pressed=true]{color:#101018;background:var(--tone)}.heart::before{content:"♡";font-size:1.3em;vertical-align:middle;margin-right:5px}.heart[aria-pressed=true]::before{content:"♥"}.heart kbd{margin-left:4px}#love{color:#ff98c8}#deck .grid{gap:9px;margin:14px 0}#deck .vote{padding:15px 4px}.drop span{display:block;font-size:.87em;line-height:1.3}.drop{position:relative;padding:10px 4px}.drop kbd{position:absolute;top:10px;right:10px}@media(max-width:520px){.drop{font-size:14px}.drop kbd{position:static;margin-top:4px}}#both{grid-column:1/-1;background:#43291f}#both kbd{position:static;margin:0 0 0 5px}#rank div{gap:8px;align-items:center}#rank h3{color:#b3fa62}#rank p{font-size:14px}#clip{letter-spacing:1px}#rank button{min-width:64px}h1{font-size:clamp(30px,6vw,45px)}main{margin:1vh auto}</style><main><small>AUDIO LAB　 /　 TASTY SHAPES + TRIO</small><h1>Refinement</h1>
+<p>4 styles  ·  8 excerpts  ·  10 seconds  ·  DT 880</p>
+<section id="load"><h2>Open your listening round</h2><p>Choose the private Refinement.json. Audio stays on this device.</p><button id="open" class="go">Local file</button><input type=file id="file" hidden accept=".json"></section>
+<section id="test" hidden><div id="counts"></div><progress id="meter"></progress>
+<div id="intro"><h2>Which mix moves you more?</h2><p>Four passes, 48 pairs and 16 reversed checks in total. Each pairing appears on every excerpt. A and B loop until you choose. Vote at any time. Press T for a tie. Heart either or both mixes to mark them as keepers without voting. Keep your volume fixed.</p><p>Remove A, B or both (R) for the current group only. Undo restores the last pair. The shared ranking compares styles still in play for both groups.</p><button class="go" id="start">Begin listening</button></div>
+<div id="deck" hidden><small id="clip"></small><div class="row"><span id="cue"></span></div><progress id="track" max="10" value="0"></progress>
+<div class="row"><button id="pause">Pause</button><button id="again">Restart</button><button id="skip">Skip to B <kbd>Space</kbd></button></div>
+<div class="grid"><button class="vote a" id="va">A　<kbd>F</kbd></button><button class="vote b" id="vb">B　<kbd>J</kbd></button><button class="heart a" id="loveA" aria-pressed="false" aria-keyshortcuts="D">A as-is <kbd>D</kbd></button><button class="heart b" id="loveB" aria-pressed="false" aria-keyshortcuts="K">B as-is <kbd>K</kbd></button><button id="tie" aria-keyshortcuts="T">Tie · No preference <kbd>T</kbd></button><button class="drop" id="ha">Remove A <span>from consideration</span> <kbd>X</kbd></button><button class="drop" id="hb">Remove B <span>from consideration</span> <kbd>M</kbd></button><button id="both" class="drop" aria-keyshortcuts="R">Remove both from consideration <kbd>R</kbd></button></div>
+<p>♥ marks a mix you’d keep as-is. Tap again to clear. Tie gives each mix half a point. Removals apply only to the group playing.</p></div>
+<div id="done" hidden><h2>Round complete</h2><button class="go" id="reveal">Reveal rankings</button><p id="love"></p><div id="rank"></div><p id="checks"></p><div class="row"><button id="copy">Copy results</button><button id="save">Save results</button><button id="quiet" hidden>Stop playback</button></div></div>
+<div class="row"><button id="undo">↶ Undo</button><span id="note" role="status"></span></div></section>
+<p id="info" role="status"></p></main><script>
+const $=id=>document.getElementById(id);
+let pack,run,queue,alive,ctx,src,epoch=0,pos=0,active=false,side=-1,cache={},stored=true;
+let pools,preview=0;
+const groups=['Tasty Shapes','Trio'];
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function schedule(){
+ const list=[],pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+ const decks=groups.map((_,g)=>{
+ const offsets=shuffle([0,1,2,3,0,2]),clips=shuffle([0,1,2,3]),sides=pairs.map(()=>shuffle([0,0,1,1]));
+ let rows=[];
+ for(let pass=0;pass<4;pass++){
+ const order=shuffle([0,1,2,3,4,5]);
+ for(let i of order){
+ let pair=pairs[i].slice();if(sides[i][pass])pair.reverse();
+ rows.push({g,c:2*clips[(pass+offsets[i])%4]+g,pair,ix:i})}}
+ let repeats=[];
+ for(let c=0;c<4;c++){
+ const block=rows.filter(t=>t.c===2*c+g);
+ repeats.push(block.find(t=>t.ix===3),shuffle(block.filter(t=>t.ix!==3))[0])}
+ let deck=[],waiting=shuffle(repeats);
+ while(rows.length||waiting.length){
+ const ready=waiting.filter(t=>deck.includes(t)&&deck.length-deck.indexOf(t)>=5);
+ if(ready.length&&(!rows.length||Math.random()<.38)){
+ let t=ready[0];waiting.splice(waiting.indexOf(t),1);deck.push({...t,pair:t.pair.slice().reverse(),original:t})
+ }else if(rows.length)deck.push(rows.shift());else return null}
+ return deck});
+ if(decks.some(d=>!d))return schedule();
+ for(let j=0;j<32;j++)for(let g=0;g<2;g++){
+ let t=decks[g][j];t.id=list.length;t.pass=Math.floor(j/8);
+ if(t.original){t.ref=t.original.id;delete t.original}
+ delete t.ix;list.push(t)}
+ return list
+}
+function derive(){
+ const seen=new Set(run.log.map(t=>t.id));
+ pools=groups.map((_,g)=>{const removed=new Set(run.log.filter(t=>t.g===g).flatMap(t=>t.dropBoth?t.pair:(t.drop===undefined?[]:[t.drop])));return pack.labels.map((_,i)=>i).filter(i=>!removed.has(i))});
+ alive=pools[0].filter(i=>pools[1].includes(i));
+ queue=run.plan.filter(t=>!seen.has(t.id)&&t.pair.every(i=>pools[t.g].includes(i)))
+}
+function store(){try{localStorage.setItem(pack.id,JSON.stringify(run));stored=true}catch{stored=false}
+ $('info').textContent=stored?'Progress saved in this browser. Keep the local audio file to reopen this round.':'Storage unavailable. Keep this tab open and save your results.'}
+function load(p){
+ if(p.id!=='refine-ts-trio-v2'||p.labels.length!==4||p.names.length!==8||p.audio.length!==32||p.audio.some(a=>a.length!==2560000))throw Error('Choose the Refinement audio file.');
+ pack=p;try{run=JSON.parse(localStorage.getItem(p.id))}catch{}
+ run=run||{plan:schedule(),log:[],revealed:false};store();$('load').hidden=true;$('test').hidden=false;render()
+}
+$('open').onclick=()=>$('file').click();$('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch(err){$('info').textContent=err.message}};
+function buffer(i){
+ i+=4*(queue.length?queue[0].c:preview);
+ if(cache[i])return cache[i];
+ let s=atob(pack.audio[i]),u=new Uint8Array(s.length);for(let j=0;j<s.length;j++)u[j]=s.charCodeAt(j);let x=new Int16Array(u.buffer),b=ctx.createBuffer(2,480000,48000);
+ for(let c=0;c<2;c++){const y=b.getChannelData(c);for(let j=0;j<480000;j++)y[j]=x[2*j+c]/32768}
+ return cache[i]=b
+}
+function stop(){if(src){src.stop();src.disconnect();src=null}pos=0}
+function now(){return src?Math.max(0,ctx.currentTime-epoch)%20:pos}
+function play(offset=0,solo=null){
+ stop();ctx??=new AudioContext();ctx.resume();
+ let b;if(solo!==null)b=buffer(solo);else{
+ const parts=queue[0].pair.map(buffer);b=ctx.createBuffer(2,960000,48000);
+ parts.forEach((part,i)=>{for(let c=0;c<2;c++)b.getChannelData(c).set(part.getChannelData(c),480000*i)})}
+ src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(ctx.destination);epoch=ctx.currentTime-offset;src.start(0,offset);tick()
+}
+function tick(){if(!active||!queue.length)return;let t=now(),j=+(t>=10);$('cue').textContent=(src?'Playing ':'Paused · ')+(j?'B':'A');$('cue').className=j?'b':'a';$('track').value=t%10;$('skip').disabled=!!j;$('pause').textContent=src?'Pause':'Play'}
+setInterval(tick,70);
+function syncHearts(){
+ const t=queue[0];if(!t)return;
+ ['loveA','loveB'].forEach((id,j)=>$(id).setAttribute('aria-pressed',String(!!run.hearts?.[t.id]?.includes(t.pair[j]))))
+}
+function heart(j){
+ if(!active||!queue.length||run.revealed)return;
+ const t=queue[0],i=t.pair[j];run.hearts??={};
+ const marks=new Set(run.hearts[t.id]||[]);
+ if(marks.has(i))marks.delete(i);else marks.add(i);
+ if(marks.size)run.hearts[t.id]=[...marks];else delete run.hearts[t.id];
+ syncHearts();store()
+}
+$('loveA').onclick=()=>heart(0);$('loveB').onclick=()=>heart(1);
+function render(){
+ stop();derive();syncHearts();let n=run.log.length,q=queue.length;
+ $('counts').textContent='Tasty Shapes '+pools[0].length+'/4 · Trio '+pools[1].length+'/4 · '+q+' left';
+ if(q)$('clip').textContent='Pass '+(queue[0].pass+1)+' / 4 · '+pack.names[queue[0].c];
+ $('meter').max=n+q;$('meter').value=n;$('undo').disabled=!n||run.revealed;
+ $('intro').hidden=active||!q;$('deck').hidden=!active||!q;$('done').hidden=!!q;
+ $('start').textContent=n?'Resume':'Begin listening';
+ if(!q){if(run.revealed)show();return}if(active)play()
+}
+function vote(j,removeMix=false){
+ if(!active||!queue.length||run.revealed)return;
+ const t=queue[0];run.log.push({...t,...(removeMix?(j===null?{dropBoth:true}:{drop:t.pair[j]}):j===null?{tie:true,win:null}:{win:t.pair[j]})});
+ $('note').textContent=removeMix?'Removed '+(j===null?'both mixes':j?'B':'A')+' for '+groups[t.g]+'.':'';store();render()
+}
+$('start').onclick=()=>{active=true;render()};
+$('undo').onclick=()=>{if(run.log.length&&!run.revealed){run.log.pop();$('note').textContent='Last choice undone.';store();render()}};
+$('pause').onclick=()=>{if(src){let t=now();stop();pos=t;tick()}else play(pos)};
+$('again').onclick=()=>play();$('skip').onclick=()=>{if(now()<10)play(10)};
+$('tie').onclick=()=>vote(null);$('va').onclick=()=>vote(0);$('vb').onclick=()=>vote(1);$('both').onclick=()=>vote(null,true);$('ha').onclick=()=>vote(0,true);$('hb').onclick=()=>vote(1,true);
+window.onkeydown=e=>{if(!active||!queue.length||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ let id=({KeyD:'loveA',KeyK:'loveB',KeyT:'tie',KeyF:'va',KeyJ:'vb',Space:'skip',KeyR:'both',KeyX:'ha',KeyM:'hb'})[e.code];if(id){e.preventDefault();if(!e.repeat)$(id).click()}};
+function score(){
+ const votes=run.log.filter(t=>t.ref===undefined&&t.win!==undefined);
+ function table(pool,group){
+ const rows=votes.filter(t=>(group===2||t.g===group)&&t.pair.every(i=>pool.includes(i)));
+ return pool.map(i=>{
+ const x=rows.filter(t=>t.pair.includes(i)),w=x.reduce((a,t)=>a+(t.tie ? .5 : Number(t.win===i)),0);
+ return {i,w,n:x.length}
+ }).sort((a,b)=>b.w-a.w)}
+ const checks=run.log.filter(t=>t.ref!==undefined&&t.win!==undefined);
+ const hearts=groups.map((_,g)=>pack.labels.map((_,i)=>{let seen=run.log.filter(t=>t.g===g&&t.ref===undefined&&t.pair.includes(i));return {count:seen.filter(t=>run.hearts?.[t.id]?.includes(i)).length,seen:seen.length}}));
+ const passages=pack.names.map((name,c)=>{
+ const x=votes.filter(t=>t.c===c),r=checks.filter(t=>t.c===c);
+ return {name,a:x.filter(t=>t.win===t.pair[0]).length,b:x.filter(t=>t.win===t.pair[1]).length,ties:x.filter(t=>t.tie).length,matched:r.filter(t=>run.log.find(z=>z.id===t.ref)?.win===t.win).length,reversed:r.length}});
+ return {passages,shared:table(alive,2),groups:pools.map((p,g)=>table(p,g)),heartsByGroup:hearts,checks:groups.map((_,g)=>{let x=checks.filter(t=>t.g===g);return {same:x.filter(t=>run.log.find(a=>a.id===t.ref)?.win===t.win).length,total:x.length}}),ties:votes.filter(t=>t.tie).length}
+}
+function show(){
+ $('reveal').hidden=true;$('quiet').hidden=false;let q=score(),root=$('rank');root.replaceChildren();
+ function add(tag,text){let e=document.createElement(tag);e.textContent=text;root.append(e);return e}
+ add('p','One point per win, half per tie. Hearts show keepers per appearance. Reversed checks are separate.');
+ [q.shared,...q.groups].forEach((rows,j)=>{
+ add('h3',['Shared default',...groups][j]);let rank,prev;
+ if(rows.length<2)add('p',rows.length?'Only one style remains.':'No styles remain in this group.');
+ rows.forEach(({i,w,n},k)=>{if(prev!==w)rank=k+1;prev=w;const h=j?q.heartsByGroup[j-1][i]:null;
+ add('div',rank+' · '+pack.labels[i]+'   '+(n?w+'/'+n:'')+(h?'   ♥ '+h.count+'/'+h.seen:''))});
+ if(j){let chk=q.checks[j-1];add('p','Reversed checks matched '+chk.same+'/'+chk.total+' · Removed: '+(pack.labels.filter((_,i)=>!pools[j-1].includes(i)).join(', ')||'none'))}
+ });
+ add('h3','Order checks');
+ q.passages.forEach(p=>add('p',p.name+' · A '+p.a+' / B '+p.b+' / Tie '+p.ties+' · Repeats '+(p.reversed?p.matched+'/'+p.reversed:'—')));
+ add('h3','Listen again');let clips=add('section',''),current=add('p',pack.names[0]);
+ pack.names.forEach((name,c)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{stop();preview=c;current.textContent=name};clips.append(b)});
+ pack.labels.forEach((label,i)=>{let row=add('div',label),btn=document.createElement('button');btn.textContent='Listen';btn.onclick=()=>{play(0,i);current.textContent=pack.names[preview]+' · '+label};row.append(btn)});
+}
+$('reveal').onclick=()=>{run.revealed=true;$('note').textContent='';store();show()};
+$('quiet').onclick=()=>{stop();$('note').textContent=''};
+function report(){return JSON.stringify({id:pack.id,clips:pack.names,labels:run.revealed?pack.labels:undefined,...score(),...run},null,2)}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'application/json'}));a.download='Refinement-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('note').textContent='Results copied.'}catch{$('save').click()}};
+window.addEventListener('pagehide',()=>{if(src&&queue.length)$('pause').click();else stop()});
+</script></html>
