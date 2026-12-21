@@ -233,6 +233,29 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
 .bandReader iframe{display:block;width:100%;height:100%;border:0}
 .bandReader button{position:absolute;top:8px;left:8px;z-index:1}
 @media(max-width:420px){.summary{grid-template-columns:minmax(0,1fr) 2.25rem auto;gap:.2rem}.summary .disclosure{display:none}.songlinks{grid-template-columns:repeat(3,37px)}}
+.songlinks a{grid-column:3;grid-row:1;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.songlinks a.take{grid-column:2}
+.songlinks a{position:relative;display:grid;place-items:center;height:44px;text-decoration:none;font-size:.85rem;border-radius:.45rem}
+.songlinks a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.songlinks a:focus-visible{outline:2px solid var(--ink)}
+.songlinks .yt,.songlinks .take::before{width:28px;height:28px;border-radius:8px;grid-area:1/1}
+.songlinks .yt{display:grid;place-items:center;background:#ef0931}
+.songlinks .yt::before{content:"";width:11px;height:13px;background:white;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(1px)}
+.songlinks .take::before{content:"";background:var(--ink)}
+.songlinks .take::after{content:"";grid-area:1/1;width:18px;height:18px;border-radius:50%;color:var(--paper);background:radial-gradient(circle,var(--ink) 14%,currentColor 15% 23%,var(--ink) 24% 29%,transparent 30%),conic-gradient(from 30deg,currentColor 12%,transparent 12% 18%,currentColor 18% 62%,transparent 62% 68%,currentColor 68%);box-shadow:inset 0 0 0 1px currentColor}
+.songlinks.liveLinks{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;--paper:#fff;--ink:#202028;--card:#fafafa;--line:#c4c4cb;--draft:#875000}
+.songlinks.liveLinks a{width:44px;height:44px;color:#202028;flex:none;background:#fafafa;box-sizing:border-box}
+.songlinks.liveLinks a:hover{background:#e6e4f7}
+.songlinks.liveLinks .lookup:after{content:'⌕';position:absolute;right:0;bottom:0;border-radius:50%;line-height:17px;text-align:center;font-weight:600;width:17px;background:white;color:black}
+.songlinks.liveLinks a.bandVideo:after{content:'TS';position:absolute;right:0;bottom:0;border-radius:3px;font:bold 10px/14px sans-serif;background:#6742a5;padding:0 2px;color:white}
+
+#stage .stageStrip{flex-wrap:wrap;gap:.4rem;margin:.4rem 0}#stage .stageStrip p{margin:0}#stretch{width:auto;min-height:38px;height:auto;padding:.28rem .64rem;font-weight:600}
+#songEdit{font:1rem/1.4 var(--sans);color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:min(94vw,640px);width:100%;padding:0;max-height:91dvh;overscroll-behavior:contain}#songEdit::backdrop{background:#120b2699}
+#songEdit .line{position:sticky;top:0;background:var(--paper);padding:.7rem 1rem;z-index:2;border-bottom:1px solid var(--line)}#songEdit h2{font:600 1.15rem var(--sans);margin:0}
+#songEdit .line:last-child{top:auto;bottom:0;border-top:1px solid var(--line)}
+.editGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;padding:1rem}.editGrid label{display:grid;gap:.28rem;font-weight:600;min-width:0}.editGrid .wide{grid-column:1/-1}.editGrid label[hidden]{display:none}
+.editGrid :is(input,select,textarea){width:100%;font:400 16px var(--sans);color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6rem;min-width:0}.editGrid textarea{resize:vertical;min-height:4rem}
+#songEdit .saveSong,button.pencil,#stage button.pencil{background:#653caf;color:white;border:none;border-radius:9px;flex:none}button.pencil,#stage button.pencil{width:40px;height:40px;min-height:40px;display:inline-grid;place-items:center;padding:0}.inside .pencil{margin-left:.5rem}
 </style>
 </head>
 <body>
@@ -265,12 +288,7 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
     <div id="book" hidden>
       <div class="overview">
         <section><div class="line"><h2>This rehearsal</h2>
-          <button id="stretch" type="button" aria-label="Stretch goal" aria-pressed="false" aria-controls="agenda" disabled>
-            <svg width="20" height="18" viewBox="0 0 24 22" aria-hidden="true" fill="currentColor">
-              <path d="M17 0.8C18.1 5.7 18.8 6.4 23.6 7.5C18.8 8.6 18.1 9.3 17 14.2C15.9 9.3 15.2 8.6 10.4 7.5C15.2 6.4 15.9 5.7 17 .8Z"/>
-              <path d="M1.5 17.5Q4.3 11.7 11.8 10M6 20.4Q8.3 15.5 13.2 13.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </button></div><ol id="agenda" aria-live="polite"></ol>
+          <button id="stretch" type="button" aria-label="Start rehearsal">Start →</button></div><ol id="agenda" aria-live="polite"></ol>
 
           </section>
         <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
@@ -295,7 +313,7 @@ dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0
       </section>
     </div>
     <noscript>Enable JavaScript to load the rehearsal book.</noscript>
-    <dialog id="stage" aria-label="Stage mode"><article>
+    <dialog id="songEdit" aria-label="Edit Tasty Shapes"></dialog><dialog id="stage" aria-label="Stage mode"><article>
       <div class="stagehead"><span id="position"></span>
         <button id="smaller" aria-label="Smaller chart text">A−</button><button id="larger" aria-label="Larger chart text">A+</button>
         <button id="full" hidden aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button><button id="close">Close</button></div>
@@ -420,7 +438,7 @@ function keyBadge(key){
   return hint(el('span','key',key),key==='—'?'Key unconfirmed':'Key · '+label);
 }
 function songHeading(tag,s){
-  return hint(el(tag,'',s.title),'Song · '+s.title+' · '+levels[s.level]+' · '+s.type);
+  return hint(el(tag,'',s.chartTitle||s.title),'Song · '+s.title+' · '+levels[s.level]+' · '+s.type);
 }
 // Read only the band-facing list and rehearsal plan. Never render sheet text as markup.
 const feed='https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq';
@@ -468,6 +486,68 @@ function updateTunes(){
  }catch{}
 }
 updateTunes();
+const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3aHcvHLVHIn4psBtlh42eyONcDDpVxx1IanoM9qiGA52ynew/exec';
+async function latestBand(){
+ if(!globalThis.location?.hostname||navigator.onLine===false)return null;
+ try{
+ const r=await fetch('https://docs.google.com/spreadsheets/d/1mlCPlhBlUEbG6jNY_cpuMWBV4KzxAdA7MSk0mZzd4bI/gviz/tq?gid=201126542&headers=0&range=A1:E&tqx=out:json&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)});
+ const raw=await r.text(),rows=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).table.rows;
+ if(rows[0]?.c[0]?.v!=='ID')return null;
+ const book={revision:0,charts:{},receipts:new Set(),aliases:{}};
+ for(const row of rows.slice(1)){
+ const [id,title,,json,uid]=row.c.map(c=>c?.v);
+ if(!id)continue;
+ if(!/^(t\d+|goals|plan)$/.test(id)||!json||!uid)throw Error('Revision incomplete');
+ const v=JSON.parse(json);
+ v.rev=(book.charts[id]?.rev||0)+1;
+ book.charts[id]=v;book.receipts.add(uid);book.revision++;
+ if(id[0]==='t')book.aliases[title]=id;
+ }
+ return book;
+ }catch{return null}
+}
+function reviewUpdate(payload,done,notice){
+ const uid=crypto.randomUUID(),raw=JSON.stringify({...payload,uid});
+ if(raw.length>46000){notice('Draft too large for this publisher.');return}
+ const bytes=new TextEncoder().encode(raw);
+ let str='';for(const b of bytes)str+=String.fromCharCode(b);
+ const link=document.createElement('a');link.target='_blank';link.rel='noopener noreferrer';
+ link.href=publisher+'#'+btoa(str).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');link.click();
+ notice('Review and save in Google. Waiting for confirmation…');
+ let busy=false,n=0;
+ async function poll(){
+ if(document.hidden||busy)return;
+ busy=true;const book=await latestBand();busy=false;
+ if(book?.receipts.has(uid)){stop();done(book)}
+ else if(++n>=36){stop();notice('No confirmation yet. Check Google and refresh before retrying.')}
+ }
+ function stop(){clearInterval(timer);window.removeEventListener('focus',poll)}
+ const timer=setInterval(poll,4000);window.addEventListener('focus',poll);
+ return stop;
+}
+
+let published=null;
+function chartValues(s){
+ const id=bandCatalog[tuneName(s.title)],rec=published?.charts[id],f=rec?.data?.barEdits?.fields;
+ if(!rec)return s;
+ return {...s,key:rec.key||s.key,chartTitle:f?.title||s.title,feel:f?.feel??s.feel,start:f?.begin??s.start,first:f?.vocal??s.first,features:f?.solo??s.features,back:f?.return??s.back,end:f?.finish??s.end,next:f?.next??s.next};
+}
+function acceptPublished(b){
+ if(!b||published&&published.revision>=b.revision)return;
+ const previous=published;published=b;
+ for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
+ if(previous&&data&&b.revision>previous.revision){if($('stage').open)afterStage=true;else refresh();}
+ if(!data||!b.revision)return;
+ overview();const expanded=shown.find((v,i)=>$('list').children[i]?.open)?.title;
+ render();
+ const idx=shown.findIndex(s=>s.title===expanded);
+ if(idx>=0)$('list').children[idx].open=true;
+}
+function refreshPublished(fresh){if(!document.hidden)latestBand(fresh).then(acceptPublished)}
+setInterval(()=>refreshPublished(false),60000);
+document.addEventListener('visibilitychange',()=>refreshPublished(true));
+refreshPublished(true);
+
 function refreshTunes(){
  updateTunes();if(!data)return;
  for(const a of document.querySelectorAll('.chartLink')){
@@ -478,11 +558,12 @@ function refreshTunes(){
 window.addEventListener('storage',e=>{if(e.key==='rb1:imports'||e.key==='rb1:notes'||!e.key)refreshTunes()});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshTunes()});
 function bandLink(s,icon=false){
+ s=chartValues(s);
  const name=tuneName(s.title),id=bandCatalog[name]||myTunes.get(name);
  if(typeof id!=='string')return;
  const key=/^[A-G][#b♯♭]?m?$/.test(s.key)?s.key:'';
  let draft=drafts.has(id);
- try{draft=JSON.parse(localStorage.getItem('rb1:notes')||'{}')[id]?.tentative??draft}catch{}
+ draft=published?.charts[id]?.data?.notes?.tentative??draft;
  const label=(draft?'Tentative chart':'Chart')+' · '+(key||'Source key');
  const a=hint(el('a','chartLink',icon?'':label),label);
  a.setAttribute('aria-label',label+' · '+s.title);
@@ -494,13 +575,20 @@ function bandLink(s,icon=false){
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();dismiss();
   const modal=el('dialog','bandReader'),frame=el('iframe'),back=el('button','','← Songbook');
-  frame.title=s.title+' · Chart';frame.src=a.href;
+  frame.title=s.title+' · Chart';const target=new URL(a.href);
+  if(stage.open){
+   const list=queue.map(v=>[bandCatalog[tuneName(v.title)],v.key].join(':')).join(',');
+   const params=new URLSearchParams(target.hash.slice(1));params.set('order',list);params.set('at',stageIndex);target.hash=params;
+  }
+  frame.src=target.href;
   back.onclick=()=>modal.close();
   modal.append(back,frame);document.body.append(modal);
   const receive=event=>{
    if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
    if(event.data==='chart-ready'){back.hidden=true;frame.focus()}
+   if(event.data?.type==='band-position'&&stage.open&&Number.isInteger(event.data.index)&&queue[event.data.index])openStage(event.data.index,queue);
    if(event.data==='chart-close')modal.close();
+   if(event.data?.type==='band-published')refreshPublished(true);
   };
   window.addEventListener('message',receive);
   modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove();refreshTunes()};
@@ -523,7 +611,7 @@ async function getBook(){
   const songs=rows.filter(r=>r[2]&&r[1]).map(([symbol,l,title,key,feel,start,features,back,end,next,,,,,,,score,ref,take,video,first])=>{
     const level=Number(l),type=types[symbols.indexOf(symbol)]||types[3];
     if(!levels[level])throw Error('Unknown level');
-    return {title,level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
+    return {title,cells:rows.find(r=>r[2]===title),artist:rows.find(r=>r[2]===title)?.[13]||'',level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
   // Allocate whole slots in category order, matching the workbook.
   let points=0;
@@ -533,7 +621,7 @@ async function getBook(){
     return Math.round(points*45/100)-previous;
   });
   if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>45))throw Error('Incomplete book');
-  return {songs,goals,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
+  return {songs,goals,ratios:head.slice(0,3).map(r=>Number(r[0])),jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 const requestedView=new URLSearchParams(location.search).get('view');
 let view=['Category','Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Progress';
@@ -570,15 +658,22 @@ function breakdown(){
     box.append(row);
   }
 }
-let stretchTitle='';
-function stretchPick(active,agenda,goals){
-  if(agenda.length!==3&&agenda.length!==4)return;
-  const gap=s=>{
-    const goal=goals[types.indexOf(s.type)];
-    return goal?1-active.filter(x=>x.type===s.type&&x.level===1).length/goal:0;
-  };
-  const available=active.filter(s=>s.level===2&&s.key&&s.key!=='—'&&!agenda.includes(s));
-  return available.sort((a,b)=>gap(b)-gap(a))[0];
+function rehearsalFive(active,plan,jam,goals){
+ const picks=Array.from(new Set([jam,...plan].filter(Boolean))).slice(0,5);
+ const closing=plan[3]?.level===1&&plan[3]!==jam?plan[3]:null;
+ const gap=s=>{
+  const goal=goals[types.indexOf(s.type)];
+  return goal?1-active.filter(x=>x.type===s.type&&x.level===1).length/goal:0;
+ };
+ while(picks.length<5){
+  const pool=active.filter(v=>!picks.includes(v));
+  if(!pool.length)break;
+  const priority=s=>s.level===2&&s.key&&s.key!=='—'?0:s.level===3&&s.key&&s.key!=='—'?1:s.level===2?2:s.level===1?3:4;
+  const last=picks.length===4&&!closing;
+  pool.sort((a,b)=>Number(last&&b.level===1)-Number(last&&a.level===1)||priority(a)-priority(b)||gap(b)-gap(a));
+  picks.splice(picks.length-Number(!!closing),0,pool[0]);
+ }
+ return picks;
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
@@ -606,27 +701,16 @@ function overview(){
   $('agenda').replaceChildren();
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
-  const agenda=jam?[jam,...plan.filter(s=>s!==jam)]:plan;
-  const extra=stretchPick(active,agenda,data.goals),toggle=$('stretch');
-  if(!extra||stretchTitle!==extra.title)stretchTitle='';
-  toggle.disabled=!extra;
-  toggle.onclick=null;
-  hint(toggle,'Add an extra song when the plan has three or four songs and another rehearsal song has a confirmed key.');
-  toggle.setAttribute('aria-pressed',String(!!stretchTitle));
-  if(extra){
-    hint(toggle,stretchTitle?'Remove '+extra.title+' from this rehearsal':'Add '+extra.title+' as an optional rehearsal song');
-    toggle.onclick=()=>{stretchTitle=stretchTitle?'':extra.title;overview()};
-    if(stretchTitle){
-      const last=agenda[agenda.length-1];
-      const closing=last===plan[3]&&last.level===1;
-      agenda.splice(agenda.length-Number(closing),0,extra);
-    }
-  }
+  const manual=published?.charts.plan?.plan?.map(title=>data.songs.find(s=>s.title===title)||data.songs.find(s=>bandCatalog[tuneName(title)]&&bandCatalog[tuneName(title)]===bandCatalog[tuneName(s.title)]));
+  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.goals);
+  agendaNow=agenda;
   const rehearsal=[];
+  const startPlan=$('stretch');startPlan.disabled=!agenda.length;
+  startPlan.onclick=()=>openStage(0,rehearsal);
   agenda.forEach((song,index)=>{
-    const opening=song===jam,closer=song===plan[3]&&song.level===1;
-    const slot=opening&&!plan.includes(jam)?0:index+Number(!jam||plan.includes(jam));
-    const taskLabel=song===extra?'Stretch goal':opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
+    song=chartValues(song);const opening=song.title===jam?.title,closer=index===4&&song.level===1;
+    const slot=index+1;
+    const taskLabel=opening?(song.level===2?'Jam + rehearse':'Warm-up jam'):closer?'Closer':levels[song.level];
     const cue=song.level!==1&&song.next&&song.next!=='—'?' · '+song.next:'';
     const li=el('li','l'+song.level),button=el('button'),task=el('span','task');
     const detail=el('small');
@@ -808,7 +892,7 @@ $('sort').onclick=()=>{
 };
 function render(){
   const q=clean($('query').value),l=$('level').value,t=$('type').value;
-  shown=data.songs.filter(s=>(l==='all'||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title).includes(q));
+  shown=data.songs.map(chartValues).filter(s=>(l==='all'||(l==='active'?s.level<=4:s.level===+l))&&(t==='all'||s.type===t)&&clean(s.title+" "+(s.chartTitle||"")).includes(q));
   if(alphabetical)shown.sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true}));
   $('count').textContent=shown.length+(shown.length===1?' song':' songs');
   $('perform').disabled=!shown.length;
@@ -833,7 +917,7 @@ function render(){
     summary.append(name,keyBadge(s.key),songLinks(s),disclosure);
     const box=el('div','inside'),btn=el('button','','Stage mode');
     hint(btn,'Start Stage mode here and follow the filtered song order.');
-    btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
+    btn.onclick=()=>openStage(i);box.append(btn,pencil('Edit '+s.title,()=>editSong(s)));row.append(summary,cues(s),media(s),box);$('list').append(row);
   });
   if(!shown.length){
     const all=el('button','','Search all songs');all.onclick=()=>{$('level').value='all';$('type').value='all';render();$('query').focus()};
@@ -842,14 +926,36 @@ function render(){
     $('list').append(el('p','','No matches in this selection.'),all);
   }
 }
+
+function stageResources(box,s){
+ box.classList.add('liveLinks');
+ const add=(url,kind,label)=>{
+  if(!url)return;
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.title=label;a.className=kind;
+  a.setAttribute('aria-label',label+' · '+s.title);
+  if(kind==='score'||kind==='ref')a.textContent=kind==='score'?'PDF':'Ref';
+  else if(kind!=='take'){const icon=document.createElement('span');icon.className='yt';a.append(icon)}
+  box.append(a);
+ };
+ add(s.take,'take','Last recording');
+ if(s.video)add(s.video,'bandVideo','Band video');
+ if(s.ref&&s.ref!==s.video)add(s.ref,youtube(s.ref)?'youtube':'ref',youtube(s.ref)?'YouTube reference':'Reference');
+ if(!s.video&&!youtube(s.ref))add('https://www.youtube.com/results?search_query='+encodeURIComponent([s.title,s.artist].filter(Boolean).join(' ')),'lookup','Search YouTube');
+ if(s.score)add(s.score,'score','Sheet music');
+ return box;
+}
+
 function openStage(i,sequence=shown){
   queue=sequence;
   if(i<0||i>=queue.length)return;
   const direction=Math.sign(i-stageIndex);
-  stageIndex=i;const s=queue[i],heading=el('div','line');
+  stageIndex=i;const s=chartValues(queue[i]),heading=el('div','line');
   heading.append(songHeading('h2',s),keyBadge(s.key));
   const feel=el('p');if(s.feel)hint(feel,'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/, '')).append(feelLabel(s.feel));
-  $('chart').replaceChildren(heading,...(s.feel?[feel]:[]),cues(s),media(s));
+  const icons=el('span','songlinks'),chartButton=bandLink(s,true);
+  if(chartButton)icons.append(chartButton);
+  const strip=el('div','line stageStrip');strip.append(feel,stageResources(icons,s),pencil('Edit '+s.title,()=>editSong(s)));
+  $('chart').replaceChildren(heading,strip,cues(s));
   stageHeader();
   const chart=$('chart');
   if(!stage.open){
@@ -861,10 +967,10 @@ function openStage(i,sequence=shown){
 }
 function stageHeader(){
   const i=stageIndex,s=queue[i];
-  for(const [id,item,label,edge] of [['prev',queue[i-1],'← Previous','First song'],['next',queue[i+1],'Next →','Last song']]){
-    const button=$(id);
+  for(const [id,rawItem,label,edge] of [['prev',queue[i-1],'← Previous','First song'],['next',queue[i+1],'Next up →','Last song']]){
+    const item=rawItem&&chartValues(rawItem),button=$(id);
     button.replaceChildren();
-    if(item)button.append(el('small','',label+(item.key&&item.key!=='—'?' · '+item.key:'')),el('b','',item.title));
+    if(item)button.append(el('small','',label+(item.key&&item.key!=='—'?' · '+item.key:'')),el('b','',item.chartTitle||item.title));
     else button.append(edge);
   }
   const position=$('position');
@@ -958,6 +1064,85 @@ function resetList(){
 $('query').oninput=resetList;$('type').onchange=resetList;$('level').onchange=resetList;
 const shellReady=navigator.serviceWorker?
   navigator.serviceWorker.register('./songbook-sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
+let agendaNow=[],stopSong,afterStage=false;
+const editor=$('songEdit');
+function pencil(label,action){
+ const b=el('button','pencil');b.type='button';b.setAttribute('aria-label',label);b.title=label;
+ b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>';
+ b.onclick=action;return b;
+}
+function editSong(item){
+ const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)];
+ const song=data.songs.find(s=>s.title===item.title),base=published;
+ if(!id||!base||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
+ const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
+ const payload={id,title,rev:base.charts[id]?.rev||0};
+ const grid=el('div','editGrid'),head=el('div','line'),foot=el('div','line'),note=el('small','','Public update · Requires Google Sheets edit access'),close=el('button','','Cancel'),save=el('button','saveSong','Review in Google ↗');
+ head.append(el('h2','',title),close);foot.append(note,save);editor.replaceChildren(head,grid,foot);
+ let build;
+ function field(name,value,options,wide=false,multi=false){
+ const label=el('label',wide?'wide':''),input=el(options?'select':multi?'textarea':'input');
+ if(options){
+ for(const o of options){const [key,label]=Array.isArray(o)?o:[o,o];input.add(new Option(label,key))}
+ if(!Array.from(input.options).some(o=>o.value===value))input.add(new Option(value||'—',value));
+ }
+ input.value=value;input.maxLength=2500;
+ label.append(el('span','',name),input);grid.append(label);return input;
+ }
+ if(id==='goals'){
+ const list=types.slice(0,3).map((t,i)=>field(t,String(Math.round(data.ratios[i]*100)),Array.from({length:11},(_,i)=>[String(i*10),i*10+'%']),true));
+ const before=data.ratios;
+ build=()=>{const goals=list.map(x=>Number(x.value));if(goals.reduce((a,b)=>a+b)!==100)throw Error('Targets must add up to 100%.');return {goals,before}};
+ }else if(id==='plan'){
+ const options=data.songs.map(s=>s.title).sort(),list=agendaNow.map((s,i)=>field('Song '+(i+1),s.title,options,true));
+ const auto=el('button','wide','Use automatic picks');grid.append(auto);
+ auto.onclick=()=>{auto.classList.toggle('saveSong');for(const x of list)x.disabled=auto.classList.contains('saveSong');auto.textContent=list[0].disabled?'Automatic · switch to manual':'Use automatic picks'};
+ build=()=>{const plan=list.map(x=>x.value);if(list[0].disabled)return {plan:[]};if(new Set(plan).size!==5)throw Error('Pick five different songs.');return {plan}};
+ }else{
+ const cells=song.cells,inputs={},add=(i,label,opts,wide,multi)=>inputs[i]=field(label,cells[i]||'',opts,wide,multi);
+ add(2,'Title');add(13,'Artist');add(0,'Category',types.map((t,i)=>[symbols[i],t]));add(1,'Readiness',levels.slice(1).map((t,i)=>[String(i+1),t]));
+ add(3,'Band key',['—',...'C C# Db D D# Eb E F F# Gb G G# Ab A A# Bb B'.split(' ').flatMap(v=>[v,v+'m'])]);
+ const raw=cells[4]||'',arrow=raw.match(/^[↑↗→↘↓]/)?.[0]||'',style=raw.slice(arrow.length).trim();
+ const tempo=field('Tempo',arrow,[['','—'],['↓','↓ Slow'],['↘','↘ Relaxed'],['→','→ Medium'],['↗','↗ Brisk'],['↑','↑ Fast']]);
+ const feel=field('Feel',style,['','Swing','Shuffle','Bossa','Groove','NOLA','Afro-Latin','Funk','Ballad','Waltz','Latin',...new Set(data.songs.map(s=>s.feel.replace(/^[↑↗→↘↓]\s*/,'')).filter(v=>v.includes('('))),'Custom…']);
+ const custom=field('Custom feel','');feel.onchange=()=>custom.parentNode.hidden=feel.value!=='Custom…';feel.onchange();
+ for(const [i,label] of [[5,'Start'],[20,'First vocal'],[6,'Solos in order · instruments and repeats'],[7,'Vocal return'],[8,'Finish'],[9,'Next rehearsal']])add(i,label,null,true,true);
+ for(const [i,label] of [[16,'Score'],[17,'Reference'],[18,'Last recording'],[19,'Band YouTube']]){add(i,label+' URL',null,true);inputs[i].type='url'}
+ build=()=>{
+ const changes={};inputs[4]={value:[tempo.value,feel.value==='Custom…'?custom.value:feel.value].filter(Boolean).join(' ')};
+ for(const [i,input] of Object.entries(inputs)){
+ const v=input.value.trim(),old=cells[i]||'';
+ if(old===v)continue;
+ if(/^=/.test(v)||i==='2'&&!v)throw Error('Check the title and remove any leading = signs.');
+ if(i>=16&&i<=19&&v&&!(i==='19'?youtube(v):safe(v)))throw Error('Use a Google Drive or YouTube link.');
+ changes[i]=[old,v];
+ }
+ if(!Object.keys(changes).length)throw Error('No changes yet.');
+ return {changes};
+ };
+ }
+ close.onclick=()=>editor.close();editor.onclose=()=>stopSong?.();
+ save.onclick=()=>{
+ try{
+ stopSong?.();stopSong=reviewUpdate({...payload,...build()},book=>{
+ editor.close();acceptPublished(book);if(stage.open)reloadStage();else refresh();
+ },msg=>note.textContent=msg);
+ }catch(e){note.textContent=e.message}
+ };
+ editor.showModal();
+}
+async function reloadStage(){
+ try{
+ const fresh=await getBook();if(!stage.open)return refresh();
+ data=fresh;
+ queue.forEach((s,i)=>{const found=data.songs.find(v=>bandCatalog[tuneName(v.title)]===bandCatalog[tuneName(s.title)]&&bandCatalog[tuneName(s.title)]);if(found)queue[i]={...s,...found}});
+ openStage(stageIndex,queue);afterStage=true;
+ }catch{afterStage=true}
+}
+stage.addEventListener('close',()=>{if(afterStage){afterStage=false;refresh()}});
+$('stretch').before(pencil('Edit rehearsal order',()=>editSong('plan')));
+$('total').after(pencil('Edit category targets',()=>editSong('goals')));
+
 async function refresh(){
   if(loading||$('stage').open)return;
   loading=true;$('refresh').disabled=true;$('status').textContent='Checking the rehearsal book…';
@@ -980,7 +1165,7 @@ async function refresh(){
   });
   await loadShow();
 }
-$('refresh').onclick=refresh;
+$('refresh').onclick=()=>{refreshPublished(true);refresh()};
 refresh().then(()=>{if(location.hash==='#stretch')$('stretch').scrollIntoView({block:'center'});else if(requestedView&&view!=='Progress')$('total').closest('section').scrollIntoView({block:'center'})});
 </script>
 </body>
