@@ -794,7 +794,7 @@ function acceptPublished(b){
  const previous=published;published=b;
  for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
  if(data&&previous&&b.revision>previous.revision){
- if($('stage').open){afterStage=true;reloadStage(false)}else refresh();
+ if($('stage').open){afterStage=true;reloadStage();return}else refresh();
 }
  if(!data||!b.revision)return;
  overview();const expanded=shown.find((v,i)=>$('list').children[i]?.open)?.title;
@@ -946,6 +946,14 @@ function rehearsalFive(active,plan,jam,goals){
  }
  return picks;
 }
+function rehearsalOrder(){
+  const active=data.songs.filter(s=>s.level<5);
+  const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
+  const jam=active.find(s=>s.title===data.jam);
+  const manual=published?.charts.plan?.plan?.map(title=>data.songs.find(s=>s.title===title)||data.songs.find(s=>bandCatalog[tuneName(title)]&&bandCatalog[tuneName(title)]===bandCatalog[tuneName(s.title)]));
+  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.goals);
+  return agenda;
+}
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
   $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
@@ -970,10 +978,7 @@ function overview(){
   breakdown();
   $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
-  const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
-  const jam=active.find(s=>s.title===data.jam);
-  const manual=published?.charts.plan?.plan?.map(title=>data.songs.find(s=>s.title===title)||data.songs.find(s=>bandCatalog[tuneName(title)]&&bandCatalog[tuneName(title)]===bandCatalog[tuneName(s.title)]));
-  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.goals);
+  const agenda=rehearsalOrder();
   agendaNow=agenda;
   const rehearsal=[];
   const startPlan=$('stretch');startPlan.disabled=!agenda.length;
@@ -1276,7 +1281,7 @@ function stageHeader(){
   const position=$('position');
   position.replaceChildren();
   const notice=$('stageNotice');
-  notice.textContent=queue===showQueue?showWarning:'';
+  notice.textContent=queue===showQueue?showWarning:s.rehearsal&&queue.orderChanged?'Rehearsal changed · Back to open the new order':'';
   notice.hidden=!notice.textContent;
   if(queue===showQueue)position.append(showTitle+' · ');
   position.append((i+1)+' / '+queue.length,statusText(s.level));
@@ -1847,14 +1852,27 @@ function editSong(item,live=false){
  editor.showModal();
 }
 let stageRequest=0;
-async function reloadStage(redraw=true){
+async function reloadStage(){
  const request=++stageRequest,sequence=queue;
  try{
  const fresh=await getBook();if(request!==stageRequest||sequence!==queue)return;
  if(!stage.open)return refresh();
  data=fresh;
- queue.forEach((s,i)=>{const found=data.songs.find(v=>bandCatalog[tuneName(v.title)]===bandCatalog[tuneName(s.title)]&&bandCatalog[tuneName(s.title)]);if(found)queue[i]={...s,...found}});
- if(redraw)openStage(stageIndex,queue);else stageHeader();afterStage=true;
+ const idOf=s=>bandCatalog[tuneName(s.title)]||s.title;
+ const active=queue[stageIndex],byId=new Map(data.songs.map(s=>[idOf(s),s]));
+ if(active.rehearsal){
+  const next=rehearsalOrder(),at=next.findIndex(s=>idOf(s)===idOf(active));
+  queue.orderChanged=at<0;
+  if(at>=0){
+   queue.splice(0,queue.length,...next.map(song=>({...song,rehearsal:true})));
+   stageIndex=at;
+  }
+ }
+ queue.forEach((s,i)=>{const found=byId.get(idOf(s));if(found)queue[i]={...s,...found}});
+ const top=$('chart').scrollTop;
+ openStage(stageIndex,queue);
+ $('chart').scrollTop=top;
+ afterStage=true;
  }catch{afterStage=true}
 }
 stage.addEventListener('close',()=>{if(afterStage){afterStage=false;refresh()}});
