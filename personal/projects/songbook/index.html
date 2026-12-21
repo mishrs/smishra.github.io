@@ -523,12 +523,12 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
           <button id="stretch" type="button" aria-label="Start rehearsal">Start →</button></div><ol id="agenda" aria-live="polite"></ol>
 
           </section>
-        <section><div class="line"><h2>Target 45</h2><span id="total" class="total"></span></div>
+        <section><div class="line"><h2>Song mix</h2><span id="total" class="total"></span></div>
           <div class="views" role="group" aria-label="Target breakdown">
-            <button type="button" data-view="Progress" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Progress</button><button type="button" data-view="Category" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Category</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
+            <button type="button" data-view="Progress" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Active</button><button type="button" data-view="Category" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ready</button><button type="button" data-view="Feel" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>Feel</button><button type="button" data-view="Tempo" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 9 3h6l5 18ZM6 16h12M12 16l7-12M14 8l4 2"/></svg>Tempo</button><button type="button" data-view="Level" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V4" stroke-width="3"/></svg>Level</button>
           </div>
           <div id="distribution" aria-live="polite" hidden></div>
-          <div id="goalDetail" aria-label="Progress toward targets"><div id="bars"></div><div id="keyLegend" class="legend"><button data-level="1"><i class="dot l1"></i>Ready</button><button data-level="2"><i class="dot l2"></i>Rehearse</button><button data-level="3"><i class="dot l3"></i>Prep</button><span><i class="dot"></i>Open</span></div></div>
+          <div id="goalDetail" aria-label="Category mix"><div id="bars"></div><div id="keyLegend" class="legend"><button data-level="1"><i class="dot l1"></i>Ready</button><button data-level="2"><i class="dot l2"></i>Rehearse</button><button data-level="3"><i class="dot l3"></i>Prep</button><button data-level="4"><i class="dot l4"></i>Vibe check</button></div></div>
           <div id="warning" class="small"></div>
         </section>
       </div>
@@ -537,7 +537,7 @@ body:not(.editingBand) #stage .stageStrip button.pencil{display:inline-grid!impo
         <div class="tools">
           <input id="query" type="search" placeholder="Find a song" aria-label="Search song titles" autocomplete="off">
           <button id="sort" aria-pressed="false" aria-label="Sort alphabetically">A–Z</button>
-          <select id="level" aria-label="Filter by level"><option value="active">Target 45</option><option value="all">All songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="stretch">Stretch auditions</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
+          <select id="level" aria-label="Filter by level"><option value="active">Active songs</option><option value="all">All songs</option><optgroup label="Auditions"><option value="first">Audition first</option><option value="develop">Development</option><option value="stretch">Stretch auditions</option><option value="last">Lowest priority</option></optgroup><option value="1">Ready</option><option value="2">Rehearse</option><option value="3">Prep</option><option value="4">Vibe check</option><option value="5">High potential</option><option value="6">Riskier</option></select>
           <select id="type" aria-label="Filter by song type"><option value="all">All types</option><option>Standards</option><option>Motown / soul</option><option>Pop surprises</option><option>Undecided</option></select>
         </div>
         <div id="resourcesFilter" role="group" aria-label="Filter by available resources"></div>
@@ -630,32 +630,31 @@ const tips={
   perform:'Open the filtered song list in Stage mode, starting with the first song.',
   refresh:'Reload shared songs and rehearsal notes.',
   status:'When the songbook was last checked. An offline copy may be out of date.',
-  total:'Songs ready to perform out of the 45-song target.',
+  total:'Current number of songs in this view.',
   count:'Songs matching the current search and filters.',
   query:'Search song titles within the current filters.',
-  level:'Filter by readiness. Target 45 includes Ready through Vibe check.',
+  level:'Filter by readiness. Active songs include Ready through Vibe check.',
   type:'Filter by repertoire category.',
   position:'Current song and total songs. Swipe left for next or right for previous.',
   close:'Return to the songbook. You can also press Esc.',
 };
 for(const [id,text] of Object.entries(tips))hint($(id),text);
 const viewTips={
-  Progress:'Compare ready songs with each category target.',
-  Category:'See the share of active songs in each category.',
+  Progress:'Compare all active songs with the category targets.',
+  Category:'Compare performance-ready songs with the category targets.',
   Feel:'Compare grooves such as swing, bossa and shuffle.',
   Tempo:'Compare speeds from slow to up-tempo.',
   Level:'See how many active songs are at each readiness level.'
 };
 document.querySelectorAll('#book h2').forEach(n=>{
   const text={'This rehearsal':'Open a song below to follow the rehearsal order in Stage mode.',
-    'Target 45':'The goal is 45 performance-ready songs. Choose a view to explore the mix.',
+    'Song mix':'Compare each category’s share with its target. Reserves are excluded.',
     Repertoire:'Select a song to see its arrangement, recordings and Stage mode.'}[n.textContent];
   if(text)hint(n,text);
 });
 document.querySelectorAll('#keyLegend button').forEach(b=>{
   hint(b,'Show all '+b.textContent+' songs.').onclick=()=>quickFilter(b.dataset.level);
 });
-document.querySelectorAll('#keyLegend span').forEach(n=>hint(n,'Target slots still unfilled.'));
 function quickFilter(level,type='all'){
   $('query').value='';$('level').value=String(level);$('type').value=type;render();
   $('list').parentElement.scrollIntoView({block:'start',behavior:'instant'});
@@ -856,15 +855,8 @@ async function getBook(){
     const entry=snapshot.songs.find(x=>x.title===title);
     return {title,audition:entry?.audition,auditionOrder:entry?.auditionOrder,editId:snapshot.aliases?.[title],cells:rows.find(r=>r[2]===title),artist:rows.find(r=>r[2]===title)?.[13]||'',level,type,key:key||'—',feel:feel||'',start,first,features,back,end,next,score:safe(score),ref:safe(ref),take:safe(take),video:youtube(video)?safe(video):""};
   }).sort((a,b)=>a.level-b.level);
-  // Allocate whole slots in category order, matching the workbook.
-  let points=0;
-  const goals=head.slice(0,3).map(r=>{
-    const previous=Math.round(points*45/100);
-    points+=r[0]===''?NaN:Math.round(Number(r[0])*100);
-    return Math.round(points*45/100)-previous;
-  });
-  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||goals.length!==3||goals.some(x=>!Number.isFinite(x)||x<0||x>45))throw Error('Incomplete book');
-  return {songs,goals,ratios:snapshot.ratios,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
+  if(!songs.length||new Set(songs.map(s=>s.title)).size!==songs.length||snapshot.ratios?.length!==3||snapshot.ratios.some(x=>!Number.isFinite(x)||x<0||x>1))throw Error('Incomplete book');
+  return {songs,ratios:snapshot.ratios,jam:head[0][10],focus:head.map(r=>r[2]||''),time:Date.now()};
 }
 const requestedView=new URLSearchParams(location.search).get('view');
 let view=['Category','Feel','Tempo','Level'].find(name=>name.toLowerCase()===requestedView)||'Progress';
@@ -873,9 +865,35 @@ views.forEach(button=>hint(button,viewTips[button.dataset.view]).onclick=()=>{vi
 function breakdown(){
   const box=$('distribution');
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('goalDetail').hidden=view!=='Progress';
-  box.hidden=view==='Progress';
-  if(box.hidden)return;
+  const mix=view==='Progress'||view==='Category',ready=view==='Category';
+  const pool=data.songs.filter(s=>ready?s.level===1:s.level<=4);
+  $('total').textContent=pool.length+(ready?' ready':' active');
+  $('goalDetail').hidden=!mix;
+  box.hidden=mix;
+  if(mix){
+    $('bars').replaceChildren();
+    $('keyLegend').hidden=ready;
+    data.ratios.forEach((ratio,i)=>{
+      const subset=pool.filter(s=>s.type===types[i]),n=subset.length;
+      const label=el('div','barline'),track=el('div','track'),goal=Math.round(100*ratio);
+      const pct=pool.length?Math.round(100*n/pool.length)+'%':'—';
+      label.append(el('b','',types[i]+' · '+n),el('span','',pct+' / '+goal+'%'));
+      hint(label,types[i]+' · '+n+' of '+pool.length+' · target '+goal+'%');
+      track.style.position='relative';
+      for(const j of [1,2,3,4]){
+        const count=subset.filter(s=>s.level===j).length;
+        if(!count)continue;
+        const seg=el('button','l'+j),action='Show '+count+' '+levels[j]+' · '+types[i];
+        seg.setAttribute('aria-label',action);
+        hint(seg,action).onclick=()=>quickFilter(j,types[i]);
+        seg.style.width=(100*count/pool.length)+'%';track.append(seg);
+      }
+      const marker=el('i');
+      marker.style.cssText='position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);pointer-events:none;left:calc('+goal+'% - 1px)';
+      track.append(marker);$('bars').append(label,track);
+    });
+    return;
+  }
   box.replaceChildren();
   const songs=data.songs.filter(s=>s.level<=4);
   if(!songs.length){box.append(el('p','','No active songs'));return}
@@ -906,7 +924,8 @@ function rehearsalFive(active,plan,jam,goals){
  const closing=plan[3]?.level===1&&plan[3]!==jam?plan[3]:null;
  const gap=s=>{
   const goal=goals[types.indexOf(s.type)];
-  return goal?1-active.filter(x=>x.type===s.type&&x.level===1).length/goal:0;
+  const ready=active.filter(x=>x.level===1);
+  return (goal||0)-ready.filter(x=>x.type===s.type).length/Math.max(1,ready.length);
  };
  while(picks.length<5){
   const pool=active.filter(v=>!picks.includes(v));
@@ -923,32 +942,13 @@ function rehearsalOrder(){
   const plan=data.focus.map(line=>active.find(s=>s.title===line.replace(/^\d+\s*·\s*/,'').replace(/\s*↗$/,'').trim())).filter(Boolean);
   const jam=active.find(s=>s.title===data.jam);
   const manual=published?.charts.plan?.plan?.map(title=>data.songs.find(s=>s.title===title)||data.songs.find(s=>bandCatalog[tuneName(title)]&&bandCatalog[tuneName(title)]===bandCatalog[tuneName(s.title)]));
-  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.goals);
+  const agenda=manual?.length===5&&manual.every(Boolean)&&new Set(manual).size===5?manual:rehearsalFive(active.length>=5?active:data.songs,plan,jam,data.ratios);
   return agenda;
 }
 function overview(){
   const active=data.songs.filter(s=>s.level<5);
-  $('total').textContent=active.filter(s=>s.level===1).length+' / 45 ready';
-  $('bars').replaceChildren();
-  data.goals.forEach((goal,i)=>{
-    const tally=[1,2,3].map(l=>active.filter(s=>s.type===types[i]&&s.level===l).length);
-    const label=el('div','barline'),track=el('div','track');
-    label.append(el('b','',types[i]),el('span','',tally[0]+' / '+goal));
-    let left=goal;
-    tally.forEach((v,j)=>{
-      const n=Math.min(left,v);
-      if(!n)return;
-      const seg=el('button','l'+(j+1)),action='Show '+v+' '+levels[j+1]+' · '+types[i];
-      seg.setAttribute('aria-label',action);
-      hint(seg,action).onclick=()=>quickFilter(j+1,types[i]);
-      seg.style.width=(goal?100*n/goal:0)+'%';left-=n;track.append(seg);
-    });
-    const info=tally.map((n,j)=>n+' '+levels[j+1].toLowerCase()).concat(left+' open').join(', ');
-    hint(label,types[i]+' · '+tally[0]+' ready out of '+goal);hint(track,info);track.setAttribute('role','group');track.setAttribute('aria-label',info);
-    $('bars').append(label,track);
-  });
   breakdown();
-  $('warning').textContent=data.goals.reduce((a,b)=>a+b)!==45?'Targets under review':active.some(s=>s.level<4&&s.type===types[3])?'Type pending for some songs':'';
+  $('warning').textContent=active.some(s=>s.type===types[3])?'Type pending for some songs':'';
   $('agenda').replaceChildren();
   const agenda=rehearsalOrder();
   agendaNow=agenda;
