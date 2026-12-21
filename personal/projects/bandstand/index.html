@@ -183,6 +183,14 @@ body:has(dialog[open]){overflow:hidden}
   .summary{padding-block:.55rem}
   .name b{font-size:1rem}
 }
+#list:has(.pick) .summary::after{content:"";box-sizing:border-box;border:solid currentColor;border-width:0 2px 2px 0;flex-basis:9px;height:9px;margin:0 6px 4px;background:none;color:var(--ink);border-radius:0;transform:rotate(45deg)}
+#list:has(.pick) details[open] .summary::after{transform:rotate(225deg);margin-block:4px 0}
+@media(max-width:360px){
+  .intro h1{font-size:1.8rem}
+  #perform{font-size:.9rem;padding-inline:.55rem;white-space:nowrap}
+  .setTools button{padding-inline:.32rem;font-size:.86rem}
+  #playlistBar button{padding-inline:.38rem}
+}
 </style>
 </head>
 <body>
@@ -656,7 +664,7 @@ function setLink(songs){
   const bytes=new TextEncoder().encode(JSON.stringify(songs.map(s=>s.title)));
   const token=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  return location.origin+location.pathname+'?v=sets2#set='+token;
+  return location.origin+location.pathname+'?v=sets3#set='+token;
 }
 function readSet(hash){
   if(!/^#set=[A-Za-z0-9_-]{1,32768}$/.test(hash))return [];
