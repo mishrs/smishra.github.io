@@ -476,6 +476,37 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
  #songEdit .tapGroup button[class^=part-]{min-width:34px}
  #songEdit .tapGroup button.formAction{width:4.35rem}
 }
+
+#songEdit .groovePanel>summary{grid-template-columns:1fr auto;gap:0;padding:.35rem .55rem}
+#songEdit .groovePanel>summary strong{grid-column:1/-1;font-size:.92rem}
+#songEdit .groovePanel[open]{grid-column:1/-1}
+#songEdit .tapGroup select{flex:1;width:auto;max-width:100%;min-width:84px;min-height:44px;padding-inline:.3rem}
+#songEdit .arrange{min-width:0;border-block:1px solid var(--line);padding:.3rem 0 .55rem}
+#songEdit .arrange>.tapGroup:first-child{justify-content:space-between;color:var(--muted)}
+#songEdit .arrange>.tapGroup:first-child button,#songEdit .arrange .soloGrip{border:0;background:transparent;color:inherit;padding:.2rem}
+#songEdit .arrLane{border:1px solid var(--line);border-radius:12px;margin-top:.32rem;padding:.46rem;display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.3rem;align-items:center}
+#songEdit .arrLane>.tapGroup{margin:0}
+#songEdit .arrLane>.tapGroup:nth-child(n+3),#songEdit .arrLane>.tapLabel{grid-column:1/-1}
+#songEdit .arrLane .context{border-top:1px solid var(--line);padding-top:.45rem;margin-top:.2rem}
+#songEdit .arrange .grip{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;max-width:100%;overflow-wrap:anywhere}
+#songEdit .arrange .strip button{flex:none;padding:.25rem;min-width:44px}
+#songEdit .arrange .strip .instTile{background:#fff1d4;border-color:transparent;font-size:1.18rem}
+#songEdit .arrange .strip .instTile .part{font-size:1.32rem}
+#songEdit .arrange .strip button:is(.picked,.beforePart,.afterPart),#songEdit .arrange .landing{outline:2px solid #e6883a;outline-offset:1px}
+#songEdit .arrange .strip button.beforePart{box-shadow:-5px 0 #e6883a}
+#songEdit .arrange .strip button.afterPart{box-shadow:5px 0 #e6883a}
+#songEdit .lifted{opacity:.44}
+#songEdit .arrGhost{position:fixed;pointer-events:none;z-index:1000;background:#304577;color:white;font-size:1.3rem;font-weight:700;border-radius:10px;padding:.7rem;box-shadow:0 5px 16px #0004;transform:translate(-50%,-115%);max-width:200px}
+#songEdit .addSolo{padding:0 .25rem}
+#songEdit .arrange .addSolo button{border:none;background:transparent;color:inherit}
+@media(max-width:560px){
+ #songEdit .arrLane{display:block}
+ #songEdit .arrLane>.tapGroup:first-child{font-size:.91rem;margin-bottom:.32rem}
+ #songEdit .arrange .strip{gap:4px}
+ #songEdit .arrange .strip button{min-width:40px}
+ #songEdit .arrange .context button{min-width:38px}
+ #songEdit .arrange .tapGroup select{font-size:16px;min-width:78px}
+}
 </style>
 </head>
 <body>
@@ -1390,113 +1421,222 @@ function stageFields(grid,cells,field){
   const display=v=>options.find(x=>x[0]===v)?.[1]||v||'—',body=panel(i,name,display);
   const paint=()=>{body.replaceChildren();choices(group(body),options,values[i],v=>{put(i,v);paint()})};paint();
  }
+
+ function menu(parent,label,opts,current,change){
+  const select=el('select');select.setAttribute('aria-label',label);
+  for(const o of opts){const [k,v]=Array.isArray(o)?o:[o,o];select.add(new Option(v,k))}
+  if(!Array.from(select.options).some(o=>o.value===current))select.add(new Option(current||'—',current));
+  select.value=current;select.onchange=()=>change(select.value);parent.append(select);return select;
+ }
  const raw=cells[4]||'',match=/^([↑↗→↘↓]?)\s*(.*?)(?: \(([^()]*)\))?$/.exec(raw);
  let [tempo,feel,mod]=match.slice(1).map(v=>v||'');
  const groove=panel(4,'Tempo & feel',v=>feelLabel(v||'—'));
  function paintGroove(){
   groove.replaceChildren();
-  function update(){put(4,[tempo,feel,mod?'('+mod+')':''].filter(Boolean).join(' '));paintGroove()}
-  choices(group(groove,'Tempo'),[['↓','↓ Slow'],['↘','↘ Relaxed'],['→','→ Medium'],['↗','↗ Brisk'],['↑','↑ Fast']],tempo,v=>{tempo=v;update()});
-  choices(group(groove,'Feel'),['Swing','Bossa','Groove','Shuffle','NOLA','Afro-Latin','Funk','Ballad','Waltz','Latin','Rock','Soul','Pop'],feel,v=>{feel=v;update()});
-  choices(group(groove,'Variation'),[['','Straight'],['half-time','Half-time'],['double-time','Double-time'],['triplet','Triplet'],['backbeat','Backbeat'],['swung','Swung'],['slow','Slow']],mod,v=>{mod=v;update()});
-  btn(group(groove),'Reset',()=>{[tempo,feel,mod]=match.slice(1).map(v=>v||'');put(4,raw);paintGroove()});
+  function update(){put(4,[tempo,feel,mod?'('+mod+')':''].filter(Boolean).join(' '))}
+  const opts=group(groove);
+  menu(opts,'Tempo',[['↓','↓ Slow'],['↘','↘ Relaxed'],['→','→ Medium'],['↗','↗ Brisk'],['↑','↑ Fast']],tempo,v=>{tempo=v;update()});
+  menu(opts,'Feel',['Swing','Bossa','Groove','Shuffle','NOLA','Afro-Latin','Funk','Ballad','Waltz','Latin','Rock','Soul','Pop'],feel,v=>{feel=v;update()});
+  menu(opts,'Variation',[['','Straight'],['half-time','Half-time'],['double-time','Double-time'],['triplet','Triplet'],['backbeat','Backbeat'],['swung','Swung'],['slow','Slow']],mod,v=>{mod=v;update()});
+  btn(opts,'Reset',()=>{[tempo,feel,mod]=match.slice(1).map(v=>v||'');put(4,raw);paintGroove()});
  }
  paintGroove();
- const keyPane=panel(3,'Band key',v=>keyBadge(v||'—'));
- function paintKeys(){
-  keyPane.replaceChildren();
-  const roots='C Db D Eb E F Gb G Ab A Bb B'.split(' ');
-  for(const suf of ['','m']){
-   const row=group(keyPane,suf?'Minor':'Major');row.classList.add('keyGrid');
-   choices(row,roots.map(k=>[k+suf,k.replace('b','♭')+suf]),values[3],v=>{put(3,v);paintKeys()});
-  }
-  const row=group(keyPane,'Sharps');
-  choices(row,'C# D# F# G# A#'.split(' ').flatMap(k=>[k,k+'m']).map(k=>[k,k.replace('#','♯')]),values[3],v=>{put(3,v);paintKeys()});
-  btn(group(keyPane),'Unconfirmed',()=>{put(3,'—');paintKeys()});
- }
- paintKeys();
+ const keys='C Db D Eb E F Gb G Ab A Bb B C# D# F# G# A#'.split(' ');
+ const key=field('Band key',cells[3]||'',[['—','Unconfirmed'],...['','m'].flatMap(s=>keys.map(k=>[k+s,k.replace('b','♭').replace('#','♯')+s]))]);
+ key.onchange=()=>values[3]=key.value;
+ grid.insertBefore(key.parentElement,groove.parentElement);
+ groove.parentElement.classList.remove('wide');groove.parentElement.classList.add('groovePanel');
  function typed(i,label){
   const input=field(label,cells[i]||'',null,true,true);input.oninput=()=>values[i]=input.value;
  }
  typed(5,'Start');
- function formControls(body,value,update,solo){
-  let replace=value!=='';
-  const main=group(body,'Form'),parts=group(body,'Sections'),phrases=group(body),times=group(body,'Repeats');
-  const choose=v=>{const clean=value.replace(/\s*×\d+$/,'');const current=replace?'':clean;
-   const join=!current?'':/[A-D]$/.test(current)&&/^[A-D]$/.test(v)?'':' → ';
-   update(current+join+v,true);
-  };
-  const toggle=btn(parts,replace?'Replace':'Append',()=>{replace=!replace;toggle.textContent=replace?'Replace':'Append';toggle.setAttribute('aria-pressed',String(replace))},replace,'Replace current form on next tap');
-  toggle.className='formAction';toggle.setAttribute('data-mode','form');
-  for(const v of ['A','B','C','D'])btn(parts,v,()=>choose(v),undefined,'Section '+v).className='part-'+v;
-  for(const v of ['AB','ABA','AAB','AABA','ABAB','ABCD','Full form'])btn(main,v,()=>update(v,false),value===v);
-  for(const v of ['Verse','Chorus','Bridge','Intro','Head','Coda','Tag','4 bars','8 bars','16 bars',...(solo?['Short fill','Long fill','Bridge arpeggio','Solo']:['2 verses + 2 choruses','B after long fill'])])btn(phrases,v,()=>choose(v));
-  for(const n of [1,2,3,4,8])btn(times,'×'+n,()=>update((value.replace(/\s*×\d+$/,'')+' ×'+n).trim(),false),value.endsWith('×'+n));
-  return ()=>{replace=false;toggle.textContent='Append';toggle.setAttribute('aria-pressed','false')};
- }
- function sequence(i,label){
-  const box=panel(i,label),undo=[];let append=false;
-  function paint(){
-   box.replaceChildren();
-   const now=values[i]||'',form=now==='—'||now==='No vocal'?'':now.replace(/^Vocal\s*/,'');
-   const change=(v,more=false)=>{undo.push(now);append=more;put(i,v);paint()};
-   const actions=group(box);btn(actions,'↶ Undo',()=>{append=false;put(i,undo.pop());paint()}).disabled=!undo.length;
-   btn(actions,'No vocal',()=>change('No vocal'),now==='No vocal');remove(actions,'Clear '+label,()=>change('—'));
-   const keep=formControls(box,form,(v,more)=>change(i===7?'Vocal '+v:v,more),false);if(append)keep();
-  }
-  paint();
- }
- sequence(20,'First vocal');
-
- const soloBox=panel(6,'Solos'),history=[];
- let solos=splitSolos(cells[6]),selected=solos.length?0:-1,appendForm=false;
  function splitSolos(v){return !v||v==='—'||v==='No solos'?[]:v.split(/\s*→\s*(?=(?:🎸|🎺|🎷|🎹|Bass|🥁|🎙|🎻|🪈|🎶|Vocal|Trumpet|Guitar|Keys|Sax|Drums))/u)}
  function soloParts(raw){
   const hit=/^((?:🎸|🎺|🎷|🎹|Bass|🥁|🎙️?|🎻|🪈|🎶|Vocal|Trumpet|Guitar|Keys|Sax|Drums)(?:\s*\+\s*(?:🎸|🎺|🎷|🎹|Bass|🥁|🎙️?|🎻|🪈|🎶|Vocal|Trumpet|Guitar|Keys|Sax|Drums))*)\s*·?\s*(.*)$/u.exec(raw);
   return hit?{players:hit[1].split(/\s*\+\s*/).map(v=>stagePlayers.find(x=>x.includes(v))?.[0]||v),form:hit[2]}:{players:[],form:raw};
  }
- function saveSolo(next,at,more=false,empty='—'){
-  history.push([solos,selected,values[6]||'']);solos=next;selected=at;appendForm=more;
-  put(6,solos.join(' → ')||empty);paintSolo();
+
+ const board=el('div','wide arrange');grid.append(board);
+ const history=[];
+ function lane(id,raw=''){
+  const clean=!raw||['—','No vocal','No solos'].includes(raw)?'':raw;
+  const {players,form}=id===6?soloParts(clean):{players:[],form:clean.replace(/^Vocal\s+/,'')};
+  const repeat=form.match(/×\d+$/)?.[0]||'';
+  const parts=form.replace(/\s*×\d+$/,'').split(/\s*→\s*/).filter(Boolean).flatMap(v=>/^[ABCD]+$/.test(v)?[...v]:[v]);
+  return {id,raw,players,parts,repeat};
  }
- function instruments(parent,choose,players=[]){
-  for(const [code,name] of stagePlayers){
-   const b=btn(parent,'',()=>choose(code),players.includes(code),name);b.append(playerChip(code),el('span','',name));
+ let rows=[lane(20,cells[20]),...splitSolos(cells[6]).map(v=>lane(6,v)),lane(7,cells[7])],active=null;
+ function encode(r){
+  let form='';
+  for(const part of r.parts)form+=(!form||/[A-D]$/.test(form)&&/^[A-D]$/.test(part)?'':' → ')+part;
+  form=[form,r.repeat].filter(Boolean).join(' ');
+  if(r.id===7&&form)return 'Vocal '+form;
+  return [r.players.join(' + '),form].filter(Boolean).join(r.players.length>1?' · ':' ')||'—';
+ }
+ function change(fn,after=null){
+  history.push(JSON.stringify([rows,values[20],values[6],values[7]]));
+  if(history.length>80)history.shift();
+  const before=rows.map(r=>[r,encode(r)]),old=rows.slice(1,-1);
+  fn();
+  for(const r of rows)if(!before.some(([x,v])=>x===r&&encode(r)===v)){
+   r.raw=r.id!==6&&r.raw==='No vocal'&&encode(r)==='—'?'No vocal':encode(r);if(r.id!==6)values[r.id]=r.raw;
+  }
+  const solos=rows.slice(1,-1);
+  if(old.length!==solos.length||solos.some((r,i)=>r!==old[i]||!before.some(([x,v])=>x===r&&encode(r)===v)))values[6]=solos.map(r=>r.raw).join(' → ')||'—';
+  active=after;paint();
+ }
+ function undo(){
+  [rows,values[20],values[6],values[7]]=JSON.parse(history.pop());active=null;paint();
+ }
+ const title=i=>i===0?'First vocal':i===rows.length-1?'Vocal return':'Solo '+i;
+ const isSolo=i=>rows[i]?.id===6;
+ function fromSingle(i,to){return i!==to&&rows[i]?.players.length===1}
+ function move(src,to,pos){
+  const {i,k,j,v}=src;
+  if(k==='row'){
+   if(!isSolo(to)||i===to)return;
+   return change(()=>rows.splice(to,0,rows.splice(i,1)[0]));
+  }
+  if(k==='players'&&fromSingle(i,to)){
+   if(!isSolo(to)||rows[to].players.includes(rows[i].players[0]))return;
+   const a=rows[i].players,b=rows[to].players,n=Math.min(pos,b.length-1);
+   return change(()=>{[a[0],b[n]]=[b[n],a[0]]});
+  }
+  if(!rows[to]||k==='players'&&!isSolo(to))return;
+  const from=rows[i]?.[k],dest=rows[to][k],item=v??from?.[j];if(!item)return;
+  if(k==='players'&&from!==dest&&dest.includes(item))return;
+  if(dest===from&&pos>j)pos--;
+  if(dest===from&&pos===j)return;
+  change(()=>{if(from)from.splice(j,1);dest.splice(pos,0,item)},v?{i:to,k:'add'}:null);
+ }
+ function drag(b,src){
+  b.classList.add('grip');
+  b.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   const x=e.clientX,y=e.clientY,id=e.pointerId;
+   let ghost,target,mark,frame,X=x,Y=y;
+   b.setPointerCapture(id);
+   function probe(){
+    mark?.classList.remove('landing','beforePart','afterPart');mark=target=null;
+    const hit=document.elementFromPoint(X,Y),row=hit?.closest('.arrLane');
+    if(!row||!board.contains(row))return;
+    const to=Number(row.dataset.lane),k=src.k;
+    if(k!=='parts'&&!isSolo(to))return;
+    if(k==='players'&&(src.i!==to&&rows[to].players.includes(src.v??rows[src.i]?.players[src.j])))return;
+    if(k==='row'){mark=row;target=[to,0];row.classList.add('landing');return}
+    const chips=[...row.querySelectorAll('[data-kind="'+k+'"]')];
+    let pos=chips.findIndex(c=>{const r=c.getBoundingClientRect();return Y<r.top||Y<=r.bottom&&X<r.left+r.width/2});
+    if(pos<0)pos=chips.length;
+    mark=chips[pos]||chips.at(-1)||row;
+    mark.classList.add(!chips.length?'landing':pos===chips.length?'afterPart':'beforePart');
+    target=[to,pos];
+   }
+   function scroll(){
+    const rect=editor.getBoundingClientRect(),dy=Y<rect.top+96?-7:Y>rect.bottom-105?7:0;
+    if(dy){editor.scrollTop+=dy;probe()}
+    frame=requestAnimationFrame(scroll);
+   }
+   b.onpointermove=m=>{
+    if(m.pointerId!==id)return;
+    X=m.clientX;Y=m.clientY;
+    if(!ghost&&Math.hypot(X-x,Y-y)<7)return;
+    if(!ghost){
+     ghost=el('div','arrGhost',src.k==='row'?title(src.i):b.textContent);
+     editor.append(ghost);b.classList.add('lifted');scroll();
+    }
+    ghost.style.left=X+'px';ghost.style.top=Y+'px';probe();
+   };
+   function finish(m){
+    if(m.pointerId!==id)return;
+    b.onpointermove=b.onpointercancel=b.onlostpointercapture=b.onpointerup=null;
+    if(!ghost)return;
+    cancelAnimationFrame(frame);ghost.remove();b.classList.remove('lifted');
+    mark?.classList.remove('landing','beforePart','afterPart');
+    const click=b.onclick;b.onclick=ev=>ev.preventDefault();setTimeout(()=>b.onclick=click,300);
+    if(m.type==='pointerup'&&target)move(src,...target);
+   }
+   b.onpointerup=b.onpointercancel=b.onlostpointercapture=finish;
+  };
+ }
+ function select(a){active=active&&active.i===a.i&&active.k===a.k&&active.j===a.j?null:a;paint()}
+ function paint(){
+  board.replaceChildren();
+  const top=group(board);top.append(el('small','','Drag to move · Tap to edit'));
+  btn(top,'↶ Undo',undo).disabled=!history.length;
+  rows.forEach((r,i)=>{
+   if(r.id===7){
+    const add=group(board);add.classList.add('addSolo');
+    btn(add,'＋ Solo',()=>select({i:-1,k:'new'}));
+    if(active?.k==='new')pickPlayers(board,-1);
+    if(rows.length===2)btn(add,'No solos',()=>change(()=>values[6]='No solos'),values[6]==='No solos');
+   }
+   const box=el('div','arrLane');box.dataset.lane=i;board.append(box);
+   const line=group(box);
+   if(isSolo(i)){
+    const src={i,k:'row'},handle=btn(line,'⠿ '+title(i),()=>select(src),undefined,'Move or edit '+title(i));
+    handle.className='soloGrip';drag(handle,src);
+   }else line.append(el('strong','',title(i)));
+   const strip=group(box);strip.classList.add('strip');
+   for(const k of ['players','parts'])r[k].forEach((v,j)=>{
+    const src={i,k,j},name=k==='players'?stagePlayers.find(x=>x[0]===v)?.[1]||v:v;
+    const chip=btn(strip,'',()=>select(src),undefined,title(i)+' · '+name+' '+(j+1));
+    chip.dataset.kind=k;
+    if(k==='players'){chip.className='instTile';chip.append(playerChip(v))}
+    else {chip.textContent=v;if(/^[A-D]$/.test(v))chip.className='part-'+v}
+    if(active?.i===i&&active.k===k&&active.j===j)chip.classList.add('picked');
+    drag(chip,src);
+   });
+   if(r.repeat)btn(strip,r.repeat,()=>select({i,k:'add'}));
+   if(!strip.children.length)strip.append(el('small','',r.raw==='No vocal'?'No vocal':'Empty'));
+   btn(strip,'＋',()=>select({i,k:'add'}),active?.i===i&&active.k==='add','Add to '+title(i));
+   if(active?.i===i)tools(box,i,r);
+  });
+ }
+ function pickPlayers(box,i){
+  const groupBox=group(box,'Choose instrument');groupBox.classList.add('players');
+  for(const [v,name] of stagePlayers){
+   const button=btn(groupBox,'',()=>i<0?change(()=>rows.splice(rows.length-1,0,lane(6,v)),{i:rows.length-1,k:'add'}):move({k:'players',v},i,rows[i].players.length),undefined,name);
+   button.append(playerChip(v),el('span','',name));
+   if(i>=0){button.disabled=rows[i].players.includes(v);drag(button,{k:'players',v})}
   }
  }
- function paintSolo(){
-  soloBox.replaceChildren();
-  const tools=group(soloBox);
-  btn(tools,'↶ Undo',()=>{let v;[solos,selected,v]=history.pop();appendForm=false;put(6,v);paintSolo()}).disabled=!history.length;
-  btn(tools,'No solos',()=>saveSolo([],-1,false,'No solos'),values[6]==='No solos');
-  remove(tools,'Clear solos',()=>saveSolo([],-1));
-  for(const [i,part] of solos.entries()){
-   const row=group(soloBox);row.classList.add('soloItem');
-   const select=btn(row,'',()=>{selected=i;appendForm=false;paintSolo()},i===selected,'Edit solo '+(i+1)+' · '+part);
-   select.append(el('b','',i+1),preview(part));
-   for(const d of [-1,1]){const at=i+d;btn(row,d<0?'↑':'↓',()=>{const next=solos.slice();[next[i],next[at]]=[next[at],next[i]];saveSolo(next,at)},undefined,'Move solo '+(i+1)+(d<0?' up':' down')).disabled=at<0||at>=solos.length}
-   remove(row,'Remove solo '+(i+1),()=>saveSolo(solos.filter((_,j)=>i!==j),Math.min(i,solos.length-2)));
+ function tools(box,i,r){
+  const {k,j}=active;
+  if(k==='pick')return pickPlayers(box,i);
+  const actions=group(box);actions.classList.add('context');
+  if(k==='add'){
+   for(const v of 'ABCD'){
+    const src={k:'parts',v},b=btn(actions,v,()=>move(src,i,r.parts.length),undefined,'Add '+v);b.className='part-'+v;drag(b,src);
+   }
+   if(isSolo(i))btn(actions,'＋ Player',()=>select({i,k:'pick'}));
+   const more=group(box);
+   menu(more,'More sections',[['','More…'],'Verse','Chorus','Bridge','Intro','Head','Coda','Tag','4 bars','8 bars','16 bars','Full form',...(isSolo(i)?['Short fill','Long fill','Bridge arpeggio','Solo']:['2 verses + 2 choruses','B after long fill'])],'',v=>{if(v)move({k:'parts',v},i,r.parts.length)});
+   menu(more,'Repeat',[['','Repeat…'],'×1','×2','×3','×4','×8'],r.repeat,v=>change(()=>r.repeat=v));
+   menu(more,'Replace form',[['','Replace…'],'AB','ABA','AAB','AABA','ABAB','ABCD',isSolo(i)?'Clear form':'No vocal'],'',v=>{
+    if(v)change(()=>{r.parts=/^[A-D]+$/.test(v)?[...v]:[];r.repeat='';if(v==='No vocal')values[r.id]=r.raw=v});
+    
+   });
+   return;
   }
-  if(solos.length)btn(group(soloBox),'+ Add solo',()=>{selected=-1;appendForm=false;paintSolo()},selected===-1);
-  const {players,form}=soloParts(solos[selected]||'');
-  function setPart(tokens,part,more=false){
-   const next=solos.slice(),i=selected<0?next.length:selected;
-   next[i]=[tokens.join(' + '),part].filter(Boolean).join(tokens.length>1?' · ':' ');
-   saveSolo(next,i,more);
+  if(k==='row'){
+   if(rows.length>3)menu(actions,'Move solo',rows.slice(1,-1).map((_,n)=>[String(n+1),'Solo '+(n+1)]),String(i),v=>move(active,+v));
+   btn(actions,'＋ Player',()=>select({i,k:'pick'}));
+   remove(actions,'Delete solo',()=>change(()=>rows.splice(i,1)));return;
   }
-  const row=group(soloBox,selected<0?'Choose the next soloist':'Solo '+(selected+1)+' · select multiple to play together');row.classList.add('players');
-  instruments(row,v=>{
-   if(selected<0)return setPart([v],'');
-   if(players.length===1&&players[0]===v)return;
-   setPart(players.includes(v)?players.filter(p=>p!==v):[...players,v],form);
-  },players);
-  if(selected>=0){
-   const keep=formControls(soloBox,form,(v,more)=>setPart(players,v,more),true);if(appendForm)keep();
-   if(form)btn(group(soloBox),'Clear form',()=>setPart(players,''));
-  }
+  const list=r[k];
+  for(const d of [-1,1])btn(actions,d<0?'←':'→',()=>move(active,i,j+(d<0?-1:2)),undefined,d<0?'Move left':'Move right').disabled=j+d<0||j+d>=list.length;
+  const places=rows.flatMap((row,n)=>i===n||k==='players'&&(!isSolo(n)||row.players.includes(list[j]))?[]:[[String(n),title(n)]]);
+  if(places.length&&!(k==='players'&&list.length===1))menu(actions,'Move to',[['','Move to…'],...places],'',v=>{if(v)move(active,+v,rows[+v][k].length)});
+  if(k==='parts')btn(actions,'⧉',()=>change(()=>list.splice(j,0,list[j])),undefined,'Duplicate section');
+  else btn(actions,'＋ Player',()=>select({i,k:'pick'}));
+  if(k==='players'&&list.length===1){
+   const swaps=rows.flatMap((row,n)=>!isSolo(n)||n===i||row.players.includes(list[0])?[]:row.players.map((p,a)=>[n+'-'+a,title(n)+' · '+p]));
+   if(swaps.length)menu(actions,'Swap with',[['','Swap…'],...swaps],'',v=>{if(v)move(active,...v.split('-').map(Number))});
+   menu(actions,'Replace player',stagePlayers,list[0],v=>change(()=>list[0]=v));
+   remove(actions,'Delete solo',()=>change(()=>rows.splice(i,1)));
+  }else remove(actions,'Remove block',()=>change(()=>list.splice(j,1)));
  }
- paintSolo();
- sequence(7,'Vocal return');
+ paint();
  typed(8,'Finish');
  single(1,'Readiness',levels.slice(1).map((v,i)=>[String(i+1),v]));
  single(0,'Category',types.map((t,i)=>[symbols[i],t]));
