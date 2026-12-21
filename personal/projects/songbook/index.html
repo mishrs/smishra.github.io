@@ -423,6 +423,10 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 #songEdit .line.editFoot small{overflow-wrap:anywhere}
 #songEdit .line.editFoot .saveSong{flex-shrink:0}
 @media(max-width:410px){#songEdit .line.editFoot .saveSong{flex-shrink:1}}
+#songEdit .editGrid label.wide:has(input[type=url]){min-width:0}
+#songEdit .editGrid .wide input{min-width:0}
+#songEdit .editGrid label:has(textarea) textarea{line-height:1.35}
+#stage #stageNotice{color:#ffdaa4}
 </style>
 </head>
 <body>
@@ -689,7 +693,9 @@ function acceptPublished(b){
  if(!b||published&&published.revision>=b.revision)return;
  const previous=published;published=b;
  for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
- if(data&&previous&&b.revision>previous.revision){if($('stage').open)afterStage=true;else refresh();}
+ if(data&&previous&&b.revision>previous.revision){
+ if($('stage').open){afterStage=true;reloadStage(false)}else refresh();
+}
  if(!data||!b.revision)return;
  overview();const expanded=shown.find((v,i)=>$('list').children[i]?.open)?.title;
  render();
@@ -700,7 +706,7 @@ async function refreshPublished(fresh){
  if(document.hidden)return;
  const b=await latestBand();
  if(b)acceptPublished(b);
- if(fresh&&data&&Date.now()-data.time>30000&&!editor.open&&!stage.open&&!loading)refresh();
+ if(data&&Date.now()-data.time>(fresh?30000:60000)&&!editor.open&&!stage.open&&!loading&&!document.querySelector('dialog.bandReader[open]'))refresh(!fresh);
 }
 setInterval(()=>refreshPublished(false),20000);
 document.addEventListener('visibilitychange',()=>refreshPublished(true));
@@ -746,7 +752,7 @@ function bandLink(s,icon=false){
    if(event.data==='chart-ready'){back.hidden=true;frame.focus()}
    if(event.data?.type==='band-position'&&stage.open&&Number.isInteger(event.data.index)&&queue[event.data.index])openStage(event.data.index,queue);
    if(event.data==='chart-close')modal.close();
-   if(event.data?.type==='band-published'){refreshPublished(true);if(stage.open)reloadStage()}
+   if(event.data?.type==='band-published'){refreshPublished(true).then(()=>{if(stage.open)reloadStage()})}
   };
   window.addEventListener('message',receive);
   modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove();refreshTunes()};
@@ -1307,7 +1313,7 @@ function editSong(item){
  build=()=>({plan:automatic?[]:picks.map(x=>x.title)});
  }else{
  const cells=song.cells,inputs={},add=(i,label,opts,wide,multi)=>inputs[i]=field(label,cells[i]||'',opts,wide,multi);
- add(2,'Title');add(13,'Artist');add(0,'Category',types.map((t,i)=>[symbols[i],t]));add(1,'Readiness',levels.slice(1).map((t,i)=>[String(i+1),t]));
+ add(2,'Title',null,true);add(13,'Artist',null,true);add(0,'Category',types.map((t,i)=>[symbols[i],t]));add(1,'Readiness',levels.slice(1).map((t,i)=>[String(i+1),t]));
  add(3,'Band key',['—',...'C C# Db D D# Eb E F F# Gb G G# Ab A A# Bb B'.split(' ').flatMap(v=>[v,v+'m'])]);
  const raw=cells[4]||'',arrow=raw.match(/^[↑↗→↘↓]/)?.[0]||'',style=raw.slice(arrow.length).trim();
  const tempo=field('Tempo',arrow,[['','—'],['↓','↓ Slow'],['↘','↘ Relaxed'],['→','→ Medium'],['↗','↗ Brisk'],['↑','↑ Fast']]);
@@ -1320,6 +1326,7 @@ function editSong(item){
  for(const [i,input] of Object.entries(inputs)){
  const v=input.value.trim(),old=cells[i]||'';
  if(old===v)continue;
+ if(i==='2'&&data.songs.some(s=>s.title!==title&&tuneName(s.title)===tuneName(v)))throw Error('That song name is already in the repertoire.');
  if(/^=/.test(v)||i==='2'&&!v)throw Error('Check the title and remove any leading = signs.');
  if(i>=16&&i<=19&&v&&!(i==='19'?youtube(v):safe(v)))throw Error('Use a Google Drive or YouTube link.');
  changes[i]=[old,v];
@@ -1340,12 +1347,15 @@ function editSong(item){
  };
  editor.showModal();
 }
-async function reloadStage(){
+let stageRequest=0;
+async function reloadStage(redraw=true){
+ const request=++stageRequest,sequence=queue;
  try{
- const fresh=await getBook();if(!stage.open)return refresh();
+ const fresh=await getBook();if(request!==stageRequest||sequence!==queue)return;
+ if(!stage.open)return refresh();
  data=fresh;
  queue.forEach((s,i)=>{const found=data.songs.find(v=>bandCatalog[tuneName(v.title)]===bandCatalog[tuneName(s.title)]&&bandCatalog[tuneName(s.title)]);if(found)queue[i]={...s,...found}});
- openStage(stageIndex,queue);afterStage=true;
+ if(redraw)openStage(stageIndex,queue);else stageHeader();afterStage=true;
  }catch{afterStage=true}
 }
 stage.addEventListener('close',()=>{if(afterStage){afterStage=false;refresh()}});
@@ -1353,15 +1363,17 @@ $('stretch').before(pencil('Edit rehearsal order',()=>editSong('plan')));
 $('total').after(pencil('Edit category targets',()=>editSong('goals')));
 
 let refreshAgain=false;
-async function refresh(){
+async function refresh(quiet=false){
   if(loading){refreshAgain=true;return}
   if($('stage').open)return;
-  loading=true;$('refresh').disabled=true;$('status').textContent='Checking the rehearsal book…';
+  loading=true;$('refresh').disabled=true;if(!quiet)$('status').textContent='Checking the rehearsal book…';
   let cached=false;
   try{
     const fresh=await getBook();
     if($('stage').open){$('status').textContent='Refresh again after stage mode';return}
+    const same=quiet&&data&&JSON.stringify({...data,time:0})===JSON.stringify({...fresh,time:0});
     data=fresh;
+    if(same){$('status').textContent='Checked '+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});return}
     try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}
   }catch{
     cached=true;
