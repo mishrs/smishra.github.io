@@ -876,7 +876,7 @@ function breakdown(){
     data.ratios.forEach((ratio,i)=>{
       const subset=pool.filter(s=>s.type===types[i]),n=subset.length;
       const label=el('div','barline'),track=el('div','track'),goal=Math.round(100*ratio);
-      const pct=pool.length?Math.round(100*n/pool.length)+'%':'—';
+      const pct=pool.length?(100*n/pool.length).toFixed(1)+'%':'—';
       label.append(el('b','',types[i]+' · '+n),el('span','',pct+' / '+goal+'%'));
       hint(label,types[i]+' · '+n+' of '+pool.length+' · target '+goal+'%');
       track.style.position='relative';
