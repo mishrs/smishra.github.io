@@ -1,5 +1,5 @@
 // Only the Songbook page and its local dependencies. Sheet snapshots live in localStorage.
-const cacheName='songbook-shell-v17';
+const cacheName='songbook-shell-v18';
 const root=new URL('./',self.location.href).href;
 const assets=['./realbook.html','./band-type.css','/style.css?v=4','/theme.js',
   ...['sans-latin-400-normal','sans-latin-400-italic','sans-latin-600-normal',
@@ -24,9 +24,10 @@ self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET')return;
   const url=new URL(req.url);
+  const reader=req.mode==='navigate'&&url.origin+url.pathname===root+'realbook.html';
   const page=req.mode==='navigate'&&[root,root+'index.html'].includes(url.origin+url.pathname);
-  if(!page&&!assets.includes(req.url))return;
-  const key=page?root:req.url;
+  if(!page&&!reader&&!assets.includes(req.url))return;
+  const key=page?root:reader?root+'realbook.html':req.url;
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName).catch(()=>null);
     const controller=new AbortController();
