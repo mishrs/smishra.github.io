@@ -222,6 +222,14 @@ body:has(dialog[open]){overflow:hidden}
 .books svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 @media(max-width:400px){.books a{gap:.3rem;font-size:.94rem}}
 
+
+.songlinks:has(.chartLink){grid-template-columns:repeat(3,40px)}
+.songlinks a.chartLink{grid-column:3}
+.chartLink svg{width:28px;height:28px;border-radius:8px;background:#00796f}
+dialog.bandReader{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);overflow:hidden}
+.bandReader iframe{display:block;width:100%;height:100%;border:0}
+.bandReader button{position:absolute;top:8px;left:8px;z-index:1}
+@media(max-width:420px){.summary:has(.chartLink){grid-template-columns:minmax(0,1fr) 2.25rem auto;gap:.2rem}.summary:has(.chartLink) .disclosure{display:none}.songlinks:has(.chartLink){grid-template-columns:repeat(3,37px)}}
 </style>
 </head>
 <body>
@@ -439,8 +447,56 @@ function safe(raw){
   try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&/^(?:(?:drive|docs)\.google\.com|(?:[a-z0-9-]+\.)?youtube\.com|youtu\.be)$/i.test(u.hostname)?u.href:''}catch{return ''}
 }
 function youtube(raw){return !!safe(raw)&&/^(?:[a-z0-9-]+\.)?(?:youtube\.com|youtu\.be)$/i.test(new URL(raw).hostname)}
+
+const bandCatalog={"flymetomoon":"j409","allofme":"j62","autumnleaves":"j98","summertime":"j1164","dayinlifeoffool":"j808","moondance":"j853","girlfromipanema":"j448","lullabyofbirdland":"j794","dreamlittledreamofme":"j349","aintmisbehavin":"j45","sway":"j1169","beyondsea":"j140","nightandday":"j908","cheektocheek":"j240","lookoflove":"j777","youaresunshineofmylife":"i83","atlast":"j94","wayyoulooktonight":"j1295","lavieenrose":"j714","michelle":"i50","fever":"j400"};
+function tuneName(title){
+ const n=title.normalize('NFD').toLowerCase().replace(/\b(the|an|a)\b/g,'').replace(/[^a-z0-9]/g,'');
+ return ({manhadecarnavalblackorpheus:'dayinlifeoffool',manhadecarnaval:'dayinlifeoffool',blackorpheus:'dayinlifeoffool',blackorpheusmanhadecarnaval:'dayinlifeoffool',killingmesoftlywithhissong:'killingmesoftly',feelinggood:'feelingood',walkinaftermidnight:'walkingaftermidnight',quiensera:'sway',swayquiensera:'sway',garotadeipanema:'girlfromipanema',youmakemydreams:'youmakemydreamscometrue',countryroads:'takemehomecountryroads',canthurrylove:'youcanthurrylove'})[n]||n;
+}
+const myTunes=new Map();
+function updateTunes(){
+ myTunes.clear();
+ try{
+  for(const s of JSON.parse(localStorage.getItem('rb1:imports')||'[]')){
+   const n=tuneName(s.Title);
+   if(s.Sections?.length&&s.id)myTunes.set(n,myTunes.has(n)?null:s.id);
+  }
+ }catch{}
+}
+updateTunes();
+function refreshTunes(){updateTunes();if(data)render()}
+window.addEventListener('storage',e=>{if(e.key==='rb1:imports'||!e.key)refreshTunes()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshTunes()});
+function bandLink(s,icon=false){
+ const name=tuneName(s.title),id=myTunes.get(name)||bandCatalog[name];
+ if(typeof id!=='string')return;
+ const key=/^[A-G][#b♯♭]?m?$/.test(s.key)?s.key:'';
+ const label='Chart · '+(key||'Original key')+(myTunes.get(name)?' · My charts':'');
+ const a=hint(el('a','chartLink',icon?'':label),label);
+ a.setAttribute('aria-label',label+' · '+s.title);
+ if(icon)a.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 28"><path stroke="white" stroke-width="1" opacity=".55" d="M4 8h20M4 12h20M4 16h20M4 20h20"/><path fill="white" d="M10 7l11-2v12a3.5 2.7 -20 1 1-2-2.6V9l-7 1.4v9a3.5 2.7 -20 1 1-2-2.6Z"/></svg>';
+ a.href='./realbook.html#'+new URLSearchParams({band:id,key,title:s.title});
+ a.onclick=e=>{
+  e.stopPropagation();
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();dismiss();
+  const modal=el('dialog','bandReader'),frame=el('iframe'),back=el('button','','← Songbook');
+  frame.title=s.title+' · Chart';frame.src=a.href;
+  back.onclick=()=>modal.close();
+  modal.append(back,frame);document.body.append(modal);
+  const receive=event=>{
+   if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
+   if(event.data==='chart-ready'){back.hidden=true;frame.focus()}
+   if(event.data==='chart-close')modal.close();
+  };
+  window.addEventListener('message',receive);
+  modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove()};
+  modal.showModal();
+ };
+ return a;
+}
 function media(s){
-  const box=el('div','resources');
+  const box=el('div','resources'),chartButton=bandLink(s);if(chartButton)box.append(chartButton);
   for(const [label,url] of [['Chart',s.score],['Band take',s.take],['Band video',s.video],[youtube(s.ref)?'YouTube reference':'Reference',s.ref]]){
     if(!url)continue;
     const a=hint(el('a','',label),'Open '+(label==='Band take'?'the last take':label.toLowerCase())+' in a new tab');a.append(direction());a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(youtube(url))a.prepend(el('span','yt'));box.append(a);
@@ -588,6 +644,7 @@ function songLinks(s){
     a.onclick=e=>e.stopPropagation();
     links.append(a);
   }
+  const chartButton=bandLink(s,true);if(chartButton)links.append(chartButton);
   return links;
 }
 function direction(degrees=-45){
