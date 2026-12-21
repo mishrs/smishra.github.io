@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mixapalooza · Audio Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#101018;color:#f6f4ff;font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;margin:0}main{max-width:690px;margin:5vh auto;padding:20px}small{font:bold 12px monospace;letter-spacing:2px;color:#bf98ff}h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.055em;margin:7px 0}h2{font-size:23px}p{color:#c4c1d4}section{background:#1b1b28;border:1px solid #38374b;padding:clamp(14px,3vw,28px);border-radius:25px;margin:20px 0}button{font:inherit;font-weight:650;cursor:pointer;color:inherit;background:#302e42;border:1px solid #524f6b;border-radius:99px;padding:12px 17px;touch-action:manipulation}button:disabled{opacity:.44;cursor:default}button:hover:enabled{filter:brightness(1.14)}button:focus-visible{outline:3px solid white;outline-offset:3px}.go{background:#b3fa62;color:#17181b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.vote{background:var(--tone);color:#15141c;font-size:clamp(20px,4vw,30px);padding:22px 4px;border-radius:18px}.a{--tone:#ff78b7}.b{--tone:#57e8fa}.drop{color:#ffb16b;background:transparent;border-color:#885f48;padding:11px 4px}kbd{display:inline-block;padding:2px 9px;border-radius:8px;background:#100f1d;color:white;font:bold 14px monospace;vertical-align:middle}progress{accent-color:#b3fa62;width:100%;height:10px}#track{accent-color:#ae84ff}#cue{font-size:25px;font-weight:bold;color:var(--tone,#b3fa62)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}#counts{color:#bd9aff;font-weight:600}#note{color:#ffb16b}#rank div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #38374b}#rank button{padding:5px 11px}#rank div:first-child{color:#b3fa62}[hidden]{display:none!important}
+</style><main><small>AUDIO LAB　 /　 TASTY SHAPES</small><h1>Mixapalooza</h1>
+<p>15 December 2026  ·  12 mixes  ·  10 seconds  ·  DT 880</p>
+<section id="load"><h2>Open your listening round</h2><p>Choose the private Mixapalooza JSON. Audio stays on this device.</p><button id="open" class="go">Local file</button><input type=file id="file" hidden accept=".json"></section>
+<section id="test" hidden><div id="counts"></div><progress id="meter"></progress>
+<div id="intro"><h2>Which mix moves you more?</h2><p>66 pairs and 4 reversed checks at most. A and B loop until you choose. Vote at any time. Keep your volume fixed.</p><p>Hate removes that mix from the round. Undo restores it. Only comparisons between remaining mixes count toward rank.</p><button class="go" id="start">Begin listening</button></div>
+<div id="deck" hidden><div class="row"><span id="cue"></span></div><progress id="track" max="10" value="0"></progress>
+<div class="row"><button id="pause">Pause</button><button id="again">Restart</button><button id="skip">Skip to B <kbd>Space</kbd></button></div>
+<div class="grid"><button class="vote a" id="va">A　<kbd>F</kbd></button><button class="vote b" id="vb">B　<kbd>J</kbd></button><button class="drop" id="ha">Hate A <kbd>X</kbd></button><button class="drop" id="hb">Hate B <kbd>M</kbd></button></div>
+<p>Pick a favourite to advance. Hate eliminates that mix from all remaining pairs.</p></div>
+<div id="done" hidden><h2>Round complete</h2><button class="go" id="reveal">Reveal ranking</button><div id="rank"></div><p id="checks"></p><div class="row"><button id="copy">Copy results</button><button id="save">Save results</button><button id="quiet" hidden>Stop playback</button></div></div>
+<div class="row"><button id="undo">↶ Undo</button><span id="note" role="status"></span></div></section>
+<p id="info" role="status"></p></main><script>
+const $=id=>document.getElementById(id);
+let pack,run,queue,alive,ctx,src,epoch=0,pos=0,active=false,side=-1,cache={},stored=true;
+function schedule(){
+ const ids=Array.from({length:12},(_,i)=>i),list=[];
+ for(let i=11;i;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ let ring=ids.slice();
+ for(let r=0;r<11;r++){
+ let round=[];
+ for(let j=0;j<6;j++){let pair=[ring[j],ring[11-j]];if(j===0?r%2:j%2)pair.reverse();round.push({pair,id:6*r+j})}
+ list.push(...round);ring.splice(1,0,ring.pop())}
+ ;[0,7,14,21].forEach((id,k)=>{let p=list.find(t=>t.id===id);list.splice(18+14*k,0,{id:66+k,ref:id,pair:[...p.pair].reverse()})});return list
+}
+function derive(){
+ const removed=new Set(run.log.map(t=>t.drop)),seen=new Set(run.log.map(t=>t.id));
+ alive=pack.labels.map((_,i)=>i).filter(i=>!removed.has(i));
+ queue=run.plan.filter(t=>!seen.has(t.id)&&t.pair.every(i=>!removed.has(i)))
+}
+function store(){try{localStorage.setItem(pack.id,JSON.stringify(run));stored=true}catch{stored=false}
+ $('info').textContent=stored?'Progress saved in this browser. Keep the local audio file to reopen this round.':'Storage unavailable. Keep this tab open and save your results.'}
+function load(p){
+ if(p.id!=='ts-mix12-478964-v1'||p.labels.length!==12||p.audio.length!==12||p.audio.some(a=>a.length!==2560000))throw Error('Choose the Mixapalooza audio file.');
+ pack=p;try{run=JSON.parse(localStorage.getItem(p.id))}catch{}
+ run=run||{plan:schedule(),log:[],revealed:false};store();$('load').hidden=true;$('test').hidden=false;render()
+}
+$('open').onclick=()=>$('file').click();$('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch(err){$('info').textContent=err.message}};
+function buffer(i){
+ if(cache[i])return cache[i];
+ let s=atob(pack.audio[i]),u=new Uint8Array(s.length);for(let j=0;j<s.length;j++)u[j]=s.charCodeAt(j);let x=new Int16Array(u.buffer),b=ctx.createBuffer(2,480000,48000);
+ for(let c=0;c<2;c++){const y=b.getChannelData(c);for(let j=0;j<480000;j++)y[j]=x[2*j+c]/32768}
+ return cache[i]=b
+}
+function stop(){if(src){src.stop();src.disconnect();src=null}pos=0}
+function now(){return src?Math.max(0,ctx.currentTime-epoch)%20:pos}
+function play(offset=0,solo=null){
+ stop();ctx??=new AudioContext();ctx.resume();
+ let b;if(solo!==null)b=buffer(solo);else{
+ const parts=queue[0].pair.map(buffer);b=ctx.createBuffer(2,960000,48000);
+ parts.forEach((part,i)=>{for(let c=0;c<2;c++)b.getChannelData(c).set(part.getChannelData(c),480000*i)})}
+ src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(ctx.destination);epoch=ctx.currentTime-offset;src.start(0,offset);tick()
+}
+function tick(){if(!active||!queue.length)return;let t=now(),j=+(t>=10);$('cue').textContent=(src?'Playing ':'Paused · ')+(j?'B':'A');$('cue').className=j?'b':'a';$('track').value=t%10;$('skip').disabled=!!j;$('pause').textContent=src?'Pause':'Play'}
+setInterval(tick,70);
+function render(){
+ stop();derive();let n=run.log.length,q=queue.length;
+ $('counts').textContent=alive.length+' in play · '+(12-alive.length)+' out · '+q+' remaining';
+ $('meter').max=n+q;$('meter').value=n;$('undo').disabled=!n||run.revealed;
+ $('intro').hidden=active||!q;$('deck').hidden=!active||!q;$('done').hidden=!!q;
+ $('start').textContent=n?'Resume':'Begin listening';
+ if(!q){if(run.revealed)show();return}if(active)play()
+}
+function vote(j,hate=false){
+ if(!active||!queue.length||run.revealed)return;
+ const t=queue[0];run.log.push({...t,...(hate?{drop:t.pair[j]}:{win:t.pair[j]})});
+ $('note').textContent=hate?'Removed '+(j?'B':'A')+' from the round.':'';store();render()
+}
+$('start').onclick=()=>{active=true;render()};
+$('undo').onclick=()=>{if(run.log.length&&!run.revealed){run.log.pop();$('note').textContent='Last choice undone.';store();render()}};
+$('pause').onclick=()=>{if(src){let t=now();stop();pos=t;tick()}else play(pos)};
+$('again').onclick=()=>play();$('skip').onclick=()=>{if(now()<10)play(10)};
+$('va').onclick=()=>vote(0);$('vb').onclick=()=>vote(1);$('ha').onclick=()=>vote(0,true);$('hb').onclick=()=>vote(1,true);
+window.onkeydown=e=>{if(!active||!queue.length||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ let id=({KeyF:'va',KeyJ:'vb',Space:'skip',KeyX:'ha',KeyM:'hb'})[e.code];if(id){e.preventDefault();if(!e.repeat)$(id).click()}};
+function score(){
+ let votes=run.log.filter(t=>t.ref===undefined&&t.win!==undefined&&t.pair.every(i=>alive.includes(i)));
+ let ranks=alive.map(i=>({i,w:votes.filter(t=>t.win===i).length})).sort((a,b)=>b.w-a.w);
+ let checks=run.log.filter(t=>t.ref!==undefined&&t.win!==undefined),same=checks.filter(t=>run.log.find(x=>x.id===t.ref)?.win===t.win).length;
+ return {ranks,same,total:checks.length}
+}
+function show(){
+ $('reveal').hidden=true;$('quiet').hidden=false;let {ranks,same,total}=score(),prev,rank;
+ $('rank').replaceChildren();ranks.forEach(({i,w},k)=>{if(prev!==w)rank=k+1;prev=w;let row=document.createElement('div'),btn=document.createElement('button');row.textContent=rank+' · '+pack.labels[i]+'  '+(alive.length>1?w+'/'+(alive.length-1):'Last remaining');btn.textContent='Listen';btn.onclick=()=>{play(0,i);$('note').textContent=pack.labels[i]};row.append(btn);$('rank').append(row)});
+ $('checks').textContent='Reversed pairs matched '+same+' of '+total+'. Eliminated mixes: '+(pack.labels.filter((_,i)=>!alive.includes(i)).join(', ')||'none');
+}
+$('reveal').onclick=()=>{run.revealed=true;$('note').textContent='';store();show()};
+$('quiet').onclick=()=>{stop();$('note').textContent=''};
+function report(){return JSON.stringify({id:pack.id,labels:run.revealed?pack.labels:undefined,...score(),...run},null,2)}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report()],{type:'application/json'}));a.download='Mixapalooza-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('note').textContent='Results copied.'}catch{$('save').click()}};
+window.addEventListener('pagehide',()=>{if(src&&queue.length)$('pause').click();else stop()});
+</script></html>
