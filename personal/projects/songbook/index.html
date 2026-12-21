@@ -215,7 +215,13 @@ body:has(dialog[open]){overflow:hidden}
  #stage .pager button{padding:.22rem .55rem}
  .pager b{-webkit-line-clamp:1}
 }
-.books{display:flex;gap:.25rem;margin:.8rem 0}.books a{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.4rem .95rem;min-height:44px;border-radius:2rem;font:600 1rem var(--sans);text-decoration:none;color:var(--ink)}.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.7rem 0 1rem}
+.books a{display:flex;align-items:center;justify-content:center;gap:.55rem;border:1.5px solid var(--ink);min-height:48px;border-radius:.55rem;font:600 1.05rem var(--sans);text-decoration:none;color:var(--ink)}
+.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
+.books a:not([aria-current])::after{content:"→"}
+.books svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+@media(max-width:400px){.books a{gap:.3rem;font-size:.94rem}}
+
 </style>
 </head>
 <body>
@@ -242,7 +248,7 @@ body:has(dialog[open]){overflow:hidden}
     <section class="intro">
       <p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Tasty Shapes</p>
       <div class="mast"><h1>Songbook</h1><button id="perform" disabled>Stage mode</button></div>
-      <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html">Realbook</a></div>
+      <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Realbook</a></div>
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Offline ready</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
