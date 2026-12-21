@@ -161,7 +161,7 @@ async function load(password){
  enter.disabled=true
  try{
  $('#info').textContent='Opening sessions…'
- const response=await fetch('./rooms.json?v=2',{cache:'no-store'})
+ const response=await fetch('./rooms.json?v=2-'+Math.floor(Date.now()/60000),{cache:'no-store'})
  if(!response.ok)throw Error('network')
  let archive=await openArchive(password,await response.json())
  remember('sessions')
