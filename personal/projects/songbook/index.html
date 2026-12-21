@@ -530,6 +530,10 @@ button.pencil:hover:before,button.pencil:focus-visible:before{background:#ffb678
 #songEdit.placingBlocks .line:first-child>*{visibility:hidden}
 #reader.placingBlocks .sectionTools.dropZone button:not(.moveGrip){visibility:hidden}
 #reader.placingBlocks .dropZone{cursor:crosshair}
+#agenda li button{min-width:0}
+#agenda .task{flex:1}
+#agenda li button .key{flex:0 0 3.8rem;justify-content:flex-start;font-size:1rem;gap:.24em}
+@media(max-width:440px){#agenda li button{gap:.35rem;padding-inline:.3rem}#agenda li button .key{flex-basis:3.1rem;font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -981,8 +985,9 @@ function overview(){
 
     task.append(el('b','',song.chartTitle||song.title));
     if(song.feel&&song.feel!=='—'){const sub=el('small');sub.append(feelLabel(song.feel));task.append(sub)}
-    const linkArrow=el('span','arrow');linkArrow.append(direction());
-    button.append(el('span','num',slot||'♪'),task,linkArrow);
+    const bandKey=keyBadge(song.key||'—');
+    if(!song.key||song.key==='—')bandKey.setAttribute('aria-label','Key unconfirmed');
+    button.append(el('span','num',slot||'♪'),task,bandKey);
 
     rehearsal.push({...song,rehearsal:true});
     hint(button,'Open '+song.title+' in Stage mode and follow this rehearsal’s order.');
