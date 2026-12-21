@@ -215,6 +215,7 @@ body:has(dialog[open]){overflow:hidden}
  #stage .pager button{padding:.22rem .55rem}
  .pager b{-webkit-line-clamp:1}
 }
+.books{display:flex;gap:.25rem;margin:.8rem 0}.books a{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.4rem .95rem;min-height:44px;border-radius:2rem;font:600 1rem var(--sans);text-decoration:none;color:var(--ink)}.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
@@ -241,6 +242,7 @@ body:has(dialog[open]){overflow:hidden}
     <section class="intro">
       <p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Tasty Shapes</p>
       <div class="mast"><h1>Songbook</h1><button id="perform" disabled>Stage mode</button></div>
+      <div class="books" aria-label="Songbook categories"><a href="./" aria-current="page">Tasty Shapes</a><a href="./realbook.html">Realbook</a></div>
       <div class="sync"><span id="status" role="status">Checking the rehearsal book…</span><span id="offline" hidden>Offline ready</span><button id="refresh">Refresh</button></div>
     </section>
     <div id="book" hidden>
