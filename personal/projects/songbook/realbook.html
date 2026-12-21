@@ -140,7 +140,7 @@ function render(){
  const q=norm($('find').value);
  hits=songs.filter(s=>(mode===3?!s.file&&!s.Sections:(s.file||s.Sections)&&(mode===0||mode===1&&s.vol||mode===2&&fav.has(s.id)))&&norm([s.Title,s.Composer,s.Rhythm,s.alias].join(' ')).includes(q));
  [...$('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
- $('count').textContent=hits.length+(mode===3?' titles without chord charts':' charts')+(hits.length>limit?' · showing '+limit:'');
+ $('count').textContent=hits.length.toLocaleString('en-CA')+(mode===3?(hits.length===1?' title without a chord chart':' titles without chord charts'):(hits.length===1?' chart':' charts'))+(hits.length>limit?' · showing '+limit:'');
  $('list').replaceChildren();$('more').hidden=hits.length<=limit;
  for(const s of hits.slice(0,limit)){
   const b=node(mode===3?'p':'button',''),left=node('span',(fav.has(s.id)?'★ ':'')+s.Title);
@@ -239,7 +239,7 @@ $('save').onclick=async()=>{
  }}));
  const count=(read('main')?.length||0)+supplement.filter(s=>read(s.id)).length;
  const cached=await Promise.race([ready,new Promise(r=>setTimeout(r,5000))]).then(async reg=>reg&&await caches.match(new URL('./realbook.html',location.href).href)).catch(()=>null);
- $('status').textContent=count+' of 1,446 charts saved on this device.'+(cached?'':' Offline page unavailable.');
+ $('status').textContent=count.toLocaleString('en-CA')+' of 1,446 charts saved on this device.'+(cached?'':' Offline page unavailable.');
  $('save').disabled=false;
 };
 init();
