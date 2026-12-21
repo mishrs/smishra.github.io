@@ -310,7 +310,7 @@ function stageFields(editor,grid,cells,field,chart=false){
    r.raw=r.id!==6&&r.raw==='No vocal'&&encode(r)==='—'?'No vocal':encode(r);if(r.id!==6)values[r.id]=r.raw;
   }
   const solos=rows.slice(1,-1);
-  if(old.length!==solos.length||solos.some((r,i)=>r!==old[i]||!before.some(([x,v])=>x===r&&encode(r)===v)))values[6]=solos.map(r=>r.raw).join(' → ')||'—';
+  if(old.length!==solos.length||solos.some((r,i)=>r!==old[i]||!before.some(([x,v])=>x===r&&encode(r)===v)))values[6]=solos.map(r=>r.raw).join(' → ')||'No solos';
   active=after;paint();
  }
  function undo(){
@@ -412,7 +412,7 @@ function stageFields(editor,grid,cells,field,chart=false){
    }
    if(isSolo(i))btn(actions,'＋ Player',()=>select({i,k:'pick'}));
    const more=group(box);
-   menu(more,'More sections',[['','More…'],'Verse','Chorus','Bridge','Intro','Head','Coda','Tag','4 bars','8 bars','16 bars','Full form',...(isSolo(i)?['Short fill','Long fill','Bridge arpeggio','Solo']:['2 verses + 2 choruses','B after long fill'])],'',v=>{if(v)move({k:'parts',v},i,r.parts.length)});
+   menu(more,'More sections',[['','More…'],'Verse','Pre-chorus','Chorus','Bridge','Riff','Break','Refrain','Instrumental break','Interlude','Vocalise','Call and response','Intro','Head','Coda','Tag','4 bars','8 bars','16 bars','Full form',...(isSolo(i)?['Short fill','Long fill','Bridge arpeggio','Solo']:['2 verses + 2 choruses','B after long fill'])],'',v=>{if(v)move({k:'parts',v},i,r.parts.length)});
    menu(more,'Repeat',[['','Repeat…'],'×1','×2','×3','×4','×8'],r.repeat,v=>change(()=>r.repeat=v));
    menu(more,'Replace form',[['','Replace…'],'AB','ABA','AAB','AABA','ABAB','ABCD',isSolo(i)?'Clear form':'No vocal'],'',v=>{
     if(v)change(()=>{r.parts=/^[A-D]+$/.test(v)?[...v]:[];r.repeat='';if(v==='No vocal')values[r.id]=r.raw=v});
@@ -459,8 +459,37 @@ function historyFor(id){
  const entries=archive[id];if(!entries)return null;
  const box=el('details','bandHistory');box.append(el('summary','','Earlier notes & chart guide'));
  for(const [date,note] of entries){const p=el('p');p.append(el('time','',date),' · ',note);box.append(p)}
- box.open=entries.length===1&&entries[0][0].includes(', 20')||id==='t11';
+ box.open=false;
  return box;
 }
-return {stageFields,historyFor};
+// Public starting arrangements. The raw shared row stays intact until an editor saves the form.
+const drafts={"t9":["The Supremes","Bass riff → drums → guitar","Opening verse → Chorus → Verse → Chorus","No solos","Break → Verse → Chorus","Repeat chorus hook twice → stop together"],"t11":["Nancy Sinatra","Descending bass walk → full band","Verse → Chorus → Riff → Verse → Chorus → Riff","No solos","Verse → Chorus","Drums out on “boots” → last vocal → stop"],"t12":["Van Morrison","Bass and guitar vamp twice","Verse → Chorus → Verse → Chorus","🎹 Verse → 🎷 Verse","Verse → Chorus","Repeat final refrain → held chord"],"t16":["Fats Waller","Stride pickup → last 4 bars","AABA","🎸 AA","BA","Tag the last 2 bars twice → stop"],"t17":["Gloria Gaynor","Free piano flourish → vocal pickup","Verse → Verse → Chorus","🎶 Instrumental verse","Verse → Chorus → Chorus","Repeat last turnaround → final hit"],"t18":["Johnny Nash","Guitar groove → bass and drums","AA","No solos","BA","Repeat the refrain twice → hold"],"t19":["Dean Martin","Latin riff twice → vocal pickup","AABA","🎺 AA","BA","Tag last phrase → two hits"],"t20":["Bobby Darin","Swing riff → vocal pickup","AABA","🎶 Instrumental break → 🎷 A","BA","Repeat title phrase → band accents → stop"],"t21":["Frank Sinatra","Pulsing guitar and bass → vocal","ABABCB","🎸 AB","CB","Slow last phrase → hold"],"t22":["The Temptations","Extended bass pickup → guitar hook → drums","Verse → Chorus → Verse → Chorus","🎶 Instrumental bridge","Verse → Chorus","Repeat hook twice → cut on cue"],"t23":["Dusty Springfield","Two-chord guitar vamp twice","Verse → Verse","🎷 Verse","Verse","Repeat vamp twice → stop"],"t24":["Ella Fitzgerald & Louis Armstrong","Swing pickup → vocal","AABB","No solos","CA","Tag last phrase twice → hold"],"t25":["Stevie Wonder","Wordless refrain over guitar","Verse → Verse → Refrain","No solos","Verse → Refrain","Wordless hook twice → cutoff"],"t26":["Roberta Flack","Vocal starts with light chords","Chorus → Verse → Chorus → Verse → Chorus","No solos","Verse → Chorus → Vocalise → Chorus","Slow final line → hold"],"t27":["Dusty Springfield","Soft guitar and bass pickup","Verse → Chorus → Verse → Chorus","🎷 Verse","Chorus","Repeat the refrain quietly → hold"],"t28":["Stevie Wonder","Electric piano figure → band","Chorus → Verse → Chorus","No solos","Verse → Chorus → Chorus","Repeat chorus vamp → cut on cue"],"t29":["The Cardigans","Bass and guitar riff → full groove","Verse → Pre-chorus → Chorus","No solos","Verse → Pre-chorus → Chorus → Break → Chorus","Tag hook twice → stop"],"t30":["Hall & Oates","Steve plays keyboard hook on guitar → bass and drums","Verse → Chorus → Verse → Chorus","🎸 Break","Bridge → Chorus","Repeat hook twice → final accent"],"t31":["Katrina and the Waves","Drum pickup → guitar riff → band","Verse → Chorus → Verse → Chorus","No solos","Bridge → Chorus → Chorus","Final chorus hits → stop"],"t32":["Etta James","Guitar plays string pickup → slow triplet pulse","AA","No solos","BA","Stretch final vocal → band resolves"],"t33":["Crowded House","Guitar riff → groove","Verse → Chorus → Verse → Chorus","🎹 Verse → 🎸 Interlude","Verse → Chorus","Repeat closing chorus → guitar riff → hold"],"t34":["Patsy Cline","Guitar pickup over turnaround","AABA","🎸 A","BA","Tag last line → stop"],"t35":["Elvis Presley","Arpeggiated chords → vocal","AA","No solos","BA → BA","Repeat last line → slow and hold"],"t36":["Frank Sinatra","Swing pickup → vocal","AABA","🎶 Instrumental break","BA","Repeat title phrase → stop"],"t37":["Louis Armstrong","Trumpet melody over soft chords","Full form","🎺 Last 8 bars","Last phrase","Slow trumpet response → hold"],"t38":["The Supremes","Foot stomp pulse → band riff","Verse → Verse","🎶 Instrumental break","Verse → Verse","Repeat title hook → cutoff"],"t39":["Elton John","Piano figure twice","Verse → Verse → Chorus","No solos","Verse → Verse → Chorus","Repeat final phrase → intro figure → hold"],"t40":["Bobby Darin","Bass pickup → shuffle groove","AA","No solos","BA → A","Repeat final refrain → stop"],"t41":["John Denver","Acoustic guitar pattern twice","Verse → Chorus → Verse → Chorus","No solos","Verse → Chorus","Repeat refrain softly → hold"],"t42":["The Beatles","Descending guitar introduction","Verse → Verse → Bridge → Verse → Bridge","🎸 Verse","Bridge → Verse","Return to guitar figure → end on cue"],"t43":["Nina Simone","Vocal alone → band on first downbeat after opening verse","Verse → Verse","No solos","Bridge → Verse → Vocalise","Build under vocal → final ensemble hits"],"t44":["Smokey Robinson & The Miracles","Guitar hook → bass and drums","Verse → Chorus → Verse → Chorus","No solos","Bridge → Chorus","Repeat hook → cut on cue"],"t45":["Ray LaMontagne","Horn riff doubled on guitar → shuffle","Verse → Chorus → Verse → Chorus","No solos","Bridge → Chorus","Repeat chorus with horn answers → stop"],"t46":["The Foundations","Band hits → chorus pickup","Chorus → Verse → Pre-chorus → Chorus","No solos","Verse → Pre-chorus → Chorus","Repeat opening hook → final hit"],"t47":["John Denver","Guitar pattern twice","Verse → Chorus → Verse → Chorus","No solos","Bridge → Chorus → Chorus","Tag last line twice → hold"],"t48":["Stephen Sanchez","Guitar pickup → band groove","Verse → Pre-chorus → Chorus","No solos","Verse → Pre-chorus → Chorus → Bridge → Chorus","Tag title phrase → full stop"],"t49":["Gladys Knight & The Pips","Horn pickup → rhythm section","Verse → Chorus","No solos","Verse → Chorus → Call and response","Repeat vocal answers → cut on cue"],"t50":["Peggy Lee","Bass and finger snaps → vocal","Verse → Verse","No solos","Verse → Verse → Verse","Strip back to bass and snaps → stop"],"t51":["ABBA","Descending riff → steady pulse","Verse → Pre-chorus → Chorus","No solos","Verse → Pre-chorus → Chorus → Verse → Pre-chorus → Chorus","Repeat chorus → unison cutoff"],"t52":["Foreigner","Soft sustained chords → bass pickup","Verse → Verse → Pre-chorus → Chorus","No solos","Verse → Pre-chorus → Chorus → Chorus","Build backing voices → hold final chord"]};
+const formColumns=[5,20,6,7,8];
+function suggest(id,form){
+ const entry=drafts[id];
+ if(!entry||form.some(v=>v&&v.trim()&&v.trim()!=='—'))return null;
+ return {artist:entry[0],form:entry.slice(1)};
+}
+function label(draft){
+ const tag=el('div','draftArrangement','Draft · '+draft.artist);
+ tag.title='Suggested live arrangement. Save the form to adopt it for the band.';
+ return tag;
+}
+function withDraft(id,editor,grid,raw,field,chart=false){
+ const draft=suggest(id,formColumns.map(n=>raw[n])),cells=raw.slice();
+ if(draft){grid.append(label(draft));formColumns.forEach((n,i)=>cells[n]=draft.form[i])}
+ const build=stageFields(editor,grid,cells,field,chart);
+ return ()=>{
+  const result=build(),changes=result.changes;
+  if(draft&&(!Object.keys(changes).length||formColumns.some(n=>n in changes))){
+   formColumns.forEach(n=>{
+    const value=changes[n]?.[1]??cells[n],prior=raw[n]||'';
+    if(value===prior)delete changes[n];else changes[n]=[prior,value];
+   });
+  }
+  return result;
+ };
+}
+style.textContent+=' .draftArrangement{grid-column:1/-1;font:600 .85rem/1.3 var(--sans);color:inherit;background:color-mix(in srgb,#9581e9 19%,transparent);border-left:3px solid #9271db;border-radius:.28rem;padding:.36rem .62rem;margin:.15rem 0 .35rem;overflow-wrap:anywhere} #songEdit .arrLane .strip button{max-width:100%;white-space:normal;overflow-wrap:anywhere}';
+return {stageFields,historyFor,withDraft,suggest,label};
 })();
