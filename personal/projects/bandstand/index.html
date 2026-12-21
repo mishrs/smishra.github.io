@@ -102,7 +102,7 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks{display:grid;grid-template-columns:repeat(2,40px);column-gap:inherit}
 .songlinks a{grid-column:1;grid-row:1;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .songlinks a.take{grid-column:2}
-#stageNotice{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
+#stageNotice,.screenMessage{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
 #bandTip{position:fixed;z-index:1000;width:max-content;max-width:min(19rem,calc(100vw - 20px));padding:.44rem .7rem;border-radius:.44rem;background:var(--ink);color:var(--paper);font:500 .89rem/1.35 var(--sans);text-align:left;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003;pointer-events:none}
 #stage #bandTip{background:#faf8f4;color:#1f1c1a}
 .songlinks a{position:relative;display:grid;place-items:center;height:44px;text-decoration:none;font-size:.85rem;border-radius:.45rem}
@@ -280,6 +280,7 @@ body:has(dialog[open]){overflow:hidden}
       <div class="stagehead"><span id="position"></span>
         <button id="smaller" aria-label="Smaller chart text">A−</button><button id="larger" aria-label="Larger chart text">A+</button>
         <button id="full" hidden aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg></button><button id="close">Close</button></div>
+      <div id="screenMessage" role="status" class="screenMessage" hidden></div>
       <div id="stageNotice" hidden></div>
       <div id="chart" aria-live="polite"></div>
       <div class="pager"><button id="prev">← Previous</button><button id="next">Next →</button></div>
@@ -387,7 +388,7 @@ document.querySelectorAll('#keyLegend button').forEach(b=>{
 document.querySelectorAll('#keyLegend span').forEach(n=>hint(n,'Target slots still unfilled.'));
 function quickFilter(level,type='all'){
   $('query').value='';$('level').value=String(level);$('type').value=type;render();
-  $('list').parentElement.scrollIntoView({block:'start'});
+  $('list').parentElement.scrollIntoView({block:'start',behavior:'instant'});
 }
 
 document.querySelectorAll('.house,.theme').forEach(n=>{
@@ -774,7 +775,7 @@ function openStage(i,sequence=shown){
   stageHeader();
   const chart=$('chart');
   if(!stage.open){
-    returnY=window.scrollY;stage.showModal();keepAwake();
+    returnY=window.scrollY;stage.showModal();dismiss();keepAwake();
   }else if(direction&&chart.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     chart.animate([{transform:'translateX('+direction*22+'px)',opacity:.65},{transform:'none',opacity:1}],{duration:160,easing:'ease-out'});
   }
@@ -785,7 +786,7 @@ function stageHeader(){
   for(const [id,item,label,edge] of [['prev',queue[i-1],'← Previous','First song'],['next',queue[i+1],'Next →','Last song']]){
     const button=$(id);
     button.replaceChildren();
-    if(item)button.append(el('small','',label+(item.key?' · '+item.key:'')),el('b','',item.title));
+    if(item)button.append(el('small','',label+(item.key&&item.key!=='—'?' · '+item.key:'')),el('b','',item.title));
     else button.append(edge);
   }
   const position=$('position');
@@ -831,6 +832,7 @@ async function keepAwake(){
 function releaseWake(){wake?.release().catch(()=>{});wake=null}
 document.addEventListener('visibilitychange',keepAwake);
 window.addEventListener('pagehide',releaseWake);window.addEventListener('pageshow',keepAwake);
+let screenTimer;
 const full=$('full');
 full.hidden=!document.fullscreenEnabled;
 function fullLabel(){
@@ -840,14 +842,22 @@ function fullLabel(){
 }
 fullLabel();document.addEventListener('fullscreenchange',fullLabel);
 full.onclick=async()=>{
+  const message=$('screenMessage');
+  message.hidden=true;
   try{
     if(document.fullscreenElement)await document.exitFullscreen();
     else{await document.documentElement.requestFullscreen();ownFull=true;if(!stage.open)await document.exitFullscreen()}
-  }catch{full.hidden=true}
+  }catch{
+    message.textContent='Browser declined full screen. Tap the icon to retry.';
+    message.hidden=false;
+    clearTimeout(screenTimer);
+    screenTimer=setTimeout(()=>message.hidden=true,4200);
+  }
 };
 stage.addEventListener('close',()=>{
   swipe=null;
   if(stage.open)return;
+  $('screenMessage').hidden=true;
   releaseWake();
   if(ownFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   requestAnimationFrame(()=>{if(!stage.open)window.scrollTo({top:returnY,behavior:'instant'})});
@@ -886,8 +896,8 @@ async function refresh(){
   if(!data){$('status').textContent='Couldn’t reach the sheet. Try again.';return}
   $('status').textContent=(cached?'Offline copy · ':'Checked ')+new Date(data.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   $('book').hidden=false;overview();render();
-  if(!cached&&!location.hash.startsWith('#show='))showRows().catch(()=>{});
-  shellReady.then(reg=>{
+  const shows=!cached&&!location.hash.startsWith('#show=')?showRows().catch(()=>null):null;
+  Promise.all([shellReady,shows]).then(([reg])=>{
     try{$('offline').hidden=!reg||!localStorage.getItem(cacheKey)}catch{}
   });
   await loadShow();
