@@ -411,7 +411,7 @@ main button,main input,#reader button{border-radius:.55rem}
 #reader #edit svg{width:16px;height:16px}
 #reader #stageMedia{gap:0}
 
-:root{--paper:#fff9e8;--card:#fffdf6;--ink:#090f22;--title:var(--ink);--muted:#515870;--label:var(--muted);--line:#c9c5bc;--rule:#e7e1d4;--link:#304577;--link-ul:#557bd5;--focus:#304577;--shapes:#304577;--wash:#edf0f9;--sel-bg:#ffdaa4}
+:root{--paper:#fff;--card:#fff;--ink:#090f22;--title:var(--ink);--muted:#515870;--label:var(--muted);--line:#c9c5bc;--rule:#e7e1d4;--link:#304577;--link-ul:#557bd5;--focus:#304577;--shapes:#304577;--wash:#edf0f9;--sel-bg:#ffdaa4}
 :root[data-theme=dark]{--paper:#090f22;--card:#111e39;--ink:#fff9e8;--title:var(--ink);--muted:#bbc5dc;--label:var(--muted);--line:#394d73;--rule:#19294b;--link:#a7c7ff;--link-ul:#83c9da;--focus:#ffb678;--shapes:#adc6ff;--wash:#19294b;--sel-bg:#304577}
 .intro{padding-top:.7rem}
 .tsMast{position:relative;display:flex;align-items:center;gap:.85rem;padding:1rem 1.15rem 1.25rem;margin:.65rem 0 .8rem;background:#090f22;color:#fff9e8;border-radius:16px;overflow:hidden}
@@ -657,6 +657,8 @@ const known={0:'Dmin',1:'Eb',2:'Bb',4:'G',5:'Dmin',6:'Eb',9:'Eb',10:'F',11:'C',1
 const supplement=extra.map(([Title,file,Composer,page],i)=>({Title,file,Composer,page,id:'i'+i,Key:known[i],vol:true,...read('i'+i)}));
 async function getChart(s){
  if(!s.Sections){
+  const saved=read(s.band?.ref||s.id);
+  if(saved?.Sections){Object.assign(s,saved);return}
   const data=parseLS(await source(imp+(s.file.includes('/')?'':'leadsheets/imaginary-book/')+s.file+'.ls'));
   Object.assign(s,data);write(s.band?.ref||s.id,data);
  }
@@ -2194,6 +2196,25 @@ function launchBand(){
  if(window.parent!==window)window.parent.postMessage('chart-ready',location.origin);
 }
 const publisher='https://script.google.com/macros/s/AKfycbyMDjAWIze9DmbNhKZJf_3aHcvHLVHIn4psBtlh42eyONcDDpVxx1IanoM9qiGA52ynew/exec';
+// Only confirmed public revisions enter this cache. Drafts and Google receipts stay in memory.
+const publishedCache='tasty-shapes-published-v1';
+async function savedBand(){
+ try{
+  const cache=await caches.open(publishedCache),r=await cache.match('./published-book');
+  if(!r)return null;
+  const b=await r.json();
+  if(Number.isSafeInteger(b.revision)&&b.charts&&b.aliases)return {...b,cached:true,receipts:new Set()};
+ }catch{}
+ return null;
+}
+async function rememberBand({revision,charts,aliases}){
+ try{
+  const stored=await savedBand();
+  if(stored&&stored.revision>=revision)return;
+  const cache=await caches.open(publishedCache);
+  await cache.put('./published-book',new Response(JSON.stringify({revision,charts,aliases}),{headers:{'Content-Type':'application/json'}}));
+ }catch{}
+}
 async function latestBand(){
  if(!globalThis.location?.hostname||navigator.onLine===false)return null;
  try{
@@ -2210,10 +2231,11 @@ async function latestBand(){
  book.charts[id]=v;book.receipts.add(uid);book.revision++;
  if(id[0]==='t')book.aliases[title]=id;
  }
- return book;
+ rememberBand(book);return book;
  }catch{return null}
 }
 function reviewUpdate(payload,done,notice){
+ if(navigator.onLine===false){notice('Offline. Reconnect to publish this draft.');return}
  const uid=crypto.randomUUID(),raw=JSON.stringify({...payload,uid});
  if(raw.length>46000){notice('Draft too large for this publisher.');return}
  const bytes=new TextEncoder().encode(raw);
@@ -2254,7 +2276,12 @@ function applyBand(id,record){
 }
 let frozenCues=null;
 function acceptBook(book){
- if(!book||sharedBook&&book.revision<=sharedBook.revision)return;
+ if(!book)return;
+ if(sharedBook&&sharedBook.revision===book.revision){
+  if(sharedBook.cached&&!book.cached){sharedBook=book;if(current?.band)bandUI()}
+  return;
+ }
+ if(sharedBook&&book.revision<sharedBook.revision)return;
  if(current?.band&&(editing||dirtyBand()||publishing||beatTimer||stageOn||$('picker').open||$('fieldBox').open||$('partEditor').open)){
   if(!queuedBook||queuedBook.revision<book.revision)queuedBook=book;bandUI();
   return;
@@ -2280,11 +2307,11 @@ function bandUI(){
  const old=collectBand(s.id,true),dirty=dirtyBand(),prior=editing&&!dirty&&Object.keys(old).length>0;
  if(!dirty&&!editing)frozenCues=null;
  if((dirty||editing)&&(!frozenCues||frozenCues.id!==s.id||!frozenCues.row?.[13]&&frozenCues.row?.length<14))frozenCues={id:s.id,row:cuesBySong.get(norm(sourceName(s)))?.slice()};
- box.hidden=stageOn||!(editing||dirty||sharedMessage||!sharedBook||stale);
+ box.hidden=stageOn||!(editing||dirty||sharedMessage||!sharedBook||sharedBook.cached||stale);
  $('publishBand').hidden=$('discardBand').hidden=!dirty;
- $('publishBand').disabled=!sharedBook||publishing||stale;
+ $('publishBand').disabled=!sharedBook||sharedBook.cached||publishing||stale;
  $('loadPrior').hidden=!prior;
- $('sharedState').textContent=stale?'New band version available. '+(dirty?'Discard to load it.':'Finish editing to load it.'):!sharedBook?'Shared revision unavailable. Reconnect before publishing.':dirty?'Unpublished band edits':sharedMessage||'Band version · '+(sharedBook.charts[s.id]?.rev||0);
+ $('sharedState').textContent=stale?'New band version available. '+(dirty?'Discard to load it.':'Finish editing to load it.'):!sharedBook?'Shared revision unavailable. Reconnect before publishing.':sharedBook.cached?(dirty?'Unpublished draft · reconnect to publish':'Last synced version · reconnect to publish'):dirty?'Unpublished band edits':sharedMessage||'Band version · '+(sharedBook.charts[s.id]?.rev||0);
 }
 function loadQueued(){
  if(!queuedBook||dirtyBand()||publishing||editing||stageOn||beatTimer)return;
@@ -2309,7 +2336,7 @@ function bandRecord(){
 const shareDialog=$('shareBox');
 let stopReview;
 $('publishBand').onclick=()=>{
- if(!dirtyBand()||!sharedBook)return;
+ if(!dirtyBand()||!sharedBook||sharedBook.cached)return;
  $('shareSummary').textContent=displayTitle(current)+' · '+keyInfo(current).label+' · '+chartBars().length+' bars · revision '+bandRecord().rev;
  $('shareMsg').textContent='';shareDialog.showModal();
 };
@@ -2383,7 +2410,7 @@ for(const [id,label,type] of [['del','Delete chord'],['dropSet','Delete set'],['
 for(const v of [60,72,80,90,100,110,120,140,160,180])button($('bpmPresets'),String(v),()=>bpm(v));
 
 async function init(){
- const sharedLoad=latestBand(true);
+ const sharedLoad=latestBand(true),snapshotLoad=savedBand();
  $('retry').hidden=true;$('save').disabled=true;
  let data=read('main');
  try{
@@ -2394,7 +2421,14 @@ async function init(){
   $('status').textContent='';
   $('save').disabled=false;
  }catch{songs=supplement.slice();$('status').textContent='Main collection unavailable. Showing supplementary titles.';$('retry').hidden=false}
- acceptBook(await sharedLoad);installBand();refreshImports();if(globalThis.location?.hash==='#tasty-shapes')mode=6;render();launchBand();
+ const cached=await snapshotLoad;
+ const book=cached?await Promise.race([sharedLoad,new Promise(resolve=>setTimeout(()=>resolve(null),450))]):await sharedLoad;
+ acceptBook(book||cached);installBand();refreshImports();
+ if(!book)sharedLoad.then(acceptBook);
+ if(globalThis.location?.hostname&&navigator.onLine!==false){
+  for(const s of songs.filter(s=>s.band&&s.file&&!s.Sections&&!s.band.parts&&s.id!==new URLSearchParams(location.hash.slice(1)).get('band')))getChart(s).catch(()=>{});
+ }
+ if(globalThis.location?.hash==='#tasty-shapes')mode=6;render();launchBand();
 }
 $('retry').onclick=init;
 $('save').onclick=async()=>{
