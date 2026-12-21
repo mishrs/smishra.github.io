@@ -15,7 +15,7 @@ main{font:400 1rem/1.45 var(--sans);padding-bottom:2.5rem}
 .intro{padding:1.45rem 0 1rem;max-width:none}
 .intro h1{margin:0}
 .intro p{margin:0}
-.mast,.line,.tools,.barline,.summary,.pager,.stagehead{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+.mast,.line,.tools,.barline,.pager,.stagehead{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
 .kicker,.sync,.small{color:var(--muted);font-size:.88rem}
 .mast{margin:.5rem 0}
 .sync{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -54,6 +54,7 @@ h2{font-size:1.18rem}
 input{grid-column:1/-1;width:100%}
 #list{border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);border-left:5px solid var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--paper))}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) 2.7rem auto 20px;align-items:center;gap:.55rem}
 summary{list-style:none;padding:.42rem .72rem;scroll-margin-top:1rem}
 summary::-webkit-details-marker{display:none}
 .disclosure{display:grid;place-items:center;flex:0 0 20px;height:20px;border-radius:50%;font:600 15px/1 var(--sans);background:#000;color:#fff}
@@ -97,9 +98,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:500px){.top{align-items:center;gap:.15rem}.top nav ul{gap:.25rem .1rem;justify-content:center}.top nav a{padding:.3rem .4rem;font-size:.84rem}.wrap{padding:0 1rem}.intro{padding-top:1rem}.tools{font-size:1rem}.legend{gap:.6rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* Keep the targets larger than the visible icons. */
-.songlinks{display:grid;grid-template-columns:repeat(2,40px);flex:none;background:var(--card);border-radius:.45rem;box-shadow:inset 0 0 0 1px var(--line)}
-.songlinks:not(:has(a)){visibility:hidden}
-.songlinks:has(a:only-child){grid-template-columns:40px;justify-self:center;margin-inline:20px}
+.songlinks{display:grid;grid-template-columns:repeat(2,40px);column-gap:inherit}
+.songlinks a{grid-column:1;grid-row:1;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.songlinks a.take{grid-column:2}
 #stageNotice{color:#fbe87d;font-size:.9rem;overflow-wrap:anywhere}
 #bandTip{position:fixed;z-index:1000;width:max-content;max-width:min(19rem,calc(100vw - 20px));padding:.44rem .7rem;border-radius:.44rem;background:var(--ink);color:var(--paper);font:500 .89rem/1.35 var(--sans);text-align:left;overflow-wrap:anywhere;box-shadow:0 3px 12px #0003;pointer-events:none}
 #stage #bandTip{background:#faf8f4;color:#1f1c1a}
@@ -113,7 +114,7 @@ body:has(dialog[open]){overflow:hidden}
 .songlinks .take::after{content:"";grid-area:1/1;width:18px;height:18px;border-radius:50%;color:var(--paper);background:radial-gradient(circle,var(--ink) 14%,currentColor 15% 23%,var(--ink) 24% 29%,transparent 30%),conic-gradient(from 30deg,currentColor 12%,transparent 12% 18%,currentColor 18% 62%,transparent 62% 68%,currentColor 68%);box-shadow:inset 0 0 0 1px currentColor}
 .resources .yt{display:inline-block;border-block:.42rem solid transparent;border-left:.75rem solid #ef0931;margin-right:.4rem}
 #stage{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
-@media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem}.summary .key{min-width:2.2rem}}
+@media(max-width:500px){.summary{gap:.3rem;padding-inline:.42rem;grid-template-columns:minmax(0,1fr) 2.3rem auto 20px}.summary .key{min-width:0;padding-inline:.12rem}}
 .direction{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
 .tempo{max-width:100%;display:inline-flex;align-items:center;gap:.4em;vertical-align:middle}
 .resources .direction{margin-left:.2em}
@@ -660,10 +661,9 @@ function render(){
     detail.append(statusText(s.level),feelLabel(s.feel||s.type));
     hint(detail,s.feel?'Feel · '+s.feel.replace(/^[↑↗→↘↓]\s*/,''):'Category · '+s.type);
     name.append(songHeading('b',s),detail);
-    summary.append(songLinks(s));
     const disclosure=el('span','disclosure');
     disclosure.setAttribute('aria-hidden','true');
-    summary.append(name,keyBadge(s.key),disclosure);
+    summary.append(name,keyBadge(s.key),songLinks(s),disclosure);
     const box=el('div','inside'),btn=el('button','','Stage mode');
     hint(btn,'Start Stage mode here and follow the filtered song order.');
     btn.onclick=()=>openStage(i);box.append(btn);row.append(summary,cues(s),media(s),box);$('list').append(row);
