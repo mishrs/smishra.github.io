@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Mixapalooza · Audio Lab</title>
 <style>
 *{box-sizing:border-box}body{background:#101018;color:#f6f4ff;font:16px/1.45 "IBM Plex Sans",system-ui,sans-serif;margin:0}main{max-width:690px;margin:5vh auto;padding:20px}small{font:bold 12px monospace;letter-spacing:2px;color:#bf98ff}h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.055em;margin:7px 0}h2{font-size:23px}p{color:#c4c1d4}section{background:#1b1b28;border:1px solid #38374b;padding:clamp(14px,3vw,28px);border-radius:25px;margin:20px 0}button{font:inherit;font-weight:650;cursor:pointer;color:inherit;background:#302e42;border:1px solid #524f6b;border-radius:99px;padding:12px 17px;touch-action:manipulation}button:disabled{opacity:.44;cursor:default}button:hover:enabled{filter:brightness(1.14)}button:focus-visible{outline:3px solid white;outline-offset:3px}.go{background:#b3fa62;color:#17181b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.vote{background:var(--tone);color:#15141c;font-size:clamp(20px,4vw,30px);padding:22px 4px;border-radius:18px}.a{--tone:#ff78b7}.b{--tone:#57e8fa}.drop{color:#ffb16b;background:transparent;border-color:#885f48;padding:11px 4px}kbd{display:inline-block;padding:2px 9px;border-radius:8px;background:#100f1d;color:white;font:bold 14px monospace;vertical-align:middle}progress{accent-color:#b3fa62;width:100%;height:10px}#track{accent-color:#ae84ff}#cue{font-size:25px;font-weight:bold;color:var(--tone,#b3fa62)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}#counts{color:#bd9aff;font-weight:600}#note{color:#ffb16b}#rank div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #38374b}#rank button{padding:5px 11px}#rank div:first-child{color:#b3fa62}[hidden]{display:none!important}
-</style><main><small>AUDIO LAB　 /　 TASTY SHAPES</small><h1>Mixapalooza</h1>
+#tie{grid-column:1/-1;color:#dcc6ff;background:#37294f;border-color:#a577eb;border-radius:15px;padding:11px;font-weight:650}#tie kbd{margin-left:8px}</style><main><small>AUDIO LAB　 /　 TASTY SHAPES</small><h1>Mixapalooza</h1>
 <p>15 December 2026  ·  12 mixes  ·  10 seconds  ·  DT 880</p>
 <section id="load"><h2>Open your listening round</h2><p>Choose the private Mixapalooza JSON. Audio stays on this device.</p><button id="open" class="go">Local file</button><input type=file id="file" hidden accept=".json"></section>
 <section id="test" hidden><div id="counts"></div><progress id="meter"></progress>
-<div id="intro"><h2>Which mix moves you more?</h2><p>66 pairs and 4 reversed checks at most. A and B loop until you choose. Vote at any time. Keep your volume fixed.</p><p>Hate removes that mix from the round. Undo restores it. Only comparisons between remaining mixes count toward rank.</p><button class="go" id="start">Begin listening</button></div>
+<div id="intro"><h2>Which mix moves you more?</h2><p>66 pairs and 4 reversed checks at most. A and B loop until you choose. Vote at any time. Press T for a tie. Keep your volume fixed.</p><p>Hate removes that mix from the round. Undo restores it. Only comparisons between remaining mixes count toward rank.</p><button class="go" id="start">Begin listening</button></div>
 <div id="deck" hidden><div class="row"><span id="cue"></span></div><progress id="track" max="10" value="0"></progress>
 <div class="row"><button id="pause">Pause</button><button id="again">Restart</button><button id="skip">Skip to B <kbd>Space</kbd></button></div>
-<div class="grid"><button class="vote a" id="va">A　<kbd>F</kbd></button><button class="vote b" id="vb">B　<kbd>J</kbd></button><button class="drop" id="ha">Hate A <kbd>X</kbd></button><button class="drop" id="hb">Hate B <kbd>M</kbd></button></div>
-<p>Pick a favourite to advance. Hate eliminates that mix from all remaining pairs.</p></div>
+<div class="grid"><button class="vote a" id="va">A　<kbd>F</kbd></button><button class="vote b" id="vb">B　<kbd>J</kbd></button><button id="tie" aria-keyshortcuts="T">Tie · No preference <kbd>T</kbd></button><button class="drop" id="ha">Hate A <kbd>X</kbd></button><button class="drop" id="hb">Hate B <kbd>M</kbd></button></div>
+<p>Tie gives each mix half a point. Hate eliminates that mix from all remaining pairs.</p></div>
 <div id="done" hidden><h2>Round complete</h2><button class="go" id="reveal">Reveal ranking</button><div id="rank"></div><p id="checks"></p><div class="row"><button id="copy">Copy results</button><button id="save">Save results</button><button id="quiet" hidden>Stop playback</button></div></div>
 <div class="row"><button id="undo">↶ Undo</button><span id="note" role="status"></span></div></section>
 <p id="info" role="status"></p></main><script>
@@ -65,26 +65,26 @@ function render(){
 }
 function vote(j,hate=false){
  if(!active||!queue.length||run.revealed)return;
- const t=queue[0];run.log.push({...t,...(hate?{drop:t.pair[j]}:{win:t.pair[j]})});
+ const t=queue[0];run.log.push({...t,...(hate?{drop:t.pair[j]}:j===null?{tie:true,win:null}:{win:t.pair[j]})});
  $('note').textContent=hate?'Removed '+(j?'B':'A')+' from the round.':'';store();render()
 }
 $('start').onclick=()=>{active=true;render()};
 $('undo').onclick=()=>{if(run.log.length&&!run.revealed){run.log.pop();$('note').textContent='Last choice undone.';store();render()}};
 $('pause').onclick=()=>{if(src){let t=now();stop();pos=t;tick()}else play(pos)};
 $('again').onclick=()=>play();$('skip').onclick=()=>{if(now()<10)play(10)};
-$('va').onclick=()=>vote(0);$('vb').onclick=()=>vote(1);$('ha').onclick=()=>vote(0,true);$('hb').onclick=()=>vote(1,true);
+$('tie').onclick=()=>vote(null);$('va').onclick=()=>vote(0);$('vb').onclick=()=>vote(1);$('ha').onclick=()=>vote(0,true);$('hb').onclick=()=>vote(1,true);
 window.onkeydown=e=>{if(!active||!queue.length||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
- let id=({KeyF:'va',KeyJ:'vb',Space:'skip',KeyX:'ha',KeyM:'hb'})[e.code];if(id){e.preventDefault();if(!e.repeat)$(id).click()}};
+ let id=({KeyT:'tie',KeyF:'va',KeyJ:'vb',Space:'skip',KeyX:'ha',KeyM:'hb'})[e.code];if(id){e.preventDefault();if(!e.repeat)$(id).click()}};
 function score(){
  let votes=run.log.filter(t=>t.ref===undefined&&t.win!==undefined&&t.pair.every(i=>alive.includes(i)));
- let ranks=alive.map(i=>({i,w:votes.filter(t=>t.win===i).length})).sort((a,b)=>b.w-a.w);
+ let ranks=alive.map(i=>({i,w:votes.filter(t=>t.win===i).length+.5*votes.filter(t=>t.tie&&t.pair.includes(i)).length})).sort((a,b)=>b.w-a.w);
  let checks=run.log.filter(t=>t.ref!==undefined&&t.win!==undefined),same=checks.filter(t=>run.log.find(x=>x.id===t.ref)?.win===t.win).length;
- return {ranks,same,total:checks.length}
+ return {ranks,same,total:checks.length,ties:votes.filter(t=>t.tie).length}
 }
 function show(){
  $('reveal').hidden=true;$('quiet').hidden=false;let {ranks,same,total}=score(),prev,rank;
  $('rank').replaceChildren();ranks.forEach(({i,w},k)=>{if(prev!==w)rank=k+1;prev=w;let row=document.createElement('div'),btn=document.createElement('button');row.textContent=rank+' · '+pack.labels[i]+'  '+(alive.length>1?w+'/'+(alive.length-1):'Last remaining');btn.textContent='Listen';btn.onclick=()=>{play(0,i);$('note').textContent=pack.labels[i]};row.append(btn);$('rank').append(row)});
- $('checks').textContent='Reversed pairs matched '+same+' of '+total+'. Eliminated mixes: '+(pack.labels.filter((_,i)=>!alive.includes(i)).join(', ')||'none');
+ $('checks').textContent='Ties: '+score().ties+' (½ point each). Reversed pairs matched '+same+' of '+total+'. Eliminated mixes: '+(pack.labels.filter((_,i)=>!alive.includes(i)).join(', ')||'none');
 }
 $('reveal').onclick=()=>{run.revealed=true;$('note').textContent='';store();show()};
 $('quiet').onclick=()=>{stop();$('note').textContent=''};
