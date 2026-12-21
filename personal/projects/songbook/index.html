@@ -536,7 +536,7 @@ function acceptPublished(b){
  if(!b||published&&published.revision>=b.revision)return;
  const previous=published;published=b;
  for(const [title,id] of Object.entries(b.aliases))if(+id.slice(1)<=52)bandCatalog[tuneName(title)]=id;
- if(previous&&data&&b.revision>previous.revision){if($('stage').open)afterStage=true;else refresh();}
+ if(data&&b.revision>(previous?.revision||0)){if($('stage').open)afterStage=true;else refresh();}
  if(!data||!b.revision)return;
  overview();const expanded=shown.find((v,i)=>$('list').children[i]?.open)?.title;
  render();
@@ -588,7 +588,7 @@ function bandLink(s,icon=false){
    if(event.data==='chart-ready'){back.hidden=true;frame.focus()}
    if(event.data?.type==='band-position'&&stage.open&&Number.isInteger(event.data.index)&&queue[event.data.index])openStage(event.data.index,queue);
    if(event.data==='chart-close')modal.close();
-   if(event.data?.type==='band-published')refreshPublished(true);
+   if(event.data?.type==='band-published'){refreshPublished(true);if(stage.open)reloadStage()}
   };
   window.addEventListener('message',receive);
   modal.onclose=()=>{window.removeEventListener('message',receive);modal.remove();refreshTunes()};
@@ -794,7 +794,7 @@ function cues(s){
   let step=0;
   const parts=[['Start',s.start],['First vocal',s.first],['Features',s.features],['Return',s.back],['Finish',s.end]];
   if(!parts.some(([,v])=>v&&v!=='—')){
-    const blank=el('div','cue-note');blank.append(el('dt','','Arrangement'),el('dd','','Not charted yet'));dl.append(blank);
+    const blank=el('div','cue-note');blank.append(el('dt','','Arrangement'),el('dd','','No performance notes yet'));dl.append(blank);
   }else for(const [label,v] of parts){
     const row=el('div',label==='Start'||label==='Finish'?'cue-step edge':'cue-step');
     const heading=hint(el('dt'),{
@@ -1074,7 +1074,7 @@ function pencil(label,action){
 function editSong(item){
  const id=typeof item==='string'?item:bandCatalog[tuneName(item.title)];
  const song=data.songs.find(s=>s.title===item.title),base=published;
- if(!id||!base||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
+ if(!id||!base||(!song&&typeof item!=='string')||song&&!song.cells||!data.ratios){alert('Refresh the Songbook online before editing.');return}
  const title=song?.title||(id==='plan'?'This rehearsal':'Category targets');
  const payload={id,title,rev:base.charts[id]?.rev||0};
  const grid=el('div','editGrid'),head=el('div','line'),foot=el('div','line'),note=el('small','','Public update · Requires Google Sheets edit access'),close=el('button','','Cancel'),save=el('button','saveSong','Review in Google ↗');
@@ -1125,7 +1125,7 @@ function editSong(item){
  save.onclick=()=>{
  try{
  stopSong?.();stopSong=reviewUpdate({...payload,...build()},book=>{
- editor.close();acceptPublished(book);if(stage.open)reloadStage();else refresh();
+ editor.close();const seen=published?.revision>=book.revision;acceptPublished(book);if(stage.open)reloadStage();else if(seen)refresh();
  },msg=>note.textContent=msg);
  }catch(e){note.textContent=e.message}
  };
