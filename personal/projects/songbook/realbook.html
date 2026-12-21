@@ -10,7 +10,13 @@
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
 <style>
-.books{display:flex;gap:.25rem;margin:.8rem 0}.books a{display:inline-flex;align-items:center;border:1px solid var(--line);padding:.4rem .95rem;min-height:44px;border-radius:2rem;font:600 1rem var(--sans);text-decoration:none;color:var(--ink)}.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.7rem 0 1rem}
+.books a{display:flex;align-items:center;justify-content:center;gap:.55rem;border:1.5px solid var(--ink);min-height:48px;border-radius:.55rem;font:600 1.05rem var(--sans);text-decoration:none;color:var(--ink)}
+.books a[aria-current],.books a:hover{background:var(--ink);color:var(--paper)}
+.books a:not([aria-current])::after{content:"→"}
+.books svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+@media(max-width:400px){.books a{gap:.3rem;font-size:.94rem}}
+
 main,dialog{font:400 1rem/1.45 var(--sans);color:var(--ink)}
 .top{padding-top:.75rem}
 main{padding:1.45rem 0 3rem}
@@ -31,19 +37,59 @@ button:disabled{opacity:.45;cursor:default}
 footer{margin:1rem 0}
 body:has(dialog[open]){overflow:hidden}
 dialog{position:fixed;inset:0;background:var(--paper);width:100%;height:100%;max-height:none;max-width:none;border:0;padding:0;margin:0;overscroll-behavior:contain}
-article{max-width:75rem;margin:auto;padding:clamp(.65rem,2vw,1.6rem)}
+
 #toolbar{position:sticky;top:0;background:var(--paper);padding:.45rem 0;z-index:1;border-bottom:1px solid var(--line)}
 #toolbar button,#keys button{min-width:44px;padding:.35rem .6rem}
 #keys{margin:.55rem 0}
 #keys[hidden]{display:none}
-#music{margin:1rem 0}
-#music h3{font:600 1rem var(--sans);margin:.8rem 0 .3rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
-.bar{display:flex;gap:.18em .55em;flex-wrap:wrap;align-items:center;align-content:center;padding:.38em .42em;min-height:2.35em;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:600 var(--size,1.42rem)/1.25 var(--sans);letter-spacing:-.025em}
-.bar span{overflow-wrap:anywhere}
+article{padding:.25rem clamp(.5rem,1.7vw,1.3rem) 1rem;max-width:67rem}
+#toolbar{padding:.24rem 0;top:0;z-index:3}
+#title{font-size:clamp(1.25rem,3vw,1.75rem);margin:.4rem 0 .12rem;line-height:1.1}
+#details{font-size:.86rem}
+#formline{margin:.38rem 0;display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+#route{font:600 1rem/1.45 var(--sans);letter-spacing:.02em}
+#route small{font-weight:400;white-space:nowrap}
+#edit{padding:.25rem .72rem;min-height:34px;font-size:.88rem;white-space:nowrap}
+#music{--rail:3.3rem;--rule2:color-mix(in srgb,var(--ink) 45%,var(--paper));margin:.3rem 0 .75rem}
+.grid{display:grid;position:relative;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 .35rem var(--rail);border-block:1px solid var(--rule2);border-right:2px solid var(--ink)}
+.grid:before{content:attr(data-section);position:absolute;inset:0 auto 0 calc(-1 * var(--rail));width:calc(var(--rail) - .35rem);border-radius:.22rem;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 1.24rem/1 var(--sans)}
+.grid.long:before{font-size:.8rem;letter-spacing:-.02em}
+.grid.out:before{background:#096859;color:white}
+.bar{position:relative;display:flex;align-items:center;align-content:center;justify-content:space-evenly;flex-wrap:wrap;gap:.06em .25em;min-height:1.72em;border:0;border-radius:0;border-left:1px solid var(--rule2);box-shadow:inset 0 -1px var(--line);padding:.16em .19em;font:600 var(--size)/1.12 var(--sans);letter-spacing:-.028em;min-width:0}
+.bar:nth-child(4n+1){border-left:2px solid var(--ink)}
+.bar:nth-child(8n+5),.bar:nth-child(8n+6),.bar:nth-child(8n+7),.bar:nth-child(8n+8){background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+.bar span{max-width:100%;overflow-wrap:anywhere}
+.bar.dense span{font-size:.82em}
+.bar.ending{box-shadow:inset 0 2px var(--ink),inset 0 -1px var(--line)}
+.bar[data-end]:before,.editing .bar:before{content:attr(data-end);position:absolute;left:.16rem;top:.13rem;font:600 .7rem/1 var(--sans);color:var(--muted)}
+.bar[data-end]{padding-left:.72em}
+.editing button.bar{cursor:pointer;min-height:48px;padding-top:.65em}
+.editing .bar:before{content:attr(data-number)}
+.editing button.bar:hover{background:var(--ink);color:var(--paper)}
+#picker{width:min(24rem,94vw);height:fit-content;inset:0;margin:auto;padding:1rem;border-radius:.7rem;border:1px solid var(--line)}
+#picker::backdrop{background:#0008}
+#picker .row{margin-top:.65rem}
+#picker button{min-width:44px}
 #music.large .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:740px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#music.large .grid{grid-template-columns:1fr}.bar{font-size:calc(var(--size,1.42rem)*.85)}}
-@media(max-width:460px){#toolbar{gap:.2rem}#toolbar button{padding:.3rem .4rem}#toolbar .row{gap:.15rem}}
+#music.large .bar:nth-child(odd){border-left:2px solid var(--ink)}
+#note{margin:.4rem 0;font-size:.85rem;color:var(--muted)}
+@media(max-width:740px){
+ #music{--rail:2.35rem}
+ .grid:before{font-size:1rem}.grid.long:before{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem}
+ .grid.long .bar:first-child{min-height:2.7rem}
+ .bar{font-size:calc(var(--size)*.82);min-height:1.88em}
+ .bar.dense span{font-size:.8em}
+ #details{font-size:.78rem}
+}
+@media(max-width:510px){
+ #toolbar{gap:.12rem}#toolbar button{padding:.3rem .34rem;min-width:39px;min-height:42px}#toolbar .row{gap:.12rem}
+ #music{--rail:1.95rem}
+ .bar{font-size:calc(var(--size)*.71);gap:.08em .19em;padding-inline:.09em}
+ .bar[data-end]{padding:.6em .09em .12em}
+ .bar[data-end]:before{font-size:.58rem}
+ #route{font-size:.91rem}
+}
+@media(max-width:355px){#toolbar button{min-width:34px;font-size:.9rem}#toolbar{padding-inline:0}}
 </style>
 </head>
 <body>
@@ -69,7 +115,7 @@ article{max-width:75rem;margin:auto;padding:clamp(.65rem,2vw,1.6rem)}
   <main>
 <div class="muted"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; Realbook</div>
 <h1>Songbook</h1>
-<div class="books" aria-label="Songbook categories"><a href="./">Tasty Shapes</a><a href="./realbook.html" aria-current="page">Realbook</a></div>
+<div class="books" aria-label="Songbook categories"><a href="./">Tasty Shapes</a><a href="./realbook.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h4M5 13h4m6-4h4m-4 4h4"/></svg>Realbook</a></div>
 <div class="row between"><h2>Realbook</h2><button id="save">Save for offline use</button></div>
 <input id="find" type="search" aria-label="Search titles, composers or styles" placeholder="Search titles, composers or styles" autocomplete="off">
 <div class="row" id="filters"><button>All charts</button><button>Vol. I · 6th ed.</button><button>Favourites</button><button>Index only</button></div>
@@ -86,7 +132,7 @@ article{max-width:75rem;margin:auto;padding:clamp(.65rem,2vw,1.6rem)}
 <div class="row"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button><button id="star" aria-label="Favourite">☆</button></div></div>
 <div class="row" id="keys" hidden></div>
 <h2 id="title"></h2><div id="details" class="muted"></div>
-<div id="music"></div>
+<div id="formline"><div id="route"></div><button id="edit">Edit form</button></div><div id="music"></div><div id="note"></div><dialog id="picker" aria-labelledby="which"><div class="row between"><h2 id="which"></h2><button id="cancel">Cancel</button></div><div class="row" id="options"></div></dialog>
 <div class="row between"><button id="prev">← Previous</button><button id="reset">Original key</button><button id="next">Next →</button></div>
 </article></dialog>
 <script src="/theme.js"></script>
@@ -157,11 +203,133 @@ $('find').oninput=filter;
 [...$('filters').children].forEach((b,i)=>b.onclick=()=>{mode=i;filter()});
 $('more').onclick=()=>{limit+=60;render()};
 const dialog=$('reader');
+
+// Write the music in reading order, including each pass through a repeat.
+// Labels only. No harmonic material is generated for missing measures.
+const forms={
+ 'Girl From Ipanema, The':['A','B','A'],
+ 'All The Things You Are':['A','A′','B','A″'],
+ 'Wave':['A','B','A'],
+ 'Satin Doll':['A','B','A'],
+ 'On The Sunny Side Of The Street':['A','B','A'],
+ 'Night And Day':['A','B'],
+ 'Cheek To Cheek':['A','B','C'],
+ 'Blue In Green':['A','Coda'],
+ 'Corcovado':['A','B','A','C','End'],
+ 'Manha De Carnaval (Black Orpheus)':['A','B','Coda'],
+ 'I Got Rhythm':['A','B','A','Coda'],
+ 'A Night In Tunisia':['A','B','A','Inter.'],
+ 'Round Midnight':['Intro','A','B','Coda']
+};
+const barList=str=>str?str.split('|'):[];
+function head(song){
+ let parts=song.Sections.slice(),out=[],seen={},alpha=0,number=0;
+ if(song.Title==='Dream A Little Dream Of Me'&&parts[0].Endings?.length===1){
+  parts.splice(0,2,{...parts[0],Endings:[parts[0].Endings[0],parts[1].MainSegment]});
+ }
+ // Some exports attach the next section's label to the preceding bars.
+ const rotated=parts.map(p=>p.Label||'-').join('')==='BA-' &&
+   parts[2].MainSegment.Chords.startsWith(parts[0].MainSegment.Chords.split('|').slice(0,2).join('|'));
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ for(const [i,p] of parts.entries()){
+  const main=barList(p.MainSegment.Chords),ends=p.Endings||[];
+  let label=forms[song.Title]?.[i]||(rotated&&["A","B","A"][i])||({i:'Intro',v:'Verse',c:'Coda'}[p.Label]||p.Label);
+  if(main.length&&p.Label)seen[p.Label]=main;
+  const common=main.length||ends.length?main:(seen[p.Label]||[]);
+  let inferred=false;
+  if(label==='Intro'||label==='Verse')alpha=0;
+  if(!label){
+   const same=out.find(g=>g.bars.length===common.length&&common.length>=4&&g.bars.slice(0,4).every((b,j)=>b===common[j]));
+   if(same)label=same.label;
+   else if(i>0&&i===parts.length-1&&number>=16&&common.length<=5&&!ends.length){label='Coda';inferred=true}
+   else label=letters[alpha]||'Part';
+  }
+  if(letters.includes(label)&&label.length===1)alpha=Math.max(alpha,letters.indexOf(label)+1);
+  const passes=Math.max(1+(p.Repeats||0),ends.length);
+  for(let n=0;n<passes;n++){
+   const end=barList(ends[ends.length===1?passes-1===n?0:-1:n]?.Chords);
+   const bars=common.concat(end);
+   if(!bars.length)continue;
+   const group={bars,label,inferred,start:number,ending:ends.length>1?n+1:0,at:common.length};
+   // Long unmarked passages get rehearsal numbers, not invented section changes.
+   if(!p.Label&&!forms[song.Title]&&!ends.length&&bars.length>16){
+    for(let j=0;j<bars.length;j+=8)out.push({...group,label:j?String(number+j+1):label,start:number+j,bars:bars.slice(j,j+8)});
+   }else out.push(group);
+   number+=bars.length;
+  }
+ }
+ return out;
+}
+let editing=false,selected=0;
+const marks=read('form2')||{};
+function arrange(s){
+ const changes=marks[s.id]||{},groups=[];
+ for(const g of head(s)){
+  g.bars.forEach((bar,i)=>{
+   const num=g.start+i,custom=changes[num],label=custom===undefined?(i?'':g.label):custom;
+   if(label||!groups.length)groups.push({label:label||'A',bars:[],inferred:g.inferred&&!i&&custom===undefined});
+   groups[groups.length-1].bars.push({bar,num,ending:g.ending&&i>=g.at?g.ending:0,first:i===g.at});
+  });
+ }
+ return groups;
+}
+function mark(v){
+ const id=current.id,changes=marks[id]||{};
+ if(v==='Reset chart')delete marks[id];
+ else{if(v==='Default')delete changes[selected];else changes[selected]=v==='Join previous'?'':v;marks[id]=changes}
+ write('form2',marks);$('picker').close();draw();
+}
+function pick(num){
+ selected=num;$('which').textContent='Start at bar '+(num+1);
+ $('options').replaceChildren();
+ for(const v of ['A','B','C','D','E','F','A′','Intro','Verse','Inter.','Tag','Coda','End',...(num?['Join previous']:[]),'Default','Reset chart']){
+  const b=node('button',v);b.onclick=()=>mark(v);$('options').append(b);
+ }
+ $('picker').showModal();
+}
+$('cancel').onclick=()=>$('picker').close();
+$('edit').onclick=()=>{editing=!editing;draw()};
+function compact(ch){
+ return pretty(ch.replace(/maj7/g,'Δ7').replace(/m7b5/g,'ø7').replace(/([A-G][#b]?)(?:0|o|dim)(?=7|$|\/)/g,'$1°'));
+}
+function renderHead(s,k,d,box){
+ const groups=arrange(s);
+ const total=groups.reduce((n,g)=>n+g.bars.length,0);
+ $('route').replaceChildren(node('span',groups.map(g=>g.label+(g.inferred?'?':'')).join(' → ')),node('small','  ·  '+total+' bars'));
+ $('edit').textContent=editing?'Done':'Edit form';
+ $('edit').disabled=false;
+ $('edit').setAttribute('aria-pressed',editing);
+ $('note').textContent=editing?'Tap a bar to start or rename a section. Changes stay on this device.':groups.some(g=>g.inferred)?'Coda? indicates an unlabelled ending. Use Edit form to change it.':'';
+ box.classList.toggle('editing',editing);
+ box.replaceChildren();
+ for(const g of groups){
+  const grid=node('div',''),label=g.label+(g.inferred?'?':'');
+  grid.className='grid';
+  grid.classList.toggle('long',label.length>2);
+  grid.classList.toggle('out',['Tag','Coda','End'].includes(g.label));
+  grid.setAttribute('data-section',label);
+  grid.setAttribute('role','group');grid.setAttribute('aria-label',label+' · '+g.bars.length+' bars');
+  for(const {bar,num,ending,first} of g.bars){
+   const cell=node(editing?'button':'div','');cell.className='bar';
+   const chords=bar.split(',').map(ch=>shift(ch||'/',d,k.names));
+   cell.setAttribute('aria-label','Bar '+(num+1)+(ending?', ending '+ending:'')+', '+chords.join(' '));
+   if(editing){cell.setAttribute('data-number',num+1);cell.onclick=()=>pick(num)}
+   if(ending){cell.classList.toggle('ending',true);if(first&&!editing)cell.setAttribute('data-end',ending+'.')}
+   cell.classList.toggle('dense',chords.join('').length>9||chords.length>2);
+   for(const ch of chords){
+    const span=node('span',compact(ch));span.title=pretty(ch);cell.append(span);
+   }
+   grid.append(cell);
+  }
+  box.append(grid);
+ }
+}
+
 function draw(){
  const s=current,d=keys[s.id]||0,k=keyInfo(s),box=$('music');
  $('key').textContent=k.label+' ▾';$('reset').disabled=!d;
  $('star').textContent=fav.has(s.id)?'★':'☆';$('star').setAttribute('aria-pressed',fav.has(s.id));
- $('details').textContent=[s.Composer,s.Rhythm,s.TimeSignature,s.file?'Impro-Visor':'JazzStandards',s.alias&&norm(s.alias)!==norm(s.Title)?s.alias:'',s.Key?(s.file?'Reference ':'Original ')+keyInfo(s,0).label:'Shift in semitones'].filter(Boolean).join(' · ');
+ $('details').textContent=[s.Composer,s.Rhythm,s.TimeSignature,s.Key?(s.file?'Reference ':'Original ')+keyInfo(s,0).label:'Shift in semitones'].filter(Boolean).join(' · ');
  $('keys').replaceChildren();
  for(let i=0;i<12;i++){
   const v=s.Key?(i-pc(s.Key.replace('min',''))+12)%12:i;
@@ -169,32 +337,13 @@ function draw(){
  }
  box.style.setProperty('--size',size+'rem');box.classList.toggle('large',size>1.9);
  if(!s.Sections)return;
- box.replaceChildren();
- function section(label,chords){
-  if(!chords)return;
-  if(label)box.append(node('h3',label));
-  const grid=node('div','');grid.className='grid';
-  for(const bar of chords.split('|')){
-   const cell=node('div','');cell.className='bar';
-   for(const ch of bar.split(','))cell.append(node('span',pretty(shift(ch||'/',d,k.names))));
-   grid.append(cell);
-  }
-  box.append(grid);
- }
- let last={};
- for(const part of s.Sections){
-  const label=part.Label||'',music=part.MainSegment.Chords,ends=part.Endings||[];
-  if(music)last[label]=music;
-  const times=Math.max((part.Repeats||0)+1,ends.length);
-  section([label,times>1?'×'+times:''].filter(Boolean).join('  '),music||(!ends.length&&last[label]));
-  ends.forEach((e,i)=>section((label?label+' · ':'')+(ends.length===1?'Ending':'Ending '+(i+1)),e.Chords));
- }
+ renderHead(s,k,d,box);
 }
 function toggleKeys(show){$('keys').hidden=!show;$('key').setAttribute('aria-expanded',show)}
 function transpose(v){keys[current.id]=(v+12)%12;write('keys',keys);draw()}
 async function openChart(s){
  if(!s)return;
- current=s;toggleKeys(false);$('title').textContent=s.Title;
+ current=s;editing=false;$('note').textContent='';$('route').replaceChildren();$('edit').disabled=true;toggleKeys(false);$('title').textContent=s.Title;
  $('prev').disabled=s===hits[0];$('next').disabled=s===hits[hits.length-1];
  $('music').textContent='Loading chart…';draw();
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
@@ -208,7 +357,7 @@ $('close').onclick=()=>dialog.close();
 dialog.onclose=()=>{render();current=null};
 $('prev').onclick=()=>openChart(hits[hits.indexOf(current)-1]);
 $('next').onclick=()=>openChart(hits[hits.indexOf(current)+1]);
-dialog.onkeydown=e=>{if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
+dialog.onkeydown=e=>{if($('picker').open)return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
 $('star').onclick=()=>{const id=current.id;fav.has(id)?fav.delete(id):fav.add(id);write('stars',[...fav]);draw()};
 $('key').onclick=()=>toggleKeys($('keys').hidden);
 $('up').onclick=()=>transpose((keys[current.id]||0)+1);
