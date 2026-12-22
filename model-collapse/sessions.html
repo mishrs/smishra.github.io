@@ -29,7 +29,9 @@ h2{font-size:clamp(19px,2.1vw,27px);line-height:1.15;letter-spacing:-.035em;font
 #list b{font-size:18px;letter-spacing:-.04em}
 #list span{font-size:18px}
 #list em{display:block;margin-top:4px;font-size:12px}
-#list .row:hover{background:#161516}
+#list .row:has(button:enabled):hover{background:#161516}
+#list button:disabled{color:var(--dim)}
+#list button:enabled small{color:var(--pink)}
 main{display:grid;grid-template-columns:minmax(0, .86fr) minmax(470px,1fr);grid-template-areas:"sleeve details" "sleeve deck" "sleeve tracks";align-items:start;gap:20px 6%;margin:36px 0}
 #sleeve{grid-area:sleeve;align-self:start;position:sticky;top:20px}
 #art{display:block;width:100%;aspect-ratio:1}
@@ -131,7 +133,7 @@ main{gap:10px 4%}
 <h1>Sessions</h1>
 <form id=unlock><label for=pass>Listening room password</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><div><small id=count></small><h1>Sessions</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=review hidden aria-pressed=false>Check players</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<section hidden id=library><div class=shelf><div><small id=count></small><h1>Sessions</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=playable aria-pressed=false>With MP3s</button><button class=pill id=review aria-pressed=false>No MP3s</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
 <section id=details><div class=bar><button id=back>← Sessions</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -141,7 +143,7 @@ main{gap:10px 4%}
 <footer hidden><a href="./?v=mobile3">Home</a><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></footer><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#player')
-let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false
+let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false,onlyPlayable=false
 function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
 function remember(uid){
  namespace='mc-prefs-v1-'+uid
@@ -198,10 +200,10 @@ async function load(password){
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label=''])=>{
  await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
- return {label,iso:d,review:!label&&!p.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ return {label,iso:d,review:!t.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
- gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
- $('#prefs').hidden=false;$('#review').hidden=true
+ gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
+ $('#prefs').hidden=false;$('#review').hidden=false
  let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last))
  sessions()
  }catch(e){
@@ -216,27 +218,30 @@ function sessions(){
  player.removeAttribute('src');lib.hidden=false;main.hidden=true;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=true
  const list=$('#list');list.replaceChildren()
 
- $('#stars').setAttribute('aria-pressed',onlyStars);$('#review').setAttribute('aria-pressed',onlyReview)
+ $('#stars').setAttribute('aria-pressed',onlyStars);$('#playable').setAttribute('aria-pressed',onlyPlayable);$('#review').setAttribute('aria-pressed',onlyReview)
  let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last));$('#last').hidden=!last
  if(last)$('#last').onclick=()=>openSession(last,last.t.findIndex(t=>t.ref===prefs.last))
  let q=$('#find').value.trim().toLowerCase().split(/\s+/)
  for(let g of groups){
- if(onlyReview&&!g.review)continue
+ if((onlyReview&&!g.review)||(onlyPlayable&&g.review))continue
  let tags=(g.who+' '+g.who.replaceAll('-', ' · ')+' '+g.date+' '+g.iso).toLowerCase()
  let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().includes(s)))
- if(!found.length)continue
+ if(!found.length&&(g.t.length||onlyStars||!q.every(s=>tags.includes(s))))continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
  node('b',g.date,b);let desc=node('span',g.who,b)
+ if(!g.t.length){b.disabled=true;node('small','No MP3s',b);continue}
  let titles=found.map(t=>t.title).filter(Boolean)
  if(titles.length)node('em',titles.slice(0,2).join('  /  ')+(titles.length>2?' …':''),desc)
  node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g)+'  ›',b);b.onclick=()=>openSession(g,g.t.indexOf(found[0]))
  }
  if(!list.children.length)list.textContent=groups.length?'No matching sessions.':'No sessions assigned yet.'
 }
-$('#stars').onclick=()=>{onlyStars=!onlyStars;sessions()}
-$('#review').onclick=()=>{onlyReview=!onlyReview;sessions()}
-$('#clear').onclick=()=>{$('#find').value='';onlyReview=onlyStars=false;sessions()}
+$('#stars').onclick=()=>{onlyStars=!onlyStars;if(onlyStars)onlyReview=false;sessions()}
+$('#review').onclick=()=>{onlyReview=!onlyReview;onlyStars=onlyPlayable=false;sessions()}
+$('#playable').onclick=()=>{onlyPlayable=!onlyPlayable;onlyReview=false;sessions()}
+$('#clear').onclick=()=>{$('#find').value='';onlyPlayable=onlyReview=onlyStars=false;sessions()}
 function openSession(g,start=0){
+ if(!g.t.length)return
  active=g;lib.hidden=true;main.hidden=false;$('footer').hidden=false;$('#direct').hidden=$('#save').hidden=false
  $('#date').textContent=g.date;$('#who').textContent=g.who;$('#review-note').hidden=true;$('#total').textContent=g.t.length+(g.t.length===1?' TAKE':' TAKES')+' · '+lengthOf(g)
  $('#tracks').replaceChildren()
