@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0a09">
-<meta name="description" content="Model Collapse. Drums, composition and recording in Guelph, Ontario. Model Collapse Records, the Collective and the studio.">
+<meta name="description" content="Model Collapse · Collective, Studios and Listening Room.">
 <title>Model Collapse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a09'/%3E%3Cg stroke='%23f6f1e4' stroke-width='3' fill='none'%3E%3Ccircle cx='26' cy='32' r='22'/%3E%3Ccircle cx='38' cy='32' r='16'/%3E%3Ccircle cx='48' cy='32' r='10'/%3E%3C/g%3E%3Ccircle cx='58' cy='32' r='5' fill='%23ff72a9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
@@ -16,18 +16,21 @@ a,button{color:inherit;text-decoration:none}button{border:0;background:none;font
 [hidden]{display:none!important}svg{display:block;width:100%}p,h1,h2,figure,dl,dd{margin:0}
 .mono,small,dt,footer,figcaption{font:400 13px/1.45 var(--code);letter-spacing:0;color:var(--grey)}
 header{padding:24px 0 0}#brand{font-size:clamp(36px,12.4vw,178px);display:block;line-height:.94;font-weight:700;letter-spacing:-.082em;white-space:nowrap;padding:0 0 .16em;margin-left:-.04em;width:max-content}
-#brand:hover{color:var(--paper)}nav,.line,footer,.actions{display:flex;align-items:center;gap:clamp(18px,5vw,80px)}
+#brand:hover{color:var(--paper)}nav,.line,footer{display:flex;align-items:center;gap:clamp(18px,5vw,80px)}
 nav{font-size:clamp(16px,1.7vw,24px);border-block:1px solid var(--paper);font-weight:600;letter-spacing:-.04em}
 nav a{padding:13px 0}nav a:last-child{display:flex;gap:9px;align-items:center;margin-left:auto}nav svg{width:17px;color:var(--pink)}
 main{flex:1;display:grid;align-items:center}main>section{min-width:0;padding:clamp(36px,6vh,88px) 0}
-.hero{display:grid;grid-template-columns:30% 1fr;gap:3%;align-items:center}
-.hero h1{font-weight:600;font-size:clamp(29px,3.1vw,50px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 26px}
+.hero{display:grid;place-items:center;padding:2svh 0}
+#cycle{display:block;width:min(100%,max(58vw,calc((100svh - 15vw - 160px)*1.8)),1120px)}
+body:not(.inner) footer{border:0;padding:0;justify-content:flex-end}
+body:not(.inner) footer a{display:none}
+body:not(.inner) #motion{font-size:0;min-height:44px;min-width:44px}
+body:not(.inner) #motion::after{content:"Ⅱ";font-size:14px}
+body:not(.inner) #motion[aria-label="Play artwork"]::after{content:"▷"}
+@media(max-width:760px){#cycle{width:100%}}
 .kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.075em}
 #figure{width:100%;aspect-ratio:740/410;overflow:visible}
 figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
-.actions{gap:18px}.actions button{min-height:40px;font:inherit}
-.inline{display:inline-flex;align-items:center;gap:14px;font-size:18px}
-.disc{background:var(--pink);color:var(--ink);width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:23px}
 footer{border-top:var(--rule);padding:20px 0 24px;justify-content:space-between;gap:12px}footer a{display:inline-flex;gap:10px;align-items:center}footer svg{width:56px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.split article{max-width:530px}
 h1{font-size:clamp(47px,6vw,90px);line-height:.98;letter-spacing:-.064em;margin:16px 0 25px}
@@ -40,20 +43,15 @@ dl,.project{margin-top:32px;border-bottom:var(--rule)}
 dl div,.project{border-top:var(--rule);padding:16px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 dd{text-align:right}dd a,.project b{color:var(--pink)}
 .project b{font-size:30px}.project small{display:block;margin-top:10px}
-#sleeves{display:grid;grid-template-columns:repeat(3,1fr);gap:1.7vw;margin:36px 0 16px}
-#sleeves svg{border:1px solid #4b4a46;background:#0e0e0d}
-#records .line{justify-content:space-between;align-items:end;gap:28px}#records h1{margin-bottom:0}#records p{max-width:37ch}
-#records .project{max-width:100%}
 @media(min-width:761px){body.inner #brand{font-size:clamp(38px,4.5vw,72px);padding-bottom:22px}}
 @media(max-width:760px){
 header{padding-top:22px}#brand{font-size:12.4vw;padding-bottom:.25em}
 nav{gap:0;justify-content:space-between;font-size:clamp(14px,3.45vw,19px)}nav a:last-child{margin-left:0;gap:4px}nav svg{width:13px}
-.hero,.split{display:flex;flex-direction:column;align-items:stretch;gap:26px}.hero figure{order:-1}
-.hero h1{font-size:clamp(32px,6.5vw,46px);margin:12px 0 17px}.hero h1 br{display:none}
+.split{display:flex;flex-direction:column;align-items:stretch;gap:26px}
 #figure{max-height:36vh}.split .print{width:min(100%,410px);align-self:center;order:-1}
-main>section{padding:30px 0}#records .line{display:block}#records p{margin-top:20px}
-.mono,small,dt,footer,figcaption{font-size:11px}.actions{gap:14px}footer svg{display:none}footer span{max-width:55%}
-dl div{flex-wrap:wrap;gap:6px}dd{text-align:left}#sleeves{margin:25px 0 10px}
+main>section{padding:30px 0}
+.mono,small,dt,footer,figcaption{font-size:11px}footer svg{display:none}footer span{max-width:55%}
+dl div{flex-wrap:wrap;gap:6px}dd{text-align:left}
 }
 #motion{font:400 12px/1.25 var(--code);color:var(--dim,var(--grey));background:none;border:0;cursor:pointer;padding:10px 0;white-space:nowrap;letter-spacing:0}
  #motion:hover,#motion:focus-visible{color:var(--pink)}
@@ -68,33 +66,25 @@ dl div{flex-wrap:wrap;gap:6px}dd{text-align:left}#sleeves{margin:25px 0 10px}
 #library .choices{margin:0 0 14px auto;max-width:300px}
 @media(max-width:760px){.choices{font-size:11px;gap:12px}}
 @media(max-width:760px){
-.actions button,.choices button,#motion,footer a,.inline{min-height:44px;min-width:44px}
-.actions,.choices{gap:10px;font-size:12px}
+.choices button,#motion,footer a{min-height:44px;min-width:44px}
+.choices{gap:10px;font-size:12px}
 footer{flex-wrap:wrap}
 nav a{min-height:44px;display:flex;align-items:center}
 .project>div{min-width:0}
 }
-@media(max-width:355px){nav{font-size:13px}.actions,.choices{font-size:11px;gap:7px}}
+@media(max-width:355px){nav{font-size:13px}.choices{font-size:11px;gap:7px}}
 </style></head>
 <body>
 <header>
 <a id="brand" href="#home">Model Collapse</a>
 <nav aria-label="Main">
-<a href="#records">Records</a><a href="#collective">Collective</a><a href="#studios">Studios</a>
-<a href="sessions.html?v=mobile3"><svg aria-hidden="true" viewBox="0 0 20 22" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="9" width="16" height="12" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v4"/></svg>Sessions</a>
+<a href="#collective">Collective</a><a href="#studios">Studios</a>
+<a href="sessions.html?v=catalogue"><svg aria-hidden="true" viewBox="0 0 20 22" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="2" y="9" width="16" height="12" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v4"/></svg>Listening Room</a>
 </nav></header>
 <main>
 <section class="hero" id="home">
-<article><small class="kicker">Guelph, Ontario</small>
-<h1>Drums.<br> Composition.<br> Production.</h1>
-<a class="inline" href="#collective"><span class="disc" aria-hidden="true">↗</span>The Collective</a></article>
-<figure><svg id="figure" viewBox="0 0 740 410" role="img" aria-label="Ivory ellipses converging on a pink point"></svg>
-<figcaption><span id="figNo">FIG. 01</span><span class="actions"><button aria-pressed="true">Collapse</button><button aria-pressed="false">Phase</button><button aria-pressed="false">Drift</button></span></figcaption></figure>
-</section>
-<section id="records" hidden>
-<div class="line"><div><small class="kicker">Model Collapse Records</small><h1>Records</h1></div><p class="copy">No public releases yet. Session recordings are available to players in the <a style="color:var(--pink)" href="sessions.html?v=mobile3">listening room ↗</a>.</p></div>
-<div id="sleeves" aria-hidden="true"></div><small>Cover studies &nbsp; / &nbsp; 01–03</small>
-<a class="project" href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer"><div><h2>Tasty Shapes</h2><small>Guelph lounge band · Jazz, soul and retro pop</small></div><b aria-label="Visit Tasty Shapes">↗</b></a>
+<button type="button" id="cycle" aria-label="Show next figure"><svg id="figure" viewBox="0 0 740 410" role="img" aria-label="Ivory ellipses converging on a pink point"></svg>
+</button>
 </section>
 <section class="split" id="collective" hidden>
 <div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A rose planet and five moons on intersecting ivory orbits">
@@ -108,7 +98,7 @@ nav a{min-height:44px;display:flex;align-items:center}
 </article></section>
 <section class="split" id="studios" hidden>
 <article><small class="kicker">Model Collapse Studios</small><h1>Studios</h1>
-<p class="copy">I record in a long, narrow basement in Guelph. The drum mics pick up the horns. The horn mics pick up the drums. I like hearing the room in the mix.</p>
+<p class="copy">I record in a long, narrow basement in Guelph, Ontario. The drum mics pick up the horns. The horn mics pick up the drums. I like hearing the room in the mix.</p>
 <p class="copy">Sessions by invitation.</p>
 </article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped ivory arches above a pink horizon">
 <rect width="600" height="600" fill="#100f12"/><g stroke="#f6f1e4" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#ff72a9"/><circle cx="300" cy="270" r="80" fill="#100f12"/>
@@ -121,8 +111,8 @@ nav a{min-height:44px;display:flex;align-items:center}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function route(){
  const id=location.hash.slice(1)
- if(id&&!['home','records','collective','studios'].includes(id))history.replaceState(null,'',location.pathname)
- const page=['records','collective','studios'].includes(id)?id:'home'
+ if(id&&!['home','collective','studios'].includes(id))history.replaceState(null,'',location.pathname)
+ const page=['collective','studios'].includes(id)?id:'home'
  document.body.classList.toggle('inner',page!=='home')
  all('main>section').forEach(x=>x.hidden=x.id!==page)
  all('nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
@@ -138,21 +128,12 @@ function plot(m){
  lines+='<ellipse cx="'+x+'" cy="205" rx="'+rx+'" ry="'+ry+'" transform="rotate('+a+' 710 205)" />'
  }
  $('#figure').innerHTML='<g fill="none" stroke="#f6f1e4" stroke-width="1.05">'+lines+'</g><circle cx="710" cy="205" r="12" fill="#ff72a9"/>'
- $('#figNo').textContent='FIG. 0'+(m+1)
- all('.actions button').forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
 }
-all('.actions button').forEach((b,j)=>b.onclick=()=>{plot(j);try{localStorage.setItem('mc-fig-Home',j)}catch{}});let savedHome=0;try{savedHome=Number(localStorage.getItem('mc-fig-Home'))}catch{}plot([1,2].includes(savedHome)?savedHome:0)
-for(let m=0;m<3;m++){
- let s='<svg viewBox="0 0 300 300"><g stroke="#eee9df" fill="none">'
- for(let j=0;j<48;j++){
- let u=j/48
- if(m===0)s+='<circle cx="315" cy="320" r="'+(10+j*8)+'" stroke-width="'+(1+u*3)+'"/>'
- if(m===1)s+='<path d="M-10 '+(j*8-34)+' C100 '+(j*4+92)+' 180 '+(j*9-175)+' 315 '+(j*8+28)+'" stroke-width="'+(1+u*2)+'"/>'
- if(m===2)s+='<ellipse cx="'+(195-90*u)+'" cy="'+(95+96*u)+'" rx="'+(34+u*188)+'" ry="'+(17+u*136)+'" transform="rotate(-32 150 150)"/>'
- }
- $('#sleeves').insertAdjacentHTML('beforeend',s+'</g></svg>')
-}
-
+let homeMode=0
+try{homeMode=Number(localStorage.getItem('mc-fig-Home'))}catch{}
+if(![1,2].includes(homeMode))homeMode=0
+plot(homeMode)
+$('#cycle').onclick=()=>{homeMode=(homeMode+1)%3;plot(homeMode);try{localStorage.setItem('mc-fig-Home',homeMode)}catch{}}
 ;// A single clock advances only the artwork in view.
 (()=>{
 const toggle=document.querySelector('#motion'),pref=matchMedia('(prefers-reduced-motion: reduce)')
@@ -164,7 +145,6 @@ const set=(el,x)=>el.setAttribute('transform',x)
 const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
 const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
 function init(){
- const discs=sequence('#sleeves svg')
  const rings=sequence('#collective .print svg>g:first-of-type ellipse'),moons=document.querySelector('.orb')
  const stars=document.querySelector('#collective .print svg>path:last-child')
  const shade=document.querySelector('#studios .print svg>circle:last-of-type'),spark=document.querySelector('#studios .print svg>path:first-of-type')
@@ -173,7 +153,7 @@ function init(){
  const cards=sequence('main>section[id]')
  const inView=new Set()
  const watch=new IntersectionObserver(items=>{for(const item of items)item.isIntersecting?inView.add(item.target):inView.delete(item.target);schedule()})
- for(const el of sequence('#figure, .print, #sleeves, #orbit, #art, #logo, #indexOrbit')){
+ for(const el of sequence('#figure, .print, #orbit, #art, #logo, #indexOrbit')){
   watch.observe(el)
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=1})
   el.addEventListener('pointerleave',()=>hover=0)
@@ -201,7 +181,7 @@ function init(){
    if(i===selected)return
    selected=i
    choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-   label.textContent=(id==='Records'?'FIG. 0'+(3*i+1)+'–0'+(3*i+3):'FIG. 0'+(i+1))
+   label.textContent='FIG. 0'+(i+1)
    frames=targets.map((svg,k)=>{
     if(!i){
      svg.replaceChildren(...original[k])
@@ -231,19 +211,6 @@ function init(){
  const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
- function square(svg,i,k){
-  if(i===1){
-   const lines=series(35,(j,f)=>oval(svg,150,150,18+123*f,8+48*f,j===20?rose:paper,1))
-   dot(svg,150,150,6)
-   return s=>lines.forEach((el,j)=>turn(el,k*60+j*(2+k*2)+18*sin(s*.54+j*.1+k),150,150))
-  }
-  const cuts=series(34,(j,f)=>ink(svg,'',j%11===k?rose:paper,1.6))
-  return s=>cuts.forEach((el,j)=>{
-   const x=j*10-15,h=100*sin(.66*s+j*.13+k)
-   el.setAttribute('d','M'+x+' -5 C'+(x+h)+' 95 '+(x-h)+' 205 '+x+' 305')
-   turn(el,k*90,150,150)
-  })
- }
  function cluster(svg,i){
   if(i===1){
    const pair=make(svg,'g',{})
@@ -281,9 +248,6 @@ function init(){
   const floor=series(15,()=>ink(svg,'M0 0H600',rose,1.5))
   return s=>{shift(moon,106*sin(.42*s),-35);shift(sun,0,14*sin(.7*s));floor.forEach((el,j)=>shift(el,0,390+220*(((j+s*.58)%15)/15)**2))}
  }
- const shelf=document.querySelector('#sleeves')
-  shelf.nextElementSibling.remove()
-  figures('Records',discs,shelf,'Groove Spiral Flux',square)
   for(const [id,names,draw] of [['Collective','Orbit Binary Swarm',cluster],['Studios','Eclipse Tunnel Dusk',room]]){
    const box=document.querySelector('#'+id.toLowerCase()+' .print')
    figures(id,[box.querySelector('svg')],box.querySelector('svg'),names,draw)
@@ -292,22 +256,13 @@ function init(){
  function paint(){
   const page=cards.find(x=>!x.hidden)?.id
   if(page==='home'){
-   const m=sequence('.actions button').findIndex(b=>b.getAttribute('aria-pressed')==='true')
+   const m=homeMode
    sequence('#figure ellipse').forEach((el,j)=>{
     const f=(38-j)/38
     const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*Math.cos(8*f+.48*t)+3*sin(.45*t)
     turn(el,angle,710,205)
    })
    document.querySelector('#figure circle').setAttribute('r',12+1.3*sin(t))
-  }else if(page==='records'){
-   if(gallery.Records())return
-   const [a,b,c]=discs
-   pulse(a.firstElementChild,315,320,1+.08*sin(.48*t))
-   Array.from(b.firstElementChild.children).forEach((el,j)=>{
-    let h=31*sin(t*.55+j*.06)
-    el.setAttribute('d','M-10 '+(j*8-34)+' C100 '+(j*4+92+h)+' 180 '+(j*9-175-h)+' 315 '+(j*8+28))
-   })
-   turn(c.firstElementChild,10*sin(.54*t),150,150)
   }else if(page==='collective'){
    if(gallery.Collective())return
    rings.forEach((el,j)=>turn(el,-64+j*9+5*sin(t*.32+j*.27),300,300))
