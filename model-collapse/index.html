@@ -21,7 +21,7 @@ nav{font-size:clamp(16px,1.7vw,24px);border-block:1px solid var(--paper);font-we
 nav a{padding:13px 0}nav a:last-child{display:flex;gap:9px;align-items:center;margin-left:auto}nav svg{width:17px;color:var(--pink)}
 main{flex:1;display:grid;align-items:center}main>section{min-width:0;padding:clamp(36px,6vh,88px) 0}
 .hero{display:grid;place-items:center;padding:2svh 0}
-#cycle{display:block;width:min(100%,max(58vw,calc((100svh - 15vw - 210px)*1.8)),1120px)}
+#cycle{display:block;width:min(100%,max(58vw,calc((100svh - 15vw - 254px)*1.8)),1120px)}
 @media(max-width:760px){#cycle{width:100%}}
 .kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.075em}
 #figure{width:100%;aspect-ratio:740/410;overflow:visible}
@@ -69,6 +69,10 @@ nav a{min-height:44px;display:flex;align-items:center}
 }
 @media(max-width:355px){nav{font-size:13px}.choices{font-size:11px;gap:7px}}
 .project{align-items:center}.project>div{flex:1;min-width:0}.project .record-logo{width:clamp(46px,5vw,64px);height:auto;flex:none;font-family:"Albert Sans",Arial,sans-serif}
+#picker{display:grid;width:min(100%,384px);grid-template-columns:repeat(8,1fr);margin-top:10px}
+#picker button{font:13px var(--code);height:44px;color:var(--grey)}
+#picker button:hover,#picker button[aria-pressed=true]{color:var(--pink)}
+#picker button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
 </style></head>
 <body>
 <header>
@@ -81,6 +85,7 @@ nav a{min-height:44px;display:flex;align-items:center}
 <section class="hero" id="home">
 <button type="button" id="cycle" aria-label="Show next figure"><svg id="figure" viewBox="0 0 740 410" role="img" aria-label="Ivory ellipses converging on a pink point"></svg>
 </button>
+<div id="picker" role="group" aria-label="Choose artwork"></div>
 </section>
 <section class="split" id="collective" hidden>
 <div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A rose planet and five moons on intersecting ivory orbits">
@@ -93,7 +98,7 @@ nav a{min-height:44px;display:flex;align-items:center}
 </article></section>
 <section class="split" id="studio" hidden>
 <article><small class="kicker">Model Collapse Studio</small><h1>Studio</h1>
-<p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and a lot of DI. It sounds great anyways.</p>
+<p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and with a lot of DI. It sounds great anyways.</p>
 </article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped ivory arches above a pink horizon">
 <rect width="600" height="600" fill="#100f12"/><g stroke="#f6f1e4" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#ff72a9"/><circle cx="300" cy="270" r="80" fill="#100f12"/>
 <path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#f6f1e4"/>
@@ -115,20 +120,72 @@ function route(){
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route()
-function plot(m){
- let lines=''
- for(let n=0;n<38;n++){
- let f=(38-n)/38,a=m===0?7*Math.sin(4*f):m===1?29*Math.sin(f*5):18*Math.cos(8*f),rx=334*f,ry=f*(m===0?181:m===1?94:134),x=710-rx
- if(m>0){a*=.45;rx*=.935;x=710-rx}
- lines+='<ellipse cx="'+x+'" cy="205" rx="'+rx+'" ry="'+ry+'" transform="rotate('+a+' 710 205)" />'
- }
- $('#figure').innerHTML='<g fill="none" stroke="#f6f1e4" stroke-width="1.05">'+lines+'</g><circle cx="710" cy="205" r="12" fill="#ff72a9"/>'
+const names=['Collapse','Phase','Drift','Binary','Ripple','Helix','Pulse','Transit']
+let homeMode=0,drawHome,homeTime=0
+const choices=names.map((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent='0'+(i+1);b.title=name;b.setAttribute('aria-label',b.textContent+' '+name)
+ b.onclick=()=>chooseHome(i)
+ $('#picker').append(b);return b
+})
+function chooseHome(m){
+ homeMode=m
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+ $('#cycle').setAttribute('aria-label',names[m]+'. Show next figure')
+ $('#figure').setAttribute('aria-label',names[m])
+ drawHome=makeHome(m);drawHome(homeTime)
+ try{localStorage.setItem('mc-fig-Home',m)}catch{}
 }
-let homeMode=0
+function makeHome(m){
+ const svg=$('#figure'),{sin,cos,PI}=Math
+ svg.replaceChildren()
+ function shape(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  svg.append(el);return el
+ }
+ const lines=Array.from({length:m===3?48:38},()=>shape(m===5||m===6?'path':'ellipse',{stroke:'#f6f1e4','stroke-width':1.1,fill:'none'}))
+ const dot=shape('circle',{fill:'#ff72a9'})
+ function ring(el,x,y,w,h,a=0){
+  el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('rx',w);el.setAttribute('ry',h)
+  el.setAttribute('transform','rotate('+a+' '+x+' '+y+')')
+ }
+ return t=>{
+  let x=710,y=205
+  if(m===3)x=370+85*sin(.6*t)
+  if(m===4){x=370+108*sin(.48*t);y=205+46*cos(.72*t)}
+  if(m===5)x=370
+  if(m===6)x=370+214*sin(.53*t)
+  if(m===7){x=370+282*cos(.53*t);y=205+126*sin(.53*t)}
+  lines.forEach((el,j)=>{
+   const u=j/(lines.length-1),f=1-j/lines.length
+   if(m<3){
+    const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*cos(8*f+.48*t)+3*sin(.45*t)
+    const w=(m?312:334)*f
+    ring(el,710-w,205,w,[181,94,134][m]*f)
+    el.setAttribute('transform','rotate('+angle+' 710 205)')
+   }else if(m===3){
+    const side=j%2?1:-1,k=Math.floor(j/2)/23
+    ring(el,370+side*(136+32*sin(.6*t)),205,147+29*k,24+141*k,side*(54*k+18*sin(.78*t+3*k)))
+   }else if(m===4){
+    const k=u**1.2
+    ring(el,x+(370-x)*k,y+(205-y)*k,13+316*k,7+171*k)
+   }else if(m===5){
+    const h=177*sin(PI*u+.63*t),b=138*cos(PI*u+.63*t)
+    el.setAttribute('d','M40 '+(205-h)+' C226 '+(205+b)+' 514 '+(205-b)+' 700 '+(205+h))
+   }else if(m===6){
+    const h=205+(u-.5)*104,amp=174*sin(PI*u),c=x+62*sin(4*u+t)
+    el.setAttribute('d','M30 '+h+' H'+(c-103)+' C'+(c-40)+' '+h+' '+(c-64)+' '+(h-amp)+' '+c+' '+h+' S'+(c+40)+' '+h+' '+(c+103)+' '+h+' H710')
+   }else{
+    ring(el,370,205,290+37*cos(PI*u),126,28*sin(.36*t+PI*u*2))
+   }
+  })
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',12+1.3*sin(t))
+ }
+}
 try{homeMode=Number(localStorage.getItem('mc-fig-Home'))}catch{}
-if(![1,2].includes(homeMode))homeMode=0
-plot(homeMode)
-$('#cycle').onclick=()=>{homeMode=(homeMode+1)%3;plot(homeMode);try{localStorage.setItem('mc-fig-Home',homeMode)}catch{}}
+chooseHome(names[homeMode]?homeMode:0)
+$('#cycle').onclick=()=>chooseHome((homeMode+1)%names.length)
 ;// A single clock advances only the artwork in view.
 (()=>{
 const toggle=document.querySelector('#motion'),pref=matchMedia('(prefers-reduced-motion: reduce)')
@@ -251,13 +308,7 @@ function init(){
  function paint(){
   const page=cards.find(x=>!x.hidden)?.id
   if(page==='home'){
-   const m=homeMode
-   sequence('#figure ellipse').forEach((el,j)=>{
-    const f=(38-j)/38
-    const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*Math.cos(8*f+.48*t)+3*sin(.45*t)
-    turn(el,angle,710,205)
-   })
-   document.querySelector('#figure circle').setAttribute('r',12+1.3*sin(t))
+   homeTime=t;drawHome(t)
   }else if(page==='collective'){
    if(gallery.Collective())return
    rings.forEach((el,j)=>turn(el,-64+j*9+5*sin(t*.32+j*.27),300,300))
