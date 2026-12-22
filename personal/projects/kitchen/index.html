@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kitchen | Sandeep Mishra</title>
+<link rel="icon" href="kitchen.svg"><title>Kitchen | Sandeep Mishra</title>
 <meta name="description" content="A recipe book with a cooking mode.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
-<link rel="stylesheet" href="kitchen-v3.css?v=7">
+<link rel="stylesheet" href="kitchen-v3.css?v=8">
 </head>
 <body><div class="wrap">
 <header class="top">
@@ -30,13 +30,13 @@
     </button>
   </header>
 <main id="main" class="kitchen">
-<div class="appbar line"><p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; <a href="#" id="kitchen-home">Kitchen</a></p><div class="app-actions"><button class="pill" id="wake" aria-pressed="false"><span id="wake-label">Keep screen on</span></button><a class="cart-link" id="open-planner" href="#planner" aria-label="Shopping cart, 0 batches">Cart <span id="plan-count">(0)</span></a></div></div>
+<div class="appbar line"><p class="kicker"><a href="/personal/#projects">Projects</a> &nbsp;/&nbsp; <a href="#" id="kitchen-home">Kitchen</a></p><div class="app-actions"><button id="cook-theme" hidden>Dark</button><button class="pill" id="wake" aria-pressed="false"><span id="wake-label">Keep screen on</span></button><a class="cart-link" id="open-planner" href="#planner" aria-label="Shopping cart, 0 batches">Cart <span id="plan-count">(0)</span></a></div></div>
 <p id="wake-message" class="muted" role="status" hidden></p>
 <section id="library">
 <section class="source-control" aria-label="Google Sheets connection">
-<div class="line"><div><strong>Meal planning</strong><p id="sync-state" class="small" role="status">Reading master spreadsheet…</p></div><div class="source-buttons"><button class="primary" id="connect" type="button">Sign in to save feedback</button><button id="refresh-sheet">Refresh</button><button id="disconnect-sheet" hidden>Sign out of feedback</button></div></div><p id="auth-state" class="small" role="status"></p>
+<div class="line"><div><strong>Meal planning</strong><p id="sync-state" class="small" role="status">Reading master spreadsheet…</p></div><div class="source-buttons"><button class="primary" id="connect" type="button">Sign in to edit</button><button id="refresh-sheet">Refresh</button><button id="disconnect-sheet" hidden>Sign out</button></div></div><p id="auth-state" class="small" role="status"></p>
 </section>
-<section class="intro"><h1>Kitchen</h1><p class="muted">Choose a recipe, plan your meals, and refine them after cooking.</p></section>
+<section class="intro"><h1 class="kitchen-brand"><img src="kitchen.svg" width="58" height="58" alt="">Kitchen</h1><p class="muted">Choose a recipe, plan your meals, and refine them after cooking.</p></section>
 <div class="tabs" id="versions" aria-label="Recipe collection"></div>
 <div class="tools"><label class="search"><input id="search" type="search" placeholder="Find a meal or ingredient" aria-label="Search recipes"></label><button id="clear" class="pill" hidden>Clear</button></div>
 <section class="filter-area" aria-label="Filter recipes"><div id="statuses" class="filters"></div><div id="mains" class="filters"></div><div id="cuisines" class="filters"></div><div id="sort-by" class="filters"></div></section>
@@ -47,8 +47,16 @@
 </section>
 <section id="recipe" hidden></section><section id="cook" hidden></section><section id="planner" hidden></section><section id="feedback" hidden></section>
 <button id="home" hidden>Recipe book</button>
+<dialog id="editor" aria-labelledby="edit-title">
+<form id="edit-form">
+<header class="line"><h2 id="edit-title">Edit recipe</h2><button type="button" id="edit-close">Cancel</button></header>
+<div id="edit-fields"></div>
+<div class="edit-actions"><p id="edit-status" role="status" class="small"></p>
+<button type="button" id="edit-login">Sign in with Google</button>
+<button class="primary" type="submit" id="edit-save" hidden>Save changes</button></div>
+</form></dialog>
 </main>
 <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
-</div><script src="/theme.js"></script><script src="kitchen-v3.js?v=7" defer></script>
-<script src="kitchen-connect.js?v=7" defer></script><script src="kitchen-extras.js?v=7" defer></script><script src="kitchen-nutrition.js?v=7" defer></script>
-</body></html>
+</div><script src="/theme.js"></script><script src="kitchen-v3.js?v=8" defer></script>
+<script src="kitchen-connect.js?v=8" defer></script><script src="kitchen-extras.js?v=8" defer></script><script src="kitchen-nutrition.js?v=8" defer></script>
+<script src="kitchen-editor.js?v=8" defer></script></body></html>
