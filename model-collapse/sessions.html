@@ -216,8 +216,8 @@ async function load(password){
  let archive=await openArchive(password,await response.json())
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label=''])=>{
- await Promise.all(t.map(async x=>x.ref=await refFor(x.id)))
- return {label,iso:d,review:!t.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ await Promise.all(t.map(async x=>{x.ref=await refFor(x.id);if(x.title)x.title=x.title.replace(/tasty shapes/gi,'tasty shapes')}))
+ return {label,iso:d,review:!t.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
  gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
  $('#prefs').hidden=false;$('#review').hidden=false
