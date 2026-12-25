@@ -143,11 +143,11 @@ footer a{gap:10px}footer svg{width:56px}
 @media(max-height:500px){#deck{position:static}}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
-<div class=topnav><button id=room hidden aria-label="Lock sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
+<div class=topnav><button id=room hidden aria-label="Lock Tim’s sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
 <h1>Sessions</h1>
-<form id=unlock><label for=pass>Listening room password</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
+<form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
 <section hidden id=library><div class=shelf><div><small id=count></small><h1>Sessions</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=playable aria-pressed=false>With MP3s</button><button class=pill id=review aria-pressed=false>No MP3s</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
@@ -156,7 +156,7 @@ footer a{gap:10px}footer svg{width:56px}
 <section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
-<div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock sessions ×</button></div><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
+<div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <footer><a href="./?v=footer" aria-label="Model Collapse home"><svg viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#audioFrame')
@@ -198,14 +198,14 @@ window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURICompon
 ;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;prefs.mode=j;save();draw()})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 async function openArchive(password,db){
- if(db.v!==2)throw Error('version')
+ if(db.v!==3)throw Error('version')
  const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(db.salt),iterations:600000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['decrypt'])
  const blob=bytes(db.payload)
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},key,blob.slice(12))
  return JSON.parse(new TextDecoder().decode(plain))
 }
-async function load(password){
+let pendingGroup=null;async function load(password){
  const enter=$('#enter')
  if(enter.disabled)return
  enter.disabled=true
@@ -213,19 +213,22 @@ async function load(password){
  $('#info').textContent='Opening sessions…'
  const response=await fetch('./rooms.json?v=2-'+Math.floor(Date.now()/60000),{cache:'no-store'})
  if(!response.ok)throw Error('network')
- let archive=await openArchive(password,await response.json())
+ const db=await response.json()
+ if(db.v!==3)throw Error('version')
+ let archive=[...db.open,...(password?await openArchive(password,db):db.locked.map(([d,p,n,l])=>[d,p,[],l,n]))]
  remember('sessions')
- groups=await Promise.all(archive.map(async([d,p,t,label=''])=>{
+ groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0])=>{
  await Promise.all(t.map(async x=>{x.ref=await refFor(x.id);if(x.title)x.title=x.title.replace(/tasty shapes/gi,'tasty shapes')}))
- return {label,iso:d,review:!t.length,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ return {locked,label,iso:d,review:!t.length&&!locked,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
- gate.hidden=true;$('#private').hidden=true;$('#room').hidden=false;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+g.t.length,0)+' TAKES'
+ gate.hidden=true;$('#private').hidden=false;$('#room').hidden=$('#lock').hidden=!password;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length||g.locked).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+(g.locked||g.t.length),0)+' TAKES'
  $('#prefs').hidden=false;$('#review').hidden=false
  groups.sort((a,b)=>b.iso.localeCompare(a.iso))
  sessions()
+ if(password&&pendingGroup){const g=groups.find(g=>g.iso===pendingGroup.iso&&g.label===pendingGroup.label);pendingGroup=null;if(g)openSession(g)}
  }catch(e){
  $('#info').textContent=e.name==='OperationError'?'Incorrect password. Try again.':'Sessions unavailable. Reload and try again.'
- $('#pass').focus()
+ $('#unlock').hidden=false;$('#pass').focus()
  }finally{enter.disabled=false}
 }
 function node(tag,text,parent){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
@@ -246,6 +249,9 @@ function sessions(){
  if(!found.length&&(g.t.length||onlyStars||!q.every(s=>tags.includes(s))))continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
  node('b',g.date,b);let desc=node('span',g.who,b)
+ if(g.locked){node('small','Locked · '+g.locked+' takes  ›',b);b.onclick=()=>{
+ pendingGroup=g;lib.hidden=$('#tools').hidden=true;gate.hidden=false;$('#unlock').hidden=false;$('#info').textContent=g.date+' · '+g.who;$('#pass').focus()
+ };continue}
  if(!g.t.length){b.disabled=true;node('small','No MP3s',b);continue}
  let titles=found.map(t=>t.title).filter(Boolean)
  if(titles.length)node('em',titles.slice(0,4).join('  /  ')+(titles.length>4?' …':''),desc)
@@ -280,7 +286,7 @@ function select(j){
  if(offset<0)box.scrollTop+=offset;else if(offset+item.offsetHeight>box.clientHeight)box.scrollTop+=offset+item.offsetHeight-box.clientHeight
  prefs.last=current.ref;save();$('#prev').disabled=j===0;$('#next').disabled=j===active.t.length-1
  draw();let base='https://drive.google.com/file/d/'+current.id
- loadSong(player,current.id,$('#now').textContent,true,()=>{if(i+1<active.t.length&&$('#continuous').checked)select(i+1)});$('#direct').href=base+'/view'
+ loadSong(player,current.id,$('#now').textContent,true,()=>{if(i+1<active.t.length&&$('#continuous').checked)select(i+1)});$('#direct').hidden=!!current.access;if(current.access)$('#direct').removeAttribute('href');else $('#direct').href=base+'/view'
 }
 $('#prev').onclick=()=>select(i-1);$('#next').onclick=()=>select(i+1)
 document.addEventListener('keydown',e=>{
@@ -292,15 +298,17 @@ document.addEventListener('keydown',e=>{
 })
 $('#back').onclick=()=>{sessions();scrollTo(0,libraryY)}
 $('#find').oninput=sessions
-$('#home').onclick=()=>{if(!gate.hidden)location.assign($('#private').href);else{sessions();scrollTo(0,0)}}
+$('#home').onclick=()=>{if(!gate.hidden)lock();else{sessions();scrollTo(0,0)}}
 $('#room').onclick=lock
-$('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
+const cancel=node('button','Back to sessions',$('#unlock'));cancel.type='button';cancel.onclick=lock
+ load()
+ $('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
 function loadSong(container,id,title,start,advance){
  container.querySelector('audio')?.pause()
  const audio=document.createElement('audio'),status=document.createElement('div')
  status.className='playStatus';status.setAttribute('role','status')
  audio.controls=true;audio.preload='none';audio.setAttribute('aria-label',title)
- audio.src='https://tastyshapes.com/listen.mp3?id='+encodeURIComponent(id)
+ audio.src='https://tastyshapes.com/listen.mp3?id='+encodeURIComponent(id)+(current.access?'&access='+encodeURIComponent(current.access):'')
  container.replaceChildren(audio,status)
  audio.onwaiting=()=>status.textContent='Loading recording…'
  audio.onplaying=()=>status.textContent=''
@@ -310,6 +318,7 @@ function loadSong(container,id,title,start,advance){
  function fallback(){
   if(!audio.isConnected)return
   clearTimeout(timer);audio.pause()
+  if(current.access){status.textContent='Protected stream unavailable. Reload and unlock again.';return}
   const frame=document.createElement('iframe')
   frame.title=title;frame.referrerPolicy='no-referrer'
   frame.src='https://drive.google.com/file/d/'+id+'/preview'
