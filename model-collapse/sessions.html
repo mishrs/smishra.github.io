@@ -240,7 +240,7 @@ header nav [aria-current=page]{color:var(--pink)}
 <h1>Captures</h1>
 <form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><div><small id=count></small><h1>Captures</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=playable aria-pressed=false>With MP3s</button><button class=pill id=review aria-pressed=false>No MP3s</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<section hidden id=library><div class=shelf><div><small id=count></small><h1>Captures</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button><button>Groove</button></nav></section>
 <section id=details><div class=bar><button id=back>Collapse ↑</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -257,7 +257,7 @@ function figureLabel(button,name,i){
  button.setAttribute('aria-label',number+' · '+name)
 }
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#audioFrame')
-let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false,onlyPlayable=false
+let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false
 function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
 function remember(uid){
  namespace='mc-prefs-v1-'+uid
@@ -345,15 +345,15 @@ function inListeningWindow(iso, now = new Date()) {
   start.setUTCDate(start.getUTCDate() - 59)
   return iso >= start.toISOString().slice(0,10) && iso <= today
 }
- archive=archive.filter(([date])=>inListeningWindow(date))
+ archive=archive.filter(([date,,takes,,count=0])=>inListeningWindow(date)&&(takes.length>0||count>0))
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0,seconds=0])=>{
  await Promise.all(t.map(async x=>{x.ref=/^[0-9a-f]{24}$/.test(x.ref||"")?x.ref:await refFor(x.id)}))
  label=label.replace(/\s*\(sans\s+[^)]*\)/gi,'').trim()
- return {locked,seconds,label,iso:d,review:!t.length&&!locked,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ return {locked,seconds,label,iso:d,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
  gate.hidden=true;$('#room').hidden=$('#lock').hidden=!password;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.reduce((n,g)=>n+(g.locked||g.t.length),0)+' TAKES'
- $('#prefs').hidden=false;$('#review').hidden=false
+ $('#prefs').hidden=false
  groups.sort((a,b)=>b.iso.localeCompare(a.iso))
  sessions()
  if(password&&pendingGroup){const g=groups.find(g=>g.iso===pendingGroup.iso&&g.label===pendingGroup.label);pendingGroup=null;if(g)openSession(g)}
@@ -369,15 +369,13 @@ function sessions(){
  stopSong();lib.hidden=false;main.hidden=true;$('#tools').hidden=false;$('#direct').hidden=$('#save').hidden=true
  const list=$('#list');list.replaceChildren()
 
- $('#stars').setAttribute('aria-pressed',onlyStars);$('#playable').setAttribute('aria-pressed',onlyPlayable);$('#review').setAttribute('aria-pressed',onlyReview)
+ $('#stars').setAttribute('aria-pressed',onlyStars)
  let last=groups.find(g=>g.t.some(t=>t.ref===prefs.last));$('#last').hidden=!last
  if(last)$('#last').onclick=()=>openSession(last,last.t.findIndex(t=>t.ref===prefs.last))
  let q=$('#find').value.trim().toLowerCase().replaceAll('’',"'").split(/\s+/)
  for(let g of groups){
- if((onlyReview&&!g.review)||(onlyPlayable&&g.review))continue
  let tags=(g.who+' '+g.who.replaceAll('-', ' · ')+' '+g.date+' '+g.iso).toLowerCase()
- let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)))
- if(!found.length&&(g.t.length||onlyStars||!q.every(s=>tags.includes(s))))continue
+ if(!q.every(s=>tags.includes(s))||(onlyStars&&!g.t.some(fav)))continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
  g.button=b;b.append(projectMark(g));node('b',g.date,b);let desc=node('span',g.who,b)
  if(g.locked){const info=node('small','',b)
@@ -385,15 +383,12 @@ function sessions(){
  info.append(g.locked+(g.locked===1?' take':' takes')+(g.seconds?' · '+lengthOf(g):''));b.onclick=()=>{
  closePanel();pendingGroup=g;lib.hidden=$('#tools').hidden=true;gate.hidden=false;$('#unlock').hidden=false;$('#info').textContent=g.date+' · '+g.who;$('#pass').focus()
  };continue}
- if(!g.t.length){b.disabled=true;node('small','No MP3s',b);continue}
  node('small',(g.t.some(fav)?'★  ':'')+g.t.length+(g.t.length===1?' take':' takes')+' · '+lengthOf(g),b);b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','takePanel');b.onclick=()=>openSession(g)
  }
  if(!list.children.length)list.textContent=groups.length?'No matching sessions.':'No sessions assigned yet.'
 }
-$('#stars').onclick=()=>{onlyStars=!onlyStars;if(onlyStars)onlyReview=false;sessions()}
-$('#review').onclick=()=>{onlyReview=!onlyReview;onlyStars=onlyPlayable=false;sessions()}
-$('#playable').onclick=()=>{onlyPlayable=!onlyPlayable;onlyReview=false;sessions()}
-$('#clear').onclick=()=>{$('#find').value='';onlyPlayable=onlyReview=onlyStars=false;sessions()}
+$('#stars').onclick=()=>{onlyStars=!onlyStars;sessions()}
+$('#clear').onclick=()=>{$('#find').value='';onlyStars=false;sessions()}
 main.id='takePanel'
 function closePanel(){
  stopSong();main.hidden=true;lib.after(main);main.classList.add('idle')
@@ -404,7 +399,7 @@ function takeName(t,j){return 'Take '+String(j+1).padStart(2,'0')}
 function openSession(g,start=null){
  if(active===g&&!main.hidden&&start===null){closePanel();return}
  closePanel()
- if(!g.button?.isConnected){onlyReview=onlyStars=onlyPlayable=false;$('#find').value='';sessions()}
+ if(!g.button?.isConnected){onlyStars=false;$('#find').value='';sessions()}
  g.button.parentElement.after(main);g.button.setAttribute('aria-expanded','true')
  if(!g.t.length)return
  active=g;lib.hidden=false;main.hidden=false;$('#tools').hidden=false
@@ -568,10 +563,18 @@ function init(){
    return t=>threads.forEach((el,j)=>{const a=105*sin(t+j*.29);el.setAttribute('d','M8 56 C85 '+(56+a)+' 235 '+(56-a)+' 312 56')})
   }
   if(svg.id==='indexOrbit'&&i===4){
-   const loops=series(19,j=>ink(svg,'',j===9?rose:paper))
-   return t=>loops.forEach((el,j)=>{
-    const a=17+16*sin(t*.55+j*.12),b=5+j*3.9
-    el.setAttribute('d','M80 40C'+a+' '+(-b*.55)+' 0 '+b+' 22 46S57 '+(86-b*.55)+' 80 40S'+(160-a)+' '+(80+b*.55)+' 138 34S103 '+(b*.55-6)+' 80 40Z')
+   const ribbons=series(20,j=>ink(svg,'',j===10?rose:paper))
+   return t=>ribbons.forEach((el,j)=>{
+    const u=j/19-.5,phase=.53*t+1.8*u
+    const cx=80+6*sin(phase),cy=40+4*cos(.73*t-2*u)
+    let path=''
+    for(let k=0;k<144;k++){
+     const a=k*Math.PI/72
+     const x=cx+(59+9*u)*cos(a)+4*sin(3*a+phase)
+     const y=cy+(21+5*u)*sin(2*a+phase)+8*cos(a-.47*t+u)
+     path+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)
+    }
+    el.setAttribute('d',path+'Z')
    })
   }
   if(i===3){
