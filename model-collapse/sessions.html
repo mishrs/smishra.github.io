@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Captures</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Imprints</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
 :root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -199,8 +199,8 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
  .shelf h1{margin:5px 0 0}
 }
 
-:root{--art-width:min(42vw,560px);--art-height:calc(var(--art-width)*.75)}
-@media(max-width:760px){:root{--art-width:min(91vw,460px)}}
+:root{--art-width:min(31.5vw,420px);--controls:min(91vw,420px);--column:min(91vw,560px);--section-top:clamp(24px,4vh,54px);--art-height:calc(var(--art-width)*.75)}
+@media(max-width:760px){:root{--art-width:min(68.25vw,345px)}}
 
 body{width:min(91vw,1320px)}
 header{display:block;border:0;padding:24px 0 0}
@@ -233,17 +233,26 @@ footer a:last-child{justify-self:end}
 footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
 @media(max-width:640px){footer{grid-template-columns:1fr 1fr;gap:4px;font-size:11px}footer .location{grid-column:1/-1;grid-row:2;justify-self:center}footer a:last-child{grid-column:2;grid-row:1}footer svg{display:none}}
 body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){background:#000;--ink:#000}
+#library,#gate{margin:var(--section-top) auto 32px}
+#gate{max-width:var(--column)}
+#library .shelf{display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:24px}
+#library .shelf .choices,#gate .choices{width:var(--controls);margin:8px auto 24px}
+#library .shelf>div:first-child{order:1;width:var(--column);margin:0}
+#library .shelf h1,#gate h1{font:700 clamp(47px,6vw,90px)/.98 "Space Grotesk","Avenir Next",sans-serif;letter-spacing:-.064em;margin:0}
+#gate h1{margin-bottom:16px}
+#modes{width:100%;max-width:420px;margin:auto}
+@media(min-width:901px){#list main:not(.idle){grid-template-columns:var(--controls) minmax(0,1fr)}}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
-<nav aria-label="Main"><a href="./#collective">Collective</a><a href="./#studio">Studio</a><a href="sessions.html?v=footer" aria-current="page">Captures</a></nav>
+<nav aria-label="Main"><a href="./#collective">Collective</a><a href="./#studio">Studio</a><a href="sessions.html?v=footer" aria-current="page">Imprints</a></nav>
 </header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
-<h1>Captures</h1>
+<h1>Imprints</h1>
 <form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><div><h1>Captures</h1><small class="window-label" id=count></small></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<section hidden id=library><div class=shelf><div><h1>Imprints</h1><small class="window-label" id=count></small></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button><button>Groove</button></nav></section>
 <section id=details><div class=bar><button id=back>Collapse ↑</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -416,7 +425,7 @@ $('#back').onclick=()=>{const b=active.button;closePanel();b.focus()}
 $('#find').oninput=sessions
 
 $('#room').onclick=lock
-const cancel=node('button','Back to captures',$('#unlock'));cancel.type='button';cancel.onclick=lock
+const cancel=node('button','Back to Imprints',$('#unlock'));cancel.type='button';cancel.onclick=lock
  load()
  $('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
 function loadSong(container,id,title,start,advance){
