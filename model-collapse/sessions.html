@@ -256,6 +256,7 @@ body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){
 #gate h1{margin-bottom:16px}
 #modes{width:100%;max-width:420px;margin:auto}
 @media(min-width:901px){#list main:not(.idle){grid-template-columns:var(--controls) minmax(0,1fr)}}
+#art{height:var(--art-width)}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
@@ -289,10 +290,10 @@ function frameDrawing(svg,group,i){
  const [x,y,w,h]=bounds[group][i]
  const width=w/.88,height=h/.81
  svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
- svg.setAttribute('preserveAspectRatio','none')
+ svg.setAttribute('preserveAspectRatio','xMidYMid meet')
  svg.style.overflow='hidden'
  svg.style.clipPath=group==='Studio'&&(i===0||i===2)?'inset(9.5% 6%)':''
- svg.dataset.proportion=String(0.75*width/height)
+ svg.dataset.proportion='1'
 }
 function figureLabel(button,name,i){
  const number='FIG. '+String(i+1).padStart(2,'0')
