@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Sessions</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Captures</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
 :root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -184,16 +184,21 @@ button[data-number]:before{content:attr(data-number);display:block;font-size:10p
 button[data-number][aria-pressed=true]{color:var(--pink)}
 @media(max-width:680px){#picker{max-width:400px;grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){#indexOrbit{display:block;width:66px}.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
+#picker,.choices,#modes{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+#picker{max-width:540px}
+#library .choices,#gate .choices{max-width:420px}
+@media(max-width:520px){#picker button,.choices button,#modes button{font-size:clamp(9px,2.6vw,12px)}button[data-number]:before{font-size:9px;letter-spacing:0}}
+@media(max-width:900px){#modes{width:100%}}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
 <div class=topnav><button id=room hidden aria-label="Lock Tim’s sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
-<h1>Sessions</h1>
+<h1>Captures</h1>
 <form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><div><small id=count></small><h1>Sessions</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=playable aria-pressed=false>With MP3s</button><button class=pill id=review aria-pressed=false>No MP3s</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
-<main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button></nav></section>
+<section hidden id=library><div class=shelf><div><small id=count></small><h1>Captures</h1></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#f6f1e4" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#f6f1e4" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#ff72a9"/></svg></div><input id=find type=search placeholder="Search songs, projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button class=pill id=stars aria-pressed=false>☆ Favourites</button><button class=pill id=playable aria-pressed=false>With MP3s</button><button class=pill id=review aria-pressed=false>No MP3s</button><button id=last class=pill hidden>Last take</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button><button>Groove</button></nav></section>
 <section id=details><div class=bar><button id=back>Collapse ↑</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
 <section id=deck><div id=transport><button id=prev aria-label="Previous take"><svg viewBox="0 0 20 20"><path d="M2 3h2v14H2zM17 3 5 10l12 7z"/></svg></button><b id=now aria-live=polite></b><button id=next aria-label="Next take"><svg viewBox="0 0 20 20"><path d="M16 3h2v14h-2zM3 3l12 7-12 7z"/></svg></button></div>
@@ -214,7 +219,7 @@ function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{
 function remember(uid){
  namespace='mc-prefs-v1-'+uid
  try{prefs=JSON.parse(localStorage.getItem(namespace))||{}}catch{prefs={}}
- prefs.stars??={};mode=[0,1,2,3].includes(prefs.mode)?prefs.mode:0
+ prefs.stars??={};mode=[0,1,2,3,4].includes(prefs.mode)?prefs.mode:0
 }
 function clock(d){return (d>=3600?Math.floor(d/3600)+':':'')+String(Math.floor(d/60)%60).padStart(d>=3600?2:1,'0')+':'+String(d%60).padStart(2,'0')}
 function projectMark(g){
@@ -247,12 +252,15 @@ function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pr
 function paintCover(seconds){
  coverClock=seconds
  let c=art.getContext('2d'),{w,z}=current;
- c.fillStyle=['#0a0a09','#050c19','#100d13','#141210'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
+ c.fillStyle=['#0a0a09','#050c19','#100d13','#141210','#0b0a10'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#f6f1e4';c.lineWidth=2;
  if(!w){c.font='bold 74px Helvetica';c.fillText(takeName(current,i),90,600,900);return}
  const oval=(x,y,r,s,b=0,fill=false)=>{c.beginPath();c.ellipse(x,y,r,s,b,0,2*pi);fill?c.fill():c.stroke()};
  let avg=(v,j)=>v.slice(j*8,j*8+8).reduce((a,b)=>a+b,0)/2040;
  let phase=avg(z,13)*7+avg(w,25)*5+.34*Math.sin(seconds*.49);
- if(mode<2){
+ if(mode===4){
+ for(let j=0;j<48;j++){let r=90+9*j,a=seconds*.4+j*.23;c.strokeStyle=j%9?'#f6f1e4':'#ff72a9';c.lineWidth=2+4*avg(w,j);oval(600+42*Math.cos(a),600+42*Math.sin(a),r,r*(.86+.13*avg(z,j)),a)}
+ c.fillStyle='#ff72a9';oval(600,600,48,48,0,true)
+ }else if(mode<2){
  if(mode)for(let j=0;j<384;j++)oval((j*103+z[j]*7)%1200,(j*47+w[j]*3)%1200,0.5+w[j]/170,0.5+w[j]/170,0,true);
  for(let j=0;j<48;j++){let f=(48-j)/48,r=520*f,e=avg(w,j),q=avg(z,j),angle=(mode?1.32:.38)*Math.sin(phase+j*.074)*(.25+q),x=1100-r*Math.cos(angle),y=600-r*Math.sin(angle);c.lineWidth=1+e*2;c.strokeStyle=mode?'#c9d6efab':'#f6f1e4';oval(x,y,r,f*(220+245*e+42*Math.sin(j*.11+phase)),angle)}
  c.fillStyle='#ff619e';oval(1100,600,16,16,0,true)
@@ -265,7 +273,7 @@ function download(data,name){let l=document.createElement('a');l.href=data;l.dow
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
 window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
 
-;[...$('#modes').children].forEach((b,j)=>{figureLabel(b,b.textContent,j);b.onclick=()=>{mode=j;prefs.mode=j;save();draw()}})
+;[...$('#modes').children].forEach((b,j)=>{figureLabel(b,b.textContent,j+25);b.onclick=()=>{mode=j;prefs.mode=j;save();draw()}})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 async function openArchive(password,db){
  if(db.v!==3)throw Error('version')
@@ -391,7 +399,7 @@ $('#back').onclick=()=>{const b=active.button;closePanel();b.focus()}
 $('#find').oninput=sessions
 $('#home').onclick=()=>{if(!gate.hidden)lock();else{sessions();scrollTo(0,0)}}
 $('#room').onclick=lock
-const cancel=node('button','Back to sessions',$('#unlock'));cancel.type='button';cancel.onclick=lock
+const cancel=node('button','Back to captures',$('#unlock'));cancel.type='button';cancel.onclick=lock
  load()
  $('#unlock').onsubmit=e=>{e.preventDefault();const field=$('#pass'),value=field.value.trim();field.value='';if(value)load(value)}
 function loadSong(container,id,title,start,advance){
@@ -472,7 +480,7 @@ function init(){
   const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
   const choices=names.split(' ').map((name,i)=>{
    const button=document.createElement('button')
-   button.type='button';figureLabel(button,name,i)
+   button.type='button';figureLabel(button,name,i+({Collective:5,Studio:10,Archive:15,Entrance:20})[id])
    button.onclick=()=>choose(i)
    bar.append(button);return button
   })
@@ -512,6 +520,22 @@ function init(){
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
  function signal(svg,i){
   const {width:w,height:h}=svg.viewBox.baseVal
+  if(svg.id==='orbit'&&i===3){
+   const threads=series(22,j=>ink(svg,'',j%5?paper:rose,1.2))
+   return t=>threads.forEach((el,j)=>{const a=105*sin(t+j*.29);el.setAttribute('d','M8 56 C85 '+(56+a)+' 235 '+(56-a)+' 312 56')})
+  }
+  if(svg.id==='indexOrbit'&&i===4){
+   const dots=series(27,j=>dot(svg,0,0,j%5?1.7:3,j%5?paper:rose))
+   return t=>dots.forEach((el,j)=>shift(el,80+68*sin(.7*t+j*.23),40+31*sin(1.4*t+j*.46)))
+  }
+  if(i===3){
+   const lines=series(24,(j,f)=>oval(svg,w*(.1+.8*f),h/2,w*.065,h*.25,j%6?paper:rose,w/240))
+   return t=>lines.forEach((el,j)=>{el.setAttribute('cy',h*(.5+.18*sin(t+j*.33)));turn(el,(w>200?35:12)*cos(t+j*.2),w*(.1+.8*j/23),h/2)})
+  }
+  if(i===4){
+   const bars=series(39,(j,f)=>ink(svg,'',j%8?paper:rose,w/130))
+   return t=>bars.forEach((el,j)=>{const x=w*(.05+.9*j/38),a=h*(.04+.39*Math.abs(sin(.9*t+j*.16)*cos(.4*t-j*.25)));el.setAttribute('d','M'+x+' '+(h/2-a)+'v'+2*a)})
+  }
   if(svg.id==='indexOrbit'){
    if(i===1){
     const fan=series(21,(j,f)=>oval(svg,80,41,11+f*23,33-f*22,paper,.75))
@@ -537,8 +561,8 @@ function init(){
  }
  if(loop){
   const index=document.querySelector('#indexOrbit')
-  figures('Entrance',[loop],loop,'Pulse Halo Wave',signal)
-  figures('Archive',[index],index.parentElement,'Orbit Fan Tide',signal)
+  figures('Entrance',[loop],loop,'Pulse Halo Wave Braid Beats',signal)
+  figures('Archive',[index],index.parentElement,'Orbit Fan Tide Field Flux',signal)
  }
 
  function paint(){
