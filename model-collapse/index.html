@@ -294,15 +294,19 @@ function init(){
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
  function cluster(svg,i){
   if(i===3){
-   const strands=series(11,j=>ink(svg,'',j===5?rose:paper,j===5?3:1.6))
-   return t=>strands.forEach((line,j)=>{
-    let d=''
-    for(let k=0;k<=380;k++){
-     const f=k/380,a=28*f-.32*t+.068*j,r=15+244*f+9*sin(3*a+t)
-     d+=(k?'L':'M')+(300+r*cos(a))+' '+(300+r*sin(a))
-    }
-    line.setAttribute('d',d)
-   })
+   const coil=make(svg,'g',{})
+   const rings=series(29,()=>oval(coil,0,0,55,147,paper,1.6))
+   const core=dot(coil,300,300,37)
+   return t=>{
+    turn(coil,-32+6*sin(.35*t),300,300)
+    rings.forEach((ring,j)=>{
+     const u=j/14-1,a=2.9*u-.65*t
+     ring.setAttribute('rx',52+17*cos(a))
+     ring.setAttribute('ry',138+24*cos(a))
+     shift(ring,300+193*u,300+37*sin(a))
+    })
+    shift(core,78*sin(.45*t),-37*sin(.65*t))
+   }
   }
   if(i===4){
    const petals=series(20,j=>oval(svg,300,175,48,138,j%4?paper:rose,2))
