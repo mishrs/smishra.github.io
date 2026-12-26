@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0a09">
-<meta name="description" content="Model Collapse · Collective, Studio and Listening Room.">
+<meta name="description" content="Model Collapse · Collective, Studio and Captures.">
 <title>Model Collapse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a09'/%3E%3Cg stroke='%23f6f1e4' stroke-width='3' fill='none'%3E%3Ccircle cx='26' cy='32' r='22'/%3E%3Ccircle cx='38' cy='32' r='16'/%3E%3Ccircle cx='48' cy='32' r='10'/%3E%3C/g%3E%3Ccircle cx='58' cy='32' r='5' fill='%23ff72a9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
@@ -84,6 +84,11 @@ button[data-number]:before{content:attr(data-number);display:block;font-size:10p
 button[data-number][aria-pressed=true]{color:var(--pink)}
 @media(max-width:680px){#picker{max-width:400px;grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){#indexOrbit{display:block;width:66px}.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
+#picker,.choices,#modes{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+#picker{max-width:540px}
+#library .choices,#gate .choices{max-width:420px}
+@media(max-width:520px){#picker button,.choices button,#modes button{font-size:clamp(9px,2.6vw,12px)}button[data-number]:before{font-size:9px;letter-spacing:0}}
+@media(max-width:900px){#modes{width:100%}}
 </style></head>
 <body>
 <header>
@@ -91,7 +96,7 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 <small class="location">GUELPH, ONTARIO</small>
 <nav aria-label="Main">
 <a href="#collective">Collective</a><a href="#studio">Studio</a>
-<a href="sessions.html?v=footer">Listening Room</a>
+<a href="sessions.html?v=footer">Captures</a>
 </nav></header>
 <main>
 <section class="hero" id="home">
@@ -105,12 +110,12 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 <path fill="#101014" d="M0 0H600V600H0z"/>
 <g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#ff72a9"/><rect x="120" y="259" width="360" height="1.0" fill="#101014"/><rect x="120" y="270" width="360" height="1.55" fill="#101014"/><rect x="120" y="281" width="360" height="2.1" fill="#101014"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#101014"/><rect x="120" y="303" width="360" height="3.2" fill="#101014"/><rect x="120" y="314" width="360" height="3.75" fill="#101014"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#101014"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#101014"/><rect x="120" y="347" width="360" height="5.4" fill="#101014"/><rect x="120" y="358" width="360" height="5.95" fill="#101014"/><rect x="120" y="369" width="360" height="6.5" fill="#101014"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#101014"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#101014"/><rect x="120" y="402" width="360" height="8.15" fill="#101014"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#101014"/><rect x="120" y="424" width="360" height="9.25" fill="#101014"/><rect x="120" y="435" width="360" height="9.8" fill="#101014"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#101014"/></g><g class="orb" fill="#f6f1e4"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#f6f1e4" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#101014" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#101014" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#101014" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#101014" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#101014" stroke-width="4"/></g><path fill="#ff72a9" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
 <article><small class="kicker">Model Collapse Collective</small><h1>Collective</h1>
-<p class="copy">I like to have people over to come and play with me in real, corporeal life. I play drums. The Collective is everyone I play with. Other people play instruments with notes (I call them note wielders).</p>
+<p class="copy">I like to have people over to play music with me in corporeal life. I play drums. The Collective is everyone I play with. Other people play instruments with notes (I call them note wielders).</p>
 <a class="project" href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer"><svg class="record-logo" aria-hidden="true" width="58" height="58" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><text x="49" y="64" text-anchor="middle" fill="#FFF9E8" font-size="48" font-weight="800" letter-spacing="-2">ts</text></svg><div><h2>tasty shapes</h2><small>I play drums in this Guelph lounge band.</small></div><b aria-label="Visit tasty shapes">↗</b></a>
 </article></section>
 <section class="split" id="studio" hidden>
-<article><small class="kicker">Model Collapse Studio</small><h1>Studio</h1>
-<p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and with a lot of DI. It sounds great anyways.</p>
+<article><h1>Studio</h1>
+<p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and with a lot of DI.</p>
 </article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped ivory arches above a pink horizon">
 <rect width="600" height="600" fill="#100f12"/><g stroke="#f6f1e4" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#ff72a9"/><circle cx="300" cy="270" r="80" fill="#100f12"/>
 <path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#f6f1e4"/>
@@ -138,7 +143,7 @@ function route(){
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route()
-const names=['Collapse','Phase','Drift','Binary','Ripple','Helix','Pulse','Transit']
+const names=['Collapse','Binary','Ripple','Helix','Transit']
 let homeMode=0,drawHome,homeTime=0
 const choices=names.map((name,i)=>{
  const b=document.createElement('button')
@@ -151,8 +156,8 @@ function chooseHome(m){
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
  $('#cycle').setAttribute('aria-label',choices[m].getAttribute('aria-label')+'. Show next figure')
  $('#figure').setAttribute('aria-label',choices[m].getAttribute('aria-label'))
- drawHome=makeHome(m);drawHome(homeTime)
- try{localStorage.setItem('mc-fig-Home',m)}catch{}
+ drawHome=makeHome([0,3,4,5,7][m]);drawHome(homeTime)
+ try{localStorage.setItem('mc-five-Home',m)}catch{}
 }
 function makeHome(m){
  const svg=$('#figure'),{sin,cos,PI}=Math
@@ -201,7 +206,7 @@ function makeHome(m){
   dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',12+1.3*sin(t))
  }
 }
-try{homeMode=Number(localStorage.getItem('mc-fig-Home'))}catch{}
+try{homeMode=Number(localStorage.getItem('mc-five-Home'))}catch{}
 chooseHome(names[homeMode]?homeMode:0)
 $('#cycle').onclick=()=>chooseHome((homeMode+1)%names.length)
 ;// A single clock advances only the artwork in view.
@@ -241,7 +246,7 @@ function init(){
   const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
   const choices=names.split(' ').map((name,i)=>{
    const button=document.createElement('button')
-   button.type='button';figureLabel(button,name,i)
+   button.type='button';figureLabel(button,name,i+({Collective:5,Studio:10,Archive:15,Entrance:20})[id])
    button.onclick=()=>choose(i)
    bar.append(button);return button
   })
@@ -280,6 +285,15 @@ function init(){
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
  function cluster(svg,i){
+  if(i===3){
+   const beads=series(89,j=>dot(svg,0,0,3+j*.08,j%7?paper:rose))
+   return t=>beads.forEach((el,j)=>{const a=j*2.4+.22*t+.18*sin(t+j*.09),r=26*Math.sqrt(j);shift(el,300+r*cos(a),300+r*sin(a))})
+  }
+  if(i===4){
+   const petals=series(20,j=>oval(svg,300,175,48,138,j%4?paper:rose,2))
+   dot(svg,300,300,32)
+   return t=>petals.forEach((el,j)=>{el.setAttribute('rx',44+24*sin(t+j*.63));turn(el,j*18+6*t,300,300)})
+  }
   if(i===1){
    const pair=make(svg,'g',{})
    const halves=[-1,1].map(d=>{
@@ -299,6 +313,14 @@ function init(){
   }
  }
  function room(svg,i){
+  if(i===3){
+   const planes=series(25,(j,f)=>{const r=265-242*f;return ink(svg,'M300 '+(335-r)+'l'+(.92*r)+' '+(1.6*r)+'h'+(-1.84*r)+'Z',j%6?paper:rose,2)})
+   return t=>planes.forEach((el,j)=>turn(el,19*sin(.52*t+j*.16),300,335))
+  }
+  if(i===4){
+   const bands=series(35,j=>ink(svg,'',j===17?rose:paper,j===17?6:1.6))
+   return t=>bands.forEach((el,j)=>{const y=60+14*j,a=160*sin(.65*t+j*.18);el.setAttribute('d','M25 '+y+' Q162 '+(y-a)+' 300 '+y+' T575 '+y)})
+  }
   if(i===1){
    const doors=series(23,(j,f)=>{
     const r=265-198*f
@@ -316,7 +338,7 @@ function init(){
   const floor=series(15,()=>ink(svg,'M0 0H600',rose,1.5))
   return s=>{shift(moon,106*sin(.42*s),-35);shift(sun,0,14*sin(.7*s));floor.forEach((el,j)=>shift(el,0,390+220*(((j+s*.58)%15)/15)**2))}
  }
-  for(const [id,names,draw] of [['Collective','Orbit Binary Swarm',cluster],['Studio','Eclipse Tunnel Dusk',room]]){
+  for(const [id,names,draw] of [['Collective','Orbit Binary Swarm Coil Bloom',cluster],['Studio','Eclipse Tunnel Dusk Prism Echo',room]]){
    const box=document.querySelector('#'+id.toLowerCase()+' .print')
    figures(id,[box.querySelector('svg')],box.querySelector('svg'),names,draw)
   }
