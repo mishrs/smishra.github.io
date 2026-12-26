@@ -89,6 +89,14 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 #library .choices,#gate .choices{max-width:420px}
 @media(max-width:520px){#picker button,.choices button,#modes button{font-size:clamp(9px,2.6vw,12px)}button[data-number]:before{font-size:9px;letter-spacing:0}}
 @media(max-width:900px){#modes{width:100%}}
+
+:root{--art-width:min(42vw,560px);--art-height:calc(var(--art-width)*.75)}
+@media(max-width:760px){:root{--art-width:min(91vw,460px)}}
+
+#cycle,.split .print,#picker{width:var(--art-width);max-width:none;justify-self:center}
+#cycle,#figure,.print svg{height:var(--art-height);max-height:none;aspect-ratio:auto}
+.print svg{background:var(--ink)}
+#picker,.print .choices{margin-top:8px}
 </style></head>
 <body>
 <header>
@@ -286,8 +294,15 @@ function init(){
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
  function cluster(svg,i){
   if(i===3){
-   const beads=series(89,j=>dot(svg,0,0,3+j*.08,j%7?paper:rose))
-   return t=>beads.forEach((el,j)=>{const a=j*2.4+.22*t+.18*sin(t+j*.09),r=26*Math.sqrt(j);shift(el,300+r*cos(a),300+r*sin(a))})
+   const strands=series(11,j=>ink(svg,'',j===5?rose:paper,j===5?3:1.6))
+   return t=>strands.forEach((line,j)=>{
+    let d=''
+    for(let k=0;k<=380;k++){
+     const f=k/380,a=28*f-.32*t+.068*j,r=15+244*f+9*sin(3*a+t)
+     d+=(k?'L':'M')+(300+r*cos(a))+' '+(300+r*sin(a))
+    }
+    line.setAttribute('d',d)
+   })
   }
   if(i===4){
    const petals=series(20,j=>oval(svg,300,175,48,138,j%4?paper:rose,2))
