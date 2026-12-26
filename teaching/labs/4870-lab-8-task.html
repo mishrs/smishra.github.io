@@ -88,7 +88,7 @@ const $=id=>document.getElementById(id),main=$('main'),dialog=$('rules'),key='ma
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(t,a,n=0,cls='',dis=false)=>'<button type="button" class="'+cls+'" data-do="'+a+'" data-n="'+n+'" '+(dis?'disabled':'')+'>'+t+'</button>';
 const tag=t=>'<div class="label">'+t+'</div>',p=t=>'<p>'+t+'</p>',nav=(...a)=>'<nav>'+a.join('')+'</nav>',note=t=>'<div class="note">'+t+'</div>',go=(t,a,n=0)=>btn(t,a,n,'go');
-const sendWork='Photograph your handwritten sheet. Submit the photo and your complete individual GPT transcript, including follow-ups, to CourseLink Dropbox within 30 minutes after class.';
+const sendWork='Submit your handwritten sheet photo and full individual GPT log, including follow-ups, to CourseLink Dropbox within 30 minutes after class. <b>Without the GPT log, you earn 0% for this lab.</b>';
 const draft=()=>({check:[],closed:[],mode:null}),empty=()=>({phase:'welcome',r:0,j:0,d:draft(),records:[[],[]],bonus:[null,null],notes:{},num:1,anchor:[0,0],dark:matchMedia('(prefers-color-scheme:dark)').matches});
 let s=empty(),pending=0;
 try{s=JSON.parse(sessionStorage.getItem(key))||s}catch{}
@@ -280,7 +280,7 @@ function coach(){
 }
 function box3(){
  let read=s.phase==='read';
- return tag('Individual GPT chat · Box 3')+'<h2>Who would notice a mistake?</h2>'+(!read?p('Leave After Hours open here. Copy your prompt into a new ChatGPT chat in another tab or app. Answer its question and continue until you have a rule to test. Save the whole conversation, including follow-ups.'):'')+'<textarea id="prompt" aria-label="Your GPT prompt" rows="8" readonly>'+esc(s.prompt)+'</textarea>'+nav(btn('Copy prompt','copy',0,'primary'),btn('Select text','select'))+'<p id="notice" role="status">If copying fails, select the text and copy manually.</p>'+(read?nav(btn('Back to results','final')):note('<b>Return here and write Box 3.</b> '+q3)+p('Play round 2 on your own. The same clues can lead to different outcomes. Your first record stays here.')+nav(btn('Edit comparison','partner'),go('I’ve written Box 3 · Start round 2 →','start',1)))
+ return tag('Individual GPT chat · Box 3')+'<h2>Who would notice a mistake?</h2>'+(!read?p('Leave After Hours open here. Copy your prompt into a new ChatGPT chat in another tab or app. Answer its question and continue until you have a rule to test. Save your full GPT log, including follow-ups, directly from GPT. <b>Without the log, you earn 0% for this lab.</b>'):'')+'<textarea id="prompt" aria-label="Your GPT prompt" rows="8" readonly>'+esc(s.prompt)+'</textarea>'+nav(btn('Copy prompt','copy',0,'primary'),btn('Select text','select'))+'<p id="notice" role="status">If copying fails, select the text and copy manually.</p>'+(read?nav(btn('Back to results','final')):note('<b>Return here and write Box 3.</b> '+q3)+p('Play round 2 on your own. The same clues can lead to different outcomes. Your first record stays here.')+nav(btn('Edit comparison','partner'),go('I’ve written Box 3 · Start round 2 →','start',1)))
 }
 function replayPair(){
  let options=[];
@@ -298,7 +298,7 @@ function replayPair(){
 function box4(){
  let arr=s.replay.map(([j,i],r)=>{let t=s.records[r][j];return [t,t.rows[i]]}),[[a,x],[b,y]]=arr;
  let msg=x.c!==y.c?'You selected different clues. Compare what you could see before deciding.':changes(x,y)?'Same clue, different check or access decision.':a.mode!==b.mode&&!x.checked&&!x.closed?'Same clue, different alert rule.':'You gave the same permission here. What made it worth keeping?';
- return tag('Box 4 · Replay')+'<h2>What did your rule change?</h2>'+p(msg+' You can choose another comparison below.')+'<div class="pairs8">'+s.replay.map((pair,r)=>'<div>'+total(s.records[r])+detail(r,pair,'unused',true)+'</div>').join('')+'</div>'+note('<b>Write Box 4.</b> Did your rule affect what you allowed in round 2? What happened? If it never came up, say what was missing. '+q4)+s.records.map((L,r)=>'<details><summary>All decisions · Round '+(r+1)+'</summary>'+L.map(audit).join('')+'</details>').join('')+'<h3>Submit your work</h3>'+p(sendWork)+nav(btn('Review my prompt','read'),btn('Save my game record','download'))+p('The game record is yours to keep. Close this game after saving your work and submitting both items.')+bonus()
+ return tag('Box 4 · Replay')+'<h2>What did your rule change?</h2>'+p(msg+' You can choose another comparison below.')+'<div class="pairs8">'+s.replay.map((pair,r)=>'<div>'+total(s.records[r])+detail(r,pair,'unused',true)+'</div>').join('')+'</div>'+note('<b>Write Box 4.</b> Did your rule affect what you allowed in round 2? What happened? If it never came up, say what was missing. '+q4)+s.records.map((L,r)=>'<details><summary>All decisions · Round '+(r+1)+'</summary>'+L.map(audit).join('')+'</details>').join('')+'<h3>Submit your work</h3>'+p(sendWork)+nav(btn('Review my prompt','read'),btn('Save my game record','download'))+p('<small>This download saves your decisions and prompt only. Save your full chat separately from GPT.</small>')+bonus()
 }
 function render(scroll=true){
  clearTimeout(pending);
