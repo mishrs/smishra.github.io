@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0a09">
-<meta name="description" content="Model Collapse · Collective, Studio and Captures.">
+<meta name="description" content="Model Collapse · Collective, Studio and Imprints.">
 <title>Model Collapse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a09'/%3E%3Cg stroke='%23f6f1e4' stroke-width='3' fill='none'%3E%3Ccircle cx='26' cy='32' r='22'/%3E%3Ccircle cx='38' cy='32' r='16'/%3E%3Ccircle cx='48' cy='32' r='10'/%3E%3C/g%3E%3Ccircle cx='58' cy='32' r='5' fill='%23ff72a9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
@@ -89,17 +89,20 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 @media(max-width:520px){#picker button,.choices button,#modes button{font-size:clamp(9px,2.6vw,12px)}button[data-number]:before{font-size:9px;letter-spacing:0}}
 @media(max-width:900px){#modes{width:100%}}
 
-:root{--art-width:min(42vw,560px);--art-height:calc(var(--art-width)*.75)}
-@media(max-width:760px){:root{--art-width:min(91vw,460px)}}
+:root{--art-width:min(31.5vw,420px);--controls:min(91vw,420px);--column:min(91vw,560px);--section-top:clamp(24px,4vh,54px);--art-height:calc(var(--art-width)*.75)}
+@media(max-width:760px){:root{--art-width:min(68.25vw,345px)}}
 
 #cycle,.split .print,#picker{width:var(--art-width);max-width:none;justify-self:center}
 #cycle,#figure,.print svg{height:var(--art-height);max-height:none;aspect-ratio:auto}
 .print svg{background:var(--ink)}
 #picker,.print .choices{margin-top:8px}
-#studio{display:flex;flex-direction:column;gap:clamp(18px,3vh,32px);align-items:center;padding-block:clamp(24px,4vh,54px)}
-#studio article{width:var(--art-width);max-width:none}
-#studio h1{margin:0 0 16px}
-#studio .print{order:0}
+body.inner main{align-items:start}
+main .split{display:flex;flex-direction:column;align-items:center;gap:24px;padding-block:var(--section-top)}
+main .split article{width:var(--column);max-width:none}
+main .split h1{margin:0 0 16px}
+main .split .print{order:-1;width:var(--controls)}
+.print svg{width:var(--art-width);margin:auto}
+#picker{width:var(--controls)}
 footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 footer a:last-child{justify-self:end}
 footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
@@ -111,7 +114,7 @@ body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true
 <a id="brand" href="#home">Model Collapse</a>
 <nav aria-label="Main">
 <a href="#collective">Collective</a><a href="#studio">Studio</a>
-<a href="sessions.html?v=footer">Captures</a>
+<a href="sessions.html?v=footer">Imprints</a>
 </nav></header>
 <main>
 <section class="hero" id="home">
