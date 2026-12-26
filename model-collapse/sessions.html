@@ -265,7 +265,7 @@ let pendingGroup=null;async function load(password){
  enter.disabled=true
  try{
  $('#info').textContent='Opening sessions…'
- const response=await fetch('./rooms.json?v=2-'+Math.floor(Date.now()/60000),{cache:'no-store'})
+ const response=await fetch('./rooms.json?v=13-'+Math.floor(Date.now()/60000),{cache:'no-store'})
  if(!response.ok)throw Error('network')
  const db=await response.json()
  if(db.v!==3)throw Error('version')
@@ -275,13 +275,13 @@ function inListeningWindow(iso, now = new Date()) {
     timeZone: 'America/Toronto', year:'numeric', month:'2-digit', day:'2-digit'
   }).format(now)
   const start = new Date(today + 'T00:00:00Z')
-  start.setUTCDate(start.getUTCDate() - 89)
-  return iso >= '2026-10-01' && iso >= start.toISOString().slice(0,10) && iso <= today
+  start.setUTCDate(start.getUTCDate() - 59)
+  return iso >= start.toISOString().slice(0,10) && iso <= today
 }
  archive=archive.filter(([date])=>inListeningWindow(date))
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0,seconds=0])=>{
- await Promise.all(t.map(async x=>{x.ref=await refFor(x.id)}))
+ await Promise.all(t.map(async x=>{x.ref=/^[0-9a-f]{24}$/.test(x.ref||"")?x.ref:await refFor(x.id)}))
  return {locked,seconds,label,iso:d,review:!t.length&&!locked,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
  gate.hidden=true;$('#private').hidden=false;$('#room').hidden=$('#lock').hidden=!password;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length||g.locked).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+(g.locked||g.t.length),0)+' TAKES'
