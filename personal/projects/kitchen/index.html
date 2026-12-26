@@ -10,6 +10,26 @@
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=4">
 <link rel="stylesheet" href="kitchen-v3.css?v=8">
+<style>
+#recipe-sheet {position:absolute;left:-10000px;top:0;width:7.2in;visibility:hidden;
+  font:13pt/1.34 Arial,sans-serif;color:#111;overflow-wrap:anywhere}
+#recipe-sheet * {all:revert;box-sizing:border-box}
+#recipe-sheet div {display:grid;grid-template-columns:39% 1fr;gap:1.6em}
+#recipe-sheet h1 {font:bold 1.75em/1.1 Georgia,serif;margin:0 0 .25em}
+#recipe-sheet header {border-bottom:2px solid;padding-bottom:.65em}
+#recipe-sheet h2 {font:bold 1.08em Arial,sans-serif;margin:.85em 0 .4em}
+#recipe-sheet ul,#recipe-sheet ol {padding-left:1.4em;margin:0}
+#recipe-sheet li {margin-bottom:.32em}
+#recipe-sheet ul {list-style-type:square}
+#recipe-sheet li::marker {font-weight:bold}
+#recipe-sheet aside {border-top:1px solid;margin-top:1em;padding-top:.6em;white-space:pre-line}
+@media print {
+  @page {size:portrait;margin:12mm}
+  html:has(#recipe-sheet),body:has(#recipe-sheet) {margin:0!important;padding:0!important;background:white!important;color-scheme:light;display:block}
+  body:has(#recipe-sheet)>:not(#recipe-sheet) {display:none!important}
+  #recipe-sheet {position:static;visibility:visible;margin:auto}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top">
@@ -57,6 +77,6 @@
 </form></dialog>
 </main>
 <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
-</div><script src="/theme.js"></script><script src="kitchen-v3.js?v=8" defer></script>
+</div><script src="/theme.js"></script><script src="kitchen-v3.js?v=9" defer></script>
 <script src="kitchen-connect.js?v=8" defer></script><script src="kitchen-extras.js?v=8" defer></script><script src="kitchen-nutrition.js?v=8" defer></script>
 <script src="kitchen-editor.js?v=8" defer></script></body></html>
