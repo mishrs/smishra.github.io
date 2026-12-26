@@ -7,6 +7,20 @@
 <meta name="theme-color" content="#0a0a09">
 <meta name="description" content="Model Collapse · Collective, Studio and Imprints.">
 <title>Model Collapse</title>
+<meta property="og:title" content="Model Collapse">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeepmishra.ca/model-collapse/">
+<meta property="og:description" content="Model Collapse · Collective, Studio and Imprints.">
+<meta property="og:image" content="https://sandeepmishra.ca/model-collapse/rings.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Model Collapse rings and pink point">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Model Collapse">
+<meta name="twitter:description" content="Model Collapse · Collective, Studio and Imprints.">
+<meta name="twitter:image" content="https://sandeepmishra.ca/model-collapse/rings.png">
+<meta name="twitter:image:alt" content="Model Collapse rings and pink point">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a09'/%3E%3Cg stroke='%23f6f1e4' stroke-width='3' fill='none'%3E%3Ccircle cx='26' cy='32' r='22'/%3E%3Ccircle cx='38' cy='32' r='16'/%3E%3Ccircle cx='48' cy='32' r='10'/%3E%3C/g%3E%3Ccircle cx='58' cy='32' r='5' fill='%23ff72a9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -197,6 +211,22 @@ function chooseHome(m){
  drawHome=makeHome([0,3,4,5,7][m]);drawHome(homeTime)
  try{localStorage.setItem('mc-five-Home',m)}catch{}
 }
+// The same rings split into two streams once per orbit.
+function drift(j,t){
+ const {sin,cos}=Math
+ const side=j%2?1:-1, u=Math.min(1,Math.floor(j/2)/14)
+ const v=.5+.5*cos(.39*t-1.7), k=v**6
+ const phase=4*u+.52*t, a=1-k
+ const x=370+side*(134-57*k+28*sin(phase)*a-68*k*u*u)+15*sin(.67*t+3*u)
+ const y=205+54*cos(phase)*a+k*(-31+47*u*u+13*u**4)+8*sin(5*u+t+side)
+ const w=65+104*u+22*sin(phase)*a+k*(4-30*u-24*u**4)
+ const h=41+111*u+22*cos(phase)*a+k*(5+6*u-6*u**4)
+ // Four pairs fold back under the main volume.
+ const b=Math.max(0,Math.floor(j/2)-14)/4*k
+ const turn=a*(1.6*sin(.43*t+3*u)+.6*cos(.54*t))
+ const dx=x-370,dy=y-205
+ return [370+(dx*cos(turn)-dy*sin(turn))*(1-.14*a),205+.39*(dy*cos(turn)+dx*sin(turn))*a+dy*k+94*b,w*(1-.16*a)-31*b,h*(1-.16*a)-115*b,turn*42+side*(48*sin(phase)*a+14*cos(5*u+t)*k)]
+}
 function makeHome(m){
  const svg=$('#figure'),{sin,cos,PI}=Math
  svg.replaceChildren()
@@ -212,7 +242,9 @@ function makeHome(m){
   el.setAttribute('transform','rotate('+a+' '+x+' '+y+')')
  }
  return t=>{
-  let x=710,y=205
+  const phase=.39*t-1.7
+  const mix=m===0?Math.max(0,cos(phase))**4:0
+  let x=710-169*mix,y=205-80*mix
   if(m===3)x=370+85*sin(.6*t)
   if(m===4){x=370+108*sin(.48*t);y=205+46*cos(.72*t)}
   if(m===5)x=370
@@ -223,6 +255,12 @@ function makeHome(m){
    if(m<3){
     const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*cos(8*f+.48*t)+3*sin(.45*t)
     const w=(m?312:334)*f
+    if(mix>0){
+     const [cx,cy,rx,ry,r]=drift(j,t),a=1-mix
+     const rad=angle*PI/180,dy=w*sin(rad)
+     ring(el,a*(710-w*cos(rad)-dy*sin(rad))+mix*cx,a*(205-dy+dy*cos(rad))+mix*cy,a*w+mix*rx,a*181*f+mix*ry,a*angle+mix*r)
+     return
+    }
     ring(el,710-w,205,w,[181,94,134][m]*f)
     el.setAttribute('transform','rotate('+angle+' 710 205) translate(0 '+(w*sin(angle*PI/180))+')')
    }else if(m===3){
