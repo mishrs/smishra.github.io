@@ -539,7 +539,47 @@ footer{margin:9px 4px}footer a{background:transparent}footer a:hover{color:black
  #runs a:last-child span{color:#132b27}#runs a.active{box-shadow:inset 0 0 0 1.6px var(--t)}
  #lab .controls .pip.on:after{outline:1px solid #2223}#switch button[aria-pressed=true]{font-weight:600}
  </style>
-<header><b><i style="background:#E22B6E"></i><i style="background:#FF6A40"></i><i style="background:#FFCF09"></i><i style="background:#0097BC"></i><i style="background:#53E0C5"></i> &nbsp;MCS*4880</b><span class="course">Sales and Negotiation</span><select id="pick" aria-label="Lecture"></select></header><main>
+<style>
+:root{--iris:#7050CC}
+.slides #extra.s-sim{padding:38px 70px 25px 94px}
+.slides #extra.s-sim .eb{font-size:25px;margin:0 0 7px;line-height:32px}
+.slides #extra .simhost{width:1100px}
+.slides #extra .stagewrap{margin:0}
+.slides #extra .caption{white-space:normal;font-size:26px;line-height:32px;min-height:70px;margin-bottom:0;overflow:visible}
+.slides #extra .stagemain{height:361px;align-items:center}
+.slides #extra .stagemain .stage{height:360px;width:100%}
+.slides #extra .row{grid-template-columns:1fr 1fr 1.36fr;align-items:center;margin-top:6px;gap:16px}
+.slides #extra .lever{grid-column:3;justify-self:stretch;white-space:normal;align-self:center;padding:6px 12px;line-height:21px}
+.slides #extra .counter .clab{font-size:19px;line-height:22px}
+.slides #extra .counter b{font-size:28px}
+.slides #extra .lever input{width:100%;height:26px;max-width:none}
+.slides #extra .tally{display:block;font:500 19px/23px var(--head);min-height:23px;margin:4px 0 0}
+.slides #extra .row .off{display:block;visibility:hidden}
+.slides #extra .lever input::-webkit-slider-thumb{background:var(--iris)}
+.slides #extra .lever input::-moz-range-thumb{background:var(--iris)}
+#lab .controls button.play,#lab .controls .play:hover,#lab #copyPrompt{color:white;background:var(--iris);border-color:var(--iris)}
+#lab .controls button.play:hover{background:#5738ac}
+#lab button:focus-visible,.handle:focus-visible,#lab input:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+#lab #host input[type="range"]{accent-color:var(--iris)}
+#host .caption{line-height:1.32;min-height:3.1em;max-width:none}
+#host .stagebox .counter.off,#host .stagebox .lever.off{display:block;visibility:hidden}
+#host .stagebox .row{align-items:start}
+#host .stagemain{align-items:center}
+#host .handle{touch-action:none}
+#host .lever input{height:28px;cursor:pointer}
+#host .tally{font-size:15px}
+#host .stagebox .controls{margin-bottom:14px}
+#host .stagebox .caption.final{color:#493299}
+#host .stagebox .mode{font-variant-numeric:tabular-nums}
+#host .stagebox .off{transition-duration:.2s}
+.labplot rect{transition:width .25s,fill .25s,x .25s}
+.labplot circle{transition:cy .2s,cx .2s,fill .2s}
+.dragging .labplot *{transition:none}
+@media (max-width:650px){#lab #host .caption{font-size:17px;min-height:5.4em}#host .caption.final{font-size:16px}
+#host .stagemain{display:block}#host .counter b{font-size:23px}#host .legend{margin:5px 0}#host .row{gap:4px}
+#host .stagebox .stage{touch-action:none}#lab #host .controls{margin-bottom:9px}}
+@media(prefers-reduced-motion:reduce){.stagebox *,.labplot *{animation:none!important;transition:none!important}}
+</style><header><b><i style="background:#E22B6E"></i><i style="background:#FF6A40"></i><i style="background:#FFCF09"></i><i style="background:#0097BC"></i><i style="background:#53E0C5"></i><i style="background:#7050CC"></i> &nbsp;MCS*4880</b><span class="course">Sales and Negotiation</span><select id="pick" aria-label="Lecture"></select></header><main>
 <div><div id="lab"><div class="meta"><div id="topic"></div><div id="runs"></div></div><h1></h1><div id="switch" role="group" aria-label="Activity view"><button id="backstory" aria-controls="context" aria-pressed="true">Background</button><button id="simulate" aria-controls="experiment card" aria-pressed="false">Simulation</button><button id="application" aria-controls="apply">AI Application</button></div><div id="context"><div class="controls" id="chatTools"></div><div id="talk"></div><div id="lead"></div><button id="start">Start simulation →</button></div><div id="experiment" hidden><div id="host"></div></div>
 <div id="wrapup" hidden></div><div id="apply" hidden><div class="controls" id="caseTools"></div><div id="caseSteps"></div>
  <div id="custom" hidden><label>Adapt the example to your project<textarea id="brief" rows="2" placeholder="Describe a decision you’re working on"></textarea></label><p id="prompt"></p><button id="copyPrompt">Copy prompt</button><span id="copied" role="status"></span></div></div><div id="card" hidden><details><summary>Review the key ideas</summary><div id="notes"></div><div id="check"></div></details></div></div><footer></footer></div></main>
@@ -549,7 +589,7 @@ footer{margin:9px 4px}footer a{background:transparent}footer a:hover{color:black
 window.LIB = {sims: {}, principles: [], shelves: [], chipRows: []};
 LIB.NS = 'http://www.w3.org/2000/svg';
 LIB.COL = {CYAN: '#62D6F7', PINK: '#C8709A', BLUE: '#648EE1', MINT: '#89F0C4', APRICOT: '#F5C167', CORAL: '#CD6F61',
-  PURPLE: '#9E75CD', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};
+  PURPLE: '#7050CC', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};
 LIB.rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 LIB.gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -685,8 +725,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   if(sim.track){
    const handle=svg.querySelector('.handle');
    if(handle){handle.setAttribute('tabindex','0');handle.setAttribute('aria-label','Adjust the purple control with left and right arrows');
-    handle.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.stopPropagation();e.preventDefault();stop();const d=e.key==='ArrowRight'?1:-1;let x=sim.track.toX(st);
-    for(let i=1;i<=1000;i++){let v=sim.track.fromX(clamp(x+i*d,sim.track.x0,sim.track.x1));if(v!==st.x){st.x=v;break}}draw()})}
+    handle.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.stopPropagation();e.preventDefault();stop();explore=true;const d=e.key==='ArrowRight'?1:-1;let x=sim.track.toX(st);
+    for(let i=Math.max(1,Math.floor((sim.track.x1-sim.track.x0)/100));i<=1000;i++){let v=sim.track.fromX(clamp(x+i*d,sim.track.x0,sim.track.x1));if(v!==st.x){st.x=v;break}}draw()})}
   }
   counters.forEach((c, i) => { if (i >= sim.counters.length) c.remove(); });   // a simulation may use fewer than two
   counters.length = sim.counters.length;
@@ -699,7 +739,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     cancelAnimationFrame(gl); const from = +inp.value, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const set = v => { inp.value = v; q('.levval').textContent = sim.lever.fmt(+inp.value); };
     if (still || explore || from === to || isNaN(from)) { set(to); return; }
-    const t0 = performance.now(), D = 900;
+    const t0 = performance.now(), D = 450;
     const f = now => { const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
       set(k < 1 ? from + (to - from) * e : to); if (k < 1) gl = requestAnimationFrame(f); };
     gl = requestAnimationFrame(f);
@@ -731,8 +771,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function count(i, target) {                                // counters count up or down to their new value
     const el = counters[i].querySelector('b'), dec = (String(target).split('.')[1] || '').length, to = +target, from = shown[i];
     cancelAnimationFrame(tweens[i]);
-    if (from == null || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
-    const t0 = performance.now(), dur = 550;
+    if (reduce || dragging || !Number.isFinite(from) || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
+    const t0 = performance.now(), dur = 310;
     const step = t => { const k = Math.min(1, (t - t0) / dur), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
       el.textContent = v.toFixed(dec); shown[i] = k < 1 ? v : to; if (k < 1) tweens[i] = requestAnimationFrame(step); };
     tweens[i] = requestAnimationFrame(step);
@@ -744,21 +784,25 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function reveal(before) {
     const fresh = [...svg.querySelectorAll('.mv')].filter(e => !before.get(e) && isOn(e) && !e.closest('.handle'));
     const crowd = fresh.filter(e => e.parentNode === svg || fresh.includes(e.parentNode) === false);
-    if (reduce || crowd.length < 6) return;
-    const gap = Math.min(28, 900 / crowd.length);
+    if (reduce || crowd.length < 6 || explore || dragging) return;
+    const gap = Math.min(18, 520 / crowd.length);
     crowd.forEach(e => { e.dataset.op = e.style.opacity || ''; e.style.transition = 'none'; e.style.opacity = 0; });
     svg.getBoundingClientRect();
     crowd.forEach((e, i) => { e.style.transition = ''; e.style.transitionDelay = `${Math.round(i * gap)}ms, ${Math.round(i * gap)}ms`;
       e.style.opacity = e.dataset.op || 1; });
-    clearTimeout(revealTimer);
     revealTimer = setTimeout(() => crowd.forEach(e => { e.style.transitionDelay = ''; }), crowd.length * gap + 700);
   }
   function draw() {
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
-    q('.caption').textContent = b.cap;
+    const handle=svg.querySelector('.handle');if(handle){handle.setAttribute('tabindex',handle.style.opacity==='0'||handle.style.visibility==='hidden'?'-1':'0')}
+    
+    const text=explore&&!b.explore?'You changed the example. Compare the new outcome, then advance to resume the guided sequence.':b.cap;
+    const cap=q('.caption');
+    if(cap.dataset.last!==text){cap.textContent=text;cap.dataset.last=text}
+    if(document.body.classList.contains('slides')){cap.style.fontSize=text.length>145?'23px':'26px';cap.style.lineHeight=text.length>145?'28px':'32px'}
     q('.caption').classList.toggle('final', !!b.explore);   // the last step's caption is the simulation's conclusion: set in bold
-    if (b.explore) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
+    if (b.explore && !cap.querySelector('.tryit')) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
       + '<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">'
       + '<line x1="3" y1="8" x2="31" y2="8" stroke="#D9D4CF" stroke-width="4" stroke-linecap="round"/>'
       + '<line x1="3" y1="8" x2="20" y2="8" stroke="#3D3935" stroke-width="4" stroke-linecap="round"/>'
@@ -772,6 +816,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
     q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
+    if(box.closest('#extra')&&typeof step!=='undefined'&&mode==='sim'){$('progress').textContent=(beat+1)+' / '+sim.beats.length}
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
     if (!dragging) reveal(before);
   }
@@ -789,7 +834,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function stop() { clearTimeout(timer); timer = null; q('.play').textContent = '▶ Autoplay'; }
   function play() { if (timer) return stop(); if (beat === sim.beats.length - 1) go(0);
     q('.play').textContent = 'Ⅱ Pause';
-    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); timer = setTimeout(tick, dwell()); };
+    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); if(beat===sim.beats.length-1)return stop(); timer = setTimeout(tick, dwell()); };
     timer = setTimeout(tick, dwell()); }
 
   svg.addEventListener('pointerdown', e => { if (!e.target.closest('.handle')) return;
@@ -810,10 +855,10 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
 
 
   function loop(t) { if (!alive) return; const dt = Math.min(0.1, (t - last) / 1000); last = t;
-    if (sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
+    if (host.getClientRects().length && sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
-  go(0); requestAnimationFrame(loop);
-  return {pause:stop,destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); },
+  go(0); if(sim.tick)requestAnimationFrame(loop);
+  return {pause:stop,destroy() { alive = false; stop(); clearTimeout(revealTimer);cancelAnimationFrame(gl);tweens.forEach(v=>cancelAnimationFrame(v)); document.removeEventListener('keydown', onKey); },
     next() { stop(); go(beat + 1); }, back() { stop(); go(beat - 1); }, end() { stop(); go(sim.beats.length - 1); },
     atEnd: () => beat === sim.beats.length - 1, atStart: () => beat === 0};
 };
@@ -861,7 +906,7 @@ LIB.sims['coordination'] = () => {
     },
     render(s) {
       parties.forEach((z, i) => { const R = E.bars[i], c = crowd(z, s.lever, s.ctl ? s.x : null), h = c.n * 1.6;
-        R.b.setAttribute('y', -h); R.b.setAttribute('height', h); R.b.setAttribute('fill', c.n >= ON ? COL.MINT : COL.MID);
+        R.b.setAttribute('y', -h);R.g.firstChild.setAttribute('stroke-width',c.n?1.5:4); R.b.setAttribute('height', h); R.b.setAttribute('fill', c.n >= ON ? COL.MINT : COL.MID);
         R.you.setAttribute('cy', -h - 7); K.show(R.you, s.ctl && c.you); K.show(R.g, s.show); });
       K.show([E.kaxis, E.knob], s.ctl); LIB.moveTo(E.knob, kx(s.x), 0); K.set(E.knob, String(s.x));
       LIB.moveTo(E.bench, kx(best(s.lever)), 0); K.show(E.bench, s.bench);
@@ -955,7 +1000,7 @@ LIB.sims['batna-and-zopa'] = () => {
       {set: {x: 70}, cap: 'Set it higher to feel flexible, and you pay more than driving on would have cost.'},
       {set: {slider: true}, cap: 'What if the drive to the next sale cost more? Try the slider.'},
       {set: {lever: 25}, cap: 'A worse alternative widens the zone: more deals are worth taking, and sellers can ask more.'},
-      {set: {x: 65}, cap: 'Your walk-away price should move with your alternative, and nothing else.'},
+      {set: {x: 65}, cap: 'Holding the lamp’s value and all other costs fixed, your limit changes with the cost of your next best option.'},
       {explore: true, cap: "Raise the cost of driving. How far should your walk-away price move?"}],
     probe: s => ({...tally(s.x, s.lever), batna: batna(s.lever)}),
     build(svg) {
@@ -1067,7 +1112,7 @@ LIB.sims['hawk-dove'] = () => {
       {set: {x: 'best'}, cap: 'Here no driver gains by switching. There is no single right move: drivers insist some of the time and yield the rest.'},
       {set: {slider: true}, cap: 'What if a crash did more damage? Try the slider.'},
       {set: {lever: 20}, cap: 'With costlier crashes, insisting must be rarer to pay its way.'},
-      {set: {x: 'best'}, cap: 'The stable mix is the value of the spot over the cost of the fight.'},
+      {set: {x: 'best'}, cap: 'Here the stable share is the value of the spot divided by the collision cost, capped at one.'},
       {explore: true, cap: "Raise the damage from a collision. Predict how often insisting pays."}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(qStar(s.lever) * 20) / 20; },
     probe: s => ({...tally(s.x, s.lever), qStar: qStar(s.lever), H: payH(s.x, s.lever), D: payD(s.x)}),
@@ -1287,56 +1332,7 @@ LIB.sims['public-goods'] = () => {
 // defaults (active choice, Carroll et al. 2009): employees' ideal retirement contributions differ; a default d is filled in.
 // Each person switches only if their misfit (|ideal − d|, in points) is worth more than the effort of deciding k;
 // drag d; costs: misfit left on those who stay, and effort spent by those who switch; lever: how much people differ
-LIB.sims['defaults'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 50, KEFF = 3, MEAN = 7;                         // deciding costs as much as a 3-point misfit; ideals centre on 7%
-  const ix = K.lin(0, 16, 100, 640), RX0 = 720, RX1 = 950, RY = 300, dx = K.lin(0, 16, RX0, RX1);
-  const r = rng(89), emp = []; for (let i = 0; i < N; i++) emp.push({z: gauss(r), j: r()});
-  const ideal = (e, sd) => clamp(MEAN + sd * e.z, 0, 16);
-  const costs = (d, sd) => { let misfit = 0, effort = 0, sw = 0; for (const e of emp) { const m = Math.abs(ideal(e, sd) - d);
-    if (m > KEFF) { effort += KEFF; sw++; } else misfit += m; } return {misfit, effort, sw}; };
-  const total = (d, sd) => { const c = costs(d, sd); return c.misfit + c.effort; };
-  const best = sd => K.argbest(d => total(d, sd), K.range(0, 16, 0.5));
-  let E = {};
-  return {
-    counters: [{label: 'misfit of those who stay', sub: 'points, summed over everyone at the default', col: COL.BLUE},
-      {label: 'effort of those who switch', sub: 'points\' worth, summed', col: COL.CORAL}],
-    lever: {name: 'how much people\'s needs differ', min: 0.5, max: 6, step: 0.5, fmt: v => '±' + v + ' points'},
-    init: {x: 0, lever: 2, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: dx(0), x1: dx(16), toX: s => dx(s.x), fromX: px => Math.round(clamp(dx.inv(px), 0, 16) * 2) / 2},
-    beats: [
-      {set: {show: true}, cap: 'Fifty new employees. Each dot is the share of pay one of them ideally saves for retirement.'},
-      {set: {ctl: true}, cap: 'The form comes with a contribution filled in. Changing it takes effort, so people far from it switch and people close to it stay. Here the default is zero.'},
-      {set: {x: 3}, cap: 'A default of 3%: more people stay, each carrying the gap between 3% and what fits them.'},
-      {set: {bench: true}, cap: 'Counting both the misfit of stayers and the effort of switchers, the best default sits near the middle of what people need.'},
-      {set: {x: 'best'}, cap: 'A good default spares most people the effort and leaves them close to what fits.'},
-      {set: {slider: true}, cap: 'What if people\'s needs differed more? Try the slider.'},
-      {set: {lever: 6}, cap: 'When needs differ widely, no default fits many people, and most must decide anyway.'},
-      {set: {x: 'best'}, cap: 'Then asking everyone to choose costs little extra. When people are alike and put things off, a good default does more.'},
-      {explore: true, cap: "Vary how much needs differ. Who stays with an ill-fitting default?"}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...costs(s.x, s.lever), best: best(s.lever), activeChoice: N * KEFF}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: ix(0), x1: ix(16), y: 330, ticks: [0, 4, 8, 12, 16].map(v => [ix(v), v + '%']), title: 'ideal contribution'});
-      E.band = el('rect', {class: 'mv', y: 100, height: 230, fill: '#F1F6EF'}, svg);
-      E.dots = K.dots(svg, N, 7);
-      E.def = K.vline(svg, {y0: 108, y1: 330, label: 'the default', labelY: 100, col: COL.PURPLE});
-      E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(16), y: RY, ticks: [0, 8, 16].map(v => [dx(v), v + '%']), title: 'default contribution'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      emp.forEach((e, i) => { const v = ideal(e, s.lever), stay = Math.abs(v - s.x) <= KEFF;
-        LIB.moveTo(E.dots[i], ix(v), 130 + e.j * 180); K.paint(E.dots[i], {fill: s.ctl ? (stay ? COL.BLUE : COL.CORAL) : COL.MID, vis: s.show}); });
-      K.show(E.axis, s.show);
-      E.band.setAttribute('x', ix(Math.max(0, s.x - KEFF))); E.band.setAttribute('width', ix(Math.min(16, s.x + KEFF)) - ix(Math.max(0, s.x - KEFF)));
-      LIB.moveTo(E.def, ix(s.x), 0); K.show([E.def, E.band], s.ctl);
-      K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, s.x + '%');
-      LIB.moveTo(E.bench, dx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const c = costs(s.x, s.lever);
-      return {counts: [Math.round(c.misfit), c.effort], show: s.ctl, total: `${c.sw} switch; making all ${N} choose costs ${N * KEFF}`};
-    }};
-};
+
 
 'use strict';
 // noise and bias: average squared error = offset squared + scatter squared; drag the correction; lever: how much the scale scatters
@@ -1936,7 +1932,7 @@ LIB.sims['adverse-selection'] = () => {
       {set: {bench: true}, cap: 'This is adverse selection: the market settles only where the price matches what is left, and here that is almost nothing.'},
       {set: {slider: true}, cap: 'What if a phone were worth much more to buyers than to its seller? Try the slider.'},
       {set: {lever: 2.2}, cap: 'When buyers value phones more than twice as much, the average is worth paying for even at the top.'},
-      {set: {x: 100}, cap: 'Then the market holds at $100. Hidden quality unravels a market only when the gains from trade are small.'},
+      {set: {x: 100}, cap: 'Then the market holds at $100. In this model, a larger gap between buyer and seller values can keep high-quality sellers in the market.'},
       {explore: true, cap: "Lower the price. What happens to the quality of phones still offered?"}],
     resolve(s) { if (typeof s.x === 'string') s.x = round(+s.x.slice(1), s.lever); },
     probe: s => ({...tally(s.x, s.lever), settle: settle(s.lever)}),
@@ -2028,60 +2024,7 @@ LIB.sims['comparative-advantage'] = () => {
 // assume their priorities mirror yours), and you see a compatible issue as shared only if its clarity u > m.
 // A trade is available where priorities differ by more than 0.2; you see it only if the gap you perceive, (1 − m)|p_y − p_t|, exceeds 0.2.
 // lever: how far their priorities really sit from yours
-LIB.sims['fixed-pie-and-incompatibility-bias-revisited'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, GAP = 0.2;
-  const px = K.lin(0, 1, 150, 430), py = K.lin(0, 1, 380, 110), RX0 = 720, RX1 = 950, RY = 340, mx = K.lin(0, 1, RX0, RX1);
-  const r = rng(229), I = []; for (let i = 0; i < N; i++) I.push({y: 0.08 + 0.84 * r(), z: gauss(r), comp: r() < 0.25, u: r()});
-  const theirs = (it, sp) => clamp(it.y + sp * it.z, 0.02, 0.98);
-  const seen = (it, m, sp) => m * it.y + (1 - m) * theirs(it, sp);
-  const tally = (m, sp) => { let fought = 0, missed = 0, trades = 0;
-    for (const it of I) { if (it.comp) { if (it.u <= m) fought++; continue; }
-      const g = Math.abs(it.y - theirs(it, sp)); if (g > GAP) { trades++; if ((1 - m) * g <= GAP) missed++; } }
-    return {fought, missed, trades}; };
-  let E = {};
-  return {
-    counters: [{label: 'issues fought over needlessly', sub: 'you both wanted the same thing', col: COL.CORAL},
-      {label: 'trades missed', sub: 'priorities differed; you saw them as equal', col: COL.BLUE}],
-    lever: {name: 'how far their priorities sit from yours', min: 0.1, max: 0.6, step: 0.05, fmt: v => '± ' + v.toFixed(2)},
-    init: {x: 0, lever: 0.35, show: false, kind: false, zone: false, ctl: false, bench: false, slider: false},
-    track: {x0: mx(0), x1: mx(1), toX: s => mx(s.x), fromX: p => Math.round(clamp(mx.inv(p), 0, 1) * 20) / 20},
-    beats: [
-      {set: {show: true}, cap: 'Forty issues from your lease talks: rent, parking, pets, painting, lease length. Each dot is one issue: across, how much it matters to you; up, how much it matters to the other side.'},
-      {set: {kind: true}, cap: 'Mint issues are ones you both want the same outcome on. Grey ones pull in opposite directions.'},
-      {set: {zone: true}, cap: 'In the shaded zones your priorities differ enough to trade: give on what matters little to you, get what matters a lot.'},
-      {set: {ctl: true}, cap: 'This sets how far you assume their priorities mirror yours. Here you see them as they are.'},
-      {set: {x: 0.8}, cap: 'Assume the pie is fixed: their priorities look like yours, the dots slide onto the diagonal, trades vanish from view, and shared interests look like fights.'},
-      {set: {bench: true}, cap: 'Thompson and Hastie found negotiators assume the pie is fixed far more often than it is, and settle for less because of it.'},
-      {set: {x: 0.3}, cap: 'Even partly mirroring their priorities hides trades and turns some shared interests into fights.'},
-      {set: {slider: true}, cap: 'What if their priorities differed more from yours? Try the slider.'},
-      {set: {lever: 0.55}, cap: 'When priorities really differ more, there are more trades to find, and seeing their priorities as they are is worth more.'},
-      {explore: true, cap: "Compare similar and opposed priorities. Which issues did a price-only discussion hide?"}],
-    probe: s => tally(s.x, s.lever),
-    build(svg) {
-      E.zones = K.group(svg);
-      el('path', {d: `M${px(0)},${py(GAP)} L${px(1 - GAP)},${py(1)} L${px(0)},${py(1)} Z`, fill: COL.BLUE, 'fill-opacity': 0.08}, E.zones);
-      el('path', {d: `M${px(GAP)},${py(0)} L${px(1)},${py(0)} L${px(1)},${py(1 - GAP)} Z`, fill: COL.BLUE, 'fill-opacity': 0.08}, E.zones);
-      E.diag = K.group(svg); el('line', {x1: px(0), y1: py(0), x2: px(1), y2: py(1), stroke: COL.LIGHT, 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, E.diag);
-      LIB.txt(E.diag, px(1) + 6, py(1) + 4, 'same priority', {size: 12.5});
-      E.ax = K.axisX(svg, {x0: px(0), x1: px(1), y: py(0), ticks: [[px(0), 'low'], [px(1), 'high']], title: 'matters to you'});
-      E.ay = K.axisY(svg, {x: px(0), y0: py(0), y1: py(1), ticks: [[py(0), 'low'], [py(1), 'high']], title: 'to them, as you see it'});
-      E.dots = K.dots(svg, N, 7);
-      E.maxis = K.axisX(svg, {x0: mx(0), x1: mx(1), y: RY, ticks: [[mx(0), 'as they are'], [mx(1), 'mirrored']], title: 'how you see their priorities'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'accurate', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      I.forEach((it, i) => { const sharedSeen = it.comp && it.u > s.x;
-        LIB.moveTo(E.dots[i], px(it.y), py(seen(it, s.x, s.lever)));
-        K.paint(E.dots[i], {fill: s.kind ? (it.comp ? (sharedSeen || !s.ctl ? COL.MINT : '#fff') : COL.MID) : COL.MID, ring: s.kind && it.comp && s.ctl && !sharedSeen ? 2.5 : 0, vis: s.show}); });
-      K.show([E.ax, E.ay, E.diag], s.show); K.show(E.zones, s.zone);
-      K.show([E.maxis, E.knob], s.ctl); LIB.moveTo(E.knob, mx(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + '%');
-      LIB.moveTo(E.bench, mx(0), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.fought, t.missed], show: s.ctl, total: `${t.trades - t.missed} of ${t.trades} trades in view`};
-    }};
-};
+
 
 'use strict';
 // logrolling (Pareto frontier): four hours of dishes and four of vacuuming a week. You mind dishes 3 points an hour and vacuuming 1;
@@ -2360,120 +2303,11 @@ LIB.sims['lens-model'] = () => {
 // wants to be rated b points higher than the truth (b, the drag). The most informative equilibrium partitions [0, S] into
 // N = ⌈(−1 + √(1 + 2S/b)) / 2⌉ bands with edges a_i = S(i/N) + 2b·i(i − N); every candidate in a band makes the same claim, and the
 // employer reads the band's middle. At b = 0 every candidate is read exactly (drawn as one band each); for b ≥ S/4, N = 1: talk says nothing
-LIB.sims['signaling'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, BMAX = 30;
-  const kx = K.lin(0, 100, 100, 640), RX0 = 720, RX1 = 950, RY = 340, bx = K.lin(0, BMAX, RX0, RX1);
-  const r = rng(227), cand = Array.from({length: N}, (_, i) => ({u: (i + 0.15 + 0.7 * r()) / N, j: r()}));
-  const bands = (b, S) => { if (b <= 0) return N; return Math.min(N, Math.ceil((-1 + Math.sqrt(1 + 2 * S / b)) / 2)); };
-  const edges = (b, S) => { const n = bands(b, S); if (b <= 0) return cand.map((_, i) => S * i / N).concat([S]);
-    return Array.from({length: n + 1}, (_, i) => S * i / n + 2 * b * i * (i - n)); };
-  const read = (sk, e) => { for (let i = 1; i < e.length; i++) if (sk <= e[i] + 1e-9) return b0 => (e[i - 1] + e[i]) / 2; return () => sk; };
-  const tally = (b, S) => { const e = edges(b, S); let miss = 0;
-    cand.forEach((c, i) => { const sk = c.u * S, rd = b <= 0 ? sk : read(sk, e)(); miss += Math.abs(sk - rd); });
-    return {bands: bands(b, S), miss: miss / N}; };
-  let E = {};
-  return {
-    counters: [{label: 'claims the employer can tell apart', sub: 'distinct bands of skill', col: COL.BLUE},
-      {label: 'average misread of skill', sub: 'points, between true skill and what the claim conveys', col: COL.CORAL}],
-    lever: {name: 'how widely candidates\' skills range', min: 30, max: 100, step: 5, fmt: v => '0 to ' + v + ' points'},
-    init: {x: 0, lever: 100, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: bx(0), x1: bx(BMAX), toX: s => bx(s.x), fromX: px => Math.round(clamp(bx.inv(px), 0, BMAX))},
-    beats: [
-      {set: {show: true}, cap: 'Forty job candidates, each dot one candidate\'s true skill. Each tells the employer how skilled they are, and nobody can check.'},
-      {set: {ctl: true}, cap: 'This sets how far candidates\' interests diverge from the employer\'s: how many points higher they want to be rated than they are. With no conflict, every claim is believed.'},
-      {set: {x: 3}, cap: 'A little conflict: claims now only place candidates in bands. Within a band, everyone says the same thing, and the employer reads the band\'s middle.'},
-      {set: {x: 10}, cap: 'More conflict, fewer bands. Talk still carries information, just coarser.'},
-      {set: {bench: true}, cap: 'Crawford and Sobel\'s result: the more interests diverge, the fewer distinctions free talk can carry. Past a quarter of the range, it carries none.'},
-      {set: {x: 26}, cap: 'Here every candidate makes the same claim, and the employer learns nothing. Cheap talk works only as far as interests line up.'},
-      {set: {slider: true}, cap: 'What if candidates\' skills ranged more narrowly? Try the slider.'},
-      {set: {lever: 40}, cap: 'The same conflict is larger next to a narrow range: bands merge, and back at a conflict of ten…'},
-      {set: {x: 10}, cap: '…only one band survives. What matters is the conflict relative to the differences worth telling apart.'},
-      {explore: true, cap: "Increase the conflict of interest. How much can the employer still learn from words alone?"}],
-    probe: s => ({...tally(s.x, s.lever)}),
-    build(svg) {
-      E.bandG = K.group(svg); E.bandRects = Array.from({length: N}, () => el('rect', {y: 120, height: 255, class: 'mv'}, E.bandG));
-      E.axis = K.axisX(svg, {x0: kx(0), x1: kx(100), y: 380, ticks: [0, 25, 50, 75, 100].map(v => [kx(v), String(v)]), title: 'true skill, points'});
-      E.dots = K.dots(svg, N, 7);
-      E.baxis = K.axisX(svg, {x0: bx(0), x1: bx(BMAX), y: RY, ticks: [0, 10, 20, 30].map(v => [bx(v), String(v)]), title: 'conflict of interest, points'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'talk says nothing', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      const S = s.lever, e = edges(s.x, S), many = s.x <= 0;
-      E.bandRects.forEach((rc, i) => { const on = s.ctl && !many && i < e.length - 1;
-        if (on) { rc.setAttribute('x', kx(e[i])); rc.setAttribute('width', Math.max(0, kx(e[i + 1]) - kx(e[i]))); rc.setAttribute('fill', i % 2 ? '#EEF3FC' : '#DDE7F8'); }
-        K.show(rc, on); });
-      cand.forEach((c, i) => { LIB.moveTo(E.dots[i], kx(c.u * S), 140 + c.j * 220); K.paint(E.dots[i], {fill: COL.MID, vis: s.show}); });
-      K.show(E.axis, s.show);
-      K.show([E.baxis, E.knob], s.ctl); LIB.moveTo(E.knob, bx(s.x), 0); K.set(E.knob, s.x + ' pts');
-      LIB.moveTo(E.bench, bx(Math.min(BMAX, S / 4)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, S);
-      return {counts: [t.bands, t.miss.toFixed(1)], show: s.ctl, total: many ? 'every claim believed' : t.bands === 1 ? 'every claim the same' : `${t.bands} bands`};
-    }};
-};
+
 
 'use strict';
 // change detection: an alarm on how many recent plans were kept; false alarms against nights of delay; lever: how much they changed
-LIB.sims['change-detection'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const N = 20, T = 24, W = 6, P0 = 0.3, FA = 4;          // a false alarm costs as much as four nights of delay
-  const CW = 15, RH = 13.2, X0 = 70, Y0 = 100, RX0 = 560, RX1 = 900, RY = 270;
-  const kx = K.lin(1, W, RX0, RX1);
-  const r = rng(3), fr = [];
-  for (let i = 0; i < N; i++) { const u = []; for (let t = 0; t < T; t++) u.push(r()); fr.push({u, ch: i % 2 === 0, at: 8 + Math.floor(r() * 9), key: r()}); }
-  fr.sort((a, b) => a.key - b.key);
-  const kept = (f, p1) => f.u.map((v, t) => v < (f.ch && t >= f.at ? p1 : P0));
-  const alarm = (f, k, p1) => { const h = kept(f, p1); for (let t = 0; t < T; t++) { let c = 0; for (let u = Math.max(0, t - W + 1); u <= t; u++) c += h[u];
-    if (c >= k) return t; } return null; };
-  const tally = (k, p1) => { let fa = 0, delay = 0; for (const f of fr) { const a = alarm(f, k, p1);
-    if (!f.ch) { if (a != null) fa++; } else if (a == null || a < f.at) { if (a == null) delay += T - f.at; else delay += 0, fa += a < f.at ? 1 : 0; }
-    else delay += a - f.at; } return {fa, delay}; };
-  const best = p1 => K.argbest(k => { const t = tally(k, p1); return FA * t.fa + t.delay; }, K.range(1, W, 1));
-  let E = {};
-  return {
-    counters: [{label: 'false alarms', sub: 'decided they changed, too soon or wrongly', col: COL.CYAN},
-      {label: 'nights before you noticed', sub: 'after a real change', col: COL.PINK}],
-    lever: {name: 'how reliable a changed friend becomes', min: 0.45, max: 0.95, step: 0.05, fmt: v => 'keeps ' + Math.round(v * 100) + '% of plans'},
-    init: {x: 2, lever: 0.8, one: false, all: false, line: false, reveal: false, bench: false, slider: false},
-    track: {x0: kx(1), x1: kx(W), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 1, W))},
-    beats: [
-      {set: {one: true}, cap: 'A friend who used to cancel on you. Each square is a plan: dark if they showed up, pale if they cancelled.'},
-      {set: {all: true}, cap: 'Twenty such friends over twenty-four plans. Some of them have changed partway; the rest still cancel seven times in ten.'},
-      {set: {line: true}, cap: 'Your alarm: decide they\'ve changed once they keep this many of their last six plans. The purple tick marks when it goes off.'},
-      {set: {reveal: true}, cap: 'Now the truth. Pink rows really changed, at the marked plan; blue rows never did. At two of six, the alarm goes off for almost everyone, often too soon.'},
-      {set: {x: 6}, cap: 'Demand all six: false alarms all but vanish, and you notice real change many plans late, or never.'},
-      {set: {bench: true}, cap: 'If a false alarm costs as much as four nights of delay, the best change-detection alarm sits here.'},
-      {set: {x: 'best'}, cap: 'Every alarm trades noticing early against crying wolf. Waiting for proof is itself a choice to notice late.'},
-      {set: {slider: true}, cap: 'What if a changed friend became more reliable? Try the slider.'},
-      {set: {lever: 0.95}, cap: 'A bigger change shows sooner, so the same alarm catches it faster.'},
-      {explore: true, cap: "Change reliability after a shift. How long should you wait before revising your view?"}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
-    build(svg) {
-      E.rows = fr.map((f, i) => { const g = K.group(svg); LIB.moveTo(g, X0, Y0 + i * RH);
-        const cells = []; for (let t = 0; t < T; t++) cells.push(el('rect', {x: t * CW, y: 0, width: CW - 3, height: RH - 4, rx: 1.5}, g));
-        const chg = el('line', {y1: -2, y2: RH - 2, stroke: COL.PINK, 'stroke-width': 2.5}, g);
-        const tick = el('path', {d: 'M0,-2 l0,' + RH, stroke: COL.PURPLE, 'stroke-width': 3}, g);
-        return {g, cells, chg, tick}; });
-      E.ruler = K.axisX(svg, {x0: kx(1), x1: kx(W), y: RY, ticks: K.range(1, W, 1).map(k => [kx(k), String(k)]), title: 'kept plans out of the last six'});
-      E.bench = K.marker(svg, {y: RY + 56, label: 'fewest costly mistakes'});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      fr.forEach((f, i) => { const R = E.rows[i], h = kept(f, s.lever), a = alarm(f, s.x, s.lever);
-        R.g.style.visibility = (i === 0 ? s.one : s.all) ? 'visible' : 'hidden';
-        R.cells.forEach((c, t) => c.setAttribute('fill', h[t] ? (s.reveal ? (f.ch ? COL.PINK : COL.CYAN) : COL.DARK) : COL.LIGHT));
-        R.chg.setAttribute('x1', f.at * CW - 1.5); R.chg.setAttribute('x2', f.at * CW - 1.5); K.show(R.chg, s.reveal && f.ch);
-        R.tick.setAttribute('transform', `translate(${a == null ? 0 : (a + 1) * CW - 1.5},0)`); K.show(R.tick, s.line && a != null);
-        const wrong = s.reveal && ((!f.ch && a != null) || (f.ch && a != null && a < f.at));
-        R.g.style.opacity = s.reveal && !wrong && !(f.ch) ? 0.45 : 1; });
-      K.show([E.ruler, E.knob], s.line); LIB.moveTo(E.knob, kx(s.x), 0); K.set(E.knob, s.x + ' of 6');
-      LIB.moveTo(E.bench, kx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.fa, t.delay], show: s.reveal, total: ''};
-    }};
-};
+
 
 'use strict';
 // reciprocity (repeated prisoner's dilemma with noise): forty roommates; 40% never cover, the rest cover back but miss by accident
@@ -2769,114 +2603,139 @@ LIB.sims['intertemporal-choice'] = () => {
 // centipede game (Rosenthal 1981; McKelvey & Palfrey 1992): a shared tip jar starts at $4 and grows 30% each night it's left; whoever
 // takes it keeps a share s (lever), the other gets the rest; both on the same night split it; untouched after night 10, it is split.
 // Forty co-workers, each with the night they'd take it (mostly nights 3–6). Backward induction: take it on night 1. Drag your night
-LIB.sims['centipede-game'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const N = 40, NIGHTS = 10, GROW = 1.3;
-  const nx = n => 100 + (n - 1) * 52, RX0 = 720, RX1 = 950, RY = 340, kx = K.lin(1, NIGHTS + 1, RX0, RX1);
-  const pot = n => 4 * Math.pow(GROW, n - 1);
-  const plan = [1, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 10, 11, 11, 11];
-  const r = rng(181), mates = plan.map(j => ({j, o: r()})).sort((a, b) => a.o - b.o);
-  // your night k (11 = never): earlier taker keeps share s of the pot that night
-  const play = (m, k, s) => { const t = Math.min(k, m.j); if (t > NIGHTS) return {night: NIGHTS, you: pot(NIGHTS + 1) / 2, who: 'split'};
-    if (k === m.j) return {night: t, you: pot(t) / 2, who: 'both'}; return k < m.j ? {night: t, you: s * pot(t), who: 'you'} : {night: t, you: (1 - s) * pot(t), who: 'them'}; };
-  const tally = (k, s) => { let early = 0, late = 0, total = 0; for (const m of mates) { const p = play(m, k, s); total += p.you;
-    if (p.who === 'you' && m.j >= k + 2) early++; if (p.who === 'them') late++; } return {early, late, total}; };
-  const best = s => K.argbest(k => -tally(k, s).total, K.range(1, NIGHTS + 1, 1));
-  let E = {};
-  return {
-    counters: [{label: 'took it while it was small', sub: 'they would have waited two more nights', col: COL.CORAL},
-      {label: 'left it one night too long', sub: 'they took it first', col: COL.BLUE}],
-    lever: {name: 'share the taker keeps', min: 0.55, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '%'},
-    init: {x: 6, lever: 0.8, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: kx(1), x1: kx(NIGHTS + 1), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 1, NIGHTS + 1))},
-    beats: [
-      {set: {show: true}, cap: 'A shared tip jar grows by 30% each night nobody takes it. Whoever takes it keeps 80%. Each row is you and one of forty co-workers.'},
-      {set: {ctl: true}, cap: 'You plan to take it on night six. Coral rows: they took it first. Purple: you did.'},
-      {set: {x: 1}, cap: 'Reason backward: on the last night anyone would take it, so the night before you should take it, and so on back to night one. Take it at once.'},
-      {set: {x: NIGHTS + 1}, cap: 'But real co-workers wait. Never take it, and nearly everyone takes it from you.'},
-      {set: {bench: true}, cap: 'Against people who let it grow, the best plan in this centipede game is to wait a few nights, then take it about when most of them would.'},
-      {set: {x: 'best'}, cap: 'You lose some jars to early takers and take some too soon, but collect far more than on night one.'},
-      {set: {slider: true}, cap: 'What if taking first earned less of the jar? Try the slider.'},
-      {set: {lever: 0.55}, cap: 'When taking first earns little more than being taken from, waiting costs less.'},
-      {set: {x: 'best'}, cap: 'So you can let it grow to the end.'},
-      {explore: true, cap: "Change the taker’s share. When does the temptation to take cut growth short?"}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
-    build(svg) {
-      E.top = K.group(svg); for (let n = 1; n <= NIGHTS; n++) { const h = pot(n) * 0.22;
-        el('rect', {x: nx(n), y: 100 - h, width: 40, height: h, rx: 2, fill: COL.LIGHT}, E.top); LIB.txt(E.top, nx(n) + 20, 114, 'n' + n, {size: 11, anchor: 'middle'}); }
-      LIB.txt(E.top, nx(1), 80, 'the jar each night', {size: 12.5});
-      E.rows = mates.map(() => { const g = K.group(svg); const cells = []; for (let n = 1; n <= NIGHTS; n++) cells.push(el('rect', {x: nx(n), y: 0, width: 40, height: 5, rx: 1}, g)); return {g, cells}; });
-      E.kaxis = K.axisX(svg, {x0: kx(1), x1: kx(NIGHTS + 1), y: RY, ticks: [[kx(1), '1'], [kx(5), '5'], [kx(9), '9'], [kx(11), 'never']], title: 'night you take it'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      mates.forEach((m, i) => { const R = E.rows[i], p = play(m, s.ctl ? s.x : NIGHTS + 1, s.lever); LIB.moveTo(R.g, 0, 126 + i * 6);
-        R.cells.forEach((c, n) => { const night = n + 1; K.show(c, night <= p.night);
-          c.setAttribute('fill', night < p.night || !s.ctl ? COL.LIGHT : p.who === 'you' ? COL.PURPLE : p.who === 'them' ? COL.CORAL : COL.MID); });
-        K.show(R.g, s.show); });
-      K.show(E.top, s.show);
-      K.show([E.kaxis, E.knob], s.ctl); LIB.moveTo(E.knob, kx(s.x), 0); K.set(E.knob, s.x > NIGHTS ? 'never' : 'night ' + s.x);
-      LIB.moveTo(E.bench, kx(best(s.lever)), 0); K.show(E.bench, s.bench);
-      const t = tally(s.x, s.lever);
-      return {counts: [t.early, t.late], show: s.ctl, total: `you collect $${Math.round(t.total)}`};
-    }};
-};
+
 
 'use strict';
 // advertising goodwill (Nerlove–Arrow): goodwill G grows by weekly spend s and decays at rate δ, G' = s − δG;
 // weekly profit = k·√G − s; in the long run G = s/(100δ), so the best spend is s* = k² / (400δ); drag s; lever: how fast customers forget
-LIB.sims['advertising-goodwill'] = () => {
-  const {COL, clamp, el} = LIB, K = LIB.kit;
-  const KK = 85, W = 52;                                   // what goodwill earns (margin × response); one year of weeks
-  const tx = K.lin(0, W, 90, 600), gy = K.lin(0, 20, 360, 110), sx = K.lin(0, 300, 680, 950), RY = 300;
-  const path = (s, d) => { const g = [0]; for (let t = 0; t < W; t++) g.push(g[t] * (1 - d) + s / 100); return g; };   // goodwill in hundreds of people
-  const profit = (s, d) => KK * Math.sqrt(s / 100 / d) - s;                        // weekly dollars, at the long-run goodwill
-  const best = d => K.argbest(s => -profit(s, d), K.range(0, 300, 5));
-  let E = {};
-  return {
-    counters: [{label: 'spent beyond what returns', sub: '$ a week lost to overspending', col: COL.CORAL},
-      {label: 'goodwill left to fade', sub: '$ a week lost to underspending', col: COL.BLUE}],
-    lever: {name: 'how fast customers forget', min: 0.05, max: 0.4, step: 0.01, fmt: v => Math.round(v * 100) + '% a week'},
-    init: {x: 20, lever: 0.15, show: false, ctl: false, bench: false, slider: false},
-    track: {x0: sx(0), x1: sx(300), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 300) / 5) * 5},
-    beats: [
-      {set: {show: true}, cap: 'A café puts up posters each week. The line is goodwill: how many people have the café in mind. Posters add to it; each week some of it is forgotten.'},
-      {set: {ctl: true}, cap: 'This sets the weekly spend. At $20, goodwill levels off low: what you add each week just covers what is forgotten.'},
-      {set: {x: 280}, cap: 'Spend $280 a week: goodwill climbs high, but each extra dollar brings back less than a dollar.'},
-      {set: {bench: true}, cap: 'In the Nerlove–Arrow model, the best spend is where the last dollar of posters returns exactly a dollar of profit.'},
-      {set: {x: 'best'}, cap: 'Advertising is an investment in a stock that leaks: spend to hold it where its last dollar pays.'},
-      {set: {slider: true}, cap: 'What if customers forgot faster? Try the slider.'},
-      {set: {lever: 0.35}, cap: 'When people forget fast, goodwill drains away, and holding it high stops paying.'},
-      {set: {x: 'best'}, cap: 'Move to the new best spend: faster forgetting means a smaller stock is worth keeping.'},
-      {explore: true, cap: "Increase forgetting. What level of weekly investment can you still justify?"}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({profit: profit(s.x, s.lever), best: best(s.lever), bestProfit: profit(best(s.lever), s.lever), G: s.x / 100 / s.lever}),
-    build(svg) {
-      E.axes = K.group(svg);
-      el('line', {x1: tx(0), x2: tx(W), y1: gy(0), y2: gy(0), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);
-      LIB.txt(E.axes, tx(W), gy(0) + 20, 'weeks →', {size: 12.5, anchor: 'end'}); LIB.txt(E.axes, tx(0), gy(20) - 6, '↑ goodwill', {size: 12.5});
-      E.ticks = Array.from({length: W}, () => el('line', {class: 'mv', stroke: COL.MINT, 'stroke-width': 3}, svg));
-      E.curve = K.curve(svg, {col: COL.PURPLE, w: 3});
-      E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(300), y: RY, ticks: [0, 100, 200, 300].map(v => [sx(v), '$' + v]), title: 'spend a week'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      const d = s.lever, g = path(s.x, d);
-      E.curve.setAttribute('d', K.pathD(g.map((v, t) => [tx(t), gy(clamp(v, 0, 20))]))); K.show([E.curve, E.axes], s.show);
-      E.ticks.forEach((t, i) => { t.setAttribute('x1', tx(i + 0.5)); t.setAttribute('x2', tx(i + 0.5)); t.setAttribute('y1', gy(0)); t.setAttribute('y2', gy(0) - Math.min(30, s.x / 10)); K.show(t, s.show); });
-      K.show([E.saxis, E.knob], s.ctl); LIB.moveTo(E.knob, sx(s.x), 0); K.set(E.knob, '$' + s.x);
-      const b = best(d); LIB.moveTo(E.bench, sx(b), 0); K.show(E.bench, s.bench);
-      const lost = Math.max(0, profit(b, d) - profit(s.x, d));
-      return {counts: [s.x > b ? Math.round(lost) : 0, s.x < b ? Math.round(lost) : 0], show: s.ctl, total: `profit $${Math.round(profit(s.x, d))} a week`};
-    }};
-};
+
 </script><script>
-const guide=[["negotiation", "the language of cooperation", "how do we get what we want from others?", [["why negotiate at all?", [["outcomes depend on others", "you control your offer"], ["cooperation and conflict coexist", "cooperation can produce joint gains"], ["outcome = f(agent, other, game, history)", "your characteristics shape your choices"]], "do we need each other?", "coordination"], ["what are we actually arguing about?", [["positions ≠ interests", "a position is what they demand"], ["open the window?", "one person wants fresh air"], ["a demand is a clue", "ask what the demand would solve"]], "why does each side want what it wants?", "screening"], ["what would a good deal look like?", [["best alternative to a negotiated agreement", "identify the best available fallback"], ["zone of possible agreement", "the seller needs at least $345,000"], ["$15,000 of room", "a better outside offer raises the seller’s floor"]], "does this deal beat my alternative?", "batna-and-zopa"], ["is the pie fixed?", [["dividing a fixed pie", "the resource is fixed"], ["differences create joint gains", "put a second issue on the table"], ["we assume a conflict", "the demand makes the conflict visible"]], "what can we create before we divide it?", "logrolling"]]], ["the gamer", "strategic interdependence", "how should I read the game of negotiation?", [["what makes a decision strategic?", [["your best move depends on theirs", "your actions change their incentives"], ["popularity changes payoffs", "strategy value depends on prevalence"], ["stability ≠ optimality", "dominant: best against every opposing strategy"]], "what depends on what?", "hawk-dove"], ["how are our outcomes connected?", [["perceived conflict can exceed real conflict", "default to win-lose thinking"], ["cooperation and conflict coexist", "some interests conflict"], ["we play the game we perceive", "conflict becomes salient"]], "what game is this?", "fixed-pie-and-incompatibility-bias"], ["how can we change the game?", [["move order changes information and commitment", "early moves can shape expectations"], ["commitment works only when credible", "constrain future choices"], ["reasoning depth is limited", "level 0: nonstrategic baseline"]], "who moves when?", "beauty-contest"], ["must we play the game we were given?", [["good moves, bad systems", "local incentives reward choices"], ["local ≠ global", "no player gains by changing alone"], ["structures can be redesigned", "game structure can be changed"]], "play or redesign?", "public-goods"]]], ["the agent", "know thyself", "how should knowing yourself change behaviour?", [["what do I tend to do?", [["behaviour is conditional", "people differ in stable tendencies"], ["strong situations constrain expression", "strong situations limit behavioural variation"], ["situations activate relevant tendencies", "competition"]], "what do I tend to do?", "defaults"], ["how accurate is my self-model?", [["self-models are noisy", "internal cues can be ambiguous"], ["intention ≠ impact", "intentions are privately experienced"], ["behaviour tests the self-model", "observe repeated behaviour"]], "how certain am I?", "noise-and-bias"], ["when does my default help or hurt?", [["strengths can overshoot", "useful tendencies have ranges"], ["trait value relies on situational demands", "extraversion: initiate ↔ dominate"], ["problems demand different responses", "talk ↔ listen"]], "when does it help?", "risk-sensitive-choice"], ["what can I control?", [["emotions shape judgment", "appraisals shape attention and judgment"], ["commit before pressure arrives", "anticipate predictable temptations"], ["plans expire when evidence changes", "new information arrives"]], "what should I change?", "present-bias"]]], ["the other", "understand them", "how should I model my counterpart?", [["what can I know without asking?", [["minds are hidden", "beliefs are privately held"], ["knowing obscures others’ ignorance", "your knowledge feels obvious"], ["model their world, not yours", "what do they know?"]], "what might they want?", "multiattribute-utility"], ["when should I infer or ask?", [["behaviour is ambiguous", "priors shape initial beliefs"], ["diagnostic questions distinguish causes", "test competing explanations"], ["asking can improve inference", "inference generates hypotheses"]], "what can I ask?", "value-of-information"], ["should I believe words or actions?", [["signals differ in reliability", "cheap claims are easy"], ["choices reveal preferences within constraints", "choices reflect available options"], ["hard-to-fake actions carry information", "credibility depends on incentives"]], "what should I trust?", "costly-signaling"], ["what should change my model of the other?", [["models resist revision", "expectations guide attention"], ["explanations harden into labels", "the label"], ["surprise is evidence", "expected ≠ observed"]], "what should change?", "bayesian-updating"]]], ["the bargainer", "claim value", "how much should I try to get for myself?", [["what decides who gets what?", [["value needs reference points", "outcomes are evaluated relative to reference points"], ["every bargain needs a limit", "boundary of acceptable agreement"], ["alternatives shape your limit", "stronger alternatives reduce dependence"]], "how much should I pursue?", "reference-dependence-and-loss-aversion"], ["should I move first?", [["first offers shape expectations", "establish a reference point"], ["justification strengthens anchors", "market comparisons"], ["moving first reveals information", "offers signal aspirations"]], "should I move first?", "anchoring"], ["when should I concede?", [["concessions train behaviour", "behaviour responds to consequences"], ["how you move sends a signal", "large moves may signal flexibility"], ["concessions require reciprocal value", "link concessions explicitly"]], "when should I concede?", "bargaining"], ["what should they know?", [["information creates power", "priorities can be hidden"], ["strategy ≠ deception", "privacy is not necessarily deception"], ["reveal what changes the deal", "explain useful interests"]], "what should they know?", "adverse-selection"]]], ["the mutualist", "create value", "how can differences create joint value?", [["where can differences pay?", [["differences create value", "partners need not match"], ["relative costs create gains", "opportunity costs differ"], ["priorities differ across issues", "issue values vary"]], "where do priorities differ?", "comparative-advantage"], ["is the problem too narrow?", [["frames constrain possibility", "attention limits perceived options"], ["more issues create trading opportunities", "add timing"], ["packages can hide useful differences", "separate linked issues"]], "can the problem expand?", "fixed-pie-and-incompatibility-bias-revisited"], ["how do differences become gains?", [["equal concessions can waste value", "issues have unequal value"], ["no one can gain without another losing", "a feasible change benefits one without harming another"], ["link movement across issues", "if you move here"]], "what can we exchange?", "logrolling-revisited"], ["does cooperating mean surrendering?", [["cooperation can create vulnerability", "cooperation exposes information"], ["openness creates exposure", "disclose sensitive information"], ["both outcomes can matter", "concern for self varies"]], "when should I protect?", "trust-game"]]], ["the influencer", "sell value", "how do I make value legible?", [["what makes value visible?", [["receivers know senders benefit", "senders seek to influence beliefs and choices"], ["attributes matter through outcomes", "attribute → outcome"], ["framing changes what stands out", "emphasize different attributes"]], "what matters?", "mental-accounting"], ["how much thinking will they do?", [["processing depth varies", "motivation varies"], ["people process deeply or heuristically", "systematic: evaluate arguments"], ["capacity limits processing", "time pressure reduces depth"]], "how deeply will they think?", "rational-inattention"], ["why should they believe it?", [["claims need credibility", "claims can be cheap"], ["mechanisms make claims checkable", "why should it work?"], ["costly signals are hard to imitate", "signal costs differ across sender types"]], "why believe it?", "lens-model"], ["when does pushing backfire?", [["pressure can threaten autonomy", "people value agency"], ["audiences see the tactic", "audiences infer motives"], ["self-generated reasons can persuade", "questions invite reasoning"]], "should I tell or ask?", "signaling"]]], ["the defector", "handle conflict", "how should I respond to harmful behaviour?", [["what (failure) just happened?", [["harm has many causes", "outcomes do not reveal motives"], ["behaviour invites character judgments", "behaviour feels diagnostic"], ["repeated behaviour = causal inference", "isolated events are ambiguous"]], "mistake or exploitation?", "change-detection"], ["can cooperation recover?", [["cooperation needs error correction", "errors are inevitable"], ["actions strengthen apologies", "acknowledge responsibility"], ["trust returns through evidence", "test with small risks"]], "can trust recover?", "reciprocity"], ["when do consequences help?", [["consequences shape behaviour", "rewarded behaviour becomes more likely"], ["unfairness provokes resistance", "people compare outcomes"], ["responses should fit the problem", "distinguish harm from intent"]], "are consequences needed?", "inspection-game"], ["when should I leave?", [["persistence can become a trap", "past investment feels recoverable"], ["compare future alternatives", "will behaviour improve?"]], "is leaving better?", "war-of-attrition"]]], ["the strategist", "the long game", "how should history change what I do?", [["why should the past matter?", [["history changes the game", "actions create information"], ["behaviour becomes information", "others observe patterns"], ["other parties shape your choices", "principals (gatekeepers, power) constrain choices"]], "what should I remember?", "indirect-reciprocity"], ["how much is the future worth?", [["tomorrow changes today", "future interaction has value"], ["future value is worth less now", "delayed outcomes get discounted"], ["future profit changes today’s decisions", "repeat purchases generate future contribution"]], "how much is future worth?", "intertemporal-choice"], ["how should I answer their behaviour?", [["cooperation is conditional", "unconditional cooperation can be exploited"], ["behaviour answers behaviour", "cooperation invites cooperation"], ["conditional reciprocity and cooperation", "begin cooperatively"]], "how should I respond?", "centipede-game"], ["where should I invest?", [["partners are strategic assets", "partner quality varies"], ["repetition creates unique value", "shared knowledge accumulates"], ["alliances reshape leverage", "partners can coordinate"]], "where should I invest?", "advertising-goodwill"]]]],findEl=x=>document.querySelector(x),colorsGuide=['#E22B6E','#FF6A40','#FFCF09','#0097BC','#53E0C5'],extra=findEl('#host'),step=3,$=id=>document.getElementById(id);let stageGuide;
-const messagesData=[[[["me", "I’ll dance if you do"], ["them", "I’m waiting for a few more people"], ["me", "me too"]], "who can change the outcome alone?"], [[["me", "I want the cheapest insurance"], ["them", "even with a high deductible?"], ["me", "price is all that matters"]], "what could the choice reveal?"], [[["me", "I’ll pay $30 for the lamp"], ["them", "there’s another one across town"], ["me", "then I’ll walk"]], "what does a trip across town cost?"], [[["me", "let’s split every chore in half"], ["them", "I hate vacuuming"], ["me", "I hate dishes"]], "is half of each chore a fair bargain?"], [[["me", "that parking space is mine"], ["them", "I got here first"], ["me", "I’m pulling in"]], "when does insisting stop paying?"], [[["me", "we disagree about rent"], ["them", "so you’ll hate my pet clause too"], ["me", "probably"]], "does one conflict imply another?"], [[["me", "I know the winning number"], ["them", "everyone knows the rule"], ["me", "then I’ll think one step further"]], "one step further than whom?"], [[["me", "I did the whole group project"], ["them", "the mark is shared equally"], ["me", "I’ll work even harder"]], "what would make effort contagious?"], [[["me", "I chose the default savings rate"], ["them", "so did I"], ["me", "we must want the same thing"]], "did you both actively choose it?"], [[["me", "I’m sure my estimates are close"], ["them", "the same bag weighs differently each day"], ["me", "I’ll correct yesterday’s reading"]], "what part of the error repeats?"], [[["me", "I always take steady shifts"], ["them", "the gig might pay twice as much"], ["me", "I prefer certainty"]], "what if steady work won’t cover rent?"], [[["me", "book me for Monday training"], ["them", "you skipped the last three"], ["me", "this time I mean it"]], "what changes on Monday morning?"], [[["me", "the cheapest flat wins"], ["them", "it adds an hour to my commute"], ["me", "I’d still take it"]], "which preference did you project?"], [[["me", "I like this used bike"], ["them", "do you want an inspection?"], ["me", "I’d rather just buy it"]], "when could an inspection change your mind?"], [[["me", "our phones last for years"], ["them", "will you cover repairs?"], ["me", "you have my word"]], "what would make the promise expensive to fake?"], [[["me", "I heard this restaurant was average"], ["them", "one review calls it perfect"], ["me", "let’s book it"]], "how much weight should one review get?"], [[["me", "we both got 85"], ["them", "I expected 95"], ["me", "I expected 70"]], "how can the same result feel so different?"], [[["me", "the asking price seems fair"], ["them", "what did the house next door sell for?"], ["me", "I only saw the listing"]], "how much information is in the anchor?"], [[["me", "I need $180 for the couch"], ["them", "I can do $140 today"], ["me", "I’ll wait for another buyer"]], "what does another week cost?"], [[["me", "I’ll pay the average used-phone price"], ["them", "mine is nearly new"], ["me", "all sellers say that"]], "who leaves at that price?"], [[["me", "I’m faster at both chores"], ["them", "then should I do neither?"], ["me", "that seems unfair"]], "what does each hour cost us elsewhere?"], [[["me", "we’re stuck on rent"], ["them", "I could offer a longer lease"], ["me", "that wasn’t on my list"]], "what else can enter the deal?"], [[["me", "I’ll take an extra hour of dishes"], ["them", "thanks, I’ll keep my schedule"], ["me", "that leaves me worse off"]], "what should come back in return?"], [[["me", "give me the full $10"], ["them", "your stall could triple it"], ["me", "then take it all"]], "what determines what comes back?"], [[["me", "it’s the same drink"], ["them", "the hotel charges twice as much"], ["me", "that sounds reasonable"]], "why does the seller change the value?"], [[["me", "I can explain all six cereals"], ["them", "I have thirty seconds"], ["me", "let’s read every label"]], "when is another fact worth the time?"], [[["me", "look at that beautiful sign"], ["them", "the reviews are mixed"], ["me", "a place this nice must be good"]], "which clue actually predicts quality?"], [[["me", "I’m the strongest applicant"], ["them", "every applicant says that"], ["me", "let me tell you again"]], "does pushing the claim make it more informative?"], [[["me", "you cancelled twice"], ["them", "my shifts changed"], ["me", "you don’t care about our plans"]], "is this a pattern or a pair of misses?"], [[["me", "I covered your dishes"], ["them", "I missed my turn"], ["me", "then I’m done helping"]], "what happens if a single miss ends everything?"], [[["me", "your grocery claim looks high"], ["them", "nobody checks those receipts"], ["me", "we’ll check them all"]], "how much checking would change behaviour?"], [[["me", "the kitchen is still a mess"], ["them", "I can wait longer than you"], ["me", "I’ve waited a week already"]], "should last week affect today’s decision?"], [[["me", "can I borrow your tools?"], ["them", "you never lend yours"], ["me", "that was years ago"]], "which parts of a reputation matter now?"], [[["me", "I can give you $20 now"], ["them", "or $30 next month"], ["me", "I’ll wait for $30"]], "how secure is the promise?"], [[["me", "leave the tips in the jar"], ["them", "it grows each night"], ["me", "what if you take it first?"]], "how does that fear change tonight’s choice?"], [[["me", "we put posters up last month"], ["them", "people still remember the café"], ["me", "then we can stop"]], "how quickly does that attention fade?"]],activityNames=[["Dependence", "Interests", "Boundaries", "Joint gains"], ["Strategy", "Payoffs", "Anticipation", "Redesign"], ["Defaults", "Calibration", "Fit", "Control"], ["Perspective", "Inquiry", "Credibility", "Updating"], ["Targets", "Openers", "Concessions", "Disclosure"], ["Differences", "Scope", "Trading", "Protection"], ["Framing", "Attention", "Evidence", "Pressure"], ["Diagnosis", "Repair", "Deterrence", "Exit"], ["History", "Horizon", "Reciprocity", "Investment"]];
-const projects=[["Two teams need the same launch date.", "Map the decisions each team controls and the ones that require consent.", "Get a named person on each side to confirm the first dependent step."], ["The buyer demands 20% off the subscription.", "Draft two offers with the same total value. Change only payment timing and support hours.", "Ask which problem the preferred offer solves before lowering the price."], ["A client wants a quote tonight.", "Compare the net value of this contract with the next best use of our team. Include switching costs.", "Write down a private walk-away value and a separate opening target."], ["Two departments want the same budget.", "List what each needs by date, staff time and cash. Build one trade across those priorities.", "Check that each department prefers the package to its current allocation."], ["Competitors always undercut your bids.", "Compare our choices when a rival holds price and when it matches every discount.", "Check the rival response that would reverse the recommended move."], ["A renewal meeting has become a fight over price.", "Separate fixed costs from contract terms that both parties might prefer to change.", "Open with one issue on which agreement could make both sides better off."], ["A partner wants you to announce a price first.", "Write the next two moves after an opening quote and after a diagnostic question.", "Choose the sequence that reveals the most useful information before commitment."], ["Nobody volunteers to document project decisions.", "Compare a shared responsibility rule with a rotating named owner and a deadline.", "Pilot the rule for two meetings. Count decisions with a usable record."], ["You routinely fill every silence with a concession.", "Mark the pauses in this anonymized transcript and what I said immediately after each.", "Practise one pause followed by a question. Record whether you obtained new information."], ["You think your sales calls feel collaborative.", "Compare my predicted speaking time with the transcript. Separate questions from interruptions.", "Check the next call against the same measure before revising your self-assessment."], ["Your usual aggressive deadline works poorly with a new partner.", "Compare its effect when the partner has spare capacity and when it faces a hard constraint.", "Decide which signal would trigger a slower approach before the next call."], ["Last-minute requests keep changing the scope.", "Write a response template that pauses new commitments until time and cost are checked.", "Test it on a small request that sounds free but requires another approval."], ["Both sides want a different office location.", "Score the sites once using our priorities and once using the other team’s stated priorities.", "Ask the other team to correct one weight before comparing the rankings."], ["A prospect stopped replying after a demo.", "List two plausible reasons and draft one short question that would separate them.", "Send only the question you would act on differently depending on the answer."], ["A supplier promises almost no outages.", "Turn the promise into a measurable uptime commitment with a remedy and reporting schedule.", "Check which terms the supplier will actually accept."], ["A quiet meeting is being interpreted as rejection.", "Write our prediction for the next contact under rejection and under a delayed approval.", "Update the forecast when the decision maker responds. Keep the original prediction."], ["The buyer thinks the renewal increase is unfair.", "Compare the offer with last year’s price, a competing quote and the current scope.", "Ask which comparison matters before defending the increase."], ["A seller opens far above recent sales.", "Estimate a range from comparable transactions without reading the asking price.", "Explain any change after seeing the anchor using new evidence."], ["A client asks for one more discount.", "Draft a conditional concession that exchanges a price reduction for earlier payment.", "Price the cash-flow gain before deciding how much to move."], ["A buyer asks for your entire cost breakdown.", "Separate facts needed to verify the proposal from information that exposes our negotiating limit.", "Answer accurately. Keep the internal reservation value out of the client draft."], ["Two specialists can both build and test a feature.", "Calculate how much testing each gives up to produce one additional feature.", "Allocate the next sprint by relative cost and check the combined output."], ["A software buyer cannot increase the purchase price.", "Add implementation dates, training seats and renewal length to the offer.", "Find a term the buyer values that costs the seller little to provide."], ["Both sides dislike the contract compromise.", "Build two complete packages that exchange different priorities. Score both against the current draft.", "Reject a package if either party would be worse off on its own scale."], ["A new distributor wants full access on day one.", "Draft a pilot with limited inventory, a reporting date and a condition for expanding access.", "Release the next batch only after the first reconciliation."], ["A proposal leads with database specifications.", "Translate each feature into a change in a buyer’s working day. Remove claims without evidence.", "Ask a buyer which change would affect a purchase decision."], ["A decision maker has two minutes for your proposal.", "Write a short recommendation with one supporting fact and an optional technical appendix.", "Check that a reader can identify both the decision and the strongest uncertainty."], ["A buyer doubts your reliability claim.", "Match each claim to a demonstration, a reference or a service guarantee.", "Remove any claim the team cannot defend when asked for proof."], ["A prospect backs away when pressed to sign.", "Rewrite the closing pitch as an invitation to name a remaining concern and choose the next step.", "Leave room to decline. Record which concern the buyer raises without prompting."], ["A supplier missed a delivery.", "Separate the observed failure from possible intent, capacity and coordination explanations.", "Ask for the dispatch record before choosing a response."], ["A partner apologizes after a missed milestone.", "Draft one verifiable repair, the deadline and the condition for restoring normal access.", "Check the repair before assigning another critical dependency."], ["Expense claims keep exceeding policy.", "Compare clearer instructions, random review and proportionate consequences. List what each targets.", "Track repeat errors separately from first-time mistakes."], ["A difficult account consumes most of your support time.", "Compare the next quarter’s expected margin with the cost of an orderly exit. Exclude sunk setup costs.", "Set a review date and a forward-looking threshold for leaving."], ["A previous partner asks for another contract.", "Summarize their recent performance on comparable work. Mark secondhand information separately.", "Verify whether the same team and constraints still apply."], ["A customer offers a larger payment next year.", "Compare the current offer with delayed payment under different renewal and default assumptions.", "Identify the probability that reverses the decision."], ["A reliable customer misses one obligation.", "Draft a proportionate response with a clear path back to the original terms.", "Check whether the next exchange restores cooperation before escalating."], ["Your team has ten hours for account development.", "Compare maintaining existing relationships with opening new ones. Estimate how quickly each benefit fades.", "Reserve time for the relationships where one more contact could change retention."]],closing=[["diagnose before you bargain", [["prepare", "identify interests, alternatives and limits", "do we need each other?"], ["discover", "uncover priorities and constraints", "why does each side want what it wants?"], ["bargain", "create and claim value", "does this deal beat my alternative?"], ["implement", "agree on commitments and deliver", "what can we create before we divide it?"]]], ["the best move depends on the game", [["map", "understand strategic dependence", "what depends on what?"], ["classify", "diagnose payoff structure", "what game is this?"], ["sequence", "anticipate timing and reasoning", "who moves when?"], ["design", "change harmful structures", "play or redesign?"]]], ["know your defaults", [["predict", "know your defaults", "what do I tend to do?"], ["calibrate", "test your self-model", "how certain am I?"], ["diagnose", "identify failure modes", "when does it help?"], ["design", "structure around yourself", "what should I change?"]]], ["understand before you act", [["infer", "consider their perspective", "what might they want?"], ["ask", "distinguish competing explanations", "what can I ask?"], ["verify", "compare claims with costly actions", "what should I trust?"], ["update", "revise predictions after surprises", "what should change?"]]], ["claim value, keep alternatives", [["aim", "set targets and boundaries", "how much should I pursue?"], ["open", "shape or learn the range", "should I move first?"], ["move", "make concessions strategically", "when should I concede?"], ["reveal", "manage private information", "what should they know?"]]], ["differences create value", [["find", "identify useful differences", "where do priorities differ?"], ["expand", "create more dimensions", "can the problem expand?"], ["trade", "exchange across priorities", "what can we exchange?"], ["balance", "cooperate without surrendering", "when should I protect?"]]], ["value must be legible", [["frame", "make value visible", "what matters?"], ["match", "fit processing depth", "how deeply will they think?"], ["support", "make claims credible", "why believe it?"], ["persuade", "influence without resistance", "should I tell or ask?"]]], ["respond to the mechanism", [["diagnose", "identify the failure", "mistake or exploitation?"], ["repair", "restore viable cooperation", "can trust recover?"], ["deter", "change harmful incentives", "are consequences needed?"], ["exit", "stop persistent exposure", "is leaving better?"]]], ["today’s choices, tomorrow’s incentives", [["remember", "use predictive history", "what should I remember?"], ["anticipate", "value future interaction", "how much is future worth?"], ["reciprocate", "condition behaviour on behaviour", "how should I respond?"], ["invest", "build valuable relationships", "where should I invest?"]]]],roleName="Counterpart";
+(()=>{
+const {el,kit:K}=LIB, dark='#263640',blue='#116e97',red='#b8473c',green='#08765c',muted='#6a7379',pale='#e9edef',purple='#7050CC';
+function lab(id,config){
+ LIB.sims[id]=()=>{
+ let root,cache=[],knob,idx,track;
+ const {control,counters,beats,initial,draw,drag}=config;
+ function node(tag,attrs,content){
+  let e=cache[idx];if(!e||e.tagName!==tag){if(e)e.remove();e=cache[idx]=el(tag,{},root)}
+  idx++;for(const [k,v] of Object.entries(attrs))if(e.getAttribute(k)!==String(v))e.setAttribute(k,v);
+  if(content!==undefined)e.textContent=content;return e
+ }
+ const txt=(x,y,str,fill=dark,size=24,anchor='start',bold=500)=>node('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':bold,'font-family':'IBM Plex Sans, sans-serif'},str),
+ rect=(x,y,width,height,fill=pale,rx=9)=>node('rect',{x,y,width,height,fill,rx}),
+ dot=(cx,cy,r,fill)=>node('circle',{cx,cy,r,fill}),
+ line=(x1,y1,x2,y2,stroke=pale,width=3)=>node('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'});
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ if(drag){const [,min,max,step]=drag;track={x0:355,x1:817,toX:s=>355+462*(s.x-min)/(max-min),fromX:x=>min+step*Math.round((x-355)*(max-min)/(462*step))}}
+ return {init:{p:0,lever:initial[0],x:initial[1]||0},track,
+ counters:counters.map(([label,col],i)=>({label,col:col||[blue,green][i]})),
+ lever:{name:control[0],min:control[1],max:control[2],step:control[3],fmt:control[4]||String},
+ beats:beats.map(([key,v,cap])=>key?{set:{[key]:v},cap}:{explore:true,cap}),
+ build(svg){root=el('g',{class:'labplot'},svg);if(drag)knob=K.knob(svg,{y:405,label:'',labelY:385});svg.setAttribute('aria-label',config.desc)},
+ render(s){idx=0;let [a,b,total]=draw(s,{txt,rect,dot,line,many});if(drag){
+ const on=s.p>=drag[5];txt(78,413,on?drag[0]:'',purple,drag[0].length>18?20:23);line(355,405,817,405,on?'#d6cfea':'transparent',7);txt(958,413,on?drag[4](s.x):'',purple,23,'end',600);
+ LIB.moveTo(knob,track.toX(s),0);knob.style.pointerEvents=on?'auto':'none';K.show(knob,on)}
+ while(cache.length>idx)cache.pop().remove();
+ return {counts:[a,b],show:s.p>=config.show,total,slider:s.p>=config.open}
+ }};
+ }
+}
+
+function bars({txt,rect},heading,labels,values,max){
+ txt(77,103,heading,dark,26);
+ labels.forEach((name,i)=>{let n=values[i],y=145+76*i,c=[blue,green,purple][i];
+ txt(80,y+29,name,dark,24);rect(335,y,490,38,pale,7);rect(335,y,Math.max(0,490*n/max),38,c,7);
+ txt(960,y+29,n===-2?'?':n<0?'Out':+n.toFixed(1),n<0?muted:c,26,'end',600)});
+}
+lab('situational-strength',{
+ desc:'The same six negotiators face a flexible guideline and a rigid opening script.',
+ initial:[0,10],control:['script strength',0,100,10,n=>n+'%'],drag:['scripted discount',0,20,1,n=>n+'%',2],show:1,open:2,
+ beats:[['p',1,'Six reps choose how much to concede. Each has a different starting tendency.'],
+ ['p',2,'A manager proposes a 10% discount script. Predict whose behaviour will change most.'],
+ ['lever',50,'Each rep moves halfway toward the script. Their preferences stayed fixed.'],
+ ['lever',100,'Now everyone offers 10%. What could you infer about personality from this meeting alone?'],
+ [null,0,'Move the script to 15%. Relax the rule until individual differences appear. Who changes most?']],
+ draw({lever:v,x},{txt,dot,line,many}){let orig=[2,5,8,11,14,18],vals=orig.map(n=>n+(x-n)*v/100);
+ txt(90,96,'Opening discount',dark,25);many(5,k=>txt(290+k*160,96,k*5+'%',muted,20,'middle'));
+ many(6,i=>{let y=134+i*43;txt(90,y+6,'Rep '+(i+1),dark,22);line(290,y,930,y);line(290+32*orig[i],y,290+32*vals[i],y,purple,4);dot(290+32*orig[i],y,9,muted);dot(290+32*vals[i],y,12,blue)});
+ return [16,+(vals[5]-vals[0]).toFixed(1),'Spread in percentage points. Grey marks show starting offers.']},
+ counters:[['initial spread'],['observed spread']]});
+// ISSUE
+
+lab('issue-expansion',{
+ desc:'Adding early payment can close a gap between what a buyer can pay and what a supplier must receive.',
+ initial:[0,950],control:['days paid early',0,30,5,x=>x+' days'],drag:['proposed price',850,1050,5,x=>'$'+x,2],show:1,open:2,
+ beats:[['p',1,'The buyer can spend $950. The supplier needs $1,000. Is any price acceptable to both?'],
+ ['p',2,'Each day of early payment saves the supplier $4 and costs the buyer $1. Predict the smallest feasible advance.'],
+ ['lever',10,'Ten days helps, but the limits have yet to meet.'],
+ ['lever',25,'With 25 days, the seller needs $900 and the buyer can spend $925. Is the original quote acceptable?'],
+ ['x',915,'A $915 offer fits both limits. Price moved value between parties. Timing created the overlap.'],
+ [null,0,'Find the smallest available advance that opens a deal. Which prices work at that point?']],
+ draw({lever:v,x},{txt,line,dot,rect}){let hi=950-v,lo=1000-4*v,px=n=>300+(n-850)*3;
+ txt(76,94,'Acceptable prices',dark,25);txt(946,94,hi>=lo?'Agreement possible':'No overlap',hi>=lo?green:red,23,'end');
+ rect(px(Math.min(lo,hi)),137,Math.abs(hi-lo)*3,180,hi>=lo?'#cef2e9':'#fce5e0');line(300,179,px(hi),179,blue,12);line(px(lo),275,900,275,green,12);txt(75,186,'Buyer ≤ $'+hi,blue,25);txt(75,282,'Seller ≥ $'+lo,green,25);line(px(x),126,px(x),321,purple,4);txt(px(x),352,'$'+x,purple,23,'middle');return [hi-x,x-lo,(x<=hi&&x>=lo?'Both accept. ':'At least one side would refuse. ')+'Combined gain: $'+(hi-lo)]},
+ counters:[['buyer gain ($)'],['seller gain ($)']]});
+// PRESSURE
+
+lab('sales-pressure',{
+ desc:'Illustrative buyers differ in how much they value extra guidance and how they react to pressure.',
+ initial:[0,2],control:['follow-up messages',0,5,1],drag:['resistance per push',0,4,1,x=>x+' pts',2],show:1,open:2,
+ beats:[['p',1,'Ten buyers are interested to different degrees. A score of zero or more means yes. These are hypothetical buyers.'],
+ ['p',2,'The first two contacts each add one point of useful information. Further messages repeat the demand.'],
+ ['lever',2,'More people say yes. Predict what happens if two more messages only add pressure.'],
+ ['lever',4,'Each extra push costs two points in this scenario. The offer itself is unchanged.'],
+ ['x',0,'Remove the resistance assumption. The apparent backfire disappears.'],
+ [null,0,'Which buyers reverse their choice first? Design a comparison that could separate reactance from simple distraction.']],
+ draw({lever:v,x},{txt,rect,many,line,dot}){let y=n=>193-9*n,yes=0;txt(83,87,'Willingness to accept',dark,25);line(85,y(0),945,y(0),muted,2);
+ many(10,k=>{let n=k-5+Math.min(v,2)-Math.max(0,v-2)*x,c=n>=0?green:red;yes+=+(n>=0);dot(134+85*k,y(n),13,c);txt(134+85*k,366,k+1,muted,21,'middle')});
+ return[yes,10-yes,'Green = accepts. Red = declines. Scores are assumptions to test.']},counters:[['accept'],['decline',red]]});
+// DIAGNOSIS
+
+lab('failure-diagnosis',{
+ desc:'A missed delivery occurs both after deliberate breaches and after genuine mistakes.',
+ initial:[20,30],control:['deliberate breaches per 100',0,100,10],drag:['error rate otherwise',10,80,10,x=>x+'%',2],show:2,open:2,
+ beats:[['p',1,'Your supplier missed a deadline. Does that establish intent? Start with 100 comparable jobs.'],
+ ['p',2,'In this example, all 20 deliberate breaches cause a miss. Accidents cause 30% of the other 80 jobs to miss too.'],
+ ['lever',10,'With fewer deliberate breaches, most identical failures have another explanation.'],
+ ['x',10,'Reliable operations make accidental misses less common. Does one miss now establish bad faith?'],
+ [null,0,'Find two settings that produce different diagnoses of the same failure. Which record would help distinguish causes?']],
+ draw({lever:v,x,p},g){let a=(100-v)*x/100;bars(g,'Outcomes across 100 jobs',['Deliberate','Accidental','On time'],p===1?[-2,-2,-2]:[v,a,100-v-a],100);return [v+a,Math.round(v/(v+a)*100),'All rates are illustrative. Counts describe the group, not an individual’s intent.']},counters:[['missed deliveries'],['deliberate among misses (%)']]});
+// RECIPROCITY
+
+lab('conditional-reciprocity',{
+ desc:'Partners can mirror a missed handoff or allow repair after one mistake.',
+ initial:[0,1],control:['response rule',0,2,1,x=>['Mirror','Pause once','Always help'][x]],drag:['misses by partner',1,5,1,x=>x,2],show:1,open:2,
+ beats:[['p',1,'Both partners copy the previous week’s action. One handoff fails in week 2. Predict week 3.'],
+ ['p',2,'Both remember the last move. A single error sets off alternating retaliation.'],
+ ['lever',1,'You forgive one isolated miss and respond only to two misses in a row. Cooperation returns.'],
+ ['x',5,'Now the partner skips five handoffs in a row. Who bears the cost?'],
+ ['lever',2,'Unconditional help permits a different kind of loss.'],
+ [null,0,'Compare the three rules after one miss and five. Which rule makes repair possible while limiting exposure?']],
+ draw({lever:v,x,p},{txt,rect,many}){
+ let a=[1],b=[1];for(let i=1;i<10;i++){a.push(v===0?b[i-1]:v===1?+(b[i-1]||b[i-2]):1);b.push(i<=x?0:a[i-1])}
+ const n=p===1?2:10;
+ many(10,k=>{let left=259+70*k;txt(left,105,k+1,muted,22,'middle');[a,b].forEach((z,r)=>{rect(left-27,142+r*108,54,69,k>=n?pale:z[k]?'#d6f4ec':'#fae3da');txt(left,185+108*r,k>=n?'?':z[k]?'✓':'×',k>=n?muted:z[k]?green:red,28,'middle')})});txt(85,105,'Week',muted);txt(85,185,'You');txt(85,293,'Partner');
+ return [a.slice(0,n).filter((z,k)=>z&&b[k]).length,a.slice(0,n).filter((z,k)=>z&&!b[k]).length,'✓ helps     × withholds     ? next moves']},counters:[['both helped'],['you helped alone',red]]});
+// PARTNERS
+
+lab('partner-investment',{
+ desc:'Account hours earn diminishing returns. Some relationships also build shared knowledge.',
+ initial:[5,2],control:['hours with incumbent',0,10,1],drag:['reuse value per hour',0,6,1,x=>x+' pts',2],show:1,open:2,
+ beats:[['p',1,'You have ten hours. The first hour with a new account returns 12 points, the next 11, then 10 and so on.'],
+ ['p',2,'An existing partner starts at 9 and falls by one too. Shared knowledge adds two points per hour with them.'],
+ ['lever',9,'Nine hours protect the established relationship. What opportunity did you give up?'],
+ ['x',6,'Suppose the partner can reuse more of your work. Where does the next hour pay most?'],
+ [null,0,'Maximize the combined return, then remove the reuse benefit. Would you allocate the same hours?']],
+ draw({lever:v,x},g){let old=(9+x)*v-v*(v-1)/2,n=10-v,fresh=12*n-n*(n-1)/2;bars(g,'Illustrative returns in points',['Existing','New','Total'],[old,fresh,old+fresh],130);return [old+fresh,n,'One hour moved to one account costs an hour on the other.']},counters:[['combined points'],['hours for new accounts']]});
+
+})();
+for (const [id,ask] of Object.entries({"coordination": "Set your threshold to zero, then vary the mix of guests. When can moving first unlock a joint decision?", "screening": "Change the discount. When does choosing the cheaper plan stop revealing what a driver values?", "beauty-contest": "Increase the group’s reasoning depth. When does anticipating one more move hurt your guess?", "noise-and-bias": "Increase scatter. Which part of your self-assessment error survives even after correcting your average bias?", "risk-sensitive-choice": "Change the spread of gig pay. When does following a preference for stability guarantee missing the target?", "multiattribute-utility": "Shift the weight on rent. Which apartment would your counterpart choose if they valued time more?", "value-of-information": "Increase the cost of a hidden defect. Which offers now justify asking for more information?", "bayesian-updating": "Make the review noisier. How much should one surprising report move your estimate of a counterpart?", "reference-dependence-and-loss-aversion": "Keep the score at 85 and move expectations. How could the same offer feel like a win to one seller and a loss to another?", "anchoring": "Make asking prices less reliable. What independent evidence would you need before setting an opening price?", "adverse-selection": "Lower the offer. Which sellers leave first? What evidence could help a high-quality seller stay?", "trust-game": "Vary how often partners keep everything. How does a smaller first commitment limit exposure?", "mental-accounting": "Move the expected price. Which buyers change their choice even though the drink itself is identical?", "lens-model": "Make the sign uninformative. Which claim in your own pitch needs stronger evidence?", "war-of-attrition": "Change the cost of giving in. When does the next day of waiting waste more than it saves?", "indirect-reciprocity": "Change the future payoff to reputation. When is someone’s past behaviour worth acting on?"})){
+ const original=LIB.sims[id];LIB.sims[id]=()=>{const sim=original();sim.beats[sim.beats.length-1].cap=ask;return sim};
+}
+
+const guide=[["negotiation", "the language of cooperation", "how do we get what we want from others?", [["why negotiate at all?", [["outcomes depend on others", "you control your offer"], ["we can share goals and still disagree", "working together can benefit both sides"], ["outcome = f(agent, other, game, history)", "your characteristics shape your choices"]], "do we need each other?", "coordination"], ["what are we actually arguing about?", [["positions ≠ interests", "a position is what they demand"], ["open the window?", "one person wants fresh air"], ["a demand is a clue", "ask what the demand would solve"]], "what does each side actually want?", "screening"], ["what would a good deal look like?", [["best alternative to a negotiated agreement", "your alternative is what you can do instead. its value helps you set your limit."], ["zone of possible agreement", "the seller needs at least $345,000"], ["$15,000 of room", "a better outside offer raises the seller’s floor"]], "when should I walk away?", "batna-and-zopa"], ["is the pie fixed?", [["dividing a fixed pie", "the resource is fixed"], ["different priorities can benefit both sides", "put a second issue on the table"], ["we may assume we want the same thing", "the demand makes the conflict visible"]], "what can we create before dividing it?", "logrolling"]]], ["the gamer", "strategic interdependence", "how should I read the game of negotiation?", [["what makes a decision strategic?", [["your best move depends on theirs", "your actions change their incentives"], ["popularity changes payoffs", "what works depends on how many use it"], ["a stable strategy need not be the best one", "a strategy’s success depends on what others do"]], "who can affect my outcome?", "hawk-dove"], ["how are our outcomes connected?", [["we may disagree less than we think", "default to win-lose thinking"], ["cooperation and conflict coexist", "some interests conflict"], ["we act on what we think is happening", "conflict becomes salient"]], "can we both benefit?", "fixed-pie-and-incompatibility-bias"], ["how can we change the game?", [["who moves first can change the outcome", "early moves can shape expectations"], ["limiting your choices can change theirs", "a promise may be easy to break"], ["we can only anticipate so many responses", "level 0: nonstrategic baseline"]], "what will they do if I act?", "beauty-contest"], ["must we play the game we were given?", [["good moves, bad systems", "people respond to their own incentives"], ["nobody gains by changing alone", "each player is doing their best given the others’ choices"], ["structures can be redesigned", "game structure can be changed"]], "can I change the rules?", "public-goods"]]], ["the agent", "know thyself", "how should knowing yourself change behaviour?", [["what do I tend to do?", [["how we behave depends on the situation", "people differ in stable tendencies"], ["strict rules leave less room for personality", "strict rules make behaviour more alike"], ["different situations bring out different traits", "competition can reveal assertiveness"]], "what do I tend to do?", "situational-strength"], ["how accurate is my self-model?", [["we can be wrong about ourselves", "our feelings can be hard to interpret"], ["intention ≠ impact", "you know what you meant"], ["check your beliefs against your behaviour", "observe repeated behaviour"]], "what evidence supports my view of myself?", "noise-and-bias"], ["when does my default help or hurt?", [["too much of a strength can hurt", "confidence can help you speak up"], ["the same trait can help or hurt", "extraversion: initiate ↔ dominate"], ["problems demand different responses", "talk ↔ listen"]], "when does my usual approach fail?", "risk-sensitive-choice"], ["what can I control?", [["emotions shape judgment", "how we interpret events affects our reactions"], ["commit before pressure arrives", "anticipate predictable temptations"], ["change the plan when its assumptions change", "identify what the plan depends on"]], "what can I change in advance?", "present-bias"]]], ["the other", "understand them", "how should I model my counterpart?", [["what can I know without asking?", [["we cannot directly observe what others think", "beliefs are privately held"], ["we forget what it’s like not to know", "your knowledge feels obvious"], ["consider their circumstances", "what do they know?"]], "what might they know, want or need?", "multiattribute-utility"], ["when should I infer or ask?", [["behaviour is ambiguous", "start with what you already know"], ["good questions help separate explanations", "test competing explanations"], ["asking can improve inference", "your observations suggest possible explanations"]], "what could I ask to find out?", "value-of-information"], ["should I believe words or actions?", [["signals differ in reliability", "anyone can make a promise"], ["choices reveal preferences within constraints", "choices reflect available options"], ["the same warranty can cost one seller more", "anyone can claim their product is reliable"]], "what evidence supports their claim?", "costly-signaling"], ["what should change my model of the other?", [["first impressions can be difficult to change", "we notice what we expect to see"], ["we can mistake circumstances for personality", "we observe what someone does"], ["unexpected behaviour can reveal a mistaken assumption", "expected ≠ observed"]], "what would change my mind?", "bayesian-updating"]]], ["the bargainer", "claim value", "how much should I try to get for myself?", [["what decides who gets what?", [["expectations shape how a deal feels", "outcomes are evaluated relative to reference points"], ["every bargain needs a limit", "the worst offer you would accept"], ["your best alternative helps determine your limit", "identify what you would do without a deal"]], "what do I want and what will I accept?", "reference-dependence-and-loss-aversion"], ["should I move first?", [["first offers shape expectations", "establish a reference point"], ["evidence makes an opening offer more convincing", "market comparisons"], ["moving first reveals information", "your offer reveals what you hope to get"]], "do I know enough to go first?", "anchoring"], ["when should I concede?", [["people may repeat demands that worked", "behaviour responds to consequences"], ["your concessions reveal how flexible you are", "large moves may signal flexibility"], ["make concessions conditional", "identify something they want"]], "what should I get in return?", "bargaining"], ["what should they know?", [["knowing their priorities can help you", "priorities can be hidden"], ["keeping information private differs from lying", "privacy is not necessarily deception"], ["share information that helps reach agreement", "explain useful interests"]], "what should I share or keep private?", "adverse-selection"]]], ["the mutualist", "create value", "how can differences create joint value?", [["how can differences benefit both sides?", [["differences create value", "people can benefit from being different"], ["even the faster person can benefit from help", "each task takes time away from another"], ["people care about different things", "issue values vary"]], "what matters more to each of us?", "comparative-advantage"], ["is the problem too narrow?", [["a narrow question can hide options", "attention limits perceived options"], ["more issues create trading opportunities", "add timing"], ["bundled terms can hide opportunities to trade", "separate linked issues"]], "what else could we negotiate?", "issue-expansion"], ["how do differences become gains?", [["equal concessions can waste value", "issues have unequal value"], ["an efficient agreement can still be unfair", "look for a change that helps someone"], ["connect what you give to what you receive", "if you move here"]], "what can I offer that costs me little?", "logrolling-revisited"], ["does cooperating mean surrendering?", [["cooperation can create vulnerability", "cooperation exposes information"], ["sharing information can make you vulnerable", "disclose sensitive information"], ["you can care about both sides", "concern for self varies"]], "what could I lose if they take advantage?", "trust-game"]]], ["the influencer", "sell value", "how do I show someone why something matters to them?", [["what makes something valuable to them?", [["buyers know you want to make a sale", "senders seek to influence beliefs and choices"], ["a feature matters because of what it does", "identify what the product does"], ["framing changes what stands out", "emphasize different attributes"]], "why would they care?", "mental-accounting"], ["how much thought will they give it?", [["people vary in how much thought they give a message", "motivation varies"], ["people can weigh evidence or use shortcuts", "systematic: evaluate arguments"], ["people can only consider so much at once", "time pressure reduces depth"]], "how much thought will they give this?", "rational-inattention"], ["why should they believe it?", [["claims need credibility", "anyone can make a claim"], ["explain how it works so buyers can judge it", "why should it work?"], ["a guarantee puts the seller’s money at risk", "anyone can claim their product works"]], "why should they believe me?", "lens-model"], ["when does pushing backfire?", [["people resist being told what to do", "people value agency"], ["audiences see the tactic", "audiences infer motives"], ["people can persuade themselves", "questions invite reasoning"]], "am I helping them decide or pressuring them?", "sales-pressure"]]], ["the defector", "handle conflict", "how should I respond to harmful behaviour?", [["why did this happen?", [["the outcome alone cannot tell us their intention", "they made a mistake"], ["we often judge people by what they do", "behaviour feels diagnostic"], ["their response to the problem provides evidence", "one incident may have several explanations"]], "was it a mistake, a constraint or deliberate?", "failure-diagnosis"], ["can cooperation recover?", [["cooperation requires ways to fix mistakes", "errors are inevitable"], ["actions strengthen apologies", "acknowledge responsibility"], ["consistent behaviour can rebuild trust", "test with small risks"]], "what would restore my trust?", "reciprocity"], ["when do consequences help?", [["consequences shape behaviour", "rewarded behaviour becomes more likely"], ["unfairness provokes resistance", "people compare outcomes"], ["responses should fit the problem", "distinguish harm from intent"]], "what would make this less likely to happen again?", "inspection-game"], ["when should I leave?", [["past investments can make leaving difficult", "past investment feels recoverable"], ["compare the likely outcomes of staying and leaving", "will behaviour improve?"]], "would I be better off leaving?", "war-of-attrition"]]], ["the strategist", "the long game", "how should the past and future affect what I do today?", [["why should the past matter?", [["past behaviour changes what people expect", "people learn from what you do"], ["your behaviour builds your reputation", "others observe patterns"], ["other parties shape your choices", "someone else may have the final say"]], "what have I learned from previous interactions?", "indirect-reciprocity"], ["how much is the future worth?", [["future business can affect today’s decisions", "future interaction has value"], ["waiting can make a reward less attractive", "people differ in their willingness to wait"], ["future profit changes today’s decisions", "repeat customers can generate additional profit"]], "what could I gain or lose later?", "intertemporal-choice"], ["how should I respond to their behaviour?", [["cooperation is conditional", "unconditional cooperation can be exploited"], ["people respond to how you treat them", "cooperation invites cooperation"], ["copying each other can prolong a mistake", "begin by cooperating"]], "how will my response affect their next decision?", "conditional-reciprocity"], ["which relationships should I invest in?", [["who you work with affects what you achieve", "partner quality varies"], ["working together can make future work easier", "shared knowledge accumulates"], ["working together can increase bargaining power", "partners can coordinate"]], "which relationships are worth building?", "partner-investment"]]]],findEl=x=>document.querySelector(x),colorsGuide=['#E22B6E','#FF6A40','#FFCF09','#0097BC','#53E0C5'],extra=findEl('#host'),step=3,$=id=>document.getElementById(id);let stageGuide;
+const messagesData=[[[["me", "I’ll dance if you do"], ["them", "I’m waiting for a few more people"], ["me", "me too"]], "who can change the outcome alone?"], [[["me", "I want the cheapest insurance"], ["them", "even with a high deductible?"], ["me", "price is all that matters"]], "what could the choice reveal?"], [[["me", "I’ll pay $30 for the lamp"], ["them", "there’s another one across town"], ["me", "then I’ll walk"]], "what does a trip across town cost?"], [[["me", "let’s split every chore in half"], ["them", "I hate vacuuming"], ["me", "I hate dishes"]], "is half of each chore a fair bargain?"], [[["me", "that parking space is mine"], ["them", "I got here first"], ["me", "I’m pulling in"]], "when does insisting stop paying?"], [[["me", "we disagree about rent"], ["them", "so you’ll hate my pet clause too"], ["me", "probably"]], "does one conflict imply another?"], [[["me", "I know the winning number"], ["them", "everyone knows the rule"], ["me", "then I’ll think one step further"]], "one step further than whom?"], [[["me", "I did the whole group project"], ["them", "the mark is shared equally"], ["me", "I’ll work even harder"]], "what would make effort contagious?"], [[["me", "every rep offered ten percent off"], ["them", "the manager gave us all the same script"], ["me", "so we all negotiate the same way"]], "what would happen without that instruction?"], [[["me", "I’m sure my estimates are close"], ["them", "the same bag weighs differently each day"], ["me", "I’ll correct yesterday’s reading"]], "what part of the error repeats?"], [[["me", "I always take steady shifts"], ["them", "the gig might pay twice as much"], ["me", "I prefer certainty"]], "what if steady work won’t cover rent?"], [[["me", "book me for Monday training"], ["them", "you skipped the last three"], ["me", "this time I mean it"]], "what changes on Monday morning?"], [[["me", "the cheapest flat wins"], ["them", "it adds an hour to my commute"], ["me", "I’d still take it"]], "which preference did you project?"], [[["me", "I like this used bike"], ["them", "do you want an inspection?"], ["me", "I’d rather just buy it"]], "when could an inspection change your mind?"], [[["me", "our phones last for years"], ["them", "will you cover repairs?"], ["me", "you have my word"]], "what would make the promise expensive to fake?"], [[["me", "I heard this restaurant was average"], ["them", "one review calls it perfect"], ["me", "let’s book it"]], "how much weight should one review get?"], [[["me", "we both got 85"], ["them", "I expected 95"], ["me", "I expected 70"]], "how can the same result feel so different?"], [[["me", "the asking price seems fair"], ["them", "what did the house next door sell for?"], ["me", "I only saw the listing"]], "how much information is in the anchor?"], [[["me", "I need $180 for the couch"], ["them", "I can do $140 today"], ["me", "I’ll wait for another buyer"]], "what does another week cost?"], [[["me", "I’ll pay the average used-phone price"], ["them", "mine is nearly new"], ["me", "all sellers say that"]], "who leaves at that price?"], [[["me", "I’m faster at both chores"], ["them", "then should I do neither?"], ["me", "that seems unfair"]], "what does each hour cost us elsewhere?"], [[["me", "our ceiling is $950"], ["them", "I need $1,000"], ["me", "then we’re done"]], "what else can move besides price?"], [[["me", "I’ll take an extra hour of dishes"], ["them", "thanks, I’ll keep my schedule"], ["me", "that leaves me worse off"]], "what should come back in return?"], [[["me", "give me the full $10"], ["them", "your stall could triple it"], ["me", "then take it all"]], "what determines what comes back?"], [[["me", "it’s the same drink"], ["them", "the hotel charges twice as much"], ["me", "that sounds reasonable"]], "why does the seller change the value?"], [[["me", "I can explain all six cereals"], ["them", "I have thirty seconds"], ["me", "let’s read every label"]], "when is another fact worth the time?"], [[["me", "look at that beautiful sign"], ["them", "the reviews are mixed"], ["me", "a place this nice must be good"]], "which clue actually predicts quality?"], [[["me", "can I send another follow-up?"], ["them", "you’ve already told me twice"], ["me", "I’ll repeat it tomorrow"]], "what changes if another message adds no information?"], [[["me", "your delivery missed the deadline"], ["them", "the dispatch system went down"], ["me", "that sounds like an excuse"]], "how often does this happen without bad faith?"], [[["me", "I covered your dishes"], ["them", "I missed my turn"], ["me", "then I’m done helping"]], "what happens if a single miss ends everything?"], [[["me", "your grocery claim looks high"], ["them", "nobody checks those receipts"], ["me", "we’ll check them all"]], "how much checking would change behaviour?"], [[["me", "the kitchen is still a mess"], ["them", "I can wait longer than you"], ["me", "I’ve waited a week already"]], "should last week affect today’s decision?"], [[["me", "can I borrow your tools?"], ["them", "you never lend yours"], ["me", "that was years ago"]], "which parts of a reputation matter now?"], [[["me", "I can give you $20 now"], ["them", "or $30 next month"], ["me", "I’ll wait for $30"]], "how secure is the promise?"], [[["me", "you missed our handoff"], ["them", "it happened once"], ["me", "then I’ll skip my turn too"]], "what if we both keep copying last week?"], [[["me", "I’ve got ten hours for accounts"], ["them", "our old partner knows the system"], ["me", "I’ll spend all ten hours with them"]], "what does one more hour earn elsewhere?"]],activityNames=[["Dependence", "Interests", "Boundaries", "Joint gains"], ["Strategy", "Payoffs", "Anticipation", "Redesign"], ["Defaults", "Calibration", "Fit", "Control"], ["Perspective", "Inquiry", "Credibility", "Updating"], ["Targets", "Openers", "Concessions", "Disclosure"], ["Differences", "Scope", "Trading", "Protection"], ["Framing", "Attention", "Evidence", "Pressure"], ["Diagnosis", "Repair", "Deterrence", "Exit"], ["History", "Horizon", "Reciprocity", "Investment"]];
+const projects=[["Two teams need the same launch date.", "Map the decisions each team controls and the ones that require consent.", "Get a named person on each side to confirm the first dependent step."], ["The buyer demands 20% off the subscription.", "Draft two offers with the same total value. Change only payment timing and support hours.", "Ask which problem the preferred offer solves before lowering the price."], ["A client wants a quote tonight.", "Compare the net value of this contract with the next best use of our team. Include switching costs.", "Write down a private walk-away value and a separate opening target."], ["Two departments want the same budget.", "List what each needs by date, staff time and cash. Build one trade across those priorities.", "Check that each department prefers the package to its current allocation."], ["Competitors always undercut your bids.", "Compare our choices when a rival holds price and when it matches every discount.", "Check the rival response that would reverse the recommended move."], ["A renewal meeting has become a fight over price.", "Separate fixed costs from contract terms that both parties might prefer to change.", "Open with one issue on which agreement could make both sides better off."], ["A partner wants you to announce a price first.", "Write the next two moves after an opening quote and after a diagnostic question.", "Choose the sequence that reveals the most useful information before commitment."], ["Nobody volunteers to document project decisions.", "Compare a shared responsibility rule with a rotating named owner and a deadline.", "Pilot the rule for two meetings. Count decisions with a usable record."], ["You routinely fill every silence with a concession.", "Mark the pauses in this anonymized transcript and what I said immediately after each.", "Practise one pause followed by a question. Record whether you obtained new information."], ["You think your sales calls feel collaborative.", "Compare my predicted speaking time with the transcript. Separate questions from interruptions.", "Check the next call against the same measure before revising your self-assessment."], ["Your usual aggressive deadline works poorly with a new partner.", "Compare its effect when the partner has spare capacity and when it faces a hard constraint.", "Decide which signal would trigger a slower approach before the next call."], ["Last-minute requests keep changing the scope.", "Write a response template that pauses new commitments until time and cost are checked.", "Test it on a small request that sounds free but requires another approval."], ["Both sides want a different office location.", "Score the sites once using our priorities and once using the other team’s stated priorities.", "Ask the other team to correct one weight before comparing the rankings."], ["A prospect stopped replying after a demo.", "List two plausible reasons and draft one short question that would separate them.", "Send only the question you would act on differently depending on the answer."], ["A supplier promises almost no outages.", "Turn the promise into a measurable uptime commitment with a remedy and reporting schedule.", "Check which terms the supplier will actually accept."], ["A quiet meeting is being interpreted as rejection.", "Write our prediction for the next contact under rejection and under a delayed approval.", "Update the forecast when the decision maker responds. Keep the original prediction."], ["The buyer thinks the renewal increase is unfair.", "Compare the offer with last year’s price, a competing quote and the current scope.", "Ask which comparison matters before defending the increase."], ["A seller opens far above recent sales.", "Estimate a range from comparable transactions without reading the asking price.", "Explain any change after seeing the anchor using new evidence."], ["A client asks for one more discount.", "Draft a conditional concession that exchanges a price reduction for earlier payment.", "Price the cash-flow gain before deciding how much to move."], ["A buyer asks for your entire cost breakdown.", "Separate facts needed to verify the proposal from information that exposes our negotiating limit.", "Answer accurately. Keep the internal reservation value out of the client draft."], ["Two specialists can both build and test a feature.", "Calculate how much testing each gives up to produce one additional feature.", "Allocate the next sprint by relative cost and check the combined output."], ["A software buyer cannot increase the purchase price.", "Add implementation dates, training seats and renewal length to the offer.", "Find a term the buyer values that costs the seller little to provide."], ["Both sides dislike the contract compromise.", "Build two complete packages that exchange different priorities. Score both against the current draft.", "Reject a package if either party would be worse off on its own scale."], ["A new distributor wants full access on day one.", "Draft a pilot with limited inventory, a reporting date and a condition for expanding access.", "Release the next batch only after the first reconciliation."], ["A proposal leads with database specifications.", "Translate each feature into a change in a buyer’s working day. Remove claims without evidence.", "Ask a buyer which change would affect a purchase decision."], ["A decision maker has two minutes for your proposal.", "Write a short recommendation with one supporting fact and an optional technical appendix.", "Check that a reader can identify both the decision and the strongest uncertainty."], ["A buyer doubts your reliability claim.", "Match each claim to a demonstration, a reference or a service guarantee.", "Remove any claim the team cannot defend when asked for proof."], ["A prospect backs away when pressed to sign.", "Rewrite the closing pitch as an invitation to name a remaining concern and choose the next step.", "Leave room to decline. Record which concern the buyer raises without prompting."], ["A supplier missed a delivery.", "Separate the observed failure from possible intent, capacity and coordination explanations.", "Ask for the dispatch record before choosing a response."], ["A partner apologizes after a missed milestone.", "Draft one verifiable repair, the deadline and the condition for restoring normal access.", "Check the repair before assigning another critical dependency."], ["Expense claims keep exceeding policy.", "Compare clearer instructions, random review and proportionate consequences. List what each targets.", "Track repeat errors separately from first-time mistakes."], ["A difficult account consumes most of your support time.", "Compare the next quarter’s expected margin with the cost of an orderly exit. Exclude sunk setup costs.", "Set a review date and a forward-looking threshold for leaving."], ["A previous partner asks for another contract.", "Summarize their recent performance on comparable work. Mark secondhand information separately.", "Verify whether the same team and constraints still apply."], ["A customer offers a larger payment next year.", "Compare the current offer with delayed payment under different renewal and default assumptions.", "Identify the probability that reverses the decision."], ["A reliable customer misses one obligation.", "Draft a proportionate response with a clear path back to the original terms.", "Check whether the next exchange restores cooperation before escalating."], ["You have ten hours for account development.", "Estimate the return from the next hour on each account, including work the current partner could reuse.", "Move one hour across accounts. Check whether the extra value justifies what you gave up."]],closing=[["understand the situation before you bargain", [["diagnose", "identify why agreement matters", "do we need each other?"], ["discover", "uncover each side’s interests", "what does each side actually want?"], ["evaluate", "compare the deal with your alternatives", "when should I walk away?"], ["create", "look for ways to benefit both sides", "what can we create before dividing it?"]]], ["the best move depends on the game", [["map", "identify the players and their choices", "who can affect my outcome?"], ["classify", "identify shared and competing interests", "can we both benefit?"], ["sequence", "consider who should move first", "what will they do if I act?"], ["design", "change incentives when possible", "can I change the rules?"]]], ["know your defaults", [["predict", "identify your usual response", "what do I tend to do?"], ["check", "compare expectations with behaviour", "what evidence supports my view of myself?"], ["diagnose", "identify when your tendencies help or hurt", "when does my usual approach fail?"], ["design", "prepare for predictable difficulties", "what can I change in advance?"]]], ["understand before you act", [["infer", "consider their circumstances", "what might they know, want or need?"], ["ask", "distinguish possible explanations", "what could I ask to find out?"], ["verify", "compare claims with behaviour", "what evidence supports their claim?"], ["update", "reconsider your assumptions", "what would change my mind?"]]], ["claim value, keep alternatives", [["aim", "set your target and your limit", "what do I want and what will I accept?"], ["open", "decide who should make the first offer", "do I know enough to go first?"], ["move", "consider what each concession achieves", "what should I get in return?"], ["reveal", "share information selectively", "what should I share or keep private?"]]], ["differences create value", [["find", "identify differences in costs and priorities", "what matters more to each of us?"], ["expand", "introduce other issues", "what else could we negotiate?"], ["trade", "exchange things we value differently", "what can I offer that costs me little?"], ["balance", "cooperate while protecting your interests", "what could I lose if they take advantage?"]]], ["show people why it matters to them", [["frame", "connect features to their goals", "why would they care?"], ["match", "adjust the amount of detail", "how much thought will they give this?"], ["support", "give them credible evidence", "why should they believe me?"], ["persuade", "respect their freedom to choose", "am I helping them decide or pressuring them?"]]], ["respond to the cause of the problem", [["diagnose", "identify why it happened", "was it a mistake, a constraint or deliberate?"], ["repair", "rebuild cooperation gradually", "what would restore my trust?"], ["deter", "discourage repeated harm", "what would make this less likely to happen again?"], ["exit", "compare your future options", "would I be better off leaving?"]]], ["consider what happens after this deal", [["remember", "use relevant past behaviour", "what have I learned from previous interactions?"], ["anticipate", "consider future consequences", "what could I gain or lose later?"], ["reciprocate", "respond to how others behave", "how will my response affect their next decision?"], ["invest", "develop valuable relationships", "which relationships are worth building?"]]]],roleName="Counterpart";
 let cleanupGuide=()=>{};
 function renderGuide(){
  cleanupGuide(); if(stageGuide)stageGuide.destroy();stageGuide=null;

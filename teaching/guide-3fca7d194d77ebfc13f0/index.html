@@ -539,7 +539,47 @@ footer{margin:9px 4px}footer a{background:transparent}footer a:hover{color:black
  #runs a:last-child span{color:#132b27}#runs a.active{box-shadow:inset 0 0 0 1.6px var(--t)}
  #lab .controls .pip.on:after{outline:1px solid #2223}#switch button[aria-pressed=true]{font-weight:600}
  </style>
-<header><b><i style="background:#E22B6E"></i><i style="background:#FF6A40"></i><i style="background:#FFCF09"></i><i style="background:#0097BC"></i><i style="background:#53E0C5"></i> &nbsp;MCS*4870</b><span class="course">Behavioral Science and Technology in Sales</span><select id="pick" aria-label="Lecture"></select></header><main>
+<style>
+:root{--iris:#7050CC}
+.slides #extra.s-sim{padding:38px 70px 25px 94px}
+.slides #extra.s-sim .eb{font-size:25px;margin:0 0 7px;line-height:32px}
+.slides #extra .simhost{width:1100px}
+.slides #extra .stagewrap{margin:0}
+.slides #extra .caption{white-space:normal;font-size:26px;line-height:32px;min-height:70px;margin-bottom:0;overflow:visible}
+.slides #extra .stagemain{height:361px;align-items:center}
+.slides #extra .stagemain .stage{height:360px;width:100%}
+.slides #extra .row{grid-template-columns:1fr 1fr 1.36fr;align-items:center;margin-top:6px;gap:16px}
+.slides #extra .lever{grid-column:3;justify-self:stretch;white-space:normal;align-self:center;padding:6px 12px;line-height:21px}
+.slides #extra .counter .clab{font-size:19px;line-height:22px}
+.slides #extra .counter b{font-size:28px}
+.slides #extra .lever input{width:100%;height:26px;max-width:none}
+.slides #extra .tally{display:block;font:500 19px/23px var(--head);min-height:23px;margin:4px 0 0}
+.slides #extra .row .off{display:block;visibility:hidden}
+.slides #extra .lever input::-webkit-slider-thumb{background:var(--iris)}
+.slides #extra .lever input::-moz-range-thumb{background:var(--iris)}
+#lab .controls button.play,#lab .controls .play:hover,#lab #copyPrompt{color:white;background:var(--iris);border-color:var(--iris)}
+#lab .controls button.play:hover{background:#5738ac}
+#lab button:focus-visible,.handle:focus-visible,#lab input:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+#lab #host input[type="range"]{accent-color:var(--iris)}
+#host .caption{line-height:1.32;min-height:3.1em;max-width:none}
+#host .stagebox .counter.off,#host .stagebox .lever.off{display:block;visibility:hidden}
+#host .stagebox .row{align-items:start}
+#host .stagemain{align-items:center}
+#host .handle{touch-action:none}
+#host .lever input{height:28px;cursor:pointer}
+#host .tally{font-size:15px}
+#host .stagebox .controls{margin-bottom:14px}
+#host .stagebox .caption.final{color:#493299}
+#host .stagebox .mode{font-variant-numeric:tabular-nums}
+#host .stagebox .off{transition-duration:.2s}
+.labplot rect{transition:width .25s,fill .25s,x .25s}
+.labplot circle{transition:cy .2s,cx .2s,fill .2s}
+.dragging .labplot *{transition:none}
+@media (max-width:650px){#lab #host .caption{font-size:17px;min-height:5.4em}#host .caption.final{font-size:16px}
+#host .stagemain{display:block}#host .counter b{font-size:23px}#host .legend{margin:5px 0}#host .row{gap:4px}
+#host .stagebox .stage{touch-action:none}#lab #host .controls{margin-bottom:9px}}
+@media(prefers-reduced-motion:reduce){.stagebox *,.labplot *{animation:none!important;transition:none!important}}
+</style><header><b><i style="background:#E22B6E"></i><i style="background:#FF6A40"></i><i style="background:#FFCF09"></i><i style="background:#0097BC"></i><i style="background:#53E0C5"></i><i style="background:#7050CC"></i> &nbsp;MCS*4870</b><span class="course">Behavioral Science and Technology in Sales</span><select id="pick" aria-label="Lecture"></select></header><main>
 <div><div id="lab"><div class="meta"><div id="topic"></div><div id="runs"></div></div><h1></h1><div id="switch" role="group" aria-label="Activity view"><button id="backstory" aria-controls="context" aria-pressed="true">Background</button><button id="simulate" aria-controls="experiment card" aria-pressed="false">Simulation</button><button id="application" aria-controls="apply">AI Application</button></div><div id="context"><div class="controls" id="chatTools"></div><div id="talk"></div><div id="lead"></div><button id="start">Start simulation →</button></div><div id="experiment" hidden><div id="host"></div></div>
 <div id="wrapup" hidden></div><div id="apply" hidden><div class="controls" id="caseTools"></div><div id="caseSteps"></div>
  <div id="custom" hidden><label>Adapt the example to your project<textarea id="brief" rows="2" placeholder="Describe a decision you’re working on"></textarea></label><p id="prompt"></p><button id="copyPrompt">Copy prompt</button><span id="copied" role="status"></span></div></div><div id="card" hidden><details><summary>Review the key ideas</summary><div id="notes"></div><div id="check"></div></details></div></div><footer></footer></div></main>
@@ -549,7 +589,7 @@ footer{margin:9px 4px}footer a{background:transparent}footer a:hover{color:black
 window.LIB = {sims: {}, principles: [], shelves: [], chipRows: []};
 LIB.NS = 'http://www.w3.org/2000/svg';
 LIB.COL = {CYAN: '#62D6F7', PINK: '#C8709A', BLUE: '#648EE1', MINT: '#89F0C4', APRICOT: '#F5C167', CORAL: '#CD6F61',
-  PURPLE: '#9E75CD', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};
+  PURPLE: '#7050CC', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};
 LIB.rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 LIB.gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -685,8 +725,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   if(sim.track){
    const handle=svg.querySelector('.handle');
    if(handle){handle.setAttribute('tabindex','0');handle.setAttribute('aria-label','Adjust the purple control with left and right arrows');
-    handle.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.stopPropagation();e.preventDefault();stop();const d=e.key==='ArrowRight'?1:-1;let x=sim.track.toX(st);
-    for(let i=1;i<=1000;i++){let v=sim.track.fromX(clamp(x+i*d,sim.track.x0,sim.track.x1));if(v!==st.x){st.x=v;break}}draw()})}
+    handle.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;e.stopPropagation();e.preventDefault();stop();explore=true;const d=e.key==='ArrowRight'?1:-1;let x=sim.track.toX(st);
+    for(let i=Math.max(1,Math.floor((sim.track.x1-sim.track.x0)/100));i<=1000;i++){let v=sim.track.fromX(clamp(x+i*d,sim.track.x0,sim.track.x1));if(v!==st.x){st.x=v;break}}draw()})}
   }
   counters.forEach((c, i) => { if (i >= sim.counters.length) c.remove(); });   // a simulation may use fewer than two
   counters.length = sim.counters.length;
@@ -699,7 +739,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     cancelAnimationFrame(gl); const from = +inp.value, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const set = v => { inp.value = v; q('.levval').textContent = sim.lever.fmt(+inp.value); };
     if (still || explore || from === to || isNaN(from)) { set(to); return; }
-    const t0 = performance.now(), D = 900;
+    const t0 = performance.now(), D = 450;
     const f = now => { const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
       set(k < 1 ? from + (to - from) * e : to); if (k < 1) gl = requestAnimationFrame(f); };
     gl = requestAnimationFrame(f);
@@ -731,8 +771,8 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function count(i, target) {                                // counters count up or down to their new value
     const el = counters[i].querySelector('b'), dec = (String(target).split('.')[1] || '').length, to = +target, from = shown[i];
     cancelAnimationFrame(tweens[i]);
-    if (from == null || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
-    const t0 = performance.now(), dur = 550;
+    if (reduce || dragging || !Number.isFinite(from) || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
+    const t0 = performance.now(), dur = 310;
     const step = t => { const k = Math.min(1, (t - t0) / dur), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
       el.textContent = v.toFixed(dec); shown[i] = k < 1 ? v : to; if (k < 1) tweens[i] = requestAnimationFrame(step); };
     tweens[i] = requestAnimationFrame(step);
@@ -744,21 +784,25 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function reveal(before) {
     const fresh = [...svg.querySelectorAll('.mv')].filter(e => !before.get(e) && isOn(e) && !e.closest('.handle'));
     const crowd = fresh.filter(e => e.parentNode === svg || fresh.includes(e.parentNode) === false);
-    if (reduce || crowd.length < 6) return;
-    const gap = Math.min(28, 900 / crowd.length);
+    if (reduce || crowd.length < 6 || explore || dragging) return;
+    const gap = Math.min(18, 520 / crowd.length);
     crowd.forEach(e => { e.dataset.op = e.style.opacity || ''; e.style.transition = 'none'; e.style.opacity = 0; });
     svg.getBoundingClientRect();
     crowd.forEach((e, i) => { e.style.transition = ''; e.style.transitionDelay = `${Math.round(i * gap)}ms, ${Math.round(i * gap)}ms`;
       e.style.opacity = e.dataset.op || 1; });
-    clearTimeout(revealTimer);
     revealTimer = setTimeout(() => crowd.forEach(e => { e.style.transitionDelay = ''; }), crowd.length * gap + 700);
   }
   function draw() {
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
-    q('.caption').textContent = b.cap;
+    const handle=svg.querySelector('.handle');if(handle){handle.setAttribute('tabindex',handle.style.opacity==='0'||handle.style.visibility==='hidden'?'-1':'0')}
+    
+    const text=explore&&!b.explore?'You changed the example. Compare the new outcome, then advance to resume the guided sequence.':b.cap;
+    const cap=q('.caption');
+    if(cap.dataset.last!==text){cap.textContent=text;cap.dataset.last=text}
+    if(document.body.classList.contains('slides')){cap.style.fontSize=text.length>145?'23px':'26px';cap.style.lineHeight=text.length>145?'28px':'32px'}
     q('.caption').classList.toggle('final', !!b.explore);   // the last step's caption is the simulation's conclusion: set in bold
-    if (b.explore) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
+    if (b.explore && !cap.querySelector('.tryit')) q('.caption').insertAdjacentHTML('beforeend', ' <span class="tryit" title="your turn: use the controls" aria-label="your turn">'
       + '<svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">'
       + '<line x1="3" y1="8" x2="31" y2="8" stroke="#D9D4CF" stroke-width="4" stroke-linecap="round"/>'
       + '<line x1="3" y1="8" x2="20" y2="8" stroke="#3D3935" stroke-width="4" stroke-linecap="round"/>'
@@ -772,6 +816,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
     q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
+    if(box.closest('#extra')&&typeof step!=='undefined'&&mode==='sim'){$('progress').textContent=(beat+1)+' / '+sim.beats.length}
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
     if (!dragging) reveal(before);
   }
@@ -789,7 +834,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
   function stop() { clearTimeout(timer); timer = null; q('.play').textContent = '▶ Autoplay'; }
   function play() { if (timer) return stop(); if (beat === sim.beats.length - 1) go(0);
     q('.play').textContent = 'Ⅱ Pause';
-    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); timer = setTimeout(tick, dwell()); };
+    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); if(beat===sim.beats.length-1)return stop(); timer = setTimeout(tick, dwell()); };
     timer = setTimeout(tick, dwell()); }
 
   svg.addEventListener('pointerdown', e => { if (!e.target.closest('.handle')) return;
@@ -810,10 +855,10 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
 
 
   function loop(t) { if (!alive) return; const dt = Math.min(0.1, (t - last) / 1000); last = t;
-    if (sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
+    if (host.getClientRects().length && sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
-  go(0); requestAnimationFrame(loop);
-  return {pause:stop,destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); },
+  go(0); if(sim.tick)requestAnimationFrame(loop);
+  return {pause:stop,destroy() { alive = false; stop(); clearTimeout(revealTimer);cancelAnimationFrame(gl);tweens.forEach(v=>cancelAnimationFrame(v)); document.removeEventListener('keydown', onKey); },
     next() { stop(); go(beat + 1); }, back() { stop(); go(beat - 1); }, end() { stop(); go(sim.beats.length - 1); },
     atEnd: () => beat === sim.beats.length - 1, atStart: () => beat === 0};
 };
@@ -824,61 +869,7 @@ LIB.mountStage = (host, sim, opts = {}) => {   // opts.keys = false: the page th
 // "looked deliberate", and a line past which you call it taking. Every step changes one thing and the caption names it.
 // Then the payoff: one counter for what your mistakes cost (a false accusation costs 2, a missed taking 1), the line at
 // each extreme and at its best, and finally a clearer view, which is the only thing that cuts both mistakes.
-LIB.sims['error-management'] = () => {
-  const {COL} = LIB, K = LIB.kit;
-  const N0 = 20, N1 = 10, CFA = 2, CMISS = 1;        // 20 innocent losses, 10 takings
-  const xp = K.lin(-4, 4, 90, 930), AX = 330;
-  const r = LIB.rng(11), dots = [];
-  // fixed spread inside each group (evenly spaced quantiles, shuffled), so the counts are the same every time
-  const q = n => Array.from({length: n}, (_, i) => -1.9 + 3.8 * (i + 0.5) / n);
-  q(N0).forEach(e => dots.push({taken: false, e, y: 110 + r() * 200}));
-  q(N1).forEach(e => dots.push({taken: true, e, y: 110 + r() * 200}));
-  const z = (d, D) => (d.taken ? D / 2 : -D / 2) + d.e;          // D: how far apart the two groups look
-  const tally = s => { let fa = 0, miss = 0;
-    for (const d of dots) { const acc = z(d, s.lever) > s.x; if (acc && !d.taken) fa++; if (!acc && d.taken) miss++; }
-    return {fa, miss, cost: fa * CFA + miss * CMISS}; };
-  // the best line: lowest cost on these dots; among ties, the middle of the tied range
-  const best = D => K.argbest(x => tally({x, lever: D}).cost, K.range(-4, 4, 0.05));
-  let E = {};
-  return {
-    counters: [{label: 'what your mistakes cost', sub: '', col: COL.PINK}],
-    lever: {name: 'how clearly you can tell', min: 1, max: 4, step: 0.1, fmt: v => v < 2 ? 'blurry' : v < 3 ? 'fair' : 'clear'},
-    init: {x: 0, lever: 1.6, show: false, reveal: false, line: false, ring: false, count: false},
-    track: {x0: xp(-4), x1: xp(4), toX: s => xp(s.x), fromX: px => xp.inv(px)},
-    beats: [
-      {set: {show: true}, cap: 'each dot is one time your lunch went missing at work'},
-      {set: {reveal: true}, cap: 'ten were taken; twenty were tossed by mistake'},
-      {set: {line: true}, cap: 'right of the line, you call it taking'},
-      {set: {ring: true}, cap: 'ringed dots are your mistakes'},
-      {set: {count: true}, cap: 'an accusation costs 2, a missed taking 1: 15 in all'},
-      {set: {x: -1.6}, cap: 'move the line left: you accuse more people, cost 28'},
-      {set: {x: 2.6}, cap: 'move it right: you miss more taking, cost 10'},
-      {set: {x: 'best'}, cap: 'the best line sits right of centre: cost 6'},
-      {set: {lever: 3.4}, cap: 'see more clearly: the groups pull apart, cost 4'},
-      {set: {x: 'best'}, cap: 'with a clearer view the best line costs only 1'},
-      {explore: true, cap: 'moving the line trades mistakes; seeing better cuts both'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s), best: best(s.lever)}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: xp(-4), x1: xp(4), y: AX, ticks: [[xp(-4), ''], [xp(4), '']]});
-      LIB.txt(E.axis, xp(-4), AX + 34, '← looked innocent', {size: 17}); LIB.txt(E.axis, xp(4), AX + 34, 'looked deliberate →', {size: 17, anchor: 'end'});
-      E.dots = K.dots(svg, N0 + N1, 12);
-      E.line = K.handle(svg, {y0: 76, y1: AX + 4, label: 'taking →', knobY: AX + 4}); E.line.lab.setAttribute('font-size', '17');
-    },
-    render(s) {
-      dots.forEach((d, i) => { const acc = z(d, s.lever) > s.x, wrong = s.ring && s.line && acc !== d.taken;
-        LIB.moveTo(E.dots[i], xp(Math.max(-3.9, Math.min(3.9, z(d, s.lever)))), d.y);
-        K.paint(E.dots[i], {fill: s.reveal ? (d.taken ? COL.PINK : COL.CYAN) : '#BDB6AF', ring: wrong ? 3 : 0, vis: s.show}); });
-      K.show(E.axis, s.show); LIB.moveTo(E.line, xp(s.x), 0); K.show(E.line, s.line);
-      const legend = [];
-      if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'lunch went missing'});
-      if (s.reveal) legend.push({mark: 'dot', col: COL.PINK, label: 'taken'}, {mark: 'dot', col: COL.CYAN, label: 'tossed by mistake'});
-      if (s.line) legend.push({mark: 'line', col: COL.PURPLE, label: 'past it, you call it taking'});
-      if (s.ring && s.line) legend.push({mark: 'ring', col: COL.DARK, label: 'your mistake'});
-      const t = tally(s);
-      return {counts: [t.cost], show: s.count, legend, slider: s.lever !== 1.6};
-    }};
-};
+
 
 
 
@@ -959,65 +950,7 @@ LIB.sims['overfitting'] = () => {
 // Buy right of the band, pass left of it, go and see the ones inside it (a viewing costs a weekend and shows the truth).
 // Every step changes one thing and the caption names it. The payoff: one counter for the cost in weekends, the band at
 // none, at nearly everything and at its best, then a costlier dud, which makes more looking worth it.
-LIB.sims['value-of-information'] = () => {
-  const {COL} = LIB, K = LIB.kit;
-  const N = 30, PASS_GOOD = 2, VIEW = 1;
-  const xp = K.lin(-3, 3, 90, 930), AX = 330;
-  const r = LIB.rng(53), ls = [];
-  // fixed positions: each group spread like a bell curve (its 15 quantiles) around +0.8 (sound) or -0.8 (duds),
-  // so the counts never change and the two groups overlap in the middle
-  const Q = [-1.83, -1.28, -0.97, -0.73, -0.52, -0.34, -0.17, 0, 0.17, 0.34, 0.52, 0.73, 0.97, 1.28, 1.83];
-  Q.forEach(e => ls.push({good: true, z: 0.8 + e, y: 110 + r() * 190}));
-  Q.forEach(e => ls.push({good: false, z: -0.8 + e, y: 110 + r() * 190}));
-  const act = (l, h) => l.z > h ? 'buy' : l.z < -h ? 'pass' : 'look';
-  const tally = s => { let duds = 0, looks = 0, passed = 0;
-    for (const l of ls) { const a = act(l, s.x); if (a === 'look') looks++; else if (a === 'buy' && !l.good) duds++; else if (a === 'pass' && l.good) passed++; }
-    return {duds, looks, passed, cost: s.lever * duds + PASS_GOOD * passed + VIEW * looks}; };
-  const best = dud => K.argbest(h => tally({x: h, lever: dud}).cost, K.range(0, 2.6, 0.05));
-  let E = {};
-  return {
-    counters: [{label: 'weekends\' worth lost', sub: '', col: COL.PINK}],
-    lever: {name: 'what a dud costs you', min: 1, max: 12, step: 1, fmt: v => v + ' weekends'},
-    init: {x: 0.2, lever: 6, show: false, reveal: false, band: false, ring: false, count: false},
-    track: {x0: xp(0), x1: xp(2.6), toX: s => xp(s.x), fromX: px => Math.max(0, Math.min(2.6, xp.inv(px)))},
-    beats: [
-      {set: {show: true}, cap: 'each dot is a used bike: right means the AI rates it well'},
-      {set: {reveal: true}, cap: 'half are sound bikes, half are duds'},
-      {set: {band: true}, cap: 'buy right of the band, pass left, go see the ones inside'},
-      {set: {ring: true}, cap: 'ringed bikes are mistakes a viewing would have caught'},
-      {set: {count: true}, cap: 'duds, missed bikes and viewings cost 20 weekends'},
-      {set: {x: 0}, cap: 'never go and see: 24 weekends lost'},
-      {set: {x: 2.4}, cap: 'go and see almost every bike: 28'},
-      {set: {x: 'best'}, cap: 'see only the bikes that could go either way: 18'},
-      {set: {lever: 12}, cap: 'if a dud cost 12 weekends, guessing gets dearer: 24'},
-      {set: {x: 'best'}, cap: 'then it pays to look at more bikes: 18'},
-      {explore: true, cap: 'look only where seeing could change what you do'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s), best: best(s.lever)}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(3), y: AX, ticks: [[xp(-3), ''], [xp(3), '']]});
-      LIB.txt(E.axis, xp(-3), AX + 34, '← looks bad', {size: 17}); LIB.txt(E.axis, xp(3), AX + 34, 'looks good →', {size: 17, anchor: 'end'});
-      E.dots = K.dots(svg, N, 12);
-      E.lo = K.handle(svg, {y0: 76, y1: AX + 4, label: '← pass', knobY: AX + 4, anchor: 'end'}); E.lo.lab.setAttribute('font-size', '17');
-      E.hi = K.handle(svg, {y0: 76, y1: AX + 4, label: 'buy →', knobY: AX + 4}); E.hi.lab.setAttribute('font-size', '17');
-      E.see = LIB.txt(K.group(svg), 0, 92, 'go see', {size: 17, anchor: 'middle', fill: COL.PURPLE}); E.seeg = E.see.parentNode;
-    },
-    render(s) {
-      ls.forEach((l, i) => { const a = act(l, s.x), wrong = s.ring && s.band && ((a === 'buy' && !l.good) || (a === 'pass' && l.good));
-        LIB.moveTo(E.dots[i], xp(l.z), l.y);
-        K.paint(E.dots[i], {fill: s.reveal ? (l.good ? COL.BLUE : COL.CORAL) : '#BDB6AF', ring: wrong ? 3 : 0, vis: s.show}); });
-      K.show(E.axis, s.show);
-      LIB.moveTo(E.lo, xp(-s.x), 0); LIB.moveTo(E.hi, xp(s.x), 0); K.show([E.lo, E.hi], s.band);
-      LIB.moveTo(E.seeg, xp(0), 0); K.show(E.seeg, s.band && s.x > 0.3);   // centred in the band (it sat at x = 0, off the drawing)
-      const legend = [];
-      if (s.show && !s.reveal) legend.push({mark: 'dot', col: '#BDB6AF', label: 'one bike for sale'});
-      if (s.reveal) legend.push({mark: 'dot', col: COL.BLUE, label: 'sound bike'}, {mark: 'dot', col: COL.CORAL, label: 'dud'});
-      if (s.band) legend.push({mark: 'line', col: COL.PURPLE, label: 'between the lines: go see (1 weekend)'});
-      if (s.ring && s.band) legend.push({mark: 'ring', col: COL.DARK, label: `dud bought (${s.lever}) or good bike passed (2)`});
-      const t = tally(s);
-      return {counts: [t.cost], show: s.count, legend, slider: s.lever !== 6};
-    }};
-};
+
 
 
 
@@ -1054,7 +987,7 @@ LIB.sims['causal-inference'] = () => {
       {set: {x: 1}, cap: 'draw every seat at random: the lead shrinks to 1 point'},
       {set: {lever: 0}, cap: 'if the seat added nothing, random seats would show no lead'},
       {set: {x: 0}, cap: 'let students choose again: a 4-point lead appears anyway'},
-      {explore: true, cap: 'only random seats separate the seat from the student'}],
+      {explore: true, cap: 'Random assignment breaks the link between motivation and seat choice in this example.'}],
     probe: s => ({lead: lead(s)}),
     build(svg) {
       E.axis = K.axisY(svg, {x: 120, y0: gy(50), y1: gy(100), ticks: [60, 70, 80, 90].map(v => [gy(v), String(v)])});
@@ -1277,56 +1210,7 @@ LIB.sims['lens-model'] = () => {
 // (bias) and traffic swings around that (noise); yesterday's 10-minute miss is the biggest of the thirty. The typical miss is
 // the root of the average squared miss: bias squared plus scatter squared. Adding 5 minutes removes the bias; only a steadier
 // route removes the noise.
-LIB.sims['noise-and-bias'] = () => {
-  const {COL, rng, clamp} = LIB, K = LIB.kit;
-  const OFF = 5;
-  const Q = [-2.13, -1.64, -1.38, -1.19, -1.04, -0.9, -0.78, -0.67, -0.57, -0.48, -0.39, -0.3, -0.21, -0.13, -0.04,
-    0.04, 0.13, 0.21, 0.3, 0.39, 0.48, 0.57, 0.67, 0.78, 0.9, 1.04, 1.19, 1.38, 1.64, 2.13];
-  const N = Q.length, xg = K.lin(-6, 16, 100, 900), cx = K.lin(0, 10, 640, 900), AX = 300, CY = 392;
-  const r = rng(4), days = Q.map((e, i) => ({e, j: r(), yday: i === N - 1}));
-  const miss = (d, s) => OFF + s.lever * d.e - s.x;
-  const stats = s => { const v = days.map(d => miss(d, s)), m = v.reduce((a, b) => a + b, 0) / N;
-    const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / N); return {m, sd, typical: Math.hypot(m, sd), yday: miss(days[N - 1], s)}; };
-  let E = {};
-  return {
-    counters: [{label: 'typical miss, in minutes', sub: '', col: COL.CORAL}],
-    lever: {name: 'how much traffic varies', min: 0.5, max: 4, step: 0.05, fmt: v => '±' + v.toFixed(1) + ' min'},
-    init: {x: 0, lever: 2.35, show: false, target: false, yday: false, mean: false, miss: false},
-    track: {x0: cx(0), x1: cx(10), toX: s => cx(s.x), fromX: px => Math.round(clamp(cx.inv(px), 0, 10))},
-    beats: [
-      {set: {show: true}, cap: 'each dot is one drive to class: how far off Maps was'},
-      {set: {target: true}, cap: 'right of the line, the drive took longer than Maps said'},
-      {set: {yday: true}, cap: 'yesterday took 10 minutes longer: the biggest miss of all'},
-      {set: {mean: true}, cap: 'on average Maps is 5 minutes short: a steady bias'},
-      {set: {miss: true}, cap: 'on a typical drive, Maps misses by 5.5 minutes'},
-      {set: {x: 5}, cap: 'add 5 minutes to every estimate: the miss falls to 2.3'},
-      {set: {lever: 1}, cap: 'on a steadier route, what is left falls to 1 minute'},
-      {explore: true, cap: 'add the usual miss; leave a buffer for the day-to-day swing'}],
-    probe: s => stats(s),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: xg(-6), x1: xg(16), y: AX, ticks: [-5, 0, 5, 10, 15].map(v => [xg(v), (v > 0 ? '+' : '') + v + ' min']), size: 17});
-      E.target = K.vline(svg, {y0: 110, y1: AX, label: 'Maps was right', labelY: 100});
-      E.dots = K.dots(svg, N, 9);
-      E.mean = K.vline(svg, {y0: 124, y1: AX, label: '', col: COL.CORAL, dash: true});
-      E.caxis = K.axisX(svg, {x0: cx(0), x1: cx(10), y: CY, ticks: [[cx(0), 'add 0 min'], [cx(10), '10 min']],
-        title: 'minutes you add to Maps\' estimate', size: 17});
-      E.knob = K.knob(svg, {y: CY, label: ''});
-    },
-    render(s) {
-      days.forEach((d, i) => { LIB.moveTo(E.dots[i], xg(clamp(miss(d, s), -6, 16)), 140 + d.j * 140);
-        K.paint(E.dots[i], {fill: d.yday && s.yday ? COL.PINK : COL.MID, ring: d.yday && s.yday ? 3 : 0, vis: s.show}); });
-      const st = stats(s);
-      K.show(E.axis, s.show); LIB.moveTo(E.target, xg(0), 0); K.show(E.target, s.target);
-      LIB.moveTo(E.mean, xg(st.m), 0); K.show(E.mean, s.mean);
-      K.show([E.caxis, E.knob], s.x > 0); LIB.moveTo(E.knob, cx(s.x), 0);
-      const legend = [];
-      if (s.show) legend.push({mark: 'dot', col: COL.MID, label: 'one drive'});
-      if (s.yday) legend.push({mark: 'dot', col: COL.PINK, label: 'yesterday'});
-      if (s.target) legend.push({mark: 'line', col: COL.DARK, label: 'Maps exactly right'});
-      if (s.mean) legend.push({mark: 'line', col: COL.CORAL, label: 'average miss'});
-      return {counts: [st.typical.toFixed(1)], show: s.miss, legend, slider: s.lever !== 2.35};
-    }};
-};
+
 
 
 
@@ -1335,59 +1219,7 @@ LIB.sims['noise-and-bias'] = () => {
 // other flippers' (they offer 20% under their own guesses). Everyone's guess at the resale price strays around $400k, fixed by a
 // seeded draw. Offer your honest guess and you win mostly when you guessed too high; shading your offer turns wins profitable,
 // and wilder guesses need more shade. Amounts in thousands of dollars.
-LIB.sims['winners-curse'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const N = 20, V = 400, THEIRS = 0.2;
-  const bx = K.lin(160, 640, 100, 620), RX0 = 700, RX1 = 940, RY = 250, sx = K.lin(0, 0.5, RX0, RX1);
-  const r = rng(8), au = [];
-  for (let i = 0; i < N; i++) { const o = [0, 0, 0, 0].map(() => gauss(r)); au.push({you: +gauss(r).toFixed(2), top: +Math.max(...o).toFixed(2)}); }
-  const run = (a, sh, sd) => { const yb = (V + sd * a.you) * (1 - sh), tb = (V + sd * a.top) * (1 - THEIRS); return {yb, tb, win: yb > tb}; };
-  const tally = (sh, sd) => au.reduce((t, a) => { const x = run(a, sh, sd);
-    if (x.win) { t.wins++; t.profit += V - x.yb; if (x.yb > V) t.loss++; } return t; }, {wins: 0, loss: 0, profit: 0});
-  const best = sd => K.argbest(sh => -tally(sh, sd).profit, K.range(0, 0.5, 0.05).map(v => Math.round(v * 100) / 100));
-  const money = v => Math.round(v) === 0 ? '$0' : (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)) + 'k';
-  let E = {};
-  return {
-    counters: [{label: 'your profit over twenty houses', sub: '', col: COL.MINT}],
-    lever: {name: 'how far everyone\'s guesses stray', min: 40, max: 160, step: 20, fmt: v => '±$' + v + 'k'},
-    init: {x: 0, lever: 80, show: false, you: false, won: false, cash: false},
-    track: {x0: sx(0), x1: sx(0.5), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 0.5) * 20) / 20},
-    beats: [
-      {set: {show: true}, cap: 'each row is a house to flip, worth $400k on resale'},
-      {set: {you: true}, cap: 'the ring is your offer: your honest guess at its resale price'},
-      {set: {won: true}, cap: 'filled rings are houses you win; coral ones lose money'},
-      {set: {cash: true}, cap: 'offering your honest guess, you lose $613k over twenty houses'},
-      {set: {x: 'best'}, cap: 'offer 30% under your guess: fewer wins, $164k profit'},
-      {set: {x: 0.4}, cap: 'offer 40% under and you never win: $0'},
-      {set: {lever: 140}, cap: 'if everyone\'s guesses strayed further, 40% under pays $183k'},
-      {explore: true, cap: 'winning means you guessed highest, so offer below your guess'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: bx(160), x1: bx(640), y: 392, ticks: [200, 300, 400, 500, 600].map(v => [bx(v), '$' + v + 'k']), size: 17});
-      E.val = K.vline(svg, {y0: 104, y1: 392, label: 'resale price', labelY: 98});
-      E.rows = au.map(() => { const g = K.group(svg);   // a faint rule under each house makes the rows readable
-        el('line', {x1: bx(160), x2: bx(640), y1: 0, y2: 0, stroke: '#EEEAE6', 'stroke-width': 1.5}, g);
-        const t = el('circle', {r: 6, fill: '#BDB6AF'}, g), y = el('circle', {r: 7.5, fill: 'none', stroke: COL.PURPLE, 'stroke-width': 2.5}, g);
-        return {g, t, y}; });
-      E.saxis = K.axisX(svg, {x0: sx(0), x1: sx(0.5), y: RY, ticks: [[sx(0), 'offer your guess'], [sx(0.5), '50% under']],
-        title: 'how far under your guess you offer', size: 17});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      au.forEach((a, i) => { const R = E.rows[i], x = run(a, s.x, s.lever); LIB.moveTo(R.g, 0, 118 + i * 13.5);
-        R.t.setAttribute('cx', bx(clamp(x.tb, 160, 640))); R.y.setAttribute('cx', bx(clamp(x.yb, 160, 640)));
-        R.y.setAttribute('fill', s.won && x.win ? (x.yb > V ? COL.CORAL : COL.MINT) : 'none');
-        K.show(R.g, s.show); K.show(R.y, s.you); });
-      LIB.moveTo(E.val, bx(V), 0); K.show([E.axis, E.val], s.show);
-      K.show([E.saxis, E.knob], s.x > 0); LIB.moveTo(E.knob, sx(s.x), 0);
-      const legend = [];
-      if (s.show) legend.push({mark: 'dot', col: '#BDB6AF', label: 'highest other offer'});
-      if (s.you) legend.push({mark: 'ring', col: COL.PURPLE, label: 'your offer'});
-      if (s.won) legend.push({mark: 'dot', col: COL.MINT, label: 'you won and gained'}, {mark: 'dot', col: COL.CORAL, label: 'you won and lost'});
-      return {counts: [money(tally(s.x, s.lever).profit)], show: s.cash, legend, slider: s.lever !== 80};
-    }};
-};
+
 
 
 
@@ -1486,7 +1318,7 @@ LIB.sims['bayesian-updating'] = () => {
       {set: {lever: 1}, cap: 'believing the AI completely misses by 0.8★'},
       {set: {lever: 0}, cap: 'ignoring the AI misses by 0.6★'},
       {set: {lever: 0.4}, cap: 'trusting the AI 40% lands you at 3.8★ and misses by only 0.5★'},
-      {explore: true, cap: 'a new fact should move you as far as you trust it'}],
+      {explore: true, cap: 'A reliability weight changes the estimate. Compare the error on fresh cases before choosing the weight.'}],
     probe: s => ({land: land(s), miss: miss(s.lever)}),                                       // for tests
     build(svg) {
       E.axis = K.axisX(svg, {x0: sx(1), x1: sx(5), y: AX, ticks: [1, 2, 3, 4, 5].map(v => [sx(v), v + '★']), size: 17});
@@ -1538,9 +1370,9 @@ LIB.sims['law-of-small-numbers'] = () => {
       {set: {truth: true}, cap: 'suppose 30 restaurants are all equally good: 4★'},
       {set: {show: true}, cap: 'each dot is one restaurant\'s average google rating'},
       {set: {sized: true}, cap: 'bigger dots have more reviews behind them'},
-      {set: {ring: true}, cap: 'the best and worst ratings all come from very few reviews'},
+      {set: {ring: true}, cap: 'in this sample, the extremes come from very few reviews'},
       {set: {same: true}, cap: 'with 50 reviews each, every restaurant lands near 4★'},
-      {explore: true, cap: 'a rating deserves as much trust as its number of reviews'}],
+      {explore: true, cap: 'Larger independent samples stabilize the average. They cannot fix a biased sample.'}],
     probe: s => ({edgeReviews: [...EDGE].map(i => REV[i])}),           // for tests: the reviews behind the ringed dots
     build(svg) {
       E.axis = K.axisX(svg, {x0: sx(1), x1: sx(5), y: AX, ticks: [1, 2, 3, 4, 5].map(v => [sx(v), v + '★']), size: 17});
@@ -1570,56 +1402,7 @@ LIB.sims['law-of-small-numbers'] = () => {
 // to meet friends, each arrival fixed in the code (bell-shaped around 7:15, spread the lever). The AI promises an 80% window
 // centred on 7:15. Coverage is the share of trips that land inside it; a calibrated 80% window covers 24 of 30. The narrowest
 // calibrated window is as sharp as your trips allow.
-LIB.sims['calibration'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const Q = [-2.13, -1.64, -1.38, -1.19, -1.04, -0.9, -0.78, -0.67, -0.57, -0.48, -0.39, -0.3, -0.21, -0.13, -0.04,
-    0.04, 0.13, 0.21, 0.3, 0.39, 0.48, 0.57, 0.67, 0.78, 0.9, 1.04, 1.19, 1.38, 1.64, 2.13];
-  const N = Q.length, AIM = 24, MID = 15;                    // minutes after 7:00
-  const tx = K.lin(-30, 60, 100, 620), RX0 = 690, RX1 = 930, RY = 250, wx = K.lin(10, 70, RX0, RX1);
-  const r = rng(9), trips = Q.map(z => ({z, j: r()}));
-  const at = (t, sd) => MID + sd * t.z;
-  const inside = (t, s) => Math.abs(at(t, s.lever) - MID) <= s.x / 2;
-  const hits = s => trips.filter(t => inside(t, s)).length;
-  const best = sd => { for (let w = 10; w <= 70; w += 2) if (hits({x: w, lever: sd}) >= AIM) return w; return 70; };
-  const clock = m => { const h = 7 + Math.floor(m / 60), mm = ((m % 60) + 60) % 60; return (m < 0 ? '6:' + String(60 + m).padStart(2, '0') : h + ':' + String(mm).padStart(2, '0')); };
-  let E = {};
-  return {
-    counters: [{label: 'how often the window held', sub: '', col: COL.BLUE}],
-    lever: {name: 'how much your trips vary', min: 4, max: 20, step: 1, fmt: v => '±' + v + ' min'},
-    init: {x: 30, lever: 15, show: false, win: false, count: false},
-    track: {x0: wx(10), x1: wx(70), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 10, 70) / 2) * 2},
-    beats: [
-      {set: {show: true}, cap: 'each dot is one past trip to meet friends: when you arrived'},
-      {set: {win: true}, cap: 'the shaded band is the AI\'s 80% window: 7:00 to 7:30'},
-      {set: {count: true}, cap: 'only 20 of 30 trips landed inside: 67%, not 80%'},
-      {set: {x: 70}, cap: 'a 70-minute window always holds, and tells no one much'},
-      {set: {x: 'best'}, cap: 'a 36-minute window holds 80%: an honest 80% promise'},
-      {set: {lever: 8}, cap: 'if your trips varied less, that window would always hold'},
-      {set: {x: 'best'}, cap: 'then an honest 80% window is only 20 minutes wide'},
-      {explore: true, cap: 'an 80% promise should come true eight times in ten'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({hits: hits(s), pct: Math.round(100 * hits(s) / N), best: best(s.lever)}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: tx(-30), x1: tx(60), y: 392, ticks: [-30, 0, 30, 60].map(m => [tx(m), clock(m)]), size: 17});
-      E.band = el('rect', {y: 104, height: 288, fill: COL.BLUE, 'fill-opacity': 0.16}, svg); svg.insertBefore(E.band, svg.firstChild);
-      E.dots = K.dots(svg, N, 9);
-      E.waxis = K.axisX(svg, {x0: wx(10), x1: wx(70), y: RY, ticks: [[wx(10), '10 min'], [wx(70), '70 min']], title: 'how wide the window is', size: 17});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      trips.forEach((t, i) => { const inn = inside(t, s);
-        LIB.moveTo(E.dots[i], tx(clamp(at(t, s.lever), -29, 59)), 130 + t.j * 230);
-        K.paint(E.dots[i], {fill: s.count ? (inn ? COL.BLUE : COL.CORAL) : COL.MID, vis: s.show}); });
-      K.show(E.axis, s.show);
-      E.band.setAttribute('x', tx(MID - s.x / 2)); E.band.setAttribute('width', tx(MID + s.x / 2) - tx(MID - s.x / 2)); K.show(E.band, s.win);
-      K.show([E.waxis, E.knob], s.x !== 30 || s.lever !== 15); LIB.moveTo(E.knob, wx(s.x), 0);
-      const legend = [];
-      if (s.show && !s.count) legend.push({mark: 'dot', col: COL.MID, label: 'one trip'});
-      if (s.count) legend.push({mark: 'dot', col: COL.BLUE, label: 'arrived inside'}, {mark: 'dot', col: COL.CORAL, label: 'arrived outside'});
-      if (s.win) legend.push({mark: 'line', col: COL.BLUE, label: 'the 80% window'});
-      return {counts: [Math.round(100 * hits(s) / N) + '%'], show: s.count, legend, slider: s.lever !== 15};
-    }};
-};
+
 
 
 
@@ -1753,8 +1536,8 @@ LIB.sims['contingency-learning'] = () => {
     return nd === 0 ? null : Math.round(100 * (hw / nw - hd / nd)); };
   let E = {};
   return {
-    counters: [{label: 'more often healthy when watered', sub: '', col: COL.MINT}],
-    lever: {name: 'what daily watering really does', min: 0, max: 0.25, step: 0.05, fmt: v => v === 0 ? 'nothing' : '+' + Math.round(v * 100) + '%'},
+    counters: [{label: 'health gap, percentage points', sub: '', col: COL.MINT}],
+    lever: {name: 'effect of watering in this model', min: 0, max: 0.25, step: 0.05, fmt: v => v === 0 ? 'nothing' : '+' + Math.round(v * 100) + '%'},
     init: {x: 0, lever: 0, show: false, drops: false, count: false},
     track: {x0: kx(0), x1: kx(0.5), toX: s => kx(s.x), fromX: px => { const v = clamp(kx.inv(px), 0, 0.5); return v < 0.12 ? 0 : v < 0.29 ? 0.25 : v < 0.42 ? 1 / 3 : 0.5; }},
     beats: [
@@ -1912,55 +1695,7 @@ LIB.sims['present-bias'] = () => {
 // Montreal (the lever). A known Italian place rates 7/10; new places rate anywhere from 0 to 10, fixed by a seeded draw. Rule:
 // try a new place on each of the first k Fridays (the drag), then go back to the best place you know. Four rows are four
 // ways the new places could turn out; the counter averages every Friday in every row.
-LIB.sims['explore-and-exploit'] = () => {
-  const {COL, rng, clamp, el} = LIB, K = LIB.kit;
-  const ROWS = 4, HMAX = 10, KNOWN = 0.7;
-  const CW = 46, RH = 52, X0 = 100, Y0 = 130, RX0 = 600, RX1 = 930, RY = 250, kx = K.lin(0, HMAX, RX0, RX1);
-  const r = rng(37), worlds = []; for (let w = 0; w < ROWS; w++) { const q = []; for (let t = 0; t < HMAX; t++) q.push(r()); worlds.push(q); }
-  const nights = (q, k, H) => { let best = KNOWN; const out = [];
-    for (let t = 0; t < H; t++) { if (t < k) { out.push({v: q[t], tried: true}); best = Math.max(best, q[t]); } else out.push({v: best, tried: false}); }
-    return out; };
-  const avg = (k, H) => worlds.reduce((a, q) => a + nights(q, Math.min(k, H), H).reduce((b, n) => b + n.v, 0), 0) / (ROWS * H) * 10;
-  const best = H => K.argbest(k => -avg(k, H), K.range(0, H, 1));
-  const shade = v => { const a = Math.round(235 - 170 * v); return `rgb(${a},${a + 6},${Math.min(255, a + 22)})`; };
-  let E = {};
-  return {
-    counters: [{label: 'average Friday, out of 10', sub: '', col: COL.MINT}],
-    lever: {name: 'Fridays left in Montreal', min: 1, max: 10, step: 1, fmt: v => String(v)},
-    init: {x: 0, lever: 10, show: false, count: false},
-    track: {x0: kx(0), x1: kx(HMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, HMAX))},
-    beats: [
-      {set: {show: true}, cap: 'each row is one way your ten Fridays could go'},
-      {set: {count: true}, cap: 'pink is the Italian place, a 7, every Friday of the ten'},
-      {set: {x: 9}, cap: 'try somewhere new for nine Fridays: no time to go back, 5.7'},
-      {set: {x: 'best'}, cap: 'try somewhere new on the first two Fridays: 8.1, the best'},
-      {set: {lever: 2}, cap: 'with only two Fridays left, that plan averages 6.0'},
-      {set: {x: 'best'}, cap: 'then just go back to the Italian place: 7.0'},
-      {explore: true, cap: 'try new places while there is still time to go back'}],
-    resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
-    probe: s => ({avg: avg(s.x, s.lever), best: best(s.lever)}),
-    build(svg) {
-      E.cells = worlds.map(() => Array.from({length: HMAX}, () => el('rect', {width: CW - 4, height: RH - 3, rx: 2}, svg)));
-      E.dots = worlds.map(() => Array.from({length: HMAX}, () => el('circle', {r: 5, fill: COL.PURPLE}, svg)));
-      E.head = K.group(svg); LIB.txt(E.head, X0, Y0 - 12, 'first Friday', {size: 15}); LIB.txt(E.head, X0 + HMAX * CW - 4, Y0 - 12, 'last', {size: 15, anchor: 'end'});
-      E.kaxis = K.axisX(svg, {x0: kx(0), x1: kx(HMAX), y: RY, ticks: [[kx(0), '0'], [kx(HMAX), '10']], title: 'Fridays you try somewhere new', size: 17});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      worlds.forEach((q, w) => { const ns = nights(q, Math.min(s.x, s.lever), s.lever);
-        for (let t = 0; t < HMAX; t++) { const c = E.cells[w][t], d = E.dots[w][t], on = t < s.lever && s.show;
-          c.setAttribute('x', X0 + t * CW); c.setAttribute('y', Y0 + w * RH); d.setAttribute('cx', X0 + t * CW + (CW - 4) / 2); d.setAttribute('cy', Y0 + w * RH + (RH - 3) / 2);
-          if (t < s.lever) c.setAttribute('fill', !ns[t].tried && ns[t].v === KNOWN ? COL.PINK : shade(ns[t].v));
-          K.show(c, on); K.show(d, on && ns[t].tried); } });
-      K.show(E.head, s.show);
-      K.show([E.kaxis, E.knob], s.x !== 0 || s.lever !== 10); LIB.moveTo(E.knob, kx(s.x), 0);
-      const legend = [];
-      if (s.show) legend.push({mark: 'dot', col: COL.PINK, label: 'the Italian place, a 7'});
-      if (s.x > 0) legend.push({mark: 'dot', col: shade(0.9), label: 'a new place: darker is better'});
-      if (s.x > 0) legend.push({mark: 'dot', col: COL.PURPLE, label: 'trying somewhere new'});
-      return {counts: [avg(Math.min(s.x, s.lever), s.lever).toFixed(1)], show: s.count, legend, slider: s.lever !== 10};
-    }};
-};
+
 
 
 
@@ -2023,51 +1758,7 @@ LIB.sims['marginal-value-theorem'] = () => {
 // fixed by a seeded draw (friends' spread σ, the lever). If you tell them your guess first, each friend's guess becomes
 // (1 − a)·own + a·yours, a the drag. The average of four guesses misses by the mean of the four misses. One counter: the average
 // miss, in pounds, of whatever you go with.
-LIB.sims['wisdom-of-crowds'] = () => {
-  const {COL, rng, gauss, clamp, el} = LIB, K = LIB.kit;
-  const F = 10, YOU = 12;
-  const ex = K.lin(-40, 40, 100, 620), RX0 = 690, RX1 = 930, RY = 250, ax = K.lin(0, 1, RX0, RX1);
-  const r = rng(17), fairs = []; for (let f = 0; f < F; f++) fairs.push({you: YOU * gauss(r), fr: [gauss(r), gauss(r), gauss(r)]});
-  const friend = (fa, i, s) => (1 - s.x) * s.lever * fa.fr[i] + s.x * fa.you;
-  const avgOf = (fa, s) => (fa.you + friend(fa, 0, s) + friend(fa, 1, s) + friend(fa, 2, s)) / 4;
-  const miss = s => fairs.reduce((a, fa) => a + Math.abs(s.avg ? avgOf(fa, s) : fa.you), 0) / F;
-  let E = {};
-  return {
-    counters: [{label: 'average miss, in pounds', sub: '', col: COL.CORAL}],
-    lever: {name: 'how good your friends are at guessing', min: 6, max: 24, step: 1, fmt: v => '±' + v + ' lb'},
-    init: {x: 0, lever: 12, show: false, count: false, friends: false, avg: false},
-    track: {x0: ax(0), x1: ax(1), toX: s => ax(s.x), fromX: px => Math.round(clamp(ax.inv(px), 0, 1) * 10) / 10},
-    beats: [
-      {set: {show: true}, cap: 'each row is one fair; the dot is your guess at the pumpkin'},
-      {set: {count: true}, cap: 'on your own, you miss by 10 pounds on average'},
-      {set: {friends: true}, cap: 'three friends guess too, each on their own'},
-      {set: {avg: true}, cap: 'average the four guesses: the miss falls to 5'},
-      {set: {lever: 20}, cap: 'even if your friends guess worse than you, the four miss by only 7'},
-      {set: {x: 0.6}, cap: 'tell them your guess first and theirs drift toward it: 8'},
-      {set: {x: 1}, cap: 'if they just echo you, the average is your guess: 10'},
-      {explore: true, cap: 'four guesses beat one only if each is made alone'}],
-    probe: s => ({miss: miss(s)}),
-    build(svg) {
-      E.axis = K.axisX(svg, {x0: ex(-40), x1: ex(40), y: 392, ticks: [[ex(-32), '← too light'], [ex(0), 'true weight'], [ex(32), 'too heavy →']], size: 17});
-      E.mid = K.vline(svg, {y0: 104, y1: 392, label: '', labelY: 98});
-      E.rows = fairs.map(() => ({you: K.dots(svg, 1, 8)[0], fr: K.dots(svg, 3, 6), avg: el('rect', {width: 4, height: 18, fill: COL.CORAL}, svg)}));
-      E.aaxis = K.axisX(svg, {x0: ax(0), x1: ax(1), y: RY, ticks: [[ax(0), 'on their own'], [ax(1), 'echo you']], title: 'how much your guess sways theirs', size: 17});
-      E.knob = K.knob(svg, {y: RY, label: ''});
-    },
-    render(s) {
-      fairs.forEach((fa, f) => { const y = 122 + f * 26, R = E.rows[f];
-        LIB.moveTo(R.you, ex(clamp(fa.you, -39, 39)), y); K.paint(R.you, {fill: COL.PURPLE, vis: s.show});
-        R.fr.forEach((d, i) => { LIB.moveTo(d, ex(clamp(friend(fa, i, s), -39, 39)), y); K.paint(d, {fill: '#BDB6AF', vis: s.friends}); });
-        R.avg.setAttribute('x', ex(clamp(avgOf(fa, s), -39, 39)) - 2); R.avg.setAttribute('y', y - 9); K.show(R.avg, s.avg); });
-      LIB.moveTo(E.mid, ex(0), 0); K.show([E.axis, E.mid], s.show);
-      K.show([E.aaxis, E.knob], s.x > 0 || s.lever !== 12); LIB.moveTo(E.knob, ax(s.x), 0);
-      const legend = [];
-      if (s.show) legend.push({mark: 'dot', col: COL.PURPLE, label: 'your guess'});
-      if (s.friends) legend.push({mark: 'dot', col: '#BDB6AF', label: 'a friend\'s guess'});
-      if (s.avg) legend.push({mark: 'line', col: COL.CORAL, label: 'average of the four'});
-      return {counts: [Math.round(miss(s))], show: s.count, legend, slider: s.lever !== 12};
-    }};
-};
+
 
 
 
@@ -2328,7 +2019,7 @@ LIB.sims['informational-cascades'] = () => {
 // volunteer's dilemma (Diekmann 1985; bystander effect, Darley & Latané 1968), the plain version: thirty times the elevator
 // breaks. n neighbours notice (the drag). Reporting costs half of what a working elevator is worth to each of them, so in the mixed
 // equilibrium each reports with chance p* = 1 − (1/2)^(1/(n − 1)), and nobody reports with chance (1/2)^(n/(n − 1)). Each
-// breakdown's luck is fixed in the code. The lever is your own chance of reporting; at 100% somebody always does. One counter:
+// breakdown's luck is fixed in the code. The lever is your reporting probability; at 100% somebody always does. One counter:
 // breakdowns nobody reports.
 LIB.sims['volunteers-dilemma'] = () => {
   const {COL, clamp, el} = LIB, K = LIB.kit;
@@ -2341,7 +2032,7 @@ LIB.sims['volunteers-dilemma'] = () => {
   let E = {};
   return {
     counters: [{label: 'breakdowns nobody reports', sub: '', col: COL.CORAL}],
-    lever: {name: 'your own chance of reporting', min: 0, max: 1, step: 0.05, fmt: v => v === 0 ? 'like everyone' : Math.round(v * 100) + '%'},
+    lever: {name: 'your reporting probability', min: 0, max: 1, step: 0.05, fmt: v => v === 0 ? 'like everyone' : Math.round(v * 100) + '%'},
     init: {x: 2, lever: 0, show: false, count: false},
     track: {x0: kx(0), x1: kx(NS.length - 1), toX: s => kx(NS.indexOf(s.x)), fromX: px => NS[Math.round(clamp(kx.inv(px), 0, NS.length - 1))]},
     beats: [
@@ -2402,7 +2093,7 @@ return {show:p>=3,counts:[bad,miss],legend:[],total:(20-bad-miss)+' of 20 reimbu
 };
 
 (()=>{
-const {el,kit:K}=LIB, dark='#263640',blue='#116e97',red='#b8473c',green='#08765c',muted='#6a7379',pale='#e9edef',purple='#7055ac';
+const {el,kit:K}=LIB, dark='#263640',blue='#116e97',red='#b8473c',green='#08765c',muted='#6a7379',pale='#e9edef',purple='#7050CC';
 function lab(id,config){
  LIB.sims[id]=()=>{
  let root,cache=[],knob,idx,track;
@@ -2424,7 +2115,7 @@ function lab(id,config){
  beats:beats.map(([key,v,cap])=>key?{set:{[key]:v},cap}:{explore:true,cap}),
  build(svg){root=el('g',{class:'labplot'},svg);if(drag)knob=K.knob(svg,{y:405,label:'',labelY:385});svg.setAttribute('aria-label',config.desc)},
  render(s){idx=0;let [a,b,total]=draw(s,{txt,rect,dot,line,many});if(drag){
- const on=s.p>=drag[5];txt(78,413,on?drag[0]:'',purple,23);line(355,405,817,405,on?'#d6cfea':'transparent',7);txt(958,413,on?drag[4](s.x):'',purple,23,'end',600);
+ const on=s.p>=drag[5];txt(78,413,on?drag[0]:'',purple,drag[0].length>18?20:23);line(355,405,817,405,on?'#d6cfea':'transparent',7);txt(958,413,on?drag[4](s.x):'',purple,23,'end',600);
  LIB.moveTo(knob,track.toX(s),0);knob.style.pointerEvents=on?'auto':'none';K.show(knob,on)}
  while(cache.length>idx)cache.pop().remove();
  return {counts:[a,b],show:s.p>=config.show,total,slider:s.p>=config.open}
@@ -2474,20 +2165,20 @@ lab('revealed-taste',{
  beats:[['p',1,'You kept A. It has fewer words and groups related ideas. Which feature mattered?'],
  ['lever',2,'You kept B here. Both explanations still fit every choice.'],
  ['lever',3,'Now the cues disagree. A is shorter. B groups the ideas. Predict the choice.'],
- ['p',2,'Drag the dot to your prediction, then advance to reveal the decision.'],
- ['p',3,'You kept B. The shorter slide lost. Which rule would you use on a fourth pair?'],
- ['p',4,'Try another pair. Make your prediction before comparing the two rules.'],
+ ['p',2,'Use the purple dot to predict A or B. Advance to see the recorded choice.'],
+ ['p',3,'B won in the recorded choices. Which rule predicts a preference on a fourth pair?'],
+ ['p',4,'Use the slider to select pair 4. Drag the purple control to predict the next choice.'],
  [null,0,'Choose A or B, then try pair 4. What distinction would the assistant still need to test?']],
  draw({p,lever:v,x},{txt,rect,many,line}){
  const clean=[0,1,1,0][v-1],short=[0,1,0,1][v-1],reveal=v<=2||p===3;
  many(2,i=>{const a=82+i*461,group=i===clean,count=short===i?4:7;
  rect(a,73,416,246,group?'#e9eff4':'#eef0f2',14);rect(a+14,87,388,218,'white',9);
  txt(a+35,128,(i?'B':'A')+'   '+(count*5)+' words',dark,24);
- many(7,k=>{let y=157+k*(count===4?29:17)+(group&&k>=Math.ceil(count/2)?20:0);
+ many(7,k=>{let y=153+k*(count===4?29:17)+(group&&k>=Math.ceil(count/2)?20:0);
  rect(a+35,y,k%3===2?235:315,9,k<count?(group&&k<Math.ceil(count/2)?blue:'#8496a0'):'transparent',4)});
  txt(a+208,356,reveal?(i===clean?'Kept':''):i===x?'Your pick':'',green,24,'middle')});
  const tested=p===3?3:2,ok=x===clean;
- return[2,3,reveal?'First three choices: A, B, B':ok?'Your pick matches the grouping rule.':'Your pick matches the word-count rule.']
+ return[2,3,reveal?'First three choices: A, B, B':ok?'Grouping predicts your pick. The shorter option loses.':'Length predicts your pick. Grouping predicts the other layout.']
  }});
 //HABIT
 lab('habit-formation',{
@@ -2499,7 +2190,7 @@ lab('habit-formation',{
  ['lever',5,'Turn off the first five reminders. In this example, breakfast still cues four of those sessions.'],
  ['lever',10,'With the app off, one student starts eight times and the other starts twice.'],
  ['p',3,'The two rows model possible behaviour. Change how often the breakfast routine works without the app.'],
- [null,0,'Make both routines look perfect with reminders on. How could you tell them apart in real life?']],
+ [null,0,'Make both routines look perfect with reminders on. Which cue would you withdraw first?']],
  draw({p,lever:v,x},{txt,rect,dot,many}){
  const rank=[1,7,3,9,5,2,8,4,10,6];
  let score=[0,0];txt(82,101,'Morning',muted,24);
@@ -2534,7 +2225,7 @@ lab('delegation',{
  initial:[200,0],control:['automatic approval limit',0,200,10,x=>'$'+x],drag:['exception rule',0,2,1,x=>['None','Duplicates','Both'][x],3],
  counters:[['human reviews',blue],['exceptions paid',red]],show:2,open:3,
  beats:[['p',1,'Twenty refunds, from $10 to $200. The agent can process every request. Should it?'],
- ['p',2,'Four requests are duplicates or lack receipts. Two are below $60. Predict what a $60 limit will miss.'],
+ ['p',2,'Four requests are duplicates or lack receipts. Predict which exceptions a $60 limit will miss.'],
  ['lever',60,'A $60 limit still pays two exceptions. How many ordinary requests now wait for a person?'],
  ['p',3,'Use the exception rule to route flagged cases to a manager, regardless of amount.'],
  ['x',1,'Duplicates now go to review. Which missing receipt still gets through?'],
@@ -2624,7 +2315,7 @@ LIB.sims['independent-estimates'] = () => {
     beats: [
       {set: {show: true}, cap: "Forty projects. Each dot is your estimate of an hourly market rate, in dollars."},
       {set: {truth: true}, cap: "For this exercise the market rate is $40. Pink estimates miss by more than $5."},
-      {set: {ctl: true}, cap: "Three colleagues estimate separately. Drag the dot to weight your estimate against their average."},
+      {set: {ctl: true}, cap: "Three colleagues estimate separately. Weight your estimate against their average using the purple dot."},
       {set: {x: 0}, cap: "Give them all the weight. How often is their average off by more than $5?"},
       {set: {bench: true}, cap: "With equally precise, independent estimates, the expected squared error is lowest at equal weights."},
       {set: {x: 'best'}, cap: "Your share is 25%. Would you change it if they had all read the same memo?"},
@@ -2654,9 +2345,147 @@ LIB.sims['independent-estimates'] = () => {
     }};
 };
 </script><script>
-const guide=[["the learner", "learning systems", "what makes a system able to learn?", [["how does experience become capability?", [["models learn structure from examples", "feedback adjusts parameters"], ["useful features need not be hand-coded", "features combine across layers"], ["representations compress structure", "abstraction preserves recurrence"]], "where did behaviour come from?", "overfitting"], ["what happens when we use the model?", [["inference ≠ training", "inference applies learned structure"], ["language becomes represented structure", "tokens become distributed patterns"], ["generation is repeated prediction", "sample + append"]], "how was this produced?", "value-of-information"], ["where does “capability” come from?", [["model ≠ system", "tools determine what the agent can do"], ["weights ≠ context ≠ memory", "context supplies what it can see now"], ["action closes the feedback loop", "feedback updates action"]], "what else contributed?", "error-management"], ["when should “intelligence” transfer?", [["intelligence is jagged", "capability varies by operation"], ["surface similarity hides different jobs", "retrieve ≠ calculate ≠ plan"], ["capability depends on task × context", "missing context changes ecology"]], "should it transfer?", "task-transfer"]]], ["the analyst", "statistical thinking", "when should we expect AI prediction to work?", [["when can the past predict the future?", [["prediction exploits recurrence", "co-occurrence supplies the pattern"], ["cues differ in predictive validity", "cue validity differs"], ["pattern ≠ mechanism", "prediction can precede explanation"]], "what pattern keeps repeating?", "causal-inference"], ["which past cases should count?", [["prediction requires a reference class", "the outside view starts from how similar cases ended"], ["base rates come from classes", "class determines the base rate"], ["bigger ≠ more relevant", "sample size cannot fix mismatch"]], "which past cases most resemble this one?", "reference-classes"], ["does what we learned still apply here?", [["generalization has a boundary", "proximity supports transfer"], ["prediction weakens outside the data", "extrapolation often assumes simple continuation"], ["old cues fail in new environments", "persistence outlasts change"]], "what’s changed since those cases?", "change-detection"], ["what can the model not see?", [["missing variables create blind spots", "absent evidence does not feel absent"], ["general knowledge ≠ current state", "the model supplies general knowledge"], ["context transfer is work", "tacit context degrades across handoffs"]], "what do I know that the model can’t see?", "survivorship-bias"]]], ["the judge", "evaluation", "how do we know if an answer is good?", [["what does “good” mean?", [["quality is goal-relative", "one output can help one goal and fail another"], ["objectives organize judgment", "weights determine ranking"], ["latent goals need measures", "indicators make latent quality inferable"]], "what matters?", "noise-and-bias"], ["what happens when the measure becomes the target?", [["measures change behaviour", "optimization targets the metric"], ["specified goals ≠ intended goals", "acceptance criteria make it testable"], ["optimization searches the specification", "loopholes can satisfy the metric"]], "what represents it?", "winners-curse"], ["why does a good answer feel good?", [["fluency feels like quality", "coherence feels credible"], ["hard judgments invite easier substitutes", "easier question: “does it sound right?”"], ["credibility changes persuasion", "trustworthiness signals motive"]], "what makes it feel right?", "lens-model"], ["when does persuasion change judgment?", [["consensus changes perceived validity", "agreement reduces subjective uncertainty"], ["authority changes the weight of a claim", "authority reduces independent scrutiny"], ["visible influence can trigger resistance", "pressure increases attention to the influence attempt"]], "who influences the judgment?", "social-proof"]]], ["the forecaster", "prediction", "how certain should we be about a forecast?", [["where should a forecast begin?", [["forecasts need a starting point", "frequency informs the prior"], ["base rates depend on classification", "reclassification changes the rate"], ["stories pull us toward the inside view", "coherent narratives feel diagnostic"]], "where did I start?", "base-rates"], ["how much should new evidence move us?", [["evidence differs in diagnosticity", "diagnostic evidence separates possibilities"], ["evidence matters relative to alternatives", "how likely is it if B is true?"], ["confirmation feels like learning", "ambiguous evidence bends toward expectation"]], "how diagnostic is this?", "bayesian-updating"], ["when is a “pattern” just noise?", [["small samples exaggerate structure", "streaks invite stories"], ["extremes partly contain transient noise", "luck does not persist"], ["short runs invite false trends", "reaction can amplify noise"]], "is this signal or noise?", "law-of-small-numbers"], ["how sure should a forecast sound?", [["confidence is itself a prediction", "confidence can miscalibrate"], ["ranking ≠ calibration", "the probabilities can still be too high"], ["coherent stories compress uncertainty", "familiarity feels predictable"]], "how sure should I be?", "bus-forecast"]]], ["the critic", "expertise", "what makes judgment discerning?", [["how does experience become discernment?", [["experience changes what becomes visible", "diagnostic differences become salient"], ["experts perceive meaningful units", "experience binds recurrent patterns"], ["expertise requires informative feedback", "feedback must connect cues to outcomes"]], "what differences matter?", "learning-from-feedback"], ["what can experts know without explaining?", [["recognition can precede explanation", "several rules can fit the same choices"], ["expertise reallocates attention", "irrelevant noise fades"], ["rules compensate for weak recognition", "rules externalize criteria"]], "what can I recognize?", "revealed-taste"], ["is quality easier to recognize than describe?", [["contrast makes quality visible", "differences become perceptually salient"], ["lone options require an internal standard", "memory is noisy"], ["alternatives reshape perceived value", "relative position influences evaluation"]], "compared with what?", "comparative-judgment"], ["what happens when AI enters expertise?", [["performance ≠ capability", "the system can supply missing cognition"], ["assistance reallocates attention", "unrecommended possibilities receive less search"], ["expertise needs calibration", "familiarity can masquerade as mastery"]], "am I actually getting better?", "calibration"]]], ["the strategist", "self-regulation", "when does AI help us follow through?", [["why do our future goals lose to the present?", [["future value is discounted", "uncertainty compounds delay"], ["proximity changes preference", "immediate rewards gain weight as they approach"], ["state-dependent value", "fatigue changes effort cost"]], "what do I value over time?", "intertemporal-choice"], ["how can AI turn intentions into action?", [["wanting ≠ doing", "memory + attention fluctuate"], ["if–then plans connect cues to actions", "choose the response in advance"], ["constraints limit goal drift", "precommitment changes available options"]], "how will intention become action?", "present-bias"], ["when does AI become part of a habit loop?", [["repetition transfers control to cues", "deliberation declines with repetition"], ["small costs redirect action", "a visible next step reduces that effort"], ["offloading itself becomes habitual", "successful assistance reinforces reuse"]], "what is becoming automatic?", "habit-formation"], ["when does assistance increase agency?", [["autonomy changes motivation", "competence supports persistence"], ["perceived capability changes effort", "failure can suppress persistence"], ["control must remain learnable", "unexplained success teaches little"]], "am I becoming more capable?", "contingency-learning"]]], ["the generator", "creativity", "how does AI change human creativity?", [["where do ideas come from?", [["creativity starts with generation", "memory supplies accessible possibilities"], ["representation defines the search space", "categories hide others"], ["familiar uses anchor possibility", "successful solutions become cognitively available"]], "where am I searching?", "marginal-value-theorem"], ["what makes an idea creative?", [["creativity = novelty × usefulness", "useful without novel becomes routine"], ["novelty recombines existing elements", "distant elements create unusual combinations"], ["search distance changes originality", "remote associations are harder to retrieve"]], "is this actually creative?", "explore-and-exploit"], ["does AI expand creativity or anchor it?", [["quantity ≠ diversity", "prompts define neighborhoods"], ["examples can anchor subsequent creation", "salient structures get reused"], ["selection shapes the next generation", "selection retains a useful difference"]], "did assistance broaden or anchor me?", "design-fixation"], ["does AI make us more creative?", [["creative output ≠ creative capability", "the system supplies additional search"], ["shared sources can homogenize variation", "common inputs increase shared features"], ["creating changes creativity", "outsourced generation may weaken ownership"]], "who is becoming more creative?", "wisdom-of-crowds"]]], ["the integrator", "persuasion", "how do we reach agreement when interests differ?", [["why do agents disagree?", [["conflict hides compatible interests", "positions make opposition salient"], ["demands reveal less than motives", "interests explain why it matters"], ["distribution over outcome", "perceived unfairness can motivate costly rejection"]], "what does each side actually value?", "logrolling"], ["can AI understand the other side?", [["sociality requires modeling others", "behaviour provides imperfect evidence"], ["self-perspectives anchor social inference", "adjustment away from self is incomplete"], ["behaviour leaves informative traces", "AI can aggregate cues across interactions"]], "what does the other side know?", "screening"], ["when is conflict useful?", [["agreement can conceal disagreement", "omitted objections disappear from view"], ["what we fight about matters", "relationship conflict targets people"], ["threat changes the object of conflict", "threat shifts attention from claim to self"]], "should disagreement disappear?", "independent-estimates"], ["can AI help integrate conflicting agents?", [["intermediaries can restructure conflict", "information can be translated across perspectives"], ["fair process = accept outcomes", "consistency supports legitimacy"], ["people respond to perceived agency", "AI can obscure who authored a message or decision"]], "who is really interacting?", "ultimatum-game"]]], ["the director", "leadership", "what should a leader delegate to AI?", [["why do groups need leaders?", [["groups need coordinated direction", "information is distributed"], ["influence has different foundations", "dominance follows control + threat"], ["leaders define group circumstances", "framing directs attention"]], "where are we going?", "coordination"], ["what should leaders delegate?", [["control should match information", "autonomy permits adaptation"], ["knowledge is dispersed", "local actors possess task-specific information"], ["delegation needs a boundary", "permission defines the available actions"]], "who gets discretion?", "delegation"], ["who tells the leader they are wrong?", [["agreement creates social pressure", "visible consensus raises dissent cost"], ["status changes upward info travel", "bad news becomes costly to transmit"], ["learning requires safe voice", "speaking up exposes them earlier"]], "who can challenge the plan?", "informational-cascades"], ["who owns a human–AI decision?", [["recommendation ≠ decision", "humans define authority"], ["shared systems blur ownership", "review can diffuse ownership further"], ["authority must be explicit", "give the next decision to one owner"]], "who owns the outcome?", "volunteers-dilemma"]]]],findEl=x=>document.querySelector(x),colorsGuide=['#E22B6E','#FF6A40','#FFCF09','#0097BC','#53E0C5'],extra=findEl('#host'),step=3,$=id=>document.getElementById(id);let stageGuide;
-const messagesData=[[[["me", "is it going to be warm enough for a picnic tomorrow?"], ["them", "yes, my forecast is 24 degrees"], ["them", "my model matched every day I trained it on last month"], ["me", "great, I'll plan the picnic around your forecast"]], "does explaining the past mean you can predict the future?"], [[["me", "is this used bike on Marketplace worth $400?"], ["them", "it looks like a good deal, depending on its condition"], ["me", "it's an hour's drive away"], ["me", "I'll just have it delivered"]], "when is it worth getting more information?"], [[["me", "someone ate my lunch at work AGAIN"], ["them", "could someone have thrown it out?"], ["me", "that's the third time this month"], ["me", "help me tell the office to stop taking my food"]], "which mistake would cost you more?"], [[["me", "AI sorted my receipts by price perfectly"], ["them", "want me to file your expenses too?"], ["me", "yes, go ahead"]], "which part of filing have you tested?"], [[["me", "how can I improve my grades next semester?"], ["them", "students who sit in the front row average 5 points higher"], ["me", "front row it is"]], "would changing seats improve your grades?"], [[["me", "it’s pouring. do I need to catch the earlier bus?"], ["them", "your usual bus got you to class on time 80 times out of 100"], ["me", "I’ll take my chances and sleep in"]], "which trips would you count?"], [[["me", "Sarah wants to go to a concert with me"], ["them", "hasn't she cancelled on you a few times?"], ["me", "yeah, but she's shown up the last two times"], ["me", "I'll buy both tickets"]], "how do you know when someone's changed?"], [[["me", "some houses on my street are over 100 years old"], ["them", "the ones in your photos look solid"], ["me", "they built this street to last"]], "how well did the original houses hold up?"], [[["me", "I've got class at 9 tomorrow"], ["them", "Google Maps says it's a 20-minute drive"], ["me", "yesterday it took me 30 minutes"], ["me", "must've been traffic. I'll plan on 20 minutes"]], "how unusual was yesterday's ten-minute miss?"], [[["me", "they accepted my offer on the house!!"], ["them", "the one you wanted to flip?"], ["me", "yes! mine was the highest of five offers"], ["me", "I think I got a bargain"]], "what does winning tell you about your estimate?"], [[["me", "which of these two answers should I use?"], ["them", "the second one is more detailed and includes references"], ["me", "the second one sounds more credible. I'll use that"]], "does looking credible mean being correct?"], [[["me", "six reviews all say this place is amazing"], ["them", "they use almost the same words"], ["me", "six people can’t all be wrong"]], "how many people actually tried it?"], [[["them", "heads up, your bank flagged a $412 Amazon charge"], ["them", "it's larger than your usual purchases"], ["me", "that's probably fraud"]], "how likely is it really fraud?"], [[["me", "people say the new taco place is about three stars"], ["them", "it's excellent: easily five stars"], ["me", "really? let's book it for my birthday dinner"]], "how much should you change your mind?"], [[["me", "best taco place near me?"], ["them", "Taco Loco ★ 5.0 · 2 reviews"], ["them", "Taco Town ★ 4.1 · 600 reviews"], ["me", "I'd trust Taco Loco's higher rating"]], "how much can two reviews tell you?"], [[["me", "the app gives this bus an 80% chance of arriving between 7:25 and 7:35"], ["them", "want to set a reminder for that bus?"], ["me", "great, that settles it"]], "what should 80% look like over time?"], [[["me", "how long do avocados take to ripen?"], ["them", "usually around four days at room temperature"], ["me", "the last one I bought was ready in two"], ["me", "I'll buy them two days before the party"]], "how much should you learn from your last experience?"], [[["me", "I keep rejecting your slide designs"], ["them", "you seem to prefer less text"], ["me", "great, make that a permanent rule"]], "could another rule explain the same edits?"], [[["me", "help me choose a wine for the wedding"], ["them", "which of the two did you prefer?"], ["me", "I tried them a couple of weeks apart"], ["me", "I think I liked the first one better. let's order that"]], "is it easier to recognize a difference than remember one?"], [[["me", "can I tell everyone I'll be there between 7 and 7:30?"], ["them", "I'm 80% confident you'll arrive in that window"], ["me", "great, I'll send that"]], "how would you check that 80%?"], [[["me", "Jake owes me money"], ["them", "when's he paying you back?"], ["me", "he offered me $20 today or $30 next month"], ["me", "I'll take the $30. that's an easy decision"]], "when is it worth waiting for more?"], [[["me", "help me put together a workout routine"], ["them", "when do you want to start?"], ["me", "I've been meaning to get back to the gym for months"], ["me", "I'll start Monday"]], "why is it so much easier to commit to something tomorrow?"], [[["me", "I’ve practised every day this week"], ["them", "I reminded you every morning"], ["me", "I’ve finally made it a habit"]], "what happens without the reminder?"], [[["me", "my monstera is doing really well"], ["them", "how often do you water it?"], ["me", "every morning before work"], ["me", "remind me to keep doing that"]], "how do you know whether what you're doing makes a difference?"], [[["me", "how many cups of blueberries do I need for a pie?"], ["them", "about four cups"], ["me", "I've got three, but it's getting harder to find ripe ones on this bush"], ["me", "I'll finish picking this one before moving on"]], "when should you stop looking in the same place?"], [[["me", "where should we eat this Friday?"], ["them", "you loved that Italian place. want to go back?"], ["me", "we've got ten Fridays left in Montreal"], ["me", "let's go back to the Italian place"]], "when should you stop looking for something better?"], [[["me", "I need a name for my coffee shop"], ["them", "here are ten more names ending in “& Co.”"], ["me", "give me another ten"]], "how many different directions have you seen?"], [[["me", "there's a prize for guessing the weight of this pumpkin"], ["them", "what do you think it weighs?"], ["me", "about 80 pounds, but I'll ask my friends too"], ["me", "I'll tell them I think it's 80 pounds and see what they say"]], "would their guesses still be their own?"], [[["me", "help me make a chore schedule for my roommate and me"], ["them", "which chores do you each dislike most?"], ["me", "I hate doing dishes and she hates vacuuming"], ["me", "we'll alternate every week so it's fair"]], "can you both be better off without doing less work?"], [[["me", "why does my car insurance company let me choose my deductible?"], ["them", "the higher your deductible, the less you pay each month"], ["me", "I'm pretty confident I won't need to make a claim"], ["me", "so it's just a way to save money?"]], "what can someone's choices tell you about them?"], [[["me", "the other three agree on the hourly rate"], ["them", "did they estimate it separately?"], ["me", "they all used the same memo. let’s quote it"]], "what might have disappeared in discussion?"], [[["me", "we're playing a game in class for $20"], ["them", "how are you splitting it?"], ["me", "I get to decide, but if she says no we both get nothing"], ["me", "I'll offer her $5. it's better than nothing"]], "why might she turn down $5?"], [[["me", "nobody's dancing at my party"], ["them", "have you tried getting out there yourself?"], ["me", "I don't want to be the only one dancing"], ["me", "I'll wait until a few people get up"]], "what happens when everyone waits for someone else to go first?"], [[["me", "we’ve got 20 refund requests"], ["them", "I can process all of them"], ["me", "go ahead"]], "which ones need a person to decide?"], [[["me", "which food truck should I try?"], ["them", "the one on the left has better reviews"], ["me", "but everyone's lining up at the one on the right"], ["me", "they must know something I don't"]], "how many people actually made up their own minds?"], [[["me", "the elevator in my building is broken again"], ["them", "would you like me to draft an email to management?"], ["me", "there are over 200 people living here"], ["me", "no thanks, someone else will report it"]], "would you be more likely to report it if you lived in a smaller building?"]],activityNames=[["Learning", "Information", "Error costs", "Transfer"], ["Causation", "Relevant cases", "Change", "Missing data"], ["Judgment", "Metrics", "Credibility", "Social proof"], ["Base rates", "New evidence", "Small samples", "Confidence"], ["Feedback", "Taste", "Comparison", "Expertise"], ["Delay", "Planning", "Habits", "Agency"], ["Search", "Novelty", "Fixation", "Independence"], ["Interests", "Signals", "Dissent", "Agreement"], ["Coordination", "Delegation", "Speaking up", "Accountability"]];
-const projects=[["A support bot gets every old ticket right.", "Split the tickets by customer. Test on customers excluded from training and show five failures.", "If it misses a new customer’s wording, add a contrasting example before rollout."], ["A lead-scoring tool asks for ten fields at signup.", "Remove one field at a time and list the prospects whose follow-up would change.", "Drop a question that changes no action in the trial. Check the shorter form on new leads."], ["A returns bot rejects too many legitimate claims.", "Compare the costs of denying a valid return and approving an invalid one at three thresholds.", "Pick the threshold with the lowest total cost on reviewed claims. Route uncertain cases to a person."], ["Your assistant sorts receipts. The team wants it to approve expenses.", "Test the same receipts against the travel policy. Include a personal meal and a missing receipt.", "Sorting gets its own score. Keep approval manual until the exception cases pass."], ["Customers who see a demo renew more often.", "Sketch a randomized invitation pilot with renewal as the outcome. Keep customers who decline in their assigned group.", "Compare everyone invited with everyone assigned to the usual process before funding more demos."], ["You need a launch forecast for a campus café.", "Compare our first week with other campus openings in the same part of term. Show which sites you exclude.", "If moving one site changes the staffing decision, prepare a range of shifts."], ["A new train stop opened across from a store.", "Plot weekday forecast errors before and after opening. Keep hours and promotions visible.", "Repeated underestimates after opening justify testing a new baseline."], ["The exit survey says onboarding is easy.", "Show counts at each signup step, including people who never reached the survey.", "Watch a user attempt the step with the biggest loss before rewriting the final screen."], ["Your team disagrees about which chatbot replies are good.", "Give both reviewers the same anonymized replies twice in different orders. Flag reversals and consistent differences.", "Revise the rubric where reviewers disagree on the same example. Retest blind."], ["Agents close more tickets after a speed bonus.", "Pair closure time with reopens within seven days. Compare similar ticket types.", "If faster closure means repeat contacts, change the target before renewing the bonus."], ["The best-looking pitch deck wins every internal review.", "Put each proposal into the same plain template. Preserve the claims and hide the author.", "Rescore the evidence before bringing visual design back into the decision."], ["Six sites endorse one supplier.", "Trace each endorsement to its earliest named source. Group syndicated copies together.", "Ask for an independent reference if all six lead to one press release."], ["A founder expects 30% of trials to convert.", "Find the conversion rate for comparable plans and acquisition channels. Show the denominator.", "Use that rate as the starting forecast and record what would justify moving it."], ["One buyer says the launch price is far too high.", "Compare that buyer with our target accounts. Separate willingness to pay from available budget.", "Run a second quote with a comparable buyer before changing every price."], ["A tiny ad campaign has the best click rate.", "Show clicks, impressions and uncertainty beside each percentage. Flag the campaigns with fewer than 30 impressions.", "Give a promising small campaign another test before moving the budget."], ["The delivery app promises an 80% arrival window.", "Group completed deliveries by forecast window. Report how often actual arrivals fell inside and how wide each window was.", "Choose the narrowest window that maintains coverage on a later week."], ["A designer keeps making the same checkout error.", "Pair the last three predictions with observed user behaviour. Name one cue the designer missed.", "Make a prediction for a new recording before watching where the shopper hesitates."], ["A team keeps rejecting dense prototypes.", "Explain the last four choices two ways. Design one pair where fewer words and clearer grouping favour opposite designs.", "Choose the pair blind. Write the surviving rule into the project brief and test it again."], ["A product lead cannot explain which layout feels easier.", "Put the same copy in both layouts. Randomize their order and ask which makes the next action clearer.", "Keep the better-performing layout and record what changed in the interaction."], ["The team writes better briefs with AI. Are they learning?", "Create a new brief of equal difficulty and a scoring rubric. Withhold the worked solution.", "Compare unaided work before and after training on fresh examples."], ["An important migration keeps getting postponed.", "Split the first 15 minutes into a reversible task that produces something I can inspect.", "Finish one sample import today. Save the mapping and the first failed row."], ["A weekly report stalls whenever a number is missing.", "Write an if–then rule for missing data. Specify who gets the question and when drafting stops.", "Run the rule on an incomplete export. No invented total should reach the report."], ["A project only moves when the assistant reminds you.", "Log start times after the team meeting, alternating weeks with and without reminders.", "Keep the cue if missed starts rise without it. Record the meeting handoff either way."], ["An analyst accepts every AI recommendation.", "Ask for my forecast before showing yours. Then identify the assumption that explains our largest disagreement.", "Try the next case unaided and check whether the missed cue now changes the decision."], ["All growth ideas are variations on free shipping.", "List three reasons buyers leave checkout that do not involve shipping. Give one observation that could rule each out.", "Choose the cheapest observation that would change the next prototype."], ["You have one week to refine a scheduling tool.", "Compare three ways to reschedule a booking. Test each against the same cancellation and time-zone cases.", "After the first trials, invest the remaining sessions in the strongest approach."], ["Every proposed café name copies the first example.", "Generate lists from a location, a ritual and a sound in separate sessions. Group names by underlying idea.", "Compare distinct directions at the same list length. Keep one surprising direction for the next round."], ["Four designers use the same generated opening screen.", "Collect four independent sketches before revealing the generated design. Describe the distinct decisions each sketch makes.", "Test one overlooked idea alongside the polished draft."], ["Sales wants faster delivery. Operations wants predictable orders.", "Build two packages that trade lead time against advance volume commitments. Cost each package.", "Take both to the meeting and ask which constraint is genuinely expensive."], ["A customer insists on flexibility.", "Offer a lower fixed price and a higher flexible rate with the same service level.", "Use the chosen package to plan capacity. Confirm what drove the choice."], ["Everyone agrees on the project estimate after one meeting.", "Collect private estimates first. Preserve the most consequential disagreement in the handoff.", "Check the assumption behind the outlying estimate before you commit the date."], ["A proposed partnership looks profitable overall.", "Show each party’s payoff alongside its alternative. Flag terms either side could reasonably reject.", "Get both parties to confirm the implementation steps before treating the proposal as agreed."], ["Two teams expect the other to release an update.", "Draft a release checklist with one owner, one trigger and a rollback condition for each step.", "Run a dry handoff. Each owner should know exactly when to act."], ["The service team wants automatic refunds.", "Draft an approval rule with a dollar cap, duplicate check and missing-receipt exception. Prepare five boundary cases.", "Test a duplicate below the cap and a valid claim exactly at it. Keep exceptions in a human queue."], ["The first speaker sets every launch forecast.", "Record forecasts independently before the meeting. Separate observations from repeated claims.", "Ask the person with the strongest contrary evidence to speak before the vote."], ["Two reviewers assume someone else owns a warning.", "Write a handoff with the last verified state, one accountable owner and an escalation deadline.", "Simulate a missed acknowledgement. Confirm who receives the next alert."]],closing=[["AI is a learned predictor in a system", [["learn", "extract useful structure", "where did behaviour come from?"], ["generate", "predict from representations", "how was this produced?"], ["augment", "combine models, harnesses, and tools", "what else contributed?"], ["diagnose", "match capability to task and context", "should it transfer?"]]], ["trust structural resemblance", [["match", "find recurring structure", "what pattern keeps repeating?"], ["compare", "choose relevant cases", "which past cases most resemble this one?"], ["transfer", "ask whether patterns still apply", "what’s changed since those cases?"], ["contextualize", "supply what AI cannot see", "what do I know that the model can’t see?"]]], ["judgment constructs value", [["define", "decide what good means", "what matters?"], ["specify", "align measures with goals", "what represents it?"], ["separate", "distinguish quality from appearance", "what makes it feel right?"], ["persuade", "recognize social influence on judgment", "who influences the judgment?"]]], ["belief should move with evidence", [["start", "use sensible priors", "where did I start?"], ["update", "weight diagnostic evidence", "how diagnostic is this?"], ["separate", "distinguish signal from noise", "is this signal or noise?"], ["calibrate", "match confidence to evidence", "how sure should I be?"]]], ["expertise is learned discrimination", [["learn", "tune attention to diagnostic structure", "what differences matter?"], ["recognize", "use calibrated pattern knowledge", "what can I recognize?"], ["compare", "make quality perceptible", "compared with what?"], ["calibrate", "distinguish performance from expertise", "am I actually getting better?"]]], ["AI can regulate without improvement", [["value", "understand present–future conflict", "what do I value over time?"], ["structure", "convert intentions into action", "how will intention become action?"], ["shape", "design cues and habits", "what is becoming automatic?"], ["empower", "use assistance to increase agency", "am I becoming more capable?"]]], ["creativity requires search", [["frame", "define the space being searched", "where am I searching?"], ["combine", "produce useful novelty", "is this actually creative?"], ["explore", "escape conceptual attractors", "did assistance broaden or anchor me?"], ["develop", "distinguish better output from greater creativity", "who is becoming more creative?"]]], ["AI and the social ecology", [["uncover", "separate positions from interests", "what does each side actually value?"], ["model", "understand other minds", "what does the other side know?"], ["challenge", "preserve useful disagreement", "should disagreement disappear?"], ["integrate", "use process to create workable agreement", "who is really interacting?"]]], ["AI intelligence + leadership agency", [["orient", "create shared direction", "where are we going?"], ["empower", "distribute useful autonomy", "who gets discretion?"], ["listen", "preserve dissent + bad news", "who can challenge the plan?"], ["own", "make authority explicit", "who owns the outcome?"]]]],roleName="AI";
+(()=>{
+const {el,kit:K}=LIB, dark='#263640',blue='#116e97',red='#b8473c',green='#08765c',muted='#6a7379',pale='#e9edef',purple='#7050CC';
+function lab(id,config){
+ LIB.sims[id]=()=>{
+ let root,cache=[],knob,idx,track;
+ const {control,counters,beats,initial,draw,drag}=config;
+ function node(tag,attrs,content){
+  let e=cache[idx];if(!e||e.tagName!==tag){if(e)e.remove();e=cache[idx]=el(tag,{},root)}
+  idx++;for(const [k,v] of Object.entries(attrs))if(e.getAttribute(k)!==String(v))e.setAttribute(k,v);
+  if(content!==undefined)e.textContent=content;return e
+ }
+ const txt=(x,y,str,fill=dark,size=24,anchor='start',bold=500)=>node('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':bold,'font-family':'IBM Plex Sans, sans-serif'},str),
+ rect=(x,y,width,height,fill=pale,rx=9)=>node('rect',{x,y,width,height,fill,rx}),
+ dot=(cx,cy,r,fill)=>node('circle',{cx,cy,r,fill}),
+ line=(x1,y1,x2,y2,stroke=pale,width=3)=>node('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'});
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ if(drag){const [,min,max,step]=drag;track={x0:355,x1:817,toX:s=>355+462*(s.x-min)/(max-min),fromX:x=>min+step*Math.round((x-355)*(max-min)/(462*step))}}
+ return {init:{p:0,lever:initial[0],x:initial[1]||0},track,
+ counters:counters.map(([label,col],i)=>({label,col:col||[blue,green][i]})),
+ lever:{name:control[0],min:control[1],max:control[2],step:control[3],fmt:control[4]||String},
+ beats:beats.map(([key,v,cap])=>key?{set:{[key]:v},cap}:{explore:true,cap}),
+ build(svg){root=el('g',{class:'labplot'},svg);if(drag)knob=K.knob(svg,{y:405,label:'',labelY:385});svg.setAttribute('aria-label',config.desc)},
+ render(s){idx=0;let [a,b,total]=draw(s,{txt,rect,dot,line,many});if(drag){
+ const on=s.p>=drag[5];txt(78,413,on?drag[0]:'',purple,drag[0].length>18?20:23);line(355,405,817,405,on?'#d6cfea':'transparent',7);txt(958,413,on?drag[4](s.x):'',purple,23,'end',600);
+ LIB.moveTo(knob,track.toX(s),0);knob.style.pointerEvents=on?'auto':'none';K.show(knob,on)}
+ while(cache.length>idx)cache.pop().remove();
+ return {counts:[a,b],show:s.p>=config.show,total,slider:s.p>=config.open}
+ }};
+ }
+}
+
+function bars({txt,rect},heading,labels,values,max){
+ txt(77,103,heading,dark,26);
+ labels.forEach((name,i)=>{let n=values[i],y=145+76*i,c=[blue,green,purple][i];
+ txt(80,y+29,name,dark,24);rect(335,y,490,38,pale,7);rect(335,y,Math.max(0,490*n/max),38,c,7);
+ txt(960,y+29,n===-2?'?':n<0?'Out':+n.toFixed(1),n<0?muted:c,26,'end',600)});
+}
+lab('next-token',{
+desc:'A small fixed table of next-word probabilities. Changing one word selects a new row.',
+initial:[25,0],control:['random draw',1,100,1,x=>x+' / 100'],drag:['add a word',0,1,1,x=>x?'Yes':'No',2],show:1,open:2,
+beats:[['p',1,'A toy model has two ways to continue “Please”. Predict which it will pick on draw 25.'],
+['p',2,'Draws 1–70 select “send”. Append that word with the purple control.'],
+['x',1,'The context now reads “Please send”. A different row supplies the next word.'],
+['lever',85,'Replay the same draw at each step. Draw 85 first selects “check”, changing the second row too.'],
+[null,0,'Switch between one and two steps. Which probabilities had to be retrained?']],
+draw({x,lever:v},{rect,txt}){
+ const a=v<=70,b=x?(a?40:90):70,L=x?(a?'a':'the'):'send',R=x?(a?'the':'my'):'check',ctx=x?'Please '+(a?'send':'check'):'Please';
+ txt(82,114,ctx+' …',dark,34);txt(951,110,'Fixed probability table',muted,22,'end');
+ rect(90,176,b*8.5,71,blue);rect(90+b*8.5,176,(100-b)*8.5,71,green);
+ txt(90+b*4.25,220,L+' '+b+'%','white',21,'middle');txt(940-(100-b)*4.25,220,R+' '+(100-b)+'%','white',20,'middle');
+ rect(90+(v-.5)*8.5-2,155,4,112,purple);txt(90,330,'Result    '+ctx+' '+(v<=b?L:R),dark,31);
+ return [b,100-b,'Illustrative sampling. Same draw reused to compare paths.']
+},counters:[['first option (%)'],['second option (%)']]});
+// SYSTEM
+
+lab('system-access',{
+desc:'A stock assistant uses a cached count, an inventory lookup and a reservation check.',
+initial:[0,4],control:['tools enabled',0,2,1,v=>['Cache only','Stock lookup','Also check holds'][v]],drag:['units on hold',0,6,1,x=>x,2],show:1,open:2,
+beats:[['p',1,'The assistant remembers ten units. Six are on the shelf. How many can it promise?'],
+['p',2,'Four of the six are reserved. Predict the error if we connect only the stock lookup.'],
+['lever',1,'The stock lookup corrects the old count. It still includes reserved units.'],
+['lever',2,'A second tool subtracts holds. The model itself has stayed fixed.'],
+[null,0,'Make a stock lookup look sufficient. Then change the holds. What should the handoff record?']],
+draw({lever:v,x},{rect,txt,many}){
+ let a=[10,6,6-x][v];['Promised','On shelf','Available'].forEach((name,i)=>{let y=86+i*96;txt(80,y+40,name,dark,27);
+ many(10,k=>rect(270+64*k,y,54,58,k<[a,6,6-x][i]?(i===0&&k>=6-x?red:i===2?green:blue):pale));
+ txt(958,y+40,[a,6,6-x][i],dark,27,'end')});return[a,a-6+x,'Red units are promised to two customers or already gone.']
+},counters:[['promised'],['overcommitted',red]]});
+// GOAL
+
+lab('quality-weights',{
+ desc:'The same three support replies are ranked by speed and completeness.',
+ initial:[80,0],control:['weight on speed',0,100,5,v=>v+'%'],drag:['require full answer',0,1,1,v=>v?'Yes':'No',2],show:1,open:2,
+ beats:[['p',1,'A quick reply scores 10 for speed and 2 for completeness. Which reply is best?'],
+ ['p',2,'The score averages both ratings, weighted 80% toward speed. Predict what a technical support lead would change.'],
+ ['lever',20,'At 20% speed, a detailed answer wins. No reply changed.'],
+ ['lever',80,'Return to the original priorities. What if completeness is a requirement?'],
+ ['x',1,'Only a 10 for completeness now qualifies. A hard requirement behaves differently from a weight.'],
+ [null,0,'Remove the requirement and find a weight where the balanced reply wins. Which decision needs a hard limit?']],
+ draw({lever:v,x},g){let c=[2,7,10],s=[10,7,3],a=s.map((z,i)=>(z*v+c[i]*(100-v))/100),r=a.map((n,i)=>x&&c[i]<10?-1:n);bars(g,'Reply             speed / completeness',['Quick        10 / 2','Balanced    7 / 7','Detailed      3 / 10'],r,10);return [v,100-v,'Highest eligible score: '+['Quick','Balanced','Detailed'][r.indexOf(Math.max(...r))]]},
+ counters:[['speed (%)'],['completeness (%)']]});
+// TARGET
+
+lab('metric-gaming',{
+ desc:'Twenty real problems. Closing tickets without resolving them produces repeat contacts.',
+ initial:[0,10],control:['premature closures',0,12,1],drag:['reopened out of 12',0,12,1,x=>x,2],open:2,show:1,
+ beats:[['p',1,'Eight of twenty problems are solved. The bonus counts tickets closed today.'],
+ ['p',2,'A shortcut marks unresolved tickets closed. Predict what the dashboard will show.'],
+ ['lever',12,'The team now reports 100% closed. Eight problems are still the only ones actually solved.'],
+ ['x',3,'Only three customers return. Does silence mean the other nine received help?'],
+ [null,0,'Make the dashboard look perfect without solving another case. What independent check would catch this?']],
+ draw({lever:v,x},g){let again=Math.round(v*x/12);bars(g,'Twenty support cases',['Closed','Solved','Reopened'],[8+v,8,again],20);return[8+v,8,(v-again)+' unresolved closures produced no repeat contact.']},
+ counters:[['reported closed'],['actually solved']]});
+// CAPABILITY
+
+lab('unaided-transfer',{
+ desc:'Practice with a copilot compared with an independent test on fresh, equally difficult tasks.',
+ initial:[0,2],control:['extra correct with help',0,8,1],drag:['retained gains',0,8,1,x=>x+' / 8',2],show:1,open:2,
+ beats:[['p',1,'A developer solves 10 of 20 debugging tasks alone. Predict how many a copilot might add.'],
+ ['lever',8,'With assistance, the score rises to 18. What do we know about the developer alone?'],
+ ['p',2,'A fresh unaided test shows two retained gains in this example. The other six needed the tool.'],
+ ['x',8,'The same assisted score could also accompany complete transfer.'],
+ [null,0,'Keep the assisted score at 18. Create two different unaided scores. Which test distinguishes them?']],
+ draw({lever:v,x,p},g){let n=10+Math.round(v*x/8);bars(g,'Correct diagnoses out of 20',['Before','With AI','Later, alone'],[10,10+v,p===1?-2:n],20);return[10+v,p===1?'?':n,p===1?'Transfer has not been measured.':'Illustrative outcomes on matched tasks.']},
+ counters:[['with assistance'],['later, alone']]});
+// CREATIVE
+
+lab('creative-selection',{
+ desc:'Four app ideas rated for novelty and usefulness. A prototype must satisfy both criteria.',
+ initial:[9,2],control:['minimum novelty',1,10,1],drag:['minimum usefulness',1,10,1,x=>x,2],show:2,open:2,
+ beats:[['p',1,'Four scheduling prototypes. The most novel idea uses a musical calendar. Which would you try?'],
+ ['p',2,'The team requires novelty of at least 9 and usefulness of at least 2. Only one concept passes.'],
+ ['x',7,'Now require usefulness of 7. Does any idea clear both thresholds?'],
+ ['lever',6,'Relax novelty to 6. Which prototype should the team test with a customer?'],
+ [null,0,'Find a combination that admits a familiar solution. What would a real user test have to establish?']],
+ draw({lever:v,x,p},{txt,rect}){let a=[[2,10],[6,8],[8,5],[10,2]],ok=0;
+ ['Calendar','Swap queue','Time auction','Music cues'].forEach((name,i)=>{let y=137+i*61,pass=a[i][0]>=v&&a[i][1]>=x;ok+=+pass;
+ txt(74,y,name,dark,24);a[i].forEach((n,k)=>{rect(301+305*k,y-22,203,24,pale);rect(301+305*k,y-22,n*20.3,24,k?green:blue);txt(520+305*k,y,n,dark,23)});
+ txt(961,y,p===1?'':pass?'Test':'Hold',pass?green:muted,23,'end')});
+ txt(300,82,'Novelty',blue,22);txt(605,82,'Usefulness',green,22);return[ok,4-ok,'Illustrative ratings. Both minimums must be met.']},counters:[['test next'],['hold']]});
+// HOMOGENEITY
+
+lab('shared-examples',{
+ desc:'Eight designers each propose one concept. A common reference may improve each draft while reducing diversity.',
+ initial:[0,2],control:['designers copying one seed',0,8,1],drag:['quality gain per copy',0,3,1,x=>'+'+x,2],show:1,open:2,
+ beats:[['p',1,'Eight designers start from eight distinct premises. Each first draft scores 6 out of 10.'],
+ ['p',2,'Suppose a shared example adds two points for polish. Everyone who copies it adopts the same new premise.'],
+ ['lever',4,'Four designers use the example. Average polish rises. How many premises survive?'],
+ ['lever',8,'Every draft improves individually. The team has only one premise left to explore.'],
+ [null,0,'Can the team average at least 7 and keep five premises? What would you ask each designer to generate alone?']],
+ draw({lever:v,x},{txt,rect,many}){txt(80,104,'Designers',muted,22);txt(80,217,'Premise',muted,22);txt(80,324,'Polish',muted,22);many(8,i=>{let a=272+i*90;txt(a,104,i+1,dark,23,'middle');rect(a-34,151,68,108,i<v?'#ede7fa':'#dceff5');txt(a,221,i<v?'S':'ABCDEFGH'[i],i<v?purple:blue,37,'middle');txt(a,324,i<v?6+x:6,dark,28,'middle')});return [+(6+v*x/8).toFixed(2),8-v+(v>0?1:0),'S is the shared example. The gain is an assumption you can change.']},
+ counters:[['mean polish / 10'],['distinct premises']]});
+
+})();
+for (const [id,ask] of Object.entries({"overfitting": "Increase weather noise. Does fitting every training day still minimize error on new days?", "task-transfer": "Can a price cutoff prevent both mistakes? Which decision needs information beyond the amount?", "causal-inference": "Set the seat effect to zero. Can self-selection alone make the front row look better?", "reference-classes": "Add dry days until the late rate falls below 30%. Which estimate belongs in today’s forecast?", "change-detection": "Increase the cost of trusting too early. How much evidence should trigger a change?", "survivorship-bias": "Speed up the loss of weak houses. Does the surviving sample describe the whole neighbourhood?", "lens-model": "Make polish unrelated to accuracy. Which cue would you trust when an AI reply sounds convincing?", "social-proof": "Compare one 90% accurate reviewer with two independent 75% reviewers. Why can they tie?", "base-rates": "Hold the alert rule fixed. What happens to the share of true alerts when fraud becomes rare?", "bayesian-updating": "Test several weights on the AI estimate. Which minimizes error here? What would justify that weight on new cases?", "law-of-small-numbers": "Change the number of reviews per restaurant. Which extreme ratings survive when the sample grows?", "bus-forecast": "Narrow the interval while keeping at least 32 of 40 buses inside. How does route variability limit you?", "learning-from-feedback": "Make ripening less predictable. Should yesterday’s avocado have more or less influence on tomorrow’s guess?", "revealed-taste": "Predict which rule wins on pair 4. What new pair could distinguish a taste for grouping from a taste for colour?", "comparative-judgment": "Make the wines more alike. Does immediate comparison matter more? Try the same test with two drafts.", "intertemporal-choice": "Make repayment more reliable. How long is it worth waiting? Which part of waiting here is risk?", "present-bias": "Vary the pull of an immediate reward. Can excessive commitment make the plan worse?", "habit-formation": "Remove the reminders. How would you test which routine has become self-sustaining?", "contingency-learning": "Compare days with and without watering. How would you test the contribution of AI to your own work?", "marginal-value-theorem": "Increase the travel time. When should you switch patches? What does starting a new idea cost?", "design-fixation": "Can five names span more patterns than ten? Compare different seeds at a fixed list length.", "logrolling": "Make both people dislike the same chore. What happens to the potential gain from trading?", "screening": "Increase the discount. When does everyone choose the same plan, so the choice tells you little?", "independent-estimates": "Increase shared error. Should your independent estimate get more weight when the team agrees?", "ultimatum-game": "Change how strongly people dislike unfairness. Would an AI maximizing your share anticipate refusals?", "coordination": "Make guests more hesitant. How many people must move together before the rest join?", "delegation": "Get to four reviews and zero flagged refunds paid. What if a flag misses a duplicate?", "informational-cascades": "Vary hint accuracy and the lead people copy. Can public agreement still hide better private evidence?", "volunteers-dilemma": "Change your reporting policy. What should a team assign explicitly when everyone sees the same alert?"})){
+ const original=LIB.sims[id];LIB.sims[id]=()=>{const sim=original();sim.beats[sim.beats.length-1].cap=ask;return sim};
+}
+
+const guide=[["the learner", "learning systems", "what makes a system able to learn?", [["how does experience become capability?", [["models learn structure from examples", "feedback adjusts parameters"], ["useful features need not be hand-coded", "features combine across layers"], ["representations compress structure", "we recognize new examples by shared features"]], "where did behaviour come from?", "overfitting"], ["what happens when we use the model?", [["inference ≠ training", "inference uses what the model learned"], ["the model represents language with numbers", "tokens become distributed patterns"], ["generation is repeated prediction", "sample + append"]], "how was this produced?", "next-token"], ["where does “capability” come from?", [["model ≠ system", "tools determine what the agent can do"], ["weights ≠ context ≠ memory", "context supplies what it can see now"], ["action closes the feedback loop", "feedback updates action"]], "what else contributed?", "system-access"], ["when should “intelligence” transfer?", [["similar tasks can require different skills", "similar tasks can require different steps"], ["similar tasks can require different reasoning", "retrieve ≠ calculate ≠ plan"], ["capability depends on task × context", "missing facts can change which strategy works"]], "should it transfer?", "task-transfer"]]], ["the analyst", "statistical thinking", "when should we expect AI prediction to work?", [["when can the past predict the future?", [["prediction depends on repeating patterns", "some events regularly occur together"], ["some cues predict outcomes better", "cue validity differs"], ["pattern ≠ mechanism", "prediction can precede explanation"]], "what pattern keeps repeating?", "causal-inference"], ["which past cases should count?", [["prediction requires a reference class", "the outside view starts from how similar cases ended"], ["base rates come from classes", "class determines the base rate"], ["bigger ≠ more relevant", "sample size cannot fix mismatch"]], "which past cases most resemble this one?", "reference-classes"], ["does what we learned still apply here?", [["generalization has a boundary", "proximity supports transfer"], ["prediction weakens outside the data", "extrapolation often assumes simple continuation"], ["what worked before may stop working", "conditions can change faster than we adapt"]], "what’s changed since those cases?", "change-detection"], ["what can the model not see?", [["missing variables create blind spots", "we may overlook information we never received"], ["general knowledge ≠ current state", "the model supplies general knowledge"], ["others may lack facts you take for granted", "important details can be lost between people"]], "what do I know that the model can’t see?", "survivorship-bias"]]], ["the judge", "evaluation", "how do we know if an answer is good?", [["what does “good” mean?", [["what counts as good depends on the goal", "one output can help one goal and fail another"], ["our priorities determine what we choose", "weights determine ranking"], ["some qualities are hard to measure directly", "grades help us estimate how much someone learned"]], "what am I trying to achieve?", "quality-weights"], ["what happens when the measure becomes the target?", [["measures change behaviour", "optimization targets the metric"], ["what we ask for ≠ what we want", "people often infer what we meant"], ["a higher score can hide a missed goal", "loopholes can satisfy the metric"]], "how would I know if I succeeded?", "metric-gaming"], ["why does a good answer feel good?", [["fluency feels like quality", "coherence feels credible"], ["we sometimes answer an easier question", "easier question: “does it sound right?”"], ["credibility changes persuasion", "we consider whether the source is honest"]], "why does this answer seem convincing?", "lens-model"], ["when does persuasion change judgment?", [["independent agreement tells us more", "people also copy one another"], ["we give more weight to what experts say", "authority reduces independent scrutiny"], ["visible influence can trigger resistance", "pressure can make persuasion more obvious"]], "whose judgment am I relying on?", "social-proof"]]], ["the forecaster", "prediction", "how certain should we be about a forecast?", [["where should a forecast begin?", [["forecasts need a starting point", "start with how often it usually happens"], ["the group you choose sets the base rate", "reclassification changes the rate"], ["stories pull us toward the inside view", "a convincing story can seem predictive"]], "what usually happens?", "base-rates"], ["how much should new evidence move us?", [["some evidence tells us more than the rest", "diagnostic evidence separates possibilities"], ["useful evidence separates explanations", "how likely is this if I’m wrong?"], ["confirmation feels like learning", "we read unclear evidence to fit our beliefs"]], "how much should I change my estimate?", "bayesian-updating"], ["when is a “pattern” just noise?", [["small samples give more extreme results", "streaks invite stories"], ["extreme results often involve luck", "luck does not persist"], ["short runs invite false trends", "reacting too soon can make things worse"]], "could this have happened by chance?", "law-of-small-numbers"], ["how sure should a forecast sound?", [["confidence is itself a prediction", "we can be too confident or too cautious"], ["ranking ≠ calibration", "the probabilities can still be too high"], ["convincing stories can make us too certain", "familiarity feels predictable"]], "how often am I right when this sure?", "bus-forecast"]]], ["the critic", "expertise", "what makes judgment discerning?", [["how does experience become discernment?", [["experience changes what we notice", "we notice differences that matter"], ["experts recognize familiar patterns", "repeated combinations become familiar"], ["expertise requires informative feedback", "feedback must connect cues to outcomes"]], "what feedback am I getting?", "learning-from-feedback"], ["what can experts know without explaining?", [["recognition can precede explanation", "several rules can fit the same choices"], ["experts learn what to expect", "familiar situations become predictable"], ["rules compensate for weak recognition", "rules make the requirements explicit"]], "what am I noticing that I used to miss?", "revealed-taste"], ["is quality easier to recognize than describe?", [["contrast makes quality visible", "differences become easier to notice"], ["judging one option requires a standard", "memory is noisy"], ["alternatives reshape perceived value", "relative position influences evaluation"]], "what am I comparing this with?", "comparative-judgment"], ["what happens when AI enters expertise?", [["performance ≠ capability", "AI can do parts of the thinking for us"], ["AI suggestions change what we notice", "we may overlook alternatives AI leaves out"], ["expertise needs calibration", "we may mistake familiarity for skill"]], "can I do this without help?", "unaided-transfer"]]], ["the strategist", "self-regulation", "when does AI help us follow through?", [["why do our future goals lose to the present?", [["we often value a reward less if we wait", "a promised reward may never arrive"], ["timing can change what we want", "rewards can matter more as they get closer"], ["what we need affects what we value", "the same task feels harder when we’re tired"]], "what do I want now and later?", "intertemporal-choice"], ["how can AI turn intentions into action?", [["wanting ≠ doing", "memory + attention fluctuate"], ["decide in advance when and how to act", "choose what you will do when it occurs"], ["limits can help us stick to a plan", "we decide in advance which options to remove"]], "when exactly will I act?", "present-bias"], ["when does AI become part of a habit loop?", [["familiar cues can trigger automatic actions", "we spend less time deciding what to do"], ["small costs redirect action", "a visible next step reduces that effort"], ["offloading itself becomes habitual", "successful assistance reinforces reuse"]], "what am I doing automatically?", "habit-formation"], ["when does assistance increase agency?", [["autonomy changes motivation", "competence supports persistence"], ["belief in success affects how hard we try", "failure can suppress persistence"], ["we need to see how our choices matter", "a hint lets us try the next step"]], "what happens when I remove the assistance?", "contingency-learning"]]], ["the generator", "creativity", "how does AI change human creativity?", [["where do ideas come from?", [["we can only choose ideas we think of", "familiar ideas come to mind first"], ["how we frame a problem shapes our options", "the same wording can hide other options"], ["familiar uses can limit our imagination", "we quickly recall what worked"]], "could I describe this problem differently?", "marginal-value-theorem"], ["what makes an idea creative?", [["creativity = novelty × usefulness", "a useful idea can already be familiar"], ["new ideas often combine familiar things", "distant elements create unusual combinations"], ["unusual connections can spark new ideas", "remote associations are harder to retrieve"]], "what could I combine?", "creative-selection"], ["does AI expand creativity or anchor it?", [["quantity ≠ diversity", "how we ask affects which ideas we get"], ["examples can anchor subsequent creation", "we tend to reuse those features"], ["selection shapes the next generation", "selection retains a useful difference"]], "are these genuinely different ideas?", "design-fixation"], ["does AI make us more creative?", [["creative output ≠ creative capability", "AI suggests ideas we hadn’t considered"], ["better individual work can mean less variety", "each person may improve their work"], ["creating can build confidence", "AI ideas may feel less like our own"]], "am I becoming more creative myself?", "shared-examples"]]], ["the integrator", "persuasion", "how do we reach agreement when interests differ?", [["why do agents disagree?", [["people in conflict can share goals", "demands make differences obvious"], ["a demand may hide the reason behind it", "interests explain why it matters"], ["people care about who gets what", "people may reject a deal that feels unfair"]], "what matters to each person?", "logrolling"], ["can AI understand the other side?", [["we infer what others think and want", "behaviour gives us clues about intentions"], ["we start from our own point of view", "we underestimate how differently others think"], ["behaviour can reveal priorities", "AI can spot patterns across conversations"]], "what might I be misunderstanding?", "screening"], ["when is conflict useful?", [["dissent can reveal overlooked options", "dissent can prompt us to consider alternatives"], ["what we fight about matters", "relationship conflict targets people"], ["disagreement can become personal", "threat shifts attention from claim to self"]], "what could the disagreement reveal?", "independent-estimates"], ["can AI help integrate conflicting agents?", [["a third party can reframe a disagreement", "a mediator can explain each side’s concerns"], ["a fair process can increase acceptance", "people expect the same rules for everyone"], ["people care who made the decision", "AI can make it unclear who wrote a message"]], "would both sides accept this solution?", "ultimatum-game"]]], ["the director", "leadership", "what should a leader delegate to AI?", [["why do groups need leaders?", [["groups need to agree on what to do", "different people know different things"], ["influence has different foundations", "people may obey those who can punish them"], ["leaders help groups interpret events", "framing directs attention"]], "what are we trying to accomplish?", "coordination"], ["what should leaders delegate?", [["let people who know the situation decide", "autonomy permits adaptation"], ["no one knows everything", "frontline staff know details leaders may miss"], ["specify what someone is allowed to do", "permission defines the available actions"]], "what should I delegate?", "delegation"], ["who tells the leader they are wrong?", [["agreement creates social pressure", "it’s hard to speak up when everyone agrees"], ["power can make bad news harder to hear", "reporting problems can carry personal costs"], ["people need to feel safe reporting mistakes", "speaking up reveals mistakes sooner"]], "who will tell me if I’m wrong?", "informational-cascades"], ["who owns a human–AI decision?", [["recommendation ≠ decision", "people decide what AI is allowed to do"], ["shared decisions can blur responsibility", "each reviewer may assume others checked"], ["name who makes the next decision", "name the person responsible"]], "who is responsible for the result?", "volunteers-dilemma"]]]],findEl=x=>document.querySelector(x),colorsGuide=['#E22B6E','#FF6A40','#FFCF09','#0097BC','#53E0C5'],extra=findEl('#host'),step=3,$=id=>document.getElementById(id);let stageGuide;
+const messagesData=[[[["me", "is it going to be warm enough for a picnic tomorrow?"], ["them", "yes, my forecast is 24 degrees"], ["them", "my model matched every day I trained it on last month"], ["me", "great, I'll plan the picnic around your forecast"]], "does explaining the past mean you can predict the future?"], [[["me", "I’m writing a message. Finish “Please …”"], ["them", "send"], ["me", "did I just teach you a new word?"]], "what changed when the output became input?"], [[["me", "can we promise ten units for Friday?"], ["them", "the last report says ten are in stock"], ["me", "great, tell the customer"]], "which source would actually establish availability?"], [[["me", "AI sorted my receipts by price perfectly"], ["them", "want me to file your expenses too?"], ["me", "yes, go ahead"]], "which part of filing have you tested?"], [[["me", "how can I improve my grades next semester?"], ["them", "students who sit in the front row average 5 points higher"], ["me", "front row it is"]], "would changing seats improve your grades?"], [[["me", "it’s pouring. do I need to catch the earlier bus?"], ["them", "your usual bus got you to class on time 80 times out of 100"], ["me", "I’ll take my chances and sleep in"]], "which trips would you count?"], [[["me", "Sarah wants to go to a concert with me"], ["them", "hasn't she cancelled on you a few times?"], ["me", "yeah, but she's shown up the last two times"], ["me", "I'll buy both tickets"]], "how do you know when someone's changed?"], [[["me", "some houses on my street are over 100 years old"], ["them", "the ones in your photos look solid"], ["me", "they built this street to last"]], "how well did the original houses hold up?"], [[["me", "which customer reply is best?"], ["them", "this one is the fastest"], ["me", "send that one"]], "what has to be true for speed to count as quality?"], [[["me", "our team closed every ticket today"], ["them", "twelve were closed without a solution"], ["me", "at least we hit the target"]], "what did the bonus reward?"], [[["me", "which of these two answers should I use?"], ["them", "the second one is more detailed and includes references"], ["me", "the second one sounds more credible. I'll use that"]], "does looking credible mean being correct?"], [[["me", "six reviews all say this place is amazing"], ["them", "they use almost the same words"], ["me", "six people can’t all be wrong"]], "how many people actually tried it?"], [[["them", "heads up, your bank flagged a $412 Amazon charge"], ["them", "it's larger than your usual purchases"], ["me", "that's probably fraud"]], "how likely is it really fraud?"], [[["me", "people say the new taco place is about three stars"], ["them", "it's excellent: easily five stars"], ["me", "really? let's book it for my birthday dinner"]], "how much should you change your mind?"], [[["me", "best taco place near me?"], ["them", "Taco Loco ★ 5.0 · 2 reviews"], ["them", "Taco Town ★ 4.1 · 600 reviews"], ["me", "I'd trust Taco Loco's higher rating"]], "how much can two reviews tell you?"], [[["me", "the app gives this bus an 80% chance of arriving between 7:25 and 7:35"], ["them", "want to set a reminder for that bus?"], ["me", "great, that settles it"]], "what should 80% look like over time?"], [[["me", "how long do avocados take to ripen?"], ["them", "usually around four days at room temperature"], ["me", "the last one I bought was ready in two"], ["me", "I'll buy them two days before the party"]], "how much should you learn from your last experience?"], [[["me", "I keep rejecting your slide designs"], ["them", "you seem to prefer less text"], ["me", "great, make that a permanent rule"]], "could another rule explain the same edits?"], [[["me", "help me choose a wine for the wedding"], ["them", "which of the two did you prefer?"], ["me", "I tried them a couple of weeks apart"], ["me", "I think I liked the first one better. let's order that"]], "is it easier to recognize a difference than remember one?"], [[["me", "my debugging score went from ten to eighteen"], ["them", "you had the copilot on for the second set"], ["me", "I’ve nearly doubled my skill"]], "how could you separate help from learning?"], [[["me", "Jake owes me money"], ["them", "when's he paying you back?"], ["me", "he offered me $20 today or $30 next month"], ["me", "I'll take the $30. that's an easy decision"]], "when is it worth waiting for more?"], [[["me", "help me put together a workout routine"], ["them", "when do you want to start?"], ["me", "I've been meaning to get back to the gym for months"], ["me", "I'll start Monday"]], "why is it so much easier to commit to something tomorrow?"], [[["me", "I’ve practised every day this week"], ["them", "I reminded you every morning"], ["me", "I’ve finally made it a habit"]], "what happens without the reminder?"], [[["me", "my monstera is doing really well"], ["them", "how often do you water it?"], ["me", "every morning before work"], ["me", "remind me to keep doing that"]], "how do you know whether what you're doing makes a difference?"], [[["me", "how many cups of blueberries do I need for a pie?"], ["them", "about four cups"], ["me", "I've got three, but it's getting harder to find ripe ones on this bush"], ["me", "I'll finish picking this one before moving on"]], "when should you stop looking in the same place?"], [[["me", "our calendar turns meetings into music"], ["them", "that’s the most original prototype"], ["me", "let’s ship it"]], "does originality tell us whether people can use it?"], [[["me", "I need a name for my coffee shop"], ["them", "here are ten more names ending in “& Co.”"], ["me", "give me another ten"]], "how many different directions have you seen?"], [[["me", "every designer’s draft looks better"], ["them", "they all started from the same example"], ["me", "then the team is more creative"]], "how many ideas are still in the room?"], [[["me", "help me make a chore schedule for my roommate and me"], ["them", "which chores do you each dislike most?"], ["me", "I hate doing dishes and she hates vacuuming"], ["me", "we'll alternate every week so it's fair"]], "can you both be better off without doing less work?"], [[["me", "why does my car insurance company let me choose my deductible?"], ["them", "the higher your deductible, the less you pay each month"], ["me", "I'm pretty confident I won't need to make a claim"], ["me", "so it's just a way to save money?"]], "what can someone's choices tell you about them?"], [[["me", "the other three agree on the hourly rate"], ["them", "did they estimate it separately?"], ["me", "they all used the same memo. let’s quote it"]], "what might have disappeared in discussion?"], [[["me", "we're playing a game in class for $20"], ["them", "how are you splitting it?"], ["me", "I get to decide, but if she says no we both get nothing"], ["me", "I'll offer her $5. it's better than nothing"]], "why might she turn down $5?"], [[["me", "nobody's dancing at my party"], ["them", "have you tried getting out there yourself?"], ["me", "I don't want to be the only one dancing"], ["me", "I'll wait until a few people get up"]], "what happens when everyone waits for someone else to go first?"], [[["me", "we’ve got 20 refund requests"], ["them", "I can process all of them"], ["me", "go ahead"]], "which ones need a person to decide?"], [[["me", "which food truck should I try?"], ["them", "the one on the left has better reviews"], ["me", "but everyone's lining up at the one on the right"], ["me", "they must know something I don't"]], "how many people actually made up their own minds?"], [[["me", "the elevator in my building is broken again"], ["them", "would you like me to draft an email to management?"], ["me", "there are over 200 people living here"], ["me", "no thanks, someone else will report it"]], "would you be more likely to report it if you lived in a smaller building?"]],activityNames=[["Learning", "Inference", "Tools", "Transfer"], ["Causation", "Relevant cases", "Change", "Missing data"], ["Criteria", "Metrics", "Credibility", "Social proof"], ["Base rates", "New evidence", "Small samples", "Confidence"], ["Feedback", "Taste", "Comparison", "Expertise"], ["Delay", "Planning", "Habits", "Agency"], ["Search", "Novelty", "Fixation", "Diversity"], ["Interests", "Signals", "Dissent", "Agreement"], ["Coordination", "Delegation", "Speaking up", "Accountability"]];
+const projects=[["A support bot gets every old ticket right.", "Split the tickets by customer. Test on customers excluded from training and show five failures.", "If it misses a new customer’s wording, add a contrasting example before rollout."], ["A writing assistant changes its next suggestion as you type.", "Trace two continuations of “Please”. List the prefix at each step and distinguish the supplied text from the model’s suggestion.", "Test a fresh conversation. Check whether the earlier wording is still present before inferring learning."], ["Your sales assistant overpromises stock.", "Compare the last export, the live count and the reservation list. Return the available quantity with the time of each source.", "Reconcile one order against the warehouse record before allowing a customer-facing promise."], ["Your assistant sorts receipts. The team wants it to approve expenses.", "Test the same receipts against the travel policy. Include a personal meal and a missing receipt.", "Sorting gets its own score. Keep approval manual until the exception cases pass."], ["Customers who see a demo renew more often.", "Sketch a randomized invitation pilot with renewal as the outcome. Keep customers who decline in their assigned group.", "Compare everyone invited with everyone assigned to the usual process before funding more demos."], ["You need a launch forecast for a campus café.", "Compare our first week with other campus openings in the same part of term. Show which sites you exclude.", "If moving one site changes the staffing decision, prepare a range of shifts."], ["A new train stop opened across from a store.", "Plot weekday forecast errors before and after opening. Keep hours and promotions visible.", "Repeated underestimates after opening justify testing a new baseline."], ["The exit survey says onboarding is easy.", "Show counts at each signup step, including people who never reached the survey.", "Watch a user attempt the step with the biggest loss before rewriting the final screen."], ["Your reviewers disagree about the best support reply.", "Score speed and completeness separately. Rank replies with each goal weighted first, then require a complete answer.", "Find a reply that changes rank. Decide whether completeness is a threshold or a preference."], ["Agents close more tickets after a speed bonus.", "Pair closure time with reopens within seven days. Compare similar ticket types.", "If faster closure means repeat contacts, change the target before renewing the bonus."], ["The best-looking pitch deck wins every internal review.", "Put each proposal into the same plain template. Preserve the claims and hide the author.", "Rescore the evidence before bringing visual design back into the decision."], ["Six sites endorse one supplier.", "Trace each endorsement to its earliest named source. Group syndicated copies together.", "Ask for an independent reference if all six lead to one press release."], ["A founder expects 30% of trials to convert.", "Find the conversion rate for comparable plans and acquisition channels. Show the denominator.", "Use that rate as the starting forecast and record what would justify moving it."], ["One buyer says the launch price is far too high.", "Compare that buyer with our target accounts. Separate willingness to pay from available budget.", "Run a second quote with a comparable buyer before changing every price."], ["A tiny ad campaign has the best click rate.", "Show clicks, impressions and uncertainty beside each percentage. Flag the campaigns with fewer than 30 impressions.", "Give a promising small campaign another test before moving the budget."], ["The delivery app promises an 80% arrival window.", "Group completed deliveries by forecast window. Report how often actual arrivals fell inside and how wide each window was.", "Choose the narrowest window that maintains coverage on a later week."], ["A designer keeps making the same checkout error.", "Pair the last three predictions with observed user behaviour. Name one cue the designer missed.", "Make a prediction for a new recording before watching where the shopper hesitates."], ["A team keeps rejecting dense prototypes.", "Explain the last four choices two ways. Design one pair where fewer words and clearer grouping favour opposite designs.", "Choose the pair blind. Write the surviving rule into the project brief and test it again."], ["A product lead cannot explain which layout feels easier.", "Put the same copy in both layouts. Randomize their order and ask which makes the next action clearer.", "Keep the better-performing layout and record what changed in the interaction."], ["The team writes better briefs with AI. Are they learning?", "Create a new brief of equal difficulty and a scoring rubric. Withhold the worked solution.", "Compare unaided work before and after training on fresh examples."], ["An important migration keeps getting postponed.", "Split the first 15 minutes into a reversible task that produces something I can inspect.", "Finish one sample import today. Save the mapping and the first failed row."], ["A weekly report stalls whenever a number is missing.", "Write an if–then rule for missing data. Specify who gets the question and when drafting stops.", "Run the rule on an incomplete export. No invented total should reach the report."], ["A project only moves when the assistant reminds you.", "Log start times after the team meeting, alternating weeks with and without reminders.", "Keep the cue if missed starts rise without it. Record the meeting handoff either way."], ["An analyst accepts every AI recommendation.", "Ask for my forecast before showing yours. Then identify the assumption that explains our largest disagreement.", "Try the next case unaided and check whether the missed cue now changes the decision."], ["All growth ideas are variations on free shipping.", "List three reasons buyers leave checkout that do not involve shipping. Give one observation that could rule each out.", "Choose the cheapest observation that would change the next prototype."], ["You have one week to refine a scheduling tool.", "Compare three ways to reschedule a booking. Test each against the same cancellation and time-zone cases.", "After the first trials, invest the remaining sessions in the strongest approach."], ["Every proposed café name copies the first example.", "Generate lists from a location, a ritual and a sound in separate sessions. Group names by underlying idea.", "Compare distinct directions at the same list length. Keep one surprising direction for the next round."], ["Four designers use the same generated opening screen.", "Collect four independent sketches before revealing the generated design. Describe the distinct decisions each sketch makes.", "Test one overlooked idea alongside the polished draft."], ["Sales wants faster delivery. Operations wants predictable orders.", "Build two packages that trade lead time against advance volume commitments. Cost each package.", "Take both to the meeting and ask which constraint is genuinely expensive."], ["A customer insists on flexibility.", "Offer a lower fixed price and a higher flexible rate with the same service level.", "Use the chosen package to plan capacity. Confirm what drove the choice."], ["Everyone agrees on the project estimate after one meeting.", "Collect private estimates first. Preserve the most consequential disagreement in the handoff.", "Check the assumption behind the outlying estimate before you commit the date."], ["A proposed partnership looks profitable overall.", "Show each party’s payoff alongside its alternative. Flag terms either side could reasonably reject.", "Get both parties to confirm the implementation steps before treating the proposal as agreed."], ["Two teams expect the other to release an update.", "Draft a release checklist with one owner, one trigger and a rollback condition for each step.", "Run a dry handoff. Each owner should know exactly when to act."], ["The service team wants automatic refunds.", "Draft an approval rule with a dollar cap, duplicate check and missing-receipt exception. Prepare five boundary cases.", "Test a duplicate below the cap and a valid claim exactly at it. Keep exceptions in a human queue."], ["The first speaker sets every launch forecast.", "Record forecasts independently before the meeting. Separate observations from repeated claims.", "Ask the person with the strongest contrary evidence to speak before the vote."], ["Two reviewers assume someone else owns a warning.", "Write a handoff with the last verified state, one accountable owner and an escalation deadline.", "Simulate a missed acknowledgement. Confirm who receives the next alert."]],closing=[["AI is a learned predictor in a system", [["learn", "identify useful patterns", "where did behaviour come from?"], ["generate", "use learned patterns to predict what comes next", "how was this produced?"], ["augment", "combine models, harnesses, and tools", "what else contributed?"], ["diagnose", "match capability to task and context", "should it transfer?"]]], ["trust a forecast if the key patterns still hold", [["match", "identify what repeats", "what pattern keeps repeating?"], ["compare", "choose relevant past cases", "which past cases most resemble this one?"], ["transfer", "check what has changed", "what’s changed since those cases?"], ["contextualize", "supply missing information", "what do I know that the model can’t see?"]]], ["decide what matters before you judge", [["define", "decide what a good outcome looks like", "what am I trying to achieve?"], ["measure", "check whether the measure reflects the goal", "how would I know if I succeeded?"], ["separate", "distinguish accuracy from presentation", "why does this answer seem convincing?"], ["question", "examine who influenced your judgment", "whose judgment am I relying on?"]]], ["update forecasts as evidence changes", [["start", "find out how often it usually happens", "what usually happens?"], ["update", "give more weight to informative evidence", "how much should I change my estimate?"], ["separate", "distinguish real changes from random variation", "could this have happened by chance?"], ["calibrate", "check accuracy at each confidence level", "how often am I right when this sure?"]]], ["experts learn which differences matter", [["learn", "use feedback to identify what matters", "what feedback am I getting?"], ["recognize", "notice familiar patterns and exceptions", "what am I noticing that I used to miss?"], ["compare", "examine alternatives side by side", "what am I comparing this with?"], ["practise", "check what you can do independently", "can I do this without help?"]]], ["AI can help without building self-control", [["value", "weigh immediate needs against future goals", "what do I want now and later?"], ["plan", "decide when and how to act", "when exactly will I act?"], ["repeat", "build routines that support your goals", "what am I doing automatically?"], ["evaluate", "check what you can do independently", "what happens when I remove the assistance?"]]], ["creative ideas are original and useful", [["frame", "describe the problem in different ways", "could I describe this problem differently?"], ["combine", "connect ideas that usually stay separate", "what could I combine?"], ["explore", "look for genuinely different possibilities", "are these genuinely different ideas?"], ["develop", "practise generating your own ideas", "am I becoming more creative myself?"]]], ["understand differences to find agreement", [["uncover", "identify what each person actually wants", "what matters to each person?"], ["understand", "check what the other person knows and believes", "what might I be misunderstanding?"], ["challenge", "examine useful disagreements", "what could the disagreement reveal?"], ["integrate", "find an agreement both sides can accept", "would both sides accept this solution?"]]], ["delegate work and keep responsibility", [["direct", "decide what needs to happen", "what are we trying to accomplish?"], ["delegate", "specify who can do what", "what should I delegate?"], ["listen", "make it safe to challenge decisions", "who will tell me if I’m wrong?"], ["own", "take responsibility for the outcome", "who is responsible for the result?"]]]],roleName="AI";
 let cleanupGuide=()=>{};
 function renderGuide(){
  cleanupGuide(); if(stageGuide)stageGuide.destroy();stageGuide=null;
