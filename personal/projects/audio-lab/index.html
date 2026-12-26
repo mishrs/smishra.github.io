@@ -496,6 +496,7 @@ async function listDrive(){let all=[],page="";do{const p=new URLSearchParams({q:
 function volumeRound(pack,source){
 const trio=pack.design==="rankSlap3",width=trio?3:4;
 if(pack.duration!==20||pack.sampleRate!==48000||pack.clips.length!==(trio?6:2)||pack.labels.length!==width||!Array.isArray(pack.maps)||pack.maps.length!==6||!pack.maps.every(m=>Array.isArray(m)&&m.length===width&&new Set(m).size===width&&m.every(x=>Number.isInteger(x)&&x>=0&&x<width)))throw Error("Invalid listening rounds.");
+const fixed=trio&&pack.fixedLevels===true;
 const maps=pack.maps,host=document.createElement('div'),root=host.attachShadow({mode:'open'});
 root.innerHTML="<style>\n*{box-sizing:border-box}:host{display:block;background:#081221;color:#f1ede2;font:16px/1.5 \"IBM Plex Sans\",system-ui;margin:5vh auto;padding:0 5vw;max-width:940px}small,output,b{font:14px ui-monospace,monospace;color:#6ad8c5}h1{letter-spacing:-.05em;line-height:1.05;font-size:clamp(36px,7vw,65px);margin:18px 0}p{color:#becada;margin:12px 0}button{font:inherit;background:transparent;color:inherit;border-radius:40px;border:1px solid #526075;padding:10px 16px;cursor:pointer}button:hover{border-color:#6ad8c5}button[aria-pressed=true],#play{background:#69dbc5;color:#071521;border-color:transparent}nav,section,footer,header,aside,article{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}header{justify-content:space-between}section button{flex:1;font-size:26px;padding:20px 0}section button[aria-pressed=true]{background:#f1ede2}input{flex:1;min-width:65px;accent-color:#69dbc5}hr{border:0;border-top:1px solid #304058;margin:22px 0}textarea{width:100%;background:#101f32;color:inherit;font:inherit;padding:12px;border:1px solid #35495f;border-radius:10px}#results{white-space:pre-line}button:disabled{opacity:.5} @media(max-width:560px){button{padding:9px 11px;font-size:14px}:host{margin:18px auto}section button{padding:12px 0}}\n</style>\n<header><small>AUDIO LAB　/　PRIVATE</small><b id=count></b></header>\n<h1>Ensemble blend</h1>\n<p>Which mix puts the singer in the room with the band and keeps the polish you like?</p>\n<nav><button>Lullaby of Birdland</button><button>Moondance</button></nav>\n<aside><button>Quiet · −12 dB</button><button>Normal · −6 dB</button><button>Full · 0 dB</button></aside>\n<p>Start low. Set your device once for comfortable playback at Full, then use the three buttons. Each round reshuffles the mixes and pauses playback.</p>\n<hr>\n<section><button>A</button><button>B</button><button>C</button><button>D</button></section>\n<footer><button id=play>Play</button><input type=range aria-label=Position min=0 max=19.99 step=.01 value=0><output>0:00 / 0:20</output></footer>\n<small id=msg>1–4 switch mixes in sync · Space plays or pauses</small>\n<hr><b id=prompt></b>\n<article><button>A</button><button>B</button><button>C</button><button>D</button><button>No preference</button></article>\n<textarea rows=2 placeholder=\"Optional notes on clarity, space or phrase endings\" aria-label=\"Notes\"></textarea>\n<header><button id=next>Next round →</button><button id=save>Download votes</button></header>\n<p id=results></p><p>20-second loops · 16-bit PCM · 48 kHz · −18 LUFS at Full</p>\n<p id=\"sync\"></p><button id=\"back\">Back to Audio Lab</button>";
 if(trio){
@@ -507,6 +508,13 @@ if(trio){
  root.querySelector('aside').style.display='none';
  root.querySelector('aside + p').textContent='Full level · Set a comfortable volume once. The letters change with every song. Choose an order below, best first.';
  root.querySelector('#msg').textContent='1–3 switch mixes in sync · Space plays or pauses';
+}
+if(fixed){
+ root.querySelectorAll('section button').forEach((b,i)=>{b.textContent=pack.labels[i];b.style.fontSize='clamp(16px,3vw,24px)';b.style.padding='18px 4px'});
+ root.querySelector('aside + p').textContent='The same three slap boosts apply to every song. Switching songs keeps your setting.';
+ root.querySelector('h1 + p').textContent='Revised room and plate · Full phrase enhancement';
+ for(const sel of ['#count','#prompt','article','textarea','#next','#save','#results'])root.querySelector(sel).style.display='none';
+ root.querySelector('#msg').textContent='1, 2, 3 switch slap boost instantly · Space plays or pauses';
 }
 const clipIndex=k=>trio?k:k%2;
 const gainFor=k=>trio?1:10**((6*(k>>1)-12)/20);
@@ -530,7 +538,7 @@ function paint(){
  $('#next').textContent=n===6?'Review votes':'Next round →';
 }
 function stop(){at=time();ticket++;busy=false;for(let n of nodes){n.stop();n.disconnect()}for(let g of gains)g.disconnect();nodes=[];gains=[];paint()}
-function round(k){stop();r=k;at=0;v=0;note.value=saved[r]?.note||'';paint()}
+function round(k){stop();r=k;at=0;if(!fixed)v=0;note.value=saved[r]?.note||'';paint()}
 function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v]?gainFor(r):0,ctx.currentTime,.004));paint()}
 async function run(){
  const id=++ticket,j=clipIndex(r);busy=true;paint();
@@ -543,7 +551,7 @@ async function run(){
  }catch(e){stop();buf[j]=null;$('#msg').textContent='Playback failed. Try Chrome or Safari. '+e.message}
 }
 play.onclick=()=>nodes.length||busy?stop():run();
-songs.forEach((b,j)=>b.onclick=()=>round(trio?j:(r&~1)+j));levels.forEach((b,j)=>b.onclick=()=>round(2*j+clipIndex(r)));versions.forEach((b,i)=>b.onclick=()=>choose(i));
+songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&nodes.length>0;round(trio?j:(r&~1)+j);if(resume)run()});levels.forEach((b,j)=>b.onclick=()=>round(2*j+clipIndex(r)));versions.forEach((b,i)=>b.onclick=()=>choose(i));
 function store(x){saved[r]={...saved[r],...x};try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('#msg').textContent='Keep this tab open and save votes before closing.'}paint();$('#results').textContent='';queueVolume()}
 votes.forEach((b,i)=>b.onclick=()=>store({vote:i}));note.oninput=()=>store({note:note.value});
 function summary(){return Array.from({length:6},(_,k)=>[songs[clipIndex(k)].textContent,trio?"Full":levels[k>>1].textContent,votes[saved[k]?.vote]?.textContent||'Pending',saved[k]?.note||''].join(' · ')).join('\n')}
@@ -555,7 +563,7 @@ window.onkeydown=e=>{if(root.activeElement===note||e.repeat||e.metaKey||e.ctrlKe
 
 songs.forEach((b,i)=>b.textContent=pack.clips[i].label);
 root.querySelector('h1').textContent=pack.title;
-if(trio){const next=songs.findIndex((b,i)=>saved[i]?.vote==null);round(next<0?0:next)}
+if(fixed){v=1;round(3)}else if(trio){const next=songs.findIndex((b,i)=>saved[i]?.vote==null);round(next<0?0:next)}
 paint();
 root.querySelector('#back').onclick=()=>{stop();location.assign(location.pathname)};
 window.addEventListener('pagehide',stop);
