@@ -1,18 +1,21 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta name=referrer content=no-referrer><title>Model Collapse · Imprints</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/model-collapse/mc-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/model-collapse/mc-02.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/model-collapse/mc-180.png">
 <meta property="og:title" content="Model Collapse · Imprints">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sandeepmishra.ca/model-collapse/sessions.html">
 <meta property="og:description" content="Model Collapse · Collective, Studio and Imprints.">
-<meta property="og:image" content="https://sandeepmishra.ca/model-collapse/rings.png">
+<meta property="og:image" content="https://sandeepmishra.ca/model-collapse/mc-900.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="900">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Model Collapse rings and pink point">
+<meta property="og:image:alt" content="Four ivory rings converging on a pink dot">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Model Collapse · Imprints">
 <meta name="twitter:description" content="Model Collapse · Collective, Studio and Imprints.">
-<meta name="twitter:image" content="https://sandeepmishra.ca/model-collapse/rings.png">
-<meta name="twitter:image:alt" content="Model Collapse rings and pink point">
+<meta name="twitter:image" content="https://sandeepmishra.ca/model-collapse/mc-900.png">
+<meta name="twitter:image:alt" content="Four ivory rings converging on a pink dot">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"><style>
 :root{--pink:#ff72a9;--paper:#f6f1e4;--dim:#bdb8b3;--line:#393739;--mono:"IBM Plex Mono",Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -257,6 +260,8 @@ body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){
 #modes{width:100%;max-width:420px;margin:auto}
 @media(min-width:901px){#list main:not(.idle){grid-template-columns:var(--controls) minmax(0,1fr)}}
 #art{height:var(--art-width)}
+footer #logo{display:block;width:44px;height:44px;flex:none}
+@media(max-width:760px){footer #logo{width:30px;height:30px}footer a:first-child{gap:6px}}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
@@ -275,7 +280,7 @@ body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
-<footer><a href="./?v=footer" aria-label="Model Collapse home"><svg id=logo viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
+<footer><a href="./?v=footer" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a09"/><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
@@ -351,7 +356,7 @@ function paintCover(seconds){
 }
 function download(data,name){let l=document.createElement('a');l.href=data;l.download=name;l.click()}
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
-window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
+window.saveLogo=()=>download('/model-collapse/mc-02.svg','Model-Collapse.svg')
 
 ;[...$('#modes').children].forEach((b,j)=>{figureLabel(b,b.textContent,j+25);b.onclick=()=>{mode=j;draw()}})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
@@ -639,7 +644,6 @@ function init(){
  function paint(){
   if(loop){
    if(inView.has(loop)&&!gallery.Entrance())sequence('#orbit ellipse').forEach((el,j)=>turn(el,(2+2*j/23)*sin(.6*t-j*.15),304,56))
-   if(inView.has(logo))sequence('#logo ellipse').forEach((el,j)=>turn(el,4*sin(.65*t+j*.58),119,34))
    const index=document.querySelector('#indexOrbit')
    if(index&&inView.has(index)&&!gallery.Archive())sequence('#indexOrbit ellipse').forEach((el,j)=>turn(el,12*sin(.46*t+j*.22),80,40))
    if(inView.has(art)&&!main.hidden&&current)paintCover(t)
