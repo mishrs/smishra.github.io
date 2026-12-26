@@ -19,7 +19,7 @@ header{padding:24px 0 0}#brand{font-size:clamp(36px,12.4vw,178px);display:block;
 #brand:hover{color:var(--paper)}nav,.line,footer{display:flex;align-items:center;gap:clamp(18px,5vw,80px)}
 nav{font-size:clamp(16px,1.7vw,24px);border-block:1px solid var(--paper);font-weight:600;letter-spacing:-.04em}
 nav a{padding:13px 0}nav a:last-child{display:flex;gap:9px;align-items:center;margin-left:auto}nav svg{width:17px;color:var(--pink)}
-main{flex:1;display:grid;align-items:center}main>section{min-width:0;padding:clamp(36px,6vh,88px) 0}
+main{flex:1;display:grid;align-items:center}main>section{scroll-margin-top:100vh;min-width:0;padding:clamp(36px,6vh,88px) 0}
 .hero{display:grid;place-items:center;padding:2svh 0}
 #cycle{display:block;width:min(100%,max(58vw,calc((100svh - 15vw - 254px)*1.8)),1120px)}
 @media(max-width:760px){#cycle{width:100%}}
@@ -97,6 +97,10 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 #cycle,#figure,.print svg{height:var(--art-height);max-height:none;aspect-ratio:auto}
 .print svg{background:var(--ink)}
 #picker,.print .choices{margin-top:8px}
+#studio{display:flex;flex-direction:column;gap:clamp(18px,3vh,32px);align-items:center;padding-block:clamp(24px,4vh,54px)}
+#studio article{width:var(--art-width);max-width:none}
+#studio h1{margin:0 0 16px}
+#studio .print{order:0}
 </style></head>
 <body>
 <header>
