@@ -174,6 +174,16 @@ footer a{gap:10px}footer svg{width:56px}
 #list #date,#list #who{display:none}
 #list #back{white-space:nowrap}
 @media(max-width:760px){#list main:not(.idle){grid-template-columns:26% minmax(0,1fr)}}
+
+#picker,.choices,#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#picker{width:min(100%,760px);grid-template-columns:repeat(8,minmax(0,1fr))}
+#modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#modes:before{content:none}
+#picker button,.choices button,#modes button{font:400 12px/1.4 var(--code,var(--mono));text-align:center;white-space:nowrap;min-height:52px;padding:6px 0;letter-spacing:0;text-decoration:none}
+button[data-number]:before{content:attr(data-number);display:block;font-size:10px;letter-spacing:.075em;margin-bottom:3px}
+button[data-number][aria-pressed=true]{color:var(--pink)}
+@media(max-width:680px){#picker{max-width:400px;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){#indexOrbit{display:block;width:66px}.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
 <div class=topnav><button id=room hidden aria-label="Lock Tim’s sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
@@ -192,6 +202,12 @@ footer a{gap:10px}footer svg{width:56px}
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
 <footer><a href="./?v=footer" aria-label="Model Collapse home"><svg viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
+function figureLabel(button,name,i){
+ const number='FIG. '+String(i+1).padStart(2,'0')
+ button.dataset.number=number
+ button.textContent=name
+ button.setAttribute('aria-label',number+' · '+name)
+}
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#audioFrame')
 let current,groups=[],active,i=0,mode=0,namespace='',prefs={},onlyStars=false,onlyReview=false,onlyPlayable=false
 function save(){try{localStorage.setItem(namespace,JSON.stringify(prefs))}catch{}}
@@ -227,7 +243,7 @@ function fav(t){return !!prefs.stars[t.ref]}
 async function refFor(id){let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(hash).slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 let grain,coverClock=0
-function draw(){$('#modes').setAttribute('data-figure','FIG. 0'+(mode+1));[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
+function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
 function paintCover(seconds){
  coverClock=seconds
  let c=art.getContext('2d'),{w,z}=current;
@@ -249,7 +265,7 @@ function download(data,name){let l=document.createElement('a');l.href=data;l.dow
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
 window.saveLogo=()=>download('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('#logo').outerHTML),'Model-Collapse.svg')
 
-;[...$('#modes').children].forEach((b,j)=>b.onclick=()=>{mode=j;prefs.mode=j;save();draw()})
+;[...$('#modes').children].forEach((b,j)=>{figureLabel(b,b.textContent,j);b.onclick=()=>{mode=j;prefs.mode=j;save();draw()}})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 async function openArchive(password,db){
  if(db.v!==3)throw Error('version')
@@ -282,6 +298,7 @@ function inListeningWindow(iso, now = new Date()) {
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0,seconds=0])=>{
  await Promise.all(t.map(async x=>{x.ref=/^[0-9a-f]{24}$/.test(x.ref||"")?x.ref:await refFor(x.id)}))
+ label=label.replace(/\s*\(sans\s+[^)]*\)/gi,'').trim()
  return {locked,seconds,label,iso:d,review:!t.length&&!locked,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
  gate.hidden=true;$('#private').hidden=false;$('#room').hidden=$('#lock').hidden=!password;$('#count').textContent=groups.length+' SESSIONS   /   '+groups.filter(g=>g.t.length||g.locked).length+' WITH MP3s   /   '+groups.reduce((n,g)=>n+(g.locked||g.t.length),0)+' TAKES'
@@ -308,7 +325,7 @@ function sessions(){
  for(let g of groups){
  if((onlyReview&&!g.review)||(onlyPlayable&&g.review))continue
  let tags=(g.who+' '+g.who.replaceAll('-', ' · ')+' '+g.date+' '+g.iso).toLowerCase()
- let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)||(t.title||'').toLowerCase().replaceAll('’',"'").includes(s))) 
+ let found=g.t.filter(t=>(!onlyStars||fav(t))&&q.every(s=>tags.includes(s)))
  if(!found.length&&(g.t.length||onlyStars||!q.every(s=>tags.includes(s))))continue
  let r=node('div','',list);r.className='row';let b=node('button','',r)
  g.button=b;b.append(projectMark(g));node('b',g.date,b);let desc=node('span',g.who,b)
@@ -332,7 +349,7 @@ function closePanel(){
  if(active?.button)active.button.setAttribute('aria-expanded','false')
  active=null;current=null;$('#direct').hidden=$('#save').hidden=true
 }
-function takeName(t,j){return t.title||'Take '+String(j+1).padStart(2,'0')}
+function takeName(t,j){return 'Take '+String(j+1).padStart(2,'0')}
 function openSession(g,start=null){
  if(active===g&&!main.hidden&&start===null){closePanel();return}
  closePanel()
@@ -450,13 +467,12 @@ function init(){
   bar.setAttribute('role','group')
   bar.setAttribute('aria-label',id+' artwork')
   after.after(bar)
-  const label=document.createElement('span')
-  bar.append(label)
+
   const original=targets.map(svg=>[...svg.childNodes])
   const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
   const choices=names.split(' ').map((name,i)=>{
    const button=document.createElement('button')
-   button.type='button';button.textContent=name
+   button.type='button';figureLabel(button,name,i)
    button.onclick=()=>choose(i)
    bar.append(button);return button
   })
@@ -465,15 +481,14 @@ function init(){
    if(i===selected)return
    selected=i
    choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-   label.textContent=(id==='Records'?'FIG. 0'+(3*i+1)+'–0'+(3*i+3):'FIG. 0'+(i+1))
    frames=targets.map((svg,k)=>{
     if(!i){
      svg.replaceChildren(...original[k])
-     if(descriptions[k])svg.setAttribute('aria-label',descriptions[k])
+     if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
      return
     }
     svg.replaceChildren()
-    if(descriptions[k])svg.setAttribute('aria-label',choices[i].textContent+' · '+id+' abstract study')
+    if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+id+' abstract study')
     return draw(svg,i,k)
    })
    if(i)frames.forEach(fn=>fn(t))
