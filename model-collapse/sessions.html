@@ -102,7 +102,7 @@ main{gap:10px 4%}
  #motion:hover,#motion:focus-visible{color:var(--pink)}
  @media(max-width:460px){#motion{font-size:11px}footer{gap:8px}}
  .topnav,.shelf{display:flex;align-items:center;gap:20px;justify-content:space-between}
-  #indexOrbit{width:clamp(82px,22vw,160px);flex:none}#orbit{overflow:visible}
+  #orbit{overflow:visible}
   @media(max-width:480px){.topnav{gap:10px}#home{gap:6px;font-size:21px}#logo{width:1.8em}.topnav a{font-size:11px}.shelf h1{font-size:36px}}
   
 .print{aspect-ratio:auto;overflow:visible;background:none;min-width:0}
@@ -160,7 +160,7 @@ footer a{gap:10px}footer svg{width:56px}
  #list > .row .projectMark{width:32px;grid-row:1/4}
  #list > .row small{grid-row:3;grid-column:2}
 }
-@media(max-width:380px){#indexOrbit{display:none}}
+
 #list > .row:has([aria-expanded=true]){background:#25171e;box-shadow:inset 2px 0 var(--pink)}
 #list > .row button[aria-expanded] small:after{content:'⌄';font:18px/1 sans-serif}
 #list > .row button[aria-expanded=true] small:after{transform:rotate(180deg)}
@@ -183,12 +183,24 @@ footer a{gap:10px}footer svg{width:56px}
 button[data-number]:before{content:attr(data-number);display:block;font-size:10px;letter-spacing:.075em;margin-bottom:3px}
 button[data-number][aria-pressed=true]{color:var(--pink)}
 @media(max-width:680px){#picker{max-width:400px;grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:380px){#indexOrbit{display:block;width:66px}.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
+@media(max-width:380px){.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
 #picker,.choices,#modes{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 #picker{max-width:540px}
 #library .choices,#gate .choices{max-width:420px}
 @media(max-width:520px){#picker button,.choices button,#modes button{font-size:clamp(9px,2.6vw,12px)}button[data-number]:before{font-size:9px;letter-spacing:0}}
 @media(max-width:900px){#modes{width:100%}}
+
+#library .shelf{display:grid;grid-template-columns:minmax(0,1fr) 55%;grid-template-areas:"heading art" "heading controls";gap:8px 5%;margin:0 0 30px}
+.shelf>div:first-child{grid-area:heading}
+#indexOrbit{grid-area:art;display:block;width:100%;aspect-ratio:2;overflow:visible}
+#indexOrbit :is(path,ellipse){vector-effect:non-scaling-stroke;stroke-width:1.35}
+#library .shelf .choices{grid-area:controls;width:100%;max-width:none;margin:0}
+@media(max-width:760px){
+ #library .shelf{grid-template-columns:100%;grid-template-areas:"art" "controls" "heading";justify-items:center;gap:6px;margin-bottom:14px}
+ #indexOrbit,#library .shelf .choices{max-width:460px}
+ .shelf>div:first-child{justify-self:start;margin-top:12px}
+ .shelf h1{margin:5px 0 0}
+}
 </style>
 <header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
 <div class=topnav><button id=room hidden aria-label="Lock Tim’s sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
@@ -562,7 +574,7 @@ function init(){
  if(loop){
   const index=document.querySelector('#indexOrbit')
   figures('Entrance',[loop],loop,'Pulse Halo Wave Braid Beats',signal)
-  figures('Archive',[index],index.parentElement,'Orbit Fan Tide Field Flux',signal)
+  figures('Archive',[index],index,'Orbit Fan Tide Field Flux',signal)
  }
 
  function paint(){
