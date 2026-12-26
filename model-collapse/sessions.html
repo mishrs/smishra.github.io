@@ -269,6 +269,15 @@ let pendingGroup=null;async function load(password){
  const db=await response.json()
  if(db.v!==3)throw Error('version')
  let archive=[...db.open,...(password?await openArchive(password,db):db.locked.map(([d,p,n,l,seconds])=>[d,p,[],l,n,seconds]))]
+function inListeningWindow(iso, now = new Date()) {
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Toronto', year:'numeric', month:'2-digit', day:'2-digit'
+  }).format(now)
+  const start = new Date(today + 'T00:00:00Z')
+  start.setUTCDate(start.getUTCDate() - 89)
+  return iso >= '2026-10-01' && iso >= start.toISOString().slice(0,10) && iso <= today
+}
+ archive=archive.filter(([date])=>inListeningWindow(date))
  remember('sessions')
  groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0,seconds=0])=>{
  await Promise.all(t.map(async x=>{x.ref=await refFor(x.id)}))
