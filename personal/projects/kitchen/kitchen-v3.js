@@ -14,7 +14,7 @@ function checkKey(){return "kitchen-checks:"+current.id+":"+fingerprint(current)
 function checks(){return store.get(checkKey(),{})}
 function checklist(list,group){const checked=checks();return '<ul class="checklist">'+list.map((v,i)=>{const id=group+"-"+i;return '<li><button class="check" data-check="'+id+'" aria-pressed="'+!!checked[id]+'">'+esc(v)+'</button></li>'}).join("")+'</ul>'}
 function steps(r){if(r.prep||r.cook||r.finish)return [["Prep",r.prep],["Cook",r.cook],["Finish",r.finish]].filter(x=>x[1]);return [["Method",r.method]].filter(x=>x[1]);}
-function renderRecipe(){nutritionSession=null;setView("recipe");const r=current;$("recipe").innerHTML='<button class="back" data-action="home">Recipe book</button><div class="recipe-head"><div class="tags">'+statusLabel(r)+'<span>'+esc(tabNames[r.tab])+' · '+esc(r.code||"Set "+r.set)+(r.revision?' · Revision '+esc(r.revision):"")+'</span></div><h1>'+esc(r.title)+'</h1><p class="lead">'+[r.main,r.cuisine,r.format,r.equipment,r.servings?"Servings: "+r.servings:"Servings: confirm",r.time].filter(Boolean).map(esc).join(" · ")+'</p><div class="action-row"><button class="primary" data-action="cook">Start cooking</button><button data-action="plan-add">Add to cart</button><button data-action="nutrition">Nutrition</button><button data-action="feedback">Cooking feedback</button><button data-action="edit">Edit recipe</button><button data-action="reset">Reset checklist</button>'+(recipes.some(x=>x.code===r.code&&x.tab!==r.tab)?'<button data-action="alternate">Other version</button>':'')+'</div></div><div class="detail-grid"><div class="panel"><h2>Ingredients</h2>'+checklist(items(r.ingredients),"ingredients")+'<h3>Flavour base</h3>'+checklist(items(r.flavor),"flavor")+'</div><div class="panel"><h2>Cooking process</h2>'+steps(r).map(([label,txt])=>'<div class="method-block">'+(label!=="Method"?'<h3>'+label+'</h3>':"")+sentences(txt).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>').join("")+(r.notes?'<div class="notes"><h3>Friction points</h3>'+esc(r.notes)+'</div>':"")+'</div></div><section id="nutrition-panel" hidden></section>';window.scrollTo(0,0)}
+function renderRecipe(){nutritionSession=null;setView("recipe");const r=current;$("recipe").innerHTML='<button class="back" data-action="home">Recipe book</button><div class="recipe-head"><div class="tags">'+statusLabel(r)+'<span>'+esc(tabNames[r.tab])+' · '+esc(r.code||"Set "+r.set)+(r.revision?' · Revision '+esc(r.revision):"")+'</span></div><h1>'+esc(r.title)+'</h1><p class="lead">'+[r.main,r.cuisine,r.format,r.equipment,r.servings?"Servings: "+r.servings:"Servings: confirm",r.time].filter(Boolean).map(esc).join(" · ")+'</p><div class="action-row"><button class="primary" data-action="cook">Start cooking</button><button data-action="plan-add">Add to cart</button><button type="button" data-action="print">Print one page</button><button data-action="nutrition">Nutrition</button><button data-action="feedback">Cooking feedback</button><button data-action="edit">Edit recipe</button><button data-action="reset">Reset checklist</button>'+(recipes.some(x=>x.code===r.code&&x.tab!==r.tab)?'<button data-action="alternate">Other version</button>':'')+'</div></div><div class="detail-grid"><div class="panel"><h2>Ingredients</h2>'+checklist(items(r.ingredients),"ingredients")+'<h3>Flavour base</h3>'+checklist(items(r.flavor),"flavor")+'</div><div class="panel"><h2>Cooking process</h2>'+steps(r).map(([label,txt])=>'<div class="method-block">'+(label!=="Method"?'<h3>'+label+'</h3>':"")+sentences(txt).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>').join("")+(r.notes?'<div class="notes"><h3>Friction points</h3>'+esc(r.notes)+'</div>':"")+'</div></div><section id="nutrition-panel" hidden></section>';window.scrollTo(0,0)}
 function updateCookTheme(){
  const dark=document.documentElement.dataset.theme==="dark";
  $("cook-theme").textContent=dark?"☀ Light":"☾ Dark";
@@ -31,7 +31,7 @@ function renderCook(){
  let n=0;
  $("cook").innerHTML=`
  <div class="cookbar"><button class="back" data-action="recipe">Back to recipe</button>
- <button data-action="size" aria-pressed="${sizeLarge}">${sizeLarge?"Standard text":"Larger text"}</button></div>
+ <button type="button" data-action="print">Print one page</button> <button data-action="size" aria-pressed="${sizeLarge}">${sizeLarge?"Standard text":"Larger text"}</button></div>
  <h1 class="cook-title">${esc(r.title)}</h1>
  ${lists.map(([label,key])=>`<section class="step-panel"><h2>${label}</h2>${checklist(items(r[key]),key)}</section>`).join("")}
  ${steps(r).map(([label,txt])=>`<section class="step-panel"><h2>${label}</h2>${sentences(txt).map(t=>`<p class="step-text"><span>${++n}</span>${esc(t)}</p>`).join("")}</section>`).join("")}
@@ -50,7 +50,7 @@ $("mains").addEventListener("click",e=>{const b=e.target.closest("[data-value]")
 $("cuisines").addEventListener("click",e=>{const b=e.target.closest("[data-value]");if(b){cuisineFilter=b.dataset.value;renderLibrary()}});$("sort-by").addEventListener("click",e=>{const b=e.target.closest("[data-value]");if(b){sortBy=b.dataset.value;renderLibrary()}});$("search").addEventListener("input",renderLibrary);$("clear").onclick=()=>{$("search").value="";renderLibrary();$("search").focus()};
 $("recipe-grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)location.hash="recipe/"+encodeURIComponent(b.dataset.id)});
 $("home").onclick=goHome;$("kitchen-home").onclick=e=>{e.preventDefault();goHome()};
-$("main").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.check){toggleCheck(b);return}switch(b.dataset.action){case "alternate":{const alt=recipes.find(x=>x.code===current.code&&x.tab!==current.tab);if(alt)location.hash="recipe/"+encodeURIComponent(alt.id);break}case "plan-add":addPlan(current);break;case "nutrition":openNutrition(current);break;case "feedback":location.hash="feedback/"+encodeURIComponent(current.id);break;case "home":goHome();break;case "recipe":location.hash="recipe/"+encodeURIComponent(current.id);break;case "edit":openEditor(current);break;case "cook":location.hash="cook/"+encodeURIComponent(current.id);break;case "reset":store.set(checkKey(),{});renderRecipe();break;case "size":sizeLarge=!sizeLarge;store.set("kitchen-large",sizeLarge);$("cook").classList.toggle("size-large",sizeLarge);b.setAttribute("aria-pressed",sizeLarge);b.textContent=sizeLarge?"Standard text":"Larger text";break}});
+$("main").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.check){toggleCheck(b);return}switch(b.dataset.action){case "print":window.print();break;case "alternate":{const alt=recipes.find(x=>x.code===current.code&&x.tab!==current.tab);if(alt)location.hash="recipe/"+encodeURIComponent(alt.id);break}case "plan-add":addPlan(current);break;case "nutrition":openNutrition(current);break;case "feedback":location.hash="feedback/"+encodeURIComponent(current.id);break;case "home":goHome();break;case "recipe":location.hash="recipe/"+encodeURIComponent(current.id);break;case "edit":openEditor(current);break;case "cook":location.hash="cook/"+encodeURIComponent(current.id);break;case "reset":store.set(checkKey(),{});renderRecipe();break;case "size":sizeLarge=!sizeLarge;store.set("kitchen-large",sizeLarge);$("cook").classList.toggle("size-large",sizeLarge);b.setAttribute("aria-pressed",sizeLarge);b.textContent=sizeLarge?"Standard text":"Larger text";break}});
 document.addEventListener("keydown",e=>{if(!$("cook").hidden&&e.key==="Escape")location.hash="recipe/"+encodeURIComponent(current.id)});
 function wakeUI(message=""){const active=!!wakeLock&&!wakeLock.released;$("wake").setAttribute("aria-pressed",String(wantsWake));$("wake-label").textContent=active?"Screen stays on":wantsWake?"Wake lock paused":"Keep screen on";$("wake-message").textContent=message;$("wake-message").hidden=!message}
 async function acquireWake(){if(!("wakeLock" in navigator)){wantsWake=false;wakeUI("This browser does not support screen wake lock. Change your device's auto-lock setting while cooking.");return}try{wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null;wakeUI(wantsWake?"Screen wake lock paused; return to this tab to resume.":"")});wakeUI("Screen wake lock active while this page is visible.")}catch{wantsWake=false;wakeUI("Screen wake lock was denied. Check your browser, battery saver, or device settings.")}}
@@ -58,3 +58,29 @@ $("wake").onclick=async()=>{if(wantsWake){wantsWake=false;if(wakeLock)await wake
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&wantsWake&&!wakeLock)acquireWake()});window.addEventListener("hashchange",route);
 sizeLarge=store.get("kitchen-large",false);
 window.addEventListener("DOMContentLoaded",async()=>{const cache=store.get("kitchen-master-cache-v8",null);if(cache?.recipes?.length){recipes=cache.recipes;$("source-note").textContent="Cached recipe copy from "+new Date(cache.updated).toLocaleString()+" · checking master…";route()}else{try{const r=await fetch("recipes.json?v=8");if(!r.ok)throw Error();recipes=await r.json();$("source-note").textContent="Starter copy · checking master…";route()}catch{route()}}await refreshSheet().catch(()=>{});});
+
+// Measure the same typography used on paper. Leave room for Letter height and A4 width.
+window.addEventListener("beforeprint",()=>{
+ $("recipe-sheet")?.remove();
+ if(!current||($("recipe").hidden&&$("cook").hidden))return;
+ const r=current, sheet=document.createElement("article");
+ sheet.id="recipe-sheet";
+ const meta=[r.servings&&("Serves "+r.servings),r.time,r.equipment,r.code].filter(Boolean);
+ const lists=[["Ingredients",r.ingredients],["Flavour base",r.flavor]]
+   .map(([title,value])=>[title,items(value)]).filter(([,lines])=>lines.length);
+ let number=1;
+ const method=steps(r).map(([title,value])=>{
+   const lines=sentences(value),start=number;
+   number+=lines.length;
+   return `<h2>${esc(title)}</h2><ol start="${start}">${lines.map(line=>`<li>${esc(line)}</li>`).join("")}</ol>`;
+ }).join("");
+ sheet.innerHTML=`<header><h1>${esc(r.title)}</h1>${meta.map(esc).join(" · ")}</header>
+ <div><section>${lists.map(([title,lines])=>`<h2>${title}</h2><ul>${lines.map(line=>`<li>${esc(line)}</li>`).join("")}</ul>`).join("")}</section>
+ <section>${method}</section></div>
+ ${r.notes?`<aside><b>Notes</b>  ${esc(r.notes)}</aside>`:""}`;
+ if(!lists.length||!method)sheet.querySelector("div").style.display="block";
+ document.body.append(sheet);
+ for(let pt=13;pt>1&&sheet.offsetHeight>9.86*96;pt-=.25)
+   sheet.style.fontSize=(pt-.25)+"pt";
+});
+window.addEventListener("afterprint",()=>$("recipe-sheet")?.remove());
