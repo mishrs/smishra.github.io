@@ -88,7 +88,7 @@ const $=id=>document.getElementById(id),main=$('main'),dialog=$('rules'),key='ma
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const btn=(t,a,n=0,cls='',dis=false)=>'<button type="button" class="'+cls+'" data-do="'+a+'" data-n="'+n+'" '+(dis?'disabled':'')+'>'+t+'</button>';
 const tag=t=>'<div class="label">'+t+'</div>',p=t=>'<p>'+t+'</p>',nav=(...a)=>'<nav>'+a.join('')+'</nav>',note=t=>'<div class="note">'+t+'</div>',go=(t,a,n=0)=>btn(t,a,n,'go');
-const sendWork='Submit your handwritten sheet photo and full individual GPT log, including follow-ups, to CourseLink Dropbox within 30 minutes after class. <b>Without the GPT log, you earn 0% for this lab.</b>';
+const sendWork='By 2:50 pm, submit both items to this lab’s CourseLink Dropbox. Attach a clear photo or scan of your handwritten worksheet and your full individual AI chat, including all follow-ups. <b>Without the full chat, you earn 0% for this lab.</b>';
 const draft=()=>({check:[],closed:[],mode:null}),empty=()=>({phase:'welcome',r:0,j:0,d:draft(),records:[[],[]],bonus:[null,null],notes:{},num:1,anchor:[0,0],dark:matchMedia('(prefers-color-scheme:dark)').matches});
 let s=empty(),pending=0;
 try{s=JSON.parse(sessionStorage.getItem(key))||s}catch{}
@@ -258,7 +258,7 @@ function box1(){
 function notes(){return s.notes[s.anchor.join('-')]??=['','','']}
 function box2(){
  const field=(n,text)=>'<label for="reason'+n+'">'+text+'</label><textarea maxlength="440" rows="2" data-field="'+n+'" id="reason'+n+'">'+esc(notes()[n])+'</textarea>';
- return tag('Box 2 · Together')+'<h2>Compare the same stall</h2>'+p('Match the shift and stall number. Each person explains what they knew before sending the robot.')+'<div class="modes">'+btn('Pair','group',1,s.num===1?'chosen':'')+btn('Trio','group',2,s.num===2?'chosen':'')+'</div>'+detail(0,s.anchor,'pick')+note('<b>Write Box 2.</b> '+q2+' In a trio, include both partners.')+p('Enter brief reasons for this stall. Leave out names, student numbers and private information.')+field(0,'My reason')+field(1,'Partner 1 · move and reason')+(s.num===2?field(2,'Partner 2 · move and reason'):'')+'<div role="alert" id="error"></div>'+nav(btn('Back','reflect'),go('Prepare my GPT prompt →','prepare'))
+ return tag('Box 2 · Together')+'<h2>Compare the same stall</h2>'+p('Match the shift and stall number. Each person explains what they knew before sending the robot.')+'<div class="modes">'+btn('Pair','group',1,s.num===1?'chosen':'')+btn('Trio','group',2,s.num===2?'chosen':'')+'</div>'+detail(0,s.anchor,'pick')+note('<b>Write Box 2.</b> '+q2+' In a trio, include both partners.')+p('Enter brief reasons for this stall. Leave out names, student numbers and private information.')+field(0,'My reason')+field(1,'Partner 1 · move and reason')+(s.num===2?field(2,'Partner 2 · move and reason'):'')+'<div role="alert" id="error"></div>'+nav(btn('Back','reflect'),go('Prepare my AI prompt →','prepare'))
 }
 function describe(t,x){
  return locationName(x)+' · '+choice(x,t)+' '+consequence(x)
@@ -280,7 +280,7 @@ function coach(){
 }
 function box3(){
  let read=s.phase==='read';
- return tag('Individual GPT chat · Box 3')+'<h2>Who would notice a mistake?</h2>'+(!read?p('Leave After Hours open here. Copy your prompt into a new ChatGPT chat in another tab or app. Answer its question and continue until you have a rule to test. Save your full GPT log, including follow-ups, directly from GPT. <b>Without the log, you earn 0% for this lab.</b>'):'')+'<textarea id="prompt" aria-label="Your GPT prompt" rows="8" readonly>'+esc(s.prompt)+'</textarea>'+nav(btn('Copy prompt','copy',0,'primary'),btn('Select text','select'))+'<p id="notice" role="status">If copying fails, select the text and copy manually.</p>'+(read?nav(btn('Back to results','final')):note('<b>Return here and write Box 3.</b> '+q3)+p('Play round 2 on your own. The same clues can lead to different outcomes. Your first record stays here.')+nav(btn('Edit comparison','partner'),go('I’ve written Box 3 · Start round 2 →','start',1)))
+ return tag('Individual AI chat · Box 3')+'<h2>Who would notice a mistake?</h2>'+(!read?p('Leave After Hours open here. In another tab or app, start a new chat in any AI tool you can access. Paste your prompt. Answer its question and continue until you have a rule to test. Save the full chat from your AI tool, including your prompt, replies and any follow-ups. <b>Without the full chat, you earn 0% for this lab.</b>'):'')+'<textarea id="prompt" aria-label="Your AI prompt" rows="8" readonly>'+esc(s.prompt)+'</textarea>'+nav(btn('Copy prompt','copy',0,'primary'),btn('Select text','select'))+'<p id="notice" role="status">If copying fails, select the text and copy manually.</p>'+(read?nav(btn('Back to results','final')):note('<b>Return here and write Box 3.</b> '+q3)+p('Play round 2 on your own. The same clues can lead to different outcomes. Your first record stays here.')+nav(btn('Edit comparison','partner'),go('I’ve written Box 3 · Start round 2 →','start',1)))
 }
 function replayPair(){
  let options=[];
@@ -298,14 +298,14 @@ function replayPair(){
 function box4(){
  let arr=s.replay.map(([j,i],r)=>{let t=s.records[r][j];return [t,t.rows[i]]}),[[a,x],[b,y]]=arr;
  let msg=x.c!==y.c?'You selected different clues. Compare what you could see before deciding.':changes(x,y)?'Same clue, different check or access decision.':a.mode!==b.mode&&!x.checked&&!x.closed?'Same clue, different alert rule.':'You gave the same permission here. What made it worth keeping?';
- return tag('Box 4 · Replay')+'<h2>What did your rule change?</h2>'+p(msg+' You can choose another comparison below.')+'<div class="pairs8">'+s.replay.map((pair,r)=>'<div>'+total(s.records[r])+detail(r,pair,'unused',true)+'</div>').join('')+'</div>'+note('<b>Write Box 4.</b> Did your rule affect what you allowed in round 2? What happened? If it never came up, say what was missing. '+q4)+s.records.map((L,r)=>'<details><summary>All decisions · Round '+(r+1)+'</summary>'+L.map(audit).join('')+'</details>').join('')+'<h3>Submit your work</h3>'+p(sendWork)+nav(btn('Review my prompt','read'),btn('Save my game record','download'))+p('<small>This download saves your decisions and prompt only. Save your full chat separately from GPT.</small>')+bonus()
+ return tag('Box 4 · Replay')+'<h2>What did your rule change?</h2>'+p(msg+' You can choose another comparison below.')+'<div class="pairs8">'+s.replay.map((pair,r)=>'<div>'+total(s.records[r])+detail(r,pair,'unused',true)+'</div>').join('')+'</div>'+note('<b>Write Box 4.</b> Did your rule affect what you allowed in round 2? What happened? If it never came up, say what was missing. '+q4)+s.records.map((L,r)=>'<details><summary>All decisions · Round '+(r+1)+'</summary>'+L.map(audit).join('')+'</details>').join('')+'<h3>Submit your work</h3>'+p(sendWork)+nav(btn('Review my prompt','read'),btn('Save my game record','download'))+p('<small>This download saves your decisions and prompt only. Save the full chat separately in your AI tool.</small>')+bonus()
 }
 function render(scroll=true){
  clearTimeout(pending);
  let content='',ph=s.phase;
  document.documentElement.classList.toggle('dark',s.dark);
  if(ph==='welcome'){
-  content='<article class="hero layout"><div>'+tag('Lab 08 · The Director')+'<h1>After Hours</h1><p class="lead">'+goal+'</p>'+p('Find a partner or join a pair. Play on your own device, then compare after round 1.')+p('Two rounds of four shifts. The game saves your moves. No notes or GPT until the break between rounds.')+nav(go('Try a practice shift →','learn'))+'</div><div class="poster">'+poster+'</div></article><small>'+sendWork+'</small>'
+  content='<article class="hero layout"><div>'+tag('Lab 08 · The Director')+'<h1>After Hours</h1><p class="lead">'+goal+'</p>'+p('Find a partner or join a pair. Play on your own device, then compare after round 1.')+p('Two rounds of four shifts. The game saves your moves. Play without notes. Between rounds, use any AI tool you can access.')+nav(go('Try a practice shift →','learn'))+'</div><div class="poster">'+poster+'</div></article><small>'+sendWork+'</small>'
  }else if(['play','practice','extra'].includes(ph)){
   content=s.running?tour():s.last?finished():ph==='practice'?practiceScreen():plan()
  }else content='<article class="review8">'+(ph==='reflect'?box1():ph==='partner'?box2():ph==='final'?box4():box3())+'</article>';
@@ -315,12 +315,12 @@ function render(scroll=true){
 }
 function begin(phase,mode=null){s.phase=phase;s.d=draft();s.d.mode=mode;s.running=false;s.last=null}
 function exportText(){
- return s.records.map((L,r)=>'Round '+(r+1)+' · '+summary(L)+'\n'+L.map((t,j)=>'Shift '+(j+1)+' · '+what(t)+' · '+t.clean+' clean · '+t.lost+' lost · '+t.calls+' calls · '+verbs[t.mode]+' · checks in order '+(t.check.map(i=>i+1).join(', ')||'none')+'\n'+t.rows.map(x=>describe(t,x)).join('\n')).join('\n\n')).join('\n\n')+'\n\nYour GPT prompt\n'+s.prompt
+ return s.records.map((L,r)=>'Round '+(r+1)+' · '+summary(L)+'\n'+L.map((t,j)=>'Shift '+(j+1)+' · '+what(t)+' · '+t.clean+' clean · '+t.lost+' lost · '+t.calls+' calls · '+verbs[t.mode]+' · checks in order '+(t.check.map(i=>i+1).join(', ')||'none')+'\n'+t.rows.map(x=>describe(t,x)).join('\n')).join('\n\n')).join('\n\n')+'\n\nYour AI prompt\n'+s.prompt
 }
 function handle(a,n){
  if(a==='mode'){s.dark=!s.dark;document.documentElement.classList.toggle('dark',s.dark);save();return}
  if(a==='reset'){if(!confirm('Erase both rounds and partner notes in this tab?'))return;clearTimeout(pending);s=empty();render();return}
- if(a==='rules'){if(s.running)finishRun();modal(tag('After Hours')+'<h2>How to play</h2>'+p(goal)+p(how)+p(more)+p('Tap a stall to check it or keep it out. Checks are final. Reopen a closed stall before dispatch. You can try the optional shift while you wait.')+p('Play alone. Write Box 1, compare in a pair or trio for Box 2, then consult GPT individually for Box 3. Replay alone for Box 4.')+p(sendWork)+nav(btn('Back to game','dismiss',0,'primary')));return}
+ if(a==='rules'){if(s.running)finishRun();modal(tag('After Hours')+'<h2>How to play</h2>'+p(goal)+p(how)+p(more)+p('Tap a stall to check it or keep it out. Checks are final. Reopen a closed stall before dispatch. You can try the optional shift while you wait.')+p('Play alone. Write Box 1, compare in a pair or trio for Box 2, then consult AI individually for Box 3. Replay alone for Box 4.')+p(sendWork)+nav(btn('Back to game','dismiss',0,'primary')));return}
  if(a==='dismiss'){dialog.close();return}
  if(a==='finish'){finishRun();return}
  if(s.running)return;
