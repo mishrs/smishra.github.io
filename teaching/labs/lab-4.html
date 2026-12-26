@@ -88,7 +88,22 @@ body:has(.measure) main{max-width:1040px}
 .paper.labSix .roles{display:grid;grid-template-columns:110px 1fr;align-items:center;font:400 10.25pt/1.32 'IBM Plex Serif';margin:0;padding:10px 17px;background:#f3f1ee;border-radius:13px}.paper.labSix .roles div{border-left:1px solid #b5afa9;padding-left:16px}
 .paper.labSix .roles b{font:600 11pt 'IBM Plex Sans'}
 </style>
-<style>#panel a{display:inline-block;padding:11px 14px;text-decoration:none;background:#3d3935;color:white;border-radius:9px;font-weight:600}#student{background:#006881!important}.row{margin:20px 0}#end{color:#922336}#status{overflow-wrap:anywhere}#page .result .equal>div{min-width:0}#page article small{overflow-wrap:anywhere}</style><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
+<style>#panel a{display:inline-block;padding:11px 14px;text-decoration:none;background:#3d3935;color:white;border-radius:9px;font-weight:600}#student{background:#006881!important}.row{margin:20px 0}#end{color:#922336}#status{overflow-wrap:anywhere}#page .result .equal>div{min-width:0}#page article small{overflow-wrap:anywhere}</style><style>.result{max-width:680px;padding:clamp(18px,4vw,36px);font-size:17px;line-height:1.4}
+.result h1{font:600 clamp(26px,4vw,36px)/1.15 "IBM Plex Serif";letter-spacing:-.028em;margin:12px 0 8px;text-transform:none}
+.result h1:focus{outline:none}
+.mainScore{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mainScore .score{font:600 47px/1.15 'IBM Plex Sans';color:#006683}
+.write{margin:5px 0 18px}
+.ref{padding:14px 18px;border-left:4px solid #b42259;background:#fdf3f6;margin:0 0 18px}
+.ref strong{font:600 clamp(21px,4vw,26px)/1.25 'IBM Plex Serif';color:#952047}
+#add{font-size:18px;font-weight:600;min-height:48px}
+#add:disabled{opacity:1;background:#155d6e}
+#receipt{font-size:15px;margin:8px 0 16px}
+.result details{border-top:1px solid #ddd6d0;padding-top:12px;font-size:15px}
+.result summary{cursor:pointer;color:#005f77;font-weight:600}
+.result .meaning,.result .secondary{font-size:16px;margin:14px 0}
+@media(max-width:540px){#add{width:100%}.result{font-size:16px}.mainScore .score{font-size:40px}.result .ref{padding:12px}}
+</style><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
 const page=$('page'),bounds=m=>[m.lo,m.lo+m.labels.length-1].map(e=>e*(m.sum?m.key.length:1));
 function calc(m,ans){
  if(ans.length!==m.items.length||!ans.every(x=>Number.isInteger(x)&&x>=m.lo&&x<m.lo+m.labels.length))throw Error('Complete every item.');
@@ -99,50 +114,52 @@ function calc(m,ans){
 
 const number=4,measure={"items": ["Take charge.", "Try to lead others.", "Can talk others into doing things.", "Seek to influence others.", "Take control of things.", "Wait for others to lead the way.", "Keep in the background.", "Have little to say.", "Don't like to draw attention to myself.", "Hold back my opinions."], "rev": [5, 6, 7, 8, 9], "labels": ["1 \u00b7 Very inaccurate", "2 \u00b7 Moderately inaccurate", "3 \u00b7 Neither inaccurate nor accurate", "4 \u00b7 Moderately accurate", "5 \u00b7 Very accurate"], "lo": 1, "key": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "sum": true, "name": "assertiveness", "extra": null, "cite": "International Personality Item Pool \u00b7 IPIP-NEO-300, E3 \u00b7 Assertiveness. ipip.ori.org/newNEOKey.htm", "intro": "Indicate how accurately each statement describes how you generally behave."},title="assertiveness";
 const readings=[
-'You tend to see one person’s gain as another person’s loss.',
-'You tend to focus on advancement and potential gains.',
-'You tend to consider other people’s viewpoints. This score does not measure how accurately you interpret them.',
-'You tend to take the lead and express your views. How firm a request sounds depends on the exchange.',
-'You tend to value working with others toward shared goals.',
-'You tend to enjoy thinking through complex questions. This score does not measure ability.',
-'You tend to react strongly when you feel you have been treated unfairly.',
-'You tend to return favours when someone has helped you.'
+'People with higher scores tend to see one person’s gain as another person’s loss.',
+'People with higher scores tend to focus on advancement and potential gains.',
+'People with higher scores tend to consider other people’s viewpoints. This score does not measure how accurately they interpret them.',
+'People with higher scores tend to take the lead and express their views. How firm a request sounds depends on the exchange.',
+'People with higher scores tend to value working with others toward shared goals.',
+'People with higher scores tend to enjoy thinking through complex questions. This score does not measure ability.',
+'People with higher scores tend to react strongly when they feel they have been treated unfairly.',
+'People with higher scores tend to return favours when someone has helped them.'
 ];
-function beginMeasure(n,m,lab,client){
- const offline=client.demo, prefix='<small>MCS*4880 &nbsp; / &nbsp; discovery lab '+n+(offline?' &nbsp; / &nbsp; sample data':'')+'</small>';
- const copy='Your browser scores your answers. Only your '+esc(m.name)+' score goes into the public class sheet.';
- const visible=(s)=>m.sum?String(s):s.toFixed(2);
- function drawSummary(d,my){
-  const [lo,hi]=bounds(m);
-  const bins=d.bins, x=v=>14+332*(v-lo)/(hi-lo);
-  const height=v=>88*v/Math.max(...bins,1);
-  let svg='<svg viewBox="0 0 360 156" role="img" aria-label="Your score is '+visible(my)+' on a scale from '+lo+' to '+hi+'. Class counts in ten intervals are '+bins.join(', ')+'.">';
-  bins.forEach((v,j)=>{let h=height(v);svg+='<rect x="'+(16+j*33.2)+'" y="'+(127-h)+'" width="29" height="'+h+'" rx="3" fill="#e22b6e" opacity=".76"/>'});
-  svg+='<path d="M14 128H346" stroke="#867e74"/><path d="M'+x(my)+' 25V128" stroke="#006b88" stroke-width="2.4"/>';
-  svg+='<circle cx="'+x(my)+'" cy="26" r="4" fill="#006b88"/><text x="'+Math.min(308,Math.max(52,x(my)))+'" text-anchor="middle" y="15" fill="#006b88" font-size="13" font-weight="600">you · '+visible(my)+'</text>';
-  for(let j=0;j<=4;j++)svg+='<text x="'+(14+j*83)+'" y="146" text-anchor="middle" font-size="12" fill="currentColor">'+Number((lo+(hi-lo)*j/4).toFixed(2))+'</text>';
-  return svg+'</svg>'
+const ref={"ranks": {"10": "Below the 5th percentile", "11": "Below the 5th percentile", "12": "Below the 5th percentile", "13": "Below the 5th percentile", "14": "Below the 5th percentile", "15": "Below the 5th percentile", "16": "Below the 5th percentile", "17": "Below the 5th percentile", "18": "Below the 5th percentile", "19": "Below the 5th percentile", "20": "Below the 5th percentile", "21": "Below the 5th percentile", "22": "About the 5th percentile", "23": "About the 10th percentile", "24": "About the 10th percentile", "25": "About the 10th percentile", "26": "About the 15th percentile", "27": "About the 20th percentile", "28": "About the 20th percentile", "29": "About the 25th percentile", "30": "About the 30th percentile", "31": "About the 30th percentile", "32": "About the 35th percentile", "33": "About the 40th percentile", "34": "About the 45th percentile", "35": "About the 50th percentile", "36": "About the 55th percentile", "37": "About the 60th percentile", "38": "About the 65th percentile", "39": "About the 70th percentile", "40": "About the 75th percentile", "41": "About the 80th percentile", "42": "About the 85th percentile", "43": "About the 85th percentile", "44": "About the 90th percentile", "45": "About the 90th percentile", "46": "About the 95th percentile", "47": "Above the 95th percentile", "48": "Above the 95th percentile", "49": "Above the 95th percentile", "50": "Above the 95th percentile"}, "group": "online volunteers", "n": 19957, "method": "Observed", "source": "Johnson, IPIP-NEO-300 internet sample. All ten assertiveness items were complete."};
+function beginMeasure(n,m,lab,offline){
+ const prefix='<small>MCS*4880 &nbsp; / &nbsp; Discovery Lab '+n+(offline?' &nbsp; / &nbsp; offline':'')+'</small>';
+ const visible=s=>m.sum?String(s):s.toFixed(2);
+ const copy='Your answers stay on this device. When you add your score, only the lab number and your '+esc(m.name)+' score go to the class sheet.';
+ function present(res){
+  const [lo,hi]=bounds(m),raw=visible(res.value),rank=ref.ranks[raw];
+  const method=ref.method==='Estimated'?'This is an estimate based on the reference group’s published averages and standard deviations.':ref.method==='Published'?'This comparison uses the published percentile table for victim sensitivity.':'The comparison counts everyone who scored below you and half of those who had the same score.';
+  page.innerHTML=`<article class="result" aria-labelledby="trait">${prefix}
+   <h1 tabindex="-1" id="trait">${esc(m.name)}</h1>
+   <div class="mainScore"><span class="score">${raw}</span> <span>on a scale of ${lo}–${hi}</span></div>
+   <p class="write">Write <strong>${raw}</strong> in your score box on the worksheet.</p>
+   <div class="ref"><strong id="rank">${rank}</strong><br>Compared with ${ref.n.toLocaleString('en-US')} ${ref.group}.</div>
+   ${offline?'<p>This offline copy keeps your score on this device. Compare scores with your partner.</p>':'<button class="primary" id="add">Add my score to class</button><p id="receipt" role="status">Tap once. Only your '+esc(m.name)+' score and lab number are sent.</p>'}
+   <p class="meaning"><b>What does a higher score suggest?</b><br>${readings[n-1]}</p>
+   ${res.other==null?'':'<p class="secondary">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. Keep this one for yourself.</p>'}
+   <details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
+  </article>`;
+  $('trait').focus({preventScroll:true});scrollTo(0,0);
+  if(offline)return;
+  const add=$('add'),receipt=$('receipt');
+  add.onclick=async()=>{
+    if(add.disabled)return;
+    if(!navigator.onLine){receipt.textContent='You’re offline. Your score is ready. Reconnect before adding it to the class.';return}
+    add.disabled=true;add.textContent='Adding score…';receipt.textContent='You can write your score while you wait.';
+    try{
+     const reply=await submitScore(res.value);
+     if(reply==='busy'){add.disabled=false;add.textContent='Try again';receipt.textContent='The class sheet is busy. Your score was not added. Try again in a moment.';return}
+     if(reply!=='saved')throw Error();
+     add.textContent='Score added ✓';
+     receipt.textContent='Find '+raw+' on the class chart when your instructor shows it. Compare scores with your partner.';
+    }catch{
+     add.textContent='Couldn’t confirm receipt';
+     receipt.textContent='Keep your score of '+raw+'. Please don’t send it again. Let your instructor know and continue with your partner.';
+    }
+  };
  }
- function present(res,d){
-  const [lo,hi]=bounds(m);
-  page.innerHTML='<article class="result">'+prefix+'<h1>'+esc(m.name)+'</h1><div class="equal hero"><div>your score<div class="score">'+visible(res.value)+'</div><small>'+lo+'–'+hi+'</small></div><div>class percentile<div class="score" id="pct">—</div><small id="count"></small></div><div>class quartile<div class="score" id="quart">—</div><small>current session</small></div></div><p class="feature">Write <b>'+visible(res.value)+'</b> on your paper worksheet.</p><div id="personalChart"></div><p id="connection" role="status"></p><p><b>What does a higher score suggest?</b> '+readings[n-1]+'</p>'+(res.other==null?'':'<p class="lead">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. It stays in this tab.</p>')+'<details><summary>How the comparison works</summary><p>Your percentile counts scores below yours plus half of those equal to yours, divided by the number of submissions and multiplied by 100. Quartiles begin at 0, 25, 50 and 75. Your score stays the same as the class comparison updates.</p></details>'+(offline?'<div class="row sep"><button id="show">see class slide</button><button onclick="openView(\'paper\')">worksheet</button></div>':'')+'</article>';
-  if(offline)$('show').onclick=()=>{openView('slides');frame.addEventListener('load',()=>frame.contentWindow.goToSlide(5),{once:true})};
-  function update(v){
-   $('count').textContent=v.count+(offline?' sample scores':v.count===1?' submission':' submissions');
-   $('connection').textContent=v.bins?'':'Class comparisons appear after five submissions.';
-   if(!v.bins)return;
-   $('pct').textContent=v.pct.toFixed(1);$('quart').textContent='Q'+Math.min(4,1+Math.floor(v.pct/25));
-   $('personalChart').innerHTML=drawSummary(v,res.value)
-  }
-  update(d);scrollTo(0,0);
-  if(!offline){
-   const refresh=async()=>{
-    if(!document.hidden)try{update(await client.refresh(res.value))}catch(e){$('connection').textContent=e.message;if(e.closed)return}
-    setTimeout(refresh,12000+Math.random()*4000)
-   };setTimeout(refresh,12000+Math.random()*4000)
-  }
- }
- if(client.saved){present(client.saved,client.summary());return}
  const cue=[
   'How much do you agree with this statement?',
   'How true is this statement of you?',
@@ -163,10 +180,10 @@ function beginMeasure(n,m,lab,client){
   <div class="steps-meter" aria-hidden="true">${m.items.map(()=>'<i></i>').join('')}</div>
   <form id="quiz" autocomplete="off">
    <div id="oneItem"></div>
-   <div class="item-controls"><button type="button" id="previous">← Back</button><span id="hint"></span><button type="button" id="next" hidden>Next →</button><button type="submit" class="primary" id="finish" hidden disabled>Submit and see results</button></div>
+   <div class="item-controls"><button type="button" id="previous">← Back</button><span id="hint"></span><button type="button" id="next" hidden>Next →</button><button type="submit" class="primary" id="finish" hidden disabled>See my result</button></div>
    <p role="alert" id="problem"></p>
   </form>
-  <footer class="measure-end">${offline?'<span>Preview only · use sample responses</span><button id="sample" type="button">Fill sample answers</button>':'<span>Your answers stay on this device. Only your '+esc(m.name)+' score goes into the public class sheet.</span>'}</footer>
+  <footer class="measure-end">${offline?'Offline copy. Nothing is sent.':'Your answers stay on this device. You’ll see your result before you add your score to class.'}</footer>
   <details class="source-info"><summary>About this measure</summary><p>${esc(m.intro)}</p><p>${esc(m.cite)}</p>${offline?'':'<p>'+esc(copy)+' The class sees a grouped chart after five submissions.</p>'}</details>
  </article>`;
  const form=$('quiz'),area=$('oneItem'),back=$('previous'),next=$('next'),submit=$('finish'),hint=$('hint'),sample=$('sample');
@@ -219,71 +236,21 @@ function beginMeasure(n,m,lab,client){
   }
  };
  back.onclick=()=>render(at-1);next.onclick=()=>render(at+1);
- if(sample)sample.onclick=()=>{
-  if(busy||advancing)return;
-  answers.forEach((_,k)=>answers[k]=m.lo+(k*7+k*k+n)%m.labels.length);render(total-1)
- };
- form.onsubmit=async e=>{
+ form.onsubmit=e=>{
   e.preventDefault();if(busy||advancing||at!==total-1||answers.includes(null))return;
   const res=calc(m,answers);
-  busy=true;showActions();submit.textContent='Submitting…';$('problem').textContent='';
-  try{
-   const data=await client.send(res.value);
-   if(offline)client.retain(res);
-   answers.fill(null);
-   if(form.isConnected)present(res,data)
-  }catch(error){
-   if(!form.isConnected)return;
-   $('problem').textContent=error.message;busy=!!error.closed;showActions();submit.textContent=busy?'Session unavailable':'Submit and see results'
-  }
+  busy=true;answers.fill(null);present(res)
  };
  render(0,false)
 }
-const sheetURL='https://docs.google.com/spreadsheets/d/17rq2s_KAUjjFt2_JLBqoA9wYDa1mulA8xpXeCZMdHrM/gviz/tq';
-let requestIndex=0;
-function readColumn(gid,range){
- return new Promise((resolve,reject)=>{
-  const tag=document.createElement('script'),name='scoresReceived'+(++requestIndex);
-  function finish(){clearTimeout(timer);tag.remove();delete window[name]}
-  function fail(){finish();reject(Error('Google Sheets is unavailable.'))}
-  const timer=setTimeout(fail,13000);
-  window[name]=d=>{
-   if(d.status!=='ok'||!d.table?.rows)return fail();
-   const a=d.table.rows.map(r=>r.c[0]?.v).filter(x=>x!=null);
-   finish();resolve(a)
-  };
-  tag.referrerPolicy='no-referrer';
-  tag.onerror=fail;
-  tag.src=sheetURL+'?gid='+gid+'&range='+range+'&headers=0&tqx=out:json%3BresponseHandler:'+name+'&t='+Date.now();
-  document.head.append(tag)
- })
-}
-async function pool(n,own){
- const col='ABCDEFGH'[n-1];
- const [enrolment,...v]=await readColumn(48802027,col+'2:'+col+'5000');
- const [lo,hi,d]=[[1,7,8],[1,9,9],[0,4,7],[10,50,1],[1,7,13],[18,90,1],[0,50,1],[1,7,9]][n-1];
- if(!Number.isInteger(enrolment)||enrolment<0)throw Error('Check enrolment.');
- const a=v.filter(x=>typeof x==='number'&&x>=lo&&x<=hi&&Math.round(Math.round(x*d)*100/d)/100===x).sort((a,b)=>a-b);
- const count=a.length,summary={count,enrolment};
- if(count<5||own!==undefined&&!a.includes(own))return summary;
- summary.bins=Array(10).fill(0);
- for(const x of a)summary.bins[Math.min(9,Math.floor(Math.round((x-lo)*100)*10/((hi-lo)*100)))]++;
- summary.min=a[0];summary.max=a.at(-1);
- summary.median=(a[Math.floor((count-1)/2)]+a[Math.floor(count/2)])/2;
- if(own!==undefined)summary.pct=100*(a.filter(x=>x<own).length+a.filter(x=>x===own).length/2)/count;
- return summary;
-}
+const endpoint="https://script.google.com/macros/s/AKfycbxlUV5X2CQWXZmHGhRlKeSr3QXl4ite7rVXBnLjR7pTTR7ZIhSU6313ZAG1EthjW7C97A/exec";
 async function submitScore(score){
- let endpoint;
- try{[endpoint]=await readColumn(1063469439,'A18:A18')}catch{throw Error('Google Sheets is unavailable. Try again.')}
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(endpoint||''))throw Error('The submission link has not been connected yet.');
  let reply;
  try{
   const r=await fetch(endpoint,{method:'POST',body:new URLSearchParams({lab:String(number),score:String(score)}),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});
   reply=(await r.text()).trim()
  }catch{throw Error('Could not confirm that your score was saved. Check with your instructor before submitting again.')}
- if(reply!=='saved')throw Error('Google Sheets did not confirm the submission. Check with your instructor.');
- try{return await pool(number,score)}catch{return {count:0}}
+ return reply;
 }
-beginMeasure(number,measure,title,{send:submitScore,refresh:v=>pool(number,v)})
+beginMeasure(number,measure,title,false)
 </script></body></html>
