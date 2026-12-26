@@ -136,7 +136,8 @@ function beginMeasure(n,m,lab,offline){
    <div class="mainScore"><span class="score">${raw}</span> <span>on a scale of ${lo}–${hi}</span></div>
    <p class="write">Write <strong>${raw}</strong> in your score box on the worksheet.</p>
    <div class="ref"><strong id="rank">${rank}</strong><br>Compared with ${ref.n.toLocaleString('en-US')} ${ref.group}.</div>
-   ${offline?'<p>This offline copy keeps your score on this device. Compare scores with your partner.</p>':'<button class="primary" id="add">Add my score to class</button><p id="receipt" role="status">Tap once. Only your '+esc(m.name)+' score and lab number are sent.</p>'}
+   ${offline?'<p>This offline copy keeps your score on this device. Compare scores with your partner.</p>':'<p class="in-class">Add your score once, when asked in class.</p><button class="primary" id="add">Add my score to class</button><p id="receipt" role="status">Only your '+esc(m.name)+' score and lab number are sent.</p>'}
+   <p class="worksheet-step"><b>CourseLink Dropbox</b> · Submit a photo or scan of your handwritten worksheet separately by <strong>4:20 pm</strong>.</p>
    <p class="meaning"><b>What does a higher score suggest?</b><br>${readings[n-1]}</p>
    ${res.other==null?'':'<p class="secondary">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. Keep this one for yourself.</p>'}
    <details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
