@@ -202,7 +202,7 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
  .shelf h1{margin:5px 0 0}
 }
 </style>
-<header><button id=home>Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></button>
+<header><a id=home href="./" aria-label="Model Collapse home">Model<br>Collapse <svg viewBox="0 0 125 68" id=logo xmlns="http://www.w3.org/2000/svg" aria-label="Model Collapse"><g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff619e"/></svg></a>
 <div class=topnav><button id=room hidden aria-label="Lock Tim’s sessions">Lock ×</button><a id=private href="./?v=footer" class=mono>← Home</a></div></header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
@@ -409,7 +409,7 @@ document.addEventListener('keydown',e=>{
 })
 $('#back').onclick=()=>{const b=active.button;closePanel();b.focus()}
 $('#find').oninput=sessions
-$('#home').onclick=()=>{if(!gate.hidden)lock();else{sessions();scrollTo(0,0)}}
+
 $('#room').onclick=lock
 const cancel=node('button','Back to captures',$('#unlock'));cancel.type='button';cancel.onclick=lock
  load()
