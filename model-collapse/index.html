@@ -108,6 +108,7 @@ footer a:last-child{justify-self:end}
 footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
 @media(max-width:640px){footer{grid-template-columns:1fr 1fr;gap:4px;font-size:11px}footer .location{grid-column:1/-1;grid-row:2;justify-self:center}footer a:last-child{grid-column:2;grid-row:1}footer svg{display:none}}
 body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true]){background:#000;--ink:#000}
+#collective .orb circle,#studio .print svg>circle{transform-box:fill-box;transform-origin:center;scale:.75 1}
 </style></head>
 <body>
 <header>
@@ -126,7 +127,7 @@ body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true
 <div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A rose planet and five moons on intersecting ivory orbits">
 <defs><clipPath id="planet"><circle cx="300" cy="300" r="155"/></clipPath></defs>
 <path fill="#000000" d="M0 0H600V600H0z"/>
-<g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#ff72a9"/><rect x="120" y="259" width="360" height="1.0" fill="#000000"/><rect x="120" y="270" width="360" height="1.55" fill="#000000"/><rect x="120" y="281" width="360" height="2.1" fill="#000000"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#000000"/><rect x="120" y="303" width="360" height="3.2" fill="#000000"/><rect x="120" y="314" width="360" height="3.75" fill="#000000"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#000000"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#000000"/><rect x="120" y="347" width="360" height="5.4" fill="#000000"/><rect x="120" y="358" width="360" height="5.95" fill="#000000"/><rect x="120" y="369" width="360" height="6.5" fill="#000000"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#000000"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#000000"/><rect x="120" y="402" width="360" height="8.15" fill="#000000"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#000000"/><rect x="120" y="424" width="360" height="9.25" fill="#000000"/><rect x="120" y="435" width="360" height="9.8" fill="#000000"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#000000"/></g><g class="orb" fill="#f6f1e4"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#f6f1e4" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#000000" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#000000" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#000000" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#000000" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#000000" stroke-width="4"/></g><path fill="#ff72a9" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
+<g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g transform="translate(300 0) scale(.751 1) translate(-300 0)"><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#ff72a9"/><rect x="120" y="259" width="360" height="1.0" fill="#000000"/><rect x="120" y="270" width="360" height="1.55" fill="#000000"/><rect x="120" y="281" width="360" height="2.1" fill="#000000"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#000000"/><rect x="120" y="303" width="360" height="3.2" fill="#000000"/><rect x="120" y="314" width="360" height="3.75" fill="#000000"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#000000"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#000000"/><rect x="120" y="347" width="360" height="5.4" fill="#000000"/><rect x="120" y="358" width="360" height="5.95" fill="#000000"/><rect x="120" y="369" width="360" height="6.5" fill="#000000"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#000000"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#000000"/><rect x="120" y="402" width="360" height="8.15" fill="#000000"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#000000"/><rect x="120" y="424" width="360" height="9.25" fill="#000000"/><rect x="120" y="435" width="360" height="9.8" fill="#000000"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#000000"/></g></g><g class="orb" fill="#f6f1e4"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#f6f1e4" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#000000" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#000000" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#000000" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#000000" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#000000" stroke-width="4"/></g><path fill="#ff72a9" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
 <article><h1>Collective</h1>
 <p class="copy">I like to play music with people in corporeal life. I play drums. The Collective is everyone I play with. Other people play instruments with notes (I call them note wielders).</p>
 <a class="project" href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer"><svg class="record-logo" aria-hidden="true" width="58" height="58" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><text x="49" y="64" text-anchor="middle" fill="#FFF9E8" font-size="48" font-weight="800" letter-spacing="-2">ts</text></svg><div><h2>tasty shapes</h2><small>I play drums in this Guelph lounge band.</small></div><b aria-label="Visit tasty shapes">↗</b></a>
@@ -142,6 +143,24 @@ body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true
 </main>
 <footer><a href="#home" aria-label="Model Collapse home"><svg viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
+// Center the drawing, not the empty margins of its source SVG. Keep the camera
+// fixed during motion so changes in the shape never cause a zoom.
+function frameDrawing(svg,group,i){
+ const bounds={
+  Home:[[381,205,680,400],[370,205,666,354],[370,205,658,356],[370,205,660,354],[370,205,650,380]],
+  Collective:[[300,300,544,500],[300,300,502,423],[300,300,540,524],[300,300,514,452],[300,300,526,526]],
+  Studio:[[300,319,600,560],[300,296,540,522],[300,318,600,560],[300,291,512,476],[300,300,550,575]],
+  Archive:[[80,40,142,64],[80,41,68,68],[80,42,152,68],[80,40,148,69],[80,40,145,68]],
+  Entrance:[[157,56,306,110],[160,56,288,84],[160,56,312,112],[160,56,304,61],[160,56,288,94]]
+ }
+ const [x,y,w,h]=bounds[group][i]
+ const width=w/.88,height=h/.81
+ svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
+ svg.setAttribute('preserveAspectRatio','none')
+ svg.style.overflow='hidden'
+ svg.style.clipPath=group==='Studio'&&(i===0||i===2)?'inset(9.5% 6%)':''
+ svg.dataset.proportion=String(0.75*width/height)
+}
 function figureLabel(button,name,i){
  const number='FIG. '+String(i+1).padStart(2,'0')
  button.dataset.number=number
@@ -170,6 +189,7 @@ const choices=names.map((name,i)=>{
  $('#picker').append(b);return b
 })
 function chooseHome(m){
+ frameDrawing($("#figure"),"Home",m)
  homeMode=m
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
  $('#cycle').setAttribute('aria-label',choices[m].getAttribute('aria-label')+'. Show next figure')
@@ -204,7 +224,7 @@ function makeHome(m){
     const angle=m===0?7*sin(4*f+.65*sin(.44*t))+1.6*sin(.72*t+j*.18):m===1?13*sin(f*5+.62*t):8*cos(8*f+.48*t)+3*sin(.45*t)
     const w=(m?312:334)*f
     ring(el,710-w,205,w,[181,94,134][m]*f)
-    el.setAttribute('transform','rotate('+angle+' 710 205)')
+    el.setAttribute('transform','rotate('+angle+' 710 205) translate(0 '+(w*sin(angle*PI/180))+')')
    }else if(m===3){
     const side=j%2?1:-1,k=Math.floor(j/2)/23
     ring(el,370+side*(136+32*sin(.6*t)),205,147+29*k,24+141*k,side*(54*k+18*sin(.78*t+3*k)))
@@ -221,7 +241,7 @@ function makeHome(m){
     ring(el,370,205,290+37*cos(PI*u),126,28*sin(.36*t+PI*u*2))
    }
   })
-  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',12+1.3*sin(t))
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',12+1.3*sin(t));dot.setAttribute('transform','translate('+x+' 0) scale('+svg.dataset.proportion+' 1) translate('+(-x)+' 0)')
  }
 }
 try{homeMode=Number(localStorage.getItem('mc-five-Home'))}catch{}
@@ -273,6 +293,7 @@ function init(){
    selected=i
    choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
    frames=targets.map((svg,k)=>{
+    frameDrawing(svg,id,i)
     if(!i){
      svg.replaceChildren(...original[k])
      if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
@@ -297,7 +318,7 @@ function init(){
   parent.append(el);return el
  }
  const series=(n,fn)=>Array.from({length:n},(_,j)=>fn(j,j/(n-1)))
- const dot=(p,cx,cy,r,fill=rose)=>make(p,'circle',{cx,cy,r,fill})
+ const dot=(p,cx,cy,r,fill=rose)=>make(p,'ellipse',{cx,cy,rx:r*(p.ownerSVGElement||p).dataset.proportion,ry:r,fill})
  const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
@@ -330,7 +351,7 @@ function init(){
     dot(group,0,0,41,d<0?rose:paper)
     return group
    })
-   return s=>{turn(pair,-28+18*sin(.36*s),300,300);halves.forEach((g,j)=>shift(g,300+(2*j-1)*(100+31*sin(s*.65)),300))}
+   return s=>{turn(pair,-28+10*sin(.36*s),300,300);halves.forEach((g,j)=>shift(g,300+(2*j-1)*(100+18*sin(s*.65)),300))}
   }
   const loops=series(18,(j,f)=>oval(svg,300,300,270-j*4,33+j*3))
   const sats=series(7,j=>dot(svg,0,0,7+j*2,j%2?paper:rose))
@@ -343,7 +364,7 @@ function init(){
  function room(svg,i){
   if(i===3){
    const planes=series(25,(j,f)=>{const r=265-242*f;return ink(svg,'M300 '+(335-r)+'l'+(.92*r)+' '+(1.6*r)+'h'+(-1.84*r)+'Z',j%6?paper:rose,2)})
-   return t=>planes.forEach((el,j)=>turn(el,19*sin(.52*t+j*.16),300,335))
+   return t=>planes.forEach((el,j)=>set(el,'translate('+(159*sin(.21*sin(.52*t+j*.16)))+' 0) rotate('+(12*sin(.52*t+j*.16))+' 300 335)'))
   }
   if(i===4){
    const bands=series(35,j=>ink(svg,'',j===17?rose:paper,j===17?6:1.6))
