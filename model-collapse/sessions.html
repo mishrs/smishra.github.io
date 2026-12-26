@@ -98,9 +98,9 @@ main{gap:10px 4%}
 #enter:disabled{opacity:.6}
 #info{color:var(--pink)}
 #lock{color:var(--pink)}
-#motion{font:400 12px/1.25 var(--mono);color:var(--dim,var(--grey));background:none;border:0;cursor:pointer;padding:10px 0;white-space:nowrap;letter-spacing:0}
- #motion:hover,#motion:focus-visible{color:var(--pink)}
- @media(max-width:460px){#motion{font-size:11px}footer{gap:8px}}
+
+
+ @media(max-width:460px){footer{gap:8px}}
  .topnav,.shelf{display:flex;align-items:center;gap:20px;justify-content:space-between}
   #orbit{overflow:visible}
   @media(max-width:480px){.topnav{gap:10px}#home{gap:6px;font-size:21px}#logo{width:1.8em}.topnav a{font-size:11px}.shelf h1{font-size:36px}}
@@ -118,7 +118,7 @@ main{gap:10px 4%}
 #player{transform-origin:top left}
 #deck,#tracks,#list > .row span,#now{min-width:0}
 #list > .row span,#who{overflow-wrap:anywhere}
-#room,.topnav a,footer a,footer button,#back,#motion,.choices button,#modes button,#filters button{min-height:44px;min-width:44px}
+#room,.topnav a,footer a,footer button,#back,.choices button,#modes button,#filters button{min-height:44px;min-width:44px}
 .topnav a,footer a{display:inline-flex;align-items:center}
 .star,#transport button{width:44px;height:44px}
 #list > .row button{grid-template-columns:136px minmax(0,1fr) auto}
@@ -231,6 +231,10 @@ header nav [aria-current=page]{color:var(--pink)}
 }
 @media(max-width:355px){header nav{font-size:13px}}
 .window-label{display:block;color:var(--pink);font:500 clamp(10px,min(3.4vw,1vw + 2px),13px)/1.4 var(--mono);letter-spacing:.055em;white-space:nowrap;margin-top:9px}
+footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+footer a:last-child{justify-self:end}
+footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
+@media(max-width:640px){footer{grid-template-columns:1fr 1fr;gap:4px;font-size:11px}footer .location{grid-column:1/-1;grid-row:2;justify-self:center}footer a:last-child{grid-column:2;grid-row:1}footer svg{display:none}}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
@@ -249,7 +253,7 @@ header nav [aria-current=page]{color:var(--pink)}
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div><p id=prefs hidden>Stars, last take and artwork style stay in this browser. Use ← and → to change takes outside the Drive player. Press / to search sessions.</p>
-<footer><a href="./?v=footer" aria-label="Model Collapse home"><svg id=logo viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
+<footer><a href="./?v=footer" aria-label="Model Collapse home"><svg id=logo viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 function figureLabel(button,name,i){
  const number='FIG. '+String(i+1).padStart(2,'0')
@@ -483,10 +487,9 @@ compact.addEventListener('change',arrange);arrange()
 
 ;// A single clock advances only the artwork in view.
 (()=>{
-const toggle=document.querySelector('#motion'),pref=matchMedia('(prefers-reduced-motion: reduce)')
-const setting='mc-motion-v1',sin=Math.sin
+const pref=matchMedia('(prefers-reduced-motion: reduce)')
+const sin=Math.sin
 let running=!pref.matches,frame=0,last=0,t=0,hover=0,impulse=0,delta=0
-try{if(localStorage.getItem(setting)==='off')running=false}catch{}
 const sequence=s=>Array.from(document.querySelectorAll(s))
 const set=(el,x)=>el.setAttribute('transform',x)
 const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
@@ -641,16 +644,9 @@ function init(){
   if(!running||document.hidden||!inView.size){cancelAnimationFrame(frame);frame=0;last=0}
   else if(!frame)frame=requestAnimationFrame(tick)
  }
- function render(){
-  toggle.textContent=running?'Ⅱ Pause':'▷ Motion'
-  toggle.setAttribute('aria-label',running?'Pause artwork':'Play artwork')
-  schedule()
- }
- toggle.onclick=()=>{running=!running;try{localStorage.setItem(setting,running?'on':'off')}catch{}render()}
- pref.addEventListener('change',e=>{if(e.matches){running=false;render()}})
+ pref.addEventListener('change',event=>{running=!event.matches;schedule()})
  document.addEventListener('visibilitychange',schedule)
- window.addEventListener('storage',e=>{if(e.key===setting){running=e.newValue!=='off'&&!pref.matches;render()}})
- render()
+ schedule()
 }
 init()
 })()
