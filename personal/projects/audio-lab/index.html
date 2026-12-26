@@ -544,7 +544,11 @@ if(pair){
  root.querySelector('h1 + p').textContent='Which mix gives the melody more presence while keeping the band together?';
  root.querySelector('#msg').textContent='1 and 2 switch mixes instantly · Space plays or pauses';
 }
-if(roomFour){
+if(roomFour && pack.id==='ts-1226-space-blind'){
+ root.querySelector('h1 + p').textContent='Which mix keeps the band together and Xine clear?';
+ root.querySelector('aside + p').textContent='A–D stay fixed across songs. All four keep the vocal plate and −3 dB shared reflections. Slap is off.';
+ root.querySelector('#msg').textContent='1–4 switch mixes · Space plays or pauses · Your selection follows you across songs';
+}else if(roomFour){
  root.querySelector('h1 + p').textContent='How much room brings the band together without making it sound distant?';
  root.querySelector('aside + p').textContent='Off keeps the original room. Full B matches the previous B. Only the added early reflections change.';
  root.querySelector('#msg').textContent='1–4 switch levels · Space plays or pauses · Your setting follows you across songs';
