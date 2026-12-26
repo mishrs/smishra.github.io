@@ -262,6 +262,24 @@ body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
 <footer><a href="./?v=footer" aria-label="Model Collapse home"><svg id=logo viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
+// Center the drawing, not the empty margins of its source SVG. Keep the camera
+// fixed during motion so changes in the shape never cause a zoom.
+function frameDrawing(svg,group,i){
+ const bounds={
+  Home:[[381,205,680,400],[370,205,666,354],[370,205,658,356],[370,205,660,354],[370,205,650,380]],
+  Collective:[[300,300,544,500],[300,300,502,423],[300,300,540,524],[300,300,514,452],[300,300,526,526]],
+  Studio:[[300,319,600,560],[300,296,540,522],[300,318,600,560],[300,291,512,476],[300,300,550,575]],
+  Archive:[[80,40,142,64],[80,41,68,68],[80,42,152,68],[80,40,148,69],[80,40,145,68]],
+  Entrance:[[157,56,306,110],[160,56,288,84],[160,56,312,112],[160,56,304,61],[160,56,288,94]]
+ }
+ const [x,y,w,h]=bounds[group][i]
+ const width=w/.88,height=h/.81
+ svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
+ svg.setAttribute('preserveAspectRatio','none')
+ svg.style.overflow='hidden'
+ svg.style.clipPath=group==='Studio'&&(i===0||i===2)?'inset(9.5% 6%)':''
+ svg.dataset.proportion=String(0.75*width/height)
+}
 function figureLabel(button,name,i){
  const number='FIG. '+String(i+1).padStart(2,'0')
  button.dataset.number=number
@@ -515,8 +533,10 @@ function init(){
    selected=i
    choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
    frames=targets.map((svg,k)=>{
+    frameDrawing(svg,id,i)
     if(!i){
      svg.replaceChildren(...original[k])
+     const pin=svg.querySelector('circle');if(pin){const x=pin.getAttribute('cx');pin.setAttribute('transform','translate('+x+' 0) scale('+svg.dataset.proportion+' 1) translate('+(-x)+' 0)')}
      if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
      return
     }
@@ -539,12 +559,12 @@ function init(){
   parent.append(el);return el
  }
  const series=(n,fn)=>Array.from({length:n},(_,j)=>fn(j,j/(n-1)))
- const dot=(p,cx,cy,r,fill=rose)=>make(p,'circle',{cx,cy,r,fill})
+ const dot=(p,cx,cy,r,fill=rose)=>make(p,'ellipse',{cx,cy,rx:r*p.dataset.proportion,ry:r,fill})
  const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
  const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
  function signal(svg,i){
-  const {width:w,height:h}=svg.viewBox.baseVal
+  const [w,h]=svg.id==='indexOrbit'?[160,80]:[320,112]
   if(svg.id==='orbit'&&i===3){
    const threads=series(22,j=>ink(svg,'',j%5?paper:rose,1.2))
    return t=>threads.forEach((el,j)=>{const a=105*sin(t+j*.29);el.setAttribute('d','M8 56 C85 '+(56+a)+' 235 '+(56-a)+' 312 56')})
@@ -553,7 +573,7 @@ function init(){
    const ribbons=series(20,j=>ink(svg,'',j===10?rose:paper))
    return t=>ribbons.forEach((el,j)=>{
     const u=j/19-.5,phase=.53*t+1.8*u
-    const cx=80+6*sin(phase),cy=40+4*cos(.73*t-2*u)
+    const cx=80+3*sin(phase),cy=40+2*cos(.73*t-2*u)
     let path=''
     for(let k=0;k<144;k++){
      const a=k*Math.PI/72
@@ -574,9 +594,9 @@ function init(){
   }
   if(svg.id==='indexOrbit'){
    if(i===1){
-    const fan=series(21,(j,f)=>oval(svg,80,41,11+f*23,33-f*22,paper,.75))
+    const fan=series(21,(j,f)=>oval(svg,80,41,11+f*5,33-2*f,paper,.75))
     dot(svg,80,41,5)
-    return s=>fan.forEach((el,j)=>turn(el,j*6+32*sin(s*.51+j*.18),80,41))
+    return s=>fan.forEach((el,j)=>turn(el,9*j+18*sin(s*.51+j*.23),80,41))
    }
    dot(svg,80,26,18)
    const sea=series(13,()=>ink(svg,'',paper,.8))
