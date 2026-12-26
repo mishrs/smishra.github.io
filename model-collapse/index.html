@@ -74,6 +74,16 @@ nav a{min-height:44px;display:flex;align-items:center}
 #picker button:hover,#picker button[aria-pressed=true]{color:var(--pink)}
 #picker button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
 .location{display:block;color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 var(--code);letter-spacing:.16em;margin:0 0 15px 1px}body.inner .location{display:none}
+
+#picker,.choices,#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#picker{width:min(100%,760px);grid-template-columns:repeat(8,minmax(0,1fr))}
+#modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#modes:before{content:none}
+#picker button,.choices button,#modes button{font:400 12px/1.4 var(--code,var(--mono));text-align:center;white-space:nowrap;min-height:52px;padding:6px 0;letter-spacing:0;text-decoration:none}
+button[data-number]:before{content:attr(data-number);display:block;font-size:10px;letter-spacing:.075em;margin-bottom:3px}
+button[data-number][aria-pressed=true]{color:var(--pink)}
+@media(max-width:680px){#picker{max-width:400px;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){#indexOrbit{display:block;width:66px}.shelf{gap:5px}.shelf>div{min-width:0}#count{overflow-wrap:anywhere}#modes button,#picker button{font-size:11px}}
 </style></head>
 <body>
 <header>
@@ -109,6 +119,12 @@ nav a{min-height:44px;display:flex;align-items:center}
 </main>
 <footer><a href="#home" aria-label="Model Collapse home"><svg viewBox="0 0 125 68" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="49" cy="34" rx="46" ry="31"/><ellipse cx="64" cy="34" rx="39" ry="25"/><ellipse cx="78" cy="34" rx="31" ry="19"/><ellipse cx="91" cy="34" rx="23" ry="13"/><ellipse cx="103" cy="34" rx="14" ry="7"/></g><circle cx="119" cy="34" r="5" fill="#ff72a9"/></svg>Model Collapse</a><button type="button" id="motion" aria-label="Pause artwork">Ⅱ Pause</button><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
+function figureLabel(button,name,i){
+ const number='FIG. '+String(i+1).padStart(2,'0')
+ button.dataset.number=number
+ button.textContent=name
+ button.setAttribute('aria-label',number+' · '+name)
+}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function route(){
  if(location.hash==='#studios')history.replaceState(null,'',location.pathname+location.search+'#studio')
@@ -126,15 +142,15 @@ const names=['Collapse','Phase','Drift','Binary','Ripple','Helix','Pulse','Trans
 let homeMode=0,drawHome,homeTime=0
 const choices=names.map((name,i)=>{
  const b=document.createElement('button')
- b.textContent='0'+(i+1);b.title=name;b.setAttribute('aria-label',b.textContent+' '+name)
+ figureLabel(b,name,i)
  b.onclick=()=>chooseHome(i)
  $('#picker').append(b);return b
 })
 function chooseHome(m){
  homeMode=m
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
- $('#cycle').setAttribute('aria-label',names[m]+'. Show next figure')
- $('#figure').setAttribute('aria-label',names[m])
+ $('#cycle').setAttribute('aria-label',choices[m].getAttribute('aria-label')+'. Show next figure')
+ $('#figure').setAttribute('aria-label',choices[m].getAttribute('aria-label'))
  drawHome=makeHome(m);drawHome(homeTime)
  try{localStorage.setItem('mc-fig-Home',m)}catch{}
 }
@@ -220,13 +236,12 @@ function init(){
   bar.setAttribute('role','group')
   bar.setAttribute('aria-label',id+' artwork')
   after.after(bar)
-  const label=document.createElement('span')
-  bar.append(label)
+
   const original=targets.map(svg=>[...svg.childNodes])
   const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
   const choices=names.split(' ').map((name,i)=>{
    const button=document.createElement('button')
-   button.type='button';button.textContent=name
+   button.type='button';figureLabel(button,name,i)
    button.onclick=()=>choose(i)
    bar.append(button);return button
   })
@@ -235,15 +250,14 @@ function init(){
    if(i===selected)return
    selected=i
    choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-   label.textContent='FIG. 0'+(i+1)
    frames=targets.map((svg,k)=>{
     if(!i){
      svg.replaceChildren(...original[k])
-     if(descriptions[k])svg.setAttribute('aria-label',descriptions[k])
+     if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
      return
     }
     svg.replaceChildren()
-    if(descriptions[k])svg.setAttribute('aria-label',choices[i].textContent+' · '+id+' abstract study')
+    if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+id+' abstract study')
     return draw(svg,i,k)
    })
    if(i)frames.forEach(fn=>fn(t))
