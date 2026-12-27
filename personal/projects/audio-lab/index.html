@@ -591,6 +591,11 @@ if(combo){
  root.querySelector('aside + p').textContent='Room and Hall · Choose a combination below. Both settings follow you across songs.';
  root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('#msg').textContent='1–4 switch ambience · S toggles vocal slap · Space plays or pauses';
+}else if(roomFour && pack.id==='ts-1226-dry-bus'){
+ root.querySelector('h1 + p').textContent='Slap, Room, Hall and shared early reflections are off. The vocal and horn plate stays on.';
+ root.querySelector('aside + p').textContent='Baseline has no added bus processing. Both applies saturation first, then gentle compression.';
+ root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
+ root.querySelector('#msg').textContent='1–4 switch mixes · Space plays or pauses · Your selection follows you across songs';
 }else if(roomFour && pack.id==='ts-1226-space-blind'){
  root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('h1 + p').textContent='Which mix keeps the band together and Xine clear?';
