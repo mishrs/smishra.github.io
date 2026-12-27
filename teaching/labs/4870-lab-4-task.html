@@ -30,7 +30,7 @@ button:hover:not(:disabled),a.btn:hover{border-color:var(--tone);box-shadow:0 2p
 .callout,.trafficledger>.fork{border-color:var(--pig)}
 main h1,.label{color:var(--tone)}
 
-</style><style>.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 04</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
+</style><style>.trialChoices{display:flex;gap:8px;flex-wrap:wrap;margin:.65rem 0}.trialChoices button{min-height:44px}.trialChoices button[aria-pressed=true]{background:var(--pig);color:var(--over)}.trialMove{margin:1rem 0;border-block:1px solid var(--line);padding:.75rem 0}.trialMove svg{width:min(100%,320px);display:block}.trialChoices+div:not(:empty){padding:.75rem 0;font-weight:600}.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 04</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
 const id=4,meta=["Flip It", "Critic", "What evidence earns my trust?", "Build a stack of golden pancakes before you run out of cooking time.", "Each pancake starts on the pan. Advance one beat or flip it. Bubbles and edges change as it cooks. The pan can change too.", "You have 56 beats for 16 pancakes. Each starts with one beat used. A flip reveals the centre. A perfect pancake earns $6. A miss earns nothing. Unused beats are worth $1 each.", "Watch the surface. Flip when you’re ready.", "16", "pancake", "Cash / $", "Golden", "Beats used", "Choose a flip. Which sign appeared first, if any? What made you stop when you did?", "Compare the same pancake. Which signs had both of you seen? Why did you flip at the same or different times?", "which cues we relied on and how we responded when the pan changed", "Which sign will you watch in a particular pan? What might waiting cost?", "How would you learn which signs of a good sales pitch deserve trust?"],poster="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 307\" role=\"img\" aria-label=\"First pour\"><rect x=\"0\" y=\"0\" width=\"460\" height=\"307\" rx=\"22\" fill=\"#09071A\"/><rect x=\"9\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"46\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"83\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"120\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"157\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"194\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"231\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"268\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"305\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"342\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"379\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"416\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"270\" y=\"119\" width=\"155\" height=\"40\" rx=\"8\" fill=\"#105D66\"/><circle cx=\"189\" cy=\"142\" r=\"105\" fill=\"#105D66\"/><circle cx=\"189\" cy=\"142\" r=\"96\" fill=\"#09071A\"/><circle cx=\"189\" cy=\"142\" r=\"79\" fill=\"#b96b39\"/><circle cx=\"189\" cy=\"142\" r=\"72\" fill=\"#E4A917\"/><circle cx=\"189\" cy=\"192\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"150\" cy=\"122\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"240\" cy=\"110\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"162\" cy=\"190\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"175\" cy=\"135\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"236\" cy=\"101\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"142\" cy=\"184\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"203\" cy=\"148\" r=\"6\" fill=\"#ad612f\"/><circle cx=\"217\" cy=\"95\" r=\"6\" fill=\"#ad612f\"/><text x=\"230\" y=\"284\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#FAF9F6\">First pour</text></svg>";
 const pancakes=[[[0, 3, 2, 3], [0, 2, 1, 2], [0, 4, 5, 4], [0, 3, 2, 4], [1, 3, 3, 2], [1, 4, 4, 5], [1, 2, 2, 1], [1, 3, 4, 2], [0, 4, 5, 4], [1, 3, 3, 2], [0, 2, 1, 2], [1, 4, 5, 3], [1, 3, 3, 4], [0, 3, 2, 4], [1, 2, 2, 1], [0, 4, 3, 4]], [[1, 3, 3, 2], [0, 3, 4, 3], [0, 4, 3, 5], [1, 3, 3, 2], [0, 4, 5, 4], [1, 4, 4, 3], [1, 2, 2, 1], [0, 2, 1, 2], [0, 3, 2, 4], [1, 4, 4, 5], [0, 3, 2, 4], [1, 4, 4, 5], [0, 3, 2, 3], [1, 2, 2, 1], [0, 3, 2, 4], [1, 2, 2, 1]]];
 function pan(){let [k,d,b,e]=pancakes[r][j];return [k?'Copper':'Iron',d,v.t>=b,v.t>=e]}
@@ -161,10 +161,31 @@ function roundQuestion(L){
  const [cash,gold,used]=stats(L).map(x=>x[1]);
 return 'Golden pancakes earned $'+(6*gold)+'. Unused time earned $'+(cash-6*gold)+'. You used '+used+' beats. '+(L.find(x=>!x.m[1])?.short||L[0].short)+'. Which sign told you when to flip?'
 }
+function testMove(L,i){
+ const x=L[i],panData=pancakes[0][i],max=Math.min(4,56-L.slice(0,i).reduce((a,b)=>a+b.m[2],0)-(15-i));
+ return [x.pan+' · pancake '+(i+1)+'. '+x.observed[0]+'. Choose a flip time before the replay.',Array.from({length:max},(_,j)=>'Beat '+(j+1)),z=>{
+ const t=z+1;return Array.from({length:t},(_,j)=>(j+1)+' · '+cue(j+1>=panData[2],j+1>=panData[3])).join(' → ')+'. '+(t===x.ready?'Golden · $6':t<x.ready?'Early · $0':'Burnt · $0')+'. Your actual flip was on beat '+x.m[2]+'. Each extra beat also spends $1 of time credit.'}]
+}
+function addOptions(el,labels,run){
+ const controls=document.createElement('div'),output=document.createElement('div');output.setAttribute('role','status');
+ controls.className='trialChoices';el.after(controls,output);
+ labels.forEach((label,k)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{for(const other of controls.children)other.setAttribute('aria-pressed',String(b===other));
+   const result=run(k);output.textContent=result.text||result;
+   if(result.art)output.insertAdjacentHTML('beforeend',result.art);
+  };controls.append(b)
+ });
+}
 function studyReview(){
  const box=document.getElementById('main'),phase=s.phase;
  function note(text){const el=document.createElement('p');el.className='studyNote';el.textContent=text;return el}
  const rule=submit.replace(/<\/?b>/g,'');
+ if(phase==='receipt'&&j&&log.findIndex(x=>!x.m[1])===j-1){
+ const x=log.at(-1),p=pancakes[r][j-1],el=note('Replay the first miss · '+x.pan+'.');box.prepend(el);
+ let replayTimer;el.setAttribute('aria-live','polite');
+ addOptions(el,['Watch again'],()=>{clearTimeout(replayTimer);let k=1;const tick=()=>{if(!el.isConnected)return;el.textContent='Beat '+k+' · '+cue(k>=p[2],k>=p[3])+(k===x.m[2]?' · your flip':'')+(k===x.ready?' · ready':'');if(++k<=Math.max(x.ready,x.m[2]))replayTimer=setTimeout(tick,900)};tick();return 'Watch the edge and bubbles separately.'})
+}
  if(phase==='welcome'){
   const fine=[...box.querySelectorAll('small')].find(el=>el.textContent.includes('2:50'));
   if(fine){const d=document.createElement('details');d.innerHTML='<summary>Due 2:50 pm · handwritten worksheet + full individual AI chat</summary>';fine.replaceWith(d);d.append(fine)}
@@ -175,7 +196,16 @@ function studyReview(){
  if(phase==='prompt'&&area){
   const save=document.createElement('button');save.type='button';save.textContent='Save my round 1 prompt';
   save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='lab-4-round-1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-  area.after(save);area.before(note('Before you switch tabs, predict one result your new rule would change. This download saves the prompt only. Submit the worksheet and full chat to CourseLink by 2:50 pm.'));
+  area.after(save);area.before(note('Predict one result your new rule would change. The download saves only your prompt. Submit the worksheet and full chat by 2:50 pm.'));
+  const move=testMove(s.records[0],s.index);
+  if(move){
+   const trial=document.createElement('section');trial.className='trialMove';
+   const heading=document.createElement('h3');heading.textContent='Before round 2 · Test your rule';
+   const prompt=note(move[0]);trial.append(heading,prompt);
+   const start=box.querySelector('[data-do="start"]');if(start)start.parentElement.before(trial);else box.append(trial);
+   addOptions(prompt,move[1],move[2]);
+   const small=document.createElement('small');small.textContent='Practice only. Your original record stays unchanged.';trial.append(small)
+  }
  }
  if((phase==='final'||(phase==='reflect'&&true))&&s.records[0].length){
   const r=phase==='final'?1:0;

@@ -21,7 +21,7 @@ LIB.sims['volunteers-dilemma'] = () => {
     decision: {"key": "Each group is one opportunity for somebody to report.", "step": 2, "label": "Chance of reporting %", "ask": "In a larger crowd, must the chance that someone reports the problem rise?", "choices": ["Yes", "No"], "why": "If each person relies more on the others, individual reporting can fall enough to offset the extra people."},
     beats: [
       {set: {show: true}, cap: 'Forty times the elevator breaks, and four neighbours notice. Reporting costs whoever does it a little time; a working elevator is worth far more to all of them.'},
-      {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. A indigo outline means you reported; green means someone did.'},
+      {set: {ctl: true}, cap: 'This sets everyone\'s chance of reporting. An indigo outline means you reported; green means someone did.'},
       {set: {bench: true}, cap: 'The volunteer\'s dilemma has a stable mix: each neighbour reports just often enough that reporting and waiting pay the same, here about four times in ten.'},
       {set: {x: 'best'}, cap: 'At that chance, no one gains by reporting more often or less.'},
       {set: {group: true}, cap: 'Your chance is one number; the building\'s chance that anyone reports is another. Here it is high.'},

@@ -171,3 +171,46 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 .stagebox .reading {color:var(--ink);font-size:15px}
 .stagebox .controls {position:sticky;top:0;background:var(--paper);z-index:3}
 }
+
+/* Two decisions before opening the population model. */
+.stagehost {scroll-margin-top:12px}
+.caseplay,.modelbody {margin-top:18px}
+.caseplay {padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-top:4px solid var(--saffron);border-radius:12px;background:var(--card)}
+.caseplay:focus,.ledger:focus,.casebar:focus{outline:none}
+.casebar,.caseactions,.situation {display:flex;align-items:center;gap:12px}
+.casebar {justify-content:space-between;color:var(--link);margin-bottom:12px}
+.casebar button,.caseactions button,.caseplay .retry,.testcurve{min-height:44px;font:500 1rem/1.3 var(--sans);padding:.65rem .9rem}
+.situation .thumb{width:min(25%,182px);flex:none;margin:0}
+.situation p,.situation h2{font:500 clamp(1.08rem,2vw,1.36rem)/1.45 var(--serif);margin:.35em 0}
+.caseactions {flex-wrap:wrap;align-items:stretch;margin:1.15rem 0 .3rem}
+.caseactions label {display:grid;gap:5px;flex:1 1 14rem}
+.caseactions input {width:100%;padding:.6rem;font:600 1.1rem var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--muted);border-radius:7px}
+.caseactions button.act {flex:1 1 10rem;border:1px solid var(--link);color:var(--link);font-weight:600}
+.caseactions button.primary,.caseactions button.act:hover,.caseactions button.act:focus-visible {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg)}
+.caseactions label+button{align-self:end}
+.caseplay .retry{border:0;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.ledger {border-inline-start:4px solid var(--chart-b);background:color-mix(in srgb,var(--chart-b) 7%,var(--card));padding:.75rem 1rem;margin:.8rem 0;font-size:1.02rem;line-height:1.45}
+.ledger small {display:block;color:var(--muted)}
+.ledger p{margin:.3rem 0}
+.ledger+.ledger{border-color:var(--chart-a);background:color-mix(in srgb,var(--chart-a) 7%,var(--card))}
+.compare p{white-space:pre-line}
+@media(max-width:600px){.situation{display:block}.situation .thumb{width:118px;margin-bottom:.75rem}.caseactions{gap:8px}.caseactions button{flex-grow:1}.casebar{font-size:.95rem}.casebar button{font-size:.92rem}}
+.evidence {margin:.55rem 0 0;font-size:.9rem}
+.evidenceline {display:grid;grid-template-columns:minmax(5rem,34%) 1fr auto;gap:8px;align-items:center;padding:3px 0}
+.evidenceline.picked {font-weight:600;color:var(--link)}
+.evidenceline.picked span:before{content:"✓ "}
+.gauge {background:var(--line);height:9px;border-radius:3px}
+.gauge>div{height:100%;background:var(--chart-a);border-radius:3px}
+.picked .gauge>div {background:var(--chart-b)}
+.outcomes{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:230px;margin:8px 0}
+.outcomes i {height:9px;background:var(--line);border-radius:2px}
+.outcomes .on {background:var(--chart-b)}
+.ledger details,.ledger summary {font-size:.91rem;color:var(--link);cursor:pointer}
+.ledger summary{padding-block:.4rem}
+.caseplay .ledger .caseprompt {font-size:.95rem;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .gauge>div{animation:showbar .38s ease-out;transform-origin:left}
+ @keyframes showbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+.onpage .subline{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}

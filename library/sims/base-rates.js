@@ -33,6 +33,7 @@ LIB.sims['base-rates'] = () => {
       {set: {x: 'best'}, cap: 'Move to the new best line. The same alert means more when the thing it warns of is common.'},
       {explore: true, cap: "Set fraud to 5%. Find the missed payment. How many false freezes buy all six catches?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s); },
+    fraudScores: () => dots.slice(0,6).map(d=>D+d.e),
     probe: s => ({...tally(s.x, s), best: best(s)}),          // for tests: the counts behind a state
     build(svg) {
       E.shade = LIB.el('rect', {class: 'mv', x: 0, y: 92, width: 0, height: AX - 92, fill: '#F7F1F4'}, svg);

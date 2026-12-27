@@ -8,7 +8,8 @@ LIB.sims['overfitting'] = () => {
   const r = rng(19), train = [], test = [];
   for (let i = 0; i < N; i++) train.push({x: -1 + 2 * (i + 0.5) / N + 0.04 * gauss(r), e: gauss(r)});
   for (let i = 0; i < N; i++) test.push({x: -1 + 2 * (i + 0.25) / N, e: gauss(r)});
-  const fresh = Array.from({length:120}, () => ({x:2*r()-1,e:gauss(r)}));
+  const sample = seed => {const random=rng(seed);return Array.from({length:120},()=>({x:2*random()-1,e:gauss(random)}))};
+  let nextSample=1900;
   const yv = (p, sd) => truth(p.x) + sd * p.e;
   // least squares on 1, x, …, x^d (normal equations with a tiny ridge, solved by Gaussian elimination)
   const fit = (d, sd) => { const m = d + 1, A = Array.from({length: m}, () => Array(m + 1).fill(0));
@@ -42,6 +43,7 @@ LIB.sims['overfitting'] = () => {
       {set: {lever: 0.75}, cap: 'With noisier days there is more noise to learn, and an even simpler rule does best.'},
       {explore: true, cap: "Compare degree 1 with 9. Pick using the validation days, then test that choice on fresh days."}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
+    check: (degree,noise) => rmse(fit(degree,noise),sample(++nextSample),noise),
     probe: s => ({...errs(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
       E.axes = K.group(svg);
@@ -63,6 +65,6 @@ LIB.sims['overfitting'] = () => {
       K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, String(s.x));
       LIB.moveTo(E.bench, dx(best(s.lever)), 0); K.show(E.bench, s.bench);
       const e = errs(s.x, s.lever);
-      return {counts: [e.train.toFixed(2), e.test.toFixed(2)], show: s.reveal, total: s.slider ? `Independent check · error ${rmse(f,fresh,s.lever).toFixed(2)} on 120 other days` : ''};
+      return {counts: [e.train.toFixed(2), e.test.toFixed(2)], show: s.reveal, total: s.slider ? 'Choose a degree using validation before checking a new sample.' : ''};
     }};
 };

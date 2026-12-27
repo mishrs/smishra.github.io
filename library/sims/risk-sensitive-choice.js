@@ -34,6 +34,7 @@ LIB.sims['risk-sensitive-choice'] = () => {
       {set: {x: 'best'}, cap: 'Where you switch depends on your need relative to what safe can deliver: your relative state.'},
       {explore: true, cap: "Find the crossing. Narrow the gig’s spread and see whether the threshold moves."}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(cross(s.lever) / 10) * 10; },
+    coverage: (rent,sd) => [pSafe(rent),pGig(rent,sd)],
     probe: s => ({...tally(s.x, s.lever), cross: cross(s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: rx(600), x1: rx(1500), y: 360, ticks: [600, 800, 1000, 1200, 1400].map(v => [rx(v), '$' + v]), title: ''});

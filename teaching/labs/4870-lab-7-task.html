@@ -33,7 +33,7 @@ button:hover:not(:disabled),a.btn:hover{border-color:var(--tone);box-shadow:0 2p
 .callout,.trafficledger>.fork{border-color:var(--pig)}
 main h1,.label{color:var(--tone)}
 
-</style><style>.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 07</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
+</style><style>.trialChoices{display:flex;gap:8px;flex-wrap:wrap;margin:.65rem 0}.trialChoices button{min-height:44px}.trialChoices button[aria-pressed=true]{background:var(--pig);color:var(--over)}.trialMove{margin:1rem 0;border-block:1px solid var(--line);padding:.75rem 0}.trialMove svg{width:min(100%,320px);display:block}.trialChoices+div:not(:empty){padding:.75rem 0;font-weight:600}.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 07</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
 const id=7,meta=["Make Me an Offer", "Integrator", "What am I willing to give up to hear yes?", "Run a secondhand furniture shop. Earn as much as you can from ten opportunities to use your truck.", "Buy at the listed price, send your own offer or take a $28 delivery instead. Your customer’s resale price is guaranteed. Today costs $6 extra and carrying the item out costs $8 extra.", "One message before bidding or one revision after a refusal costs $2. Sending an offer gives up the delivery. A final refusal earns nothing before costs.", "Buy well or take the delivery.", "10", "listing", "Profit", "Purchases", "Deliveries", "Choose a listing. What did you assume about the seller? What did you choose, and what did you give up?", "Compare the same listing. Where did your choices or reasons match or differ?", "what evidence I had before making a concession", "After the AI challenges your explanation, write your own rule. If ___, I’ll ___. What might that cost you?", "When a client asks for a discount, what would you do first and why?"],poster="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 307\" role=\"img\" aria-label=\"The desk\"><rect x=\"0\" y=\"0\" width=\"460\" height=\"307\" rx=\"22\" fill=\"#09071A\"/><rect x=\"9\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"46\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"83\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"120\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"157\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"194\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"231\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"268\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"305\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"342\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"379\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"416\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"18\" y=\"43\" width=\"424\" height=\"195\" rx=\"12\" fill=\"#105D66\"/><rect x=\"18\" y=\"201\" width=\"424\" height=\"39\" rx=\"7\" fill=\"#966248\"/><path d=\"M19 201H441\" stroke=\"#E4A917\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 238l24 -35\" stroke=\"#d49268\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M200 238l24 -35\" stroke=\"#d49268\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M350 238l24 -35\" stroke=\"#d49268\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"55\" y=\"105\" width=\"252\" height=\"15\" rx=\"4\" fill=\"#f1b268\"/><rect x=\"68\" y=\"119\" width=\"219\" height=\"20\" rx=\"1\" fill=\"#bc754b\"/><rect x=\"67\" y=\"119\" width=\"14\" height=\"97\" rx=\"2\" fill=\"#efa05f\"/><rect x=\"272\" y=\"119\" width=\"14\" height=\"97\" rx=\"2\" fill=\"#efa05f\"/><rect x=\"207\" y=\"120\" width=\"78\" height=\"65\" rx=\"3\" fill=\"#8c4e39\"/><rect x=\"211\" y=\"124\" width=\"70\" height=\"26\" rx=\"3\" fill=\"#eba364\"/><circle cx=\"246\" cy=\"137\" r=\"4\" fill=\"#09071A\"/><rect x=\"211\" y=\"154\" width=\"70\" height=\"26\" rx=\"3\" fill=\"#eba364\"/><circle cx=\"246\" cy=\"167\" r=\"4\" fill=\"#09071A\"/><path d=\"M101 101l20-32 -31-14\" stroke=\"#99D4AB\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"86\" y=\"99\" width=\"35\" height=\"6\" rx=\"8\" fill=\"#99D4AB\"/><path d=\"M72 52l20-3 4 17 -31 7Z\" stroke=\"#99D4AB\" stroke-width=\"3\" fill=\"#99D4AB\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"191\" y=\"95\" width=\"58\" height=\"9\" rx=\"1\" fill=\"#E4A917\"/><rect x=\"191\" y=\"85\" width=\"58\" height=\"9\" rx=\"1\" fill=\"#E4A917\"/><rect x=\"191\" y=\"75\" width=\"58\" height=\"9\" rx=\"1\" fill=\"#FAF9F6\"/><path d=\"M299 112l48-36\" stroke=\"#FAF9F6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"311\" y=\"60\" width=\"105\" height=\"55\" rx=\"10\" fill=\"#FAF9F6\"/><text x=\"364\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"18\" font-weight=\"bold\" fill=\"#09071A\">FOR SALE</text><text x=\"230\" y=\"284\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#FAF9F6\">The desk</text></svg>";
 'use strict';
 const $=id=>document.getElementById(id), esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'),[name,role,question,goal,how,more,mission,count,unit,m1,m2,m3,q1,q2,coach,q3,q4]=meta,N=+count;
@@ -640,10 +640,30 @@ function intro(){
 function roundQuestion(L){
  return 'Round 1 · Oak dresser. At the $90 asking price, resale at $130 leaves $40. Paying $70 with pickup today costs another $6 and leaves $54. Which of the seller’s words made that $14 difference possible?'
 }
+function testMove(L,i){
+ const x=listings[0][i],y=L[i],offer={price:x.price-20,kind:1};
+ return [x.item+' · “'+x.opening+'” Try a single offer without buying a message.',['As listed','Today · $20 off','Take delivery work'],z=>{
+ const o=z?offer:fresh(x);return (z===2?'Delivery earns $28.':ok(x,o)?'Accepted. You keep $'+deal(x,o)+' after pickup costs.':'Refused. No sale on this offer.')+' Your original net was $'+y.net+'. Which sentence mattered?'}]
+}
+function addOptions(el,labels,run){
+ const controls=document.createElement('div'),output=document.createElement('div');output.setAttribute('role','status');
+ controls.className='trialChoices';el.after(controls,output);
+ labels.forEach((label,k)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{for(const other of controls.children)other.setAttribute('aria-pressed',String(b===other));
+   const result=run(k);output.textContent=result.text||result;
+   if(result.art)output.insertAdjacentHTML('beforeend',result.art);
+  };controls.append(b)
+ });
+}
 function studyReview(){
  const box=document.getElementById('main'),phase=s.phase;
  function note(text){const el=document.createElement('p');el.className='studyNote';el.textContent=text;return el}
  const rule=submit.replace(/<\/?b>/g,'');
+ if(phase==='play'&&!r&&j===1&&!s.extra){
+ const y=log[0];
+ box.prepend(note('Oak dresser · '+y.opening+' Buying as listed nets $40. A $70 offer with pickup today nets $54 after $6 travel. Which words made the extra $14 possible?'))
+}
  if(phase==='welcome'){
   const fine=[...box.querySelectorAll('small')].find(el=>el.textContent.includes('2:50'));
   if(fine){const d=document.createElement('details');d.innerHTML='<summary>Due 2:50 pm · handwritten worksheet + full individual AI chat</summary>';fine.replaceWith(d);d.append(fine)}
@@ -654,7 +674,16 @@ function studyReview(){
  if(phase==='prompt'&&area){
   const save=document.createElement('button');save.type='button';save.textContent='Save my round 1 prompt';
   save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='lab-7-round-1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-  area.after(save);area.before(note('Before you switch tabs, predict one result your new rule would change. This download saves the prompt only. Submit the worksheet and full chat to CourseLink by 2:50 pm.'));
+  area.after(save);area.before(note('Predict one result your new rule would change. The download saves only your prompt. Submit the worksheet and full chat by 2:50 pm.'));
+  const move=testMove(s.records[0],s.anchor);
+  if(move){
+   const trial=document.createElement('section');trial.className='trialMove';
+   const heading=document.createElement('h3');heading.textContent='Before round 2 · Test your rule';
+   const prompt=note(move[0]);trial.append(heading,prompt);
+   const start=box.querySelector('[data-do="start"]');if(start)start.parentElement.before(trial);else box.append(trial);
+   addOptions(prompt,move[1],move[2]);
+   const small=document.createElement('small');small.textContent='Practice only. Your original record stays unchanged.';trial.append(small)
+  }
  }
  if((phase==='final'||(phase==='reflect'&&false))&&s.records[0].length){
   const r=phase==='final'?1:0;

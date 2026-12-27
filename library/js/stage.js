@@ -4,7 +4,7 @@
 // THE RULE: every step changes exactly one thing (one key of the state, to a new value). A simulation has as many steps
 // as its explanation needs; the last one opens explore mode and changes nothing. checkSteps() enforces this on load.
 'use strict';
-LIB.mountStage = (host, sim) => {
+LIB.mountStage = (host, sim, id) => {
   const {h, clamp} = LIB;
   host.innerHTML = '';
   const wrap = h('div', 'stagewrap'), box = h('div', 'stagebox');
@@ -18,8 +18,6 @@ LIB.mountStage = (host, sim) => {
       <span class="mode"></span>
     </div>
     <div class="caption" aria-live="polite"></div>
-    <div class="pausepoint" hidden><strong></strong><div></div></div>
-    <div class="reflection" role="status" hidden></div>
     <div class="diagram"><svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg></div>
     <div class="reading"></div><div class="charttools"><button class="zoom" aria-pressed="false">Enlarge chart</button><details><summary>Chart labels</summary><div class="keytext"></div></details></div>
     <label class="decision" hidden><span></span> <b></b><input type="range"></label>
@@ -35,8 +33,7 @@ LIB.mountStage = (host, sim) => {
 
   sim.build(svg);
   const d = sim.decision, track = sim.track, control = q('.decision input'), lastStep = sim.beats.length-1;
-  const panel = q('.pausepoint'), reflection = q('.reflection');
-  let choice = '', saved = null, resume = 0, experiment = null, grid = [], gridKey, current;
+  let saved = null, resume = 0, experiment = null, grid = [], gridKey, current;
   const num = n => String(+n.toFixed(3));
   function value(x) {
     if (d.label === 'Probability %') return num(100 * 10**x)+'%';
@@ -83,11 +80,11 @@ LIB.mountStage = (host, sim) => {
     focusStage();
   };
   q('.reading').textContent = d.key;
-  panel.querySelector('strong').textContent = d.ask;
-  for (const answer of d.choices) {
-    const btn = h('button','answer',answer);
-    btn.onclick = () => { stop(); choice = answer; go(d.step); q('.next').focus({preventScroll:true}); focusStage(); };
-    panel.querySelector('div').appendChild(btn);
+  const trial = id==='overfitting' ? h('button','testcurve','Test this curve on 120 new days') : null;
+  if(trial){
+    const result=h('p','testresult');result.setAttribute('role','status');
+    q('.compare').append(trial,result);
+    trial.onclick=()=>{result.textContent='Degree '+st.x+' · error '+sim.check(st.x,st.lever).toFixed(2)+' on a new sample. Another test uses different days.';trial.disabled=true};
   }
   function adjust(key,v) {
     stop();
@@ -103,11 +100,21 @@ LIB.mountStage = (host, sim) => {
   }
   control.oninput = () => adjust('x',grid[+control.value]);
   q('.pin').onclick = () => {
-    saved = {state:{...st},summary:current};
-    q('.compare p').textContent = 'Saved · '+current;
+    saved = {state:{...st},summary:current,counts:latest.slice()};
+    compare();
     q('.restore').hidden = false; q('.pin').textContent = 'Replace comparison';
   };
   q('.restore').onclick = () => { stop(); st = {...saved.state}; draw(); };
+  let latest=[];
+  function compare() {
+    if(!saved)return;
+    const line=(a,i)=>{
+      const diff=+(Number(latest[i])-Number(a)).toFixed(3);
+      return sim.counters[i].label+' '+a+' → '+latest[i]+(Number.isFinite(diff)?' ('+(diff>0?'+':'')+diff+')':'');
+    };
+    const summary='Saved · '+saved.summary+'\nChange · '+saved.counts.map(line).join(' · ');
+    if(q('.compare p').textContent!==summary)q('.compare p').textContent=summary;
+  }
   function chartLabels() {
     const labels = [...svg.querySelectorAll('text')].filter(t => !t.closest('[visibility="hidden"]') &&
       !t.closest('[style*="opacity: 0;"],[style*="visibility: hidden"]') && t.textContent.trim()).map(t=>t.textContent.trim());
@@ -143,7 +150,7 @@ LIB.mountStage = (host, sim) => {
   function go(i) { const target = clamp(i, 0, lastStep);
     if (explore && target!==lastStep) experiment = {...st};
     if (target===lastStep && !explore) resume = beat;
-    if (target === 0) choice = '';
+
     st = stateAt(target); beat = target; explore = !!sim.beats[beat].explore; draw(); }
   LIB.lastCheck = checkSteps;                                  // for tests
   const shown = [null, null], tweens = [0, 0];
@@ -173,13 +180,10 @@ LIB.mountStage = (host, sim) => {
     revealTimer = setTimeout(() => crowd.forEach(e => { e.style.transitionDelay = ''; }), crowd.length * gap + 700);
   }
   function draw() {
+    if(trial){trial.disabled=false;q('.testresult').textContent=''}
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
     if(q('.caption').textContent!==b.cap) q('.caption').textContent = b.cap;
-    panel.hidden = explore || beat !== d.step-1;
-    reflection.hidden = explore || beat !== d.step;
-    const feedback = (choice ? 'You chose “'+choice+'”. ' : '')+d.why;
-    if (reflection.textContent !== feedback) reflection.textContent = feedback;
     q('.jump').textContent = explore ? 'Resume '+(resume+1) : 'Explore';
     q('.compare').hidden = !explore;
     const handle = svg.querySelector('.handle');
@@ -188,6 +192,10 @@ LIB.mountStage = (host, sim) => {
     if (active) setRange();
     current = d.label+' '+value(st.x)+' · '+sim.lever.name+' '+sim.lever.fmt(st.lever)+' · '+
       sim.counters.map((c,i)=>c.label+' '+out.counts[i]).join(' · ')+' '+(out.total||'');
+    latest=out.counts;
+    if(explore)compare();
+    if(active)q('.reading').textContent=d.key+' · '+d.label+' '+value(st.x);
+    else q('.reading').textContent=d.key;
     chartLabels();
     q('.row').hidden = !out.show && !st.slider && !explore;
     q('.row').setAttribute('aria-label',out.show?current:d.label);
@@ -199,7 +207,7 @@ LIB.mountStage = (host, sim) => {
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
     q('.back').disabled = beat === 0;
     if (!timer) q('.play').textContent = explore ? '↻ replay' : '▶ play';
-    q('.next').textContent = !panel.hidden ? 'skip ▶' : 'next ▶'; q('.next').disabled = beat === sim.beats.length - 1;
+    q('.next').textContent = 'next ▶'; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
     if (!dragging) reveal(before);
@@ -209,7 +217,7 @@ LIB.mountStage = (host, sim) => {
   function stop() { clearTimeout(timer); timer = null; q('.play').textContent = beat===lastStep ? '↻ replay' : '▶ play'; }
   function play() { if (timer) return stop(); if (beat === sim.beats.length - 1) go(0);
     q('.play').textContent = '❚❚ pause';
-    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); if (!panel.hidden || explore) return stop(); timer = setTimeout(tick, dwell()); };
+    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); if (explore) return stop(); timer = setTimeout(tick, dwell()); };
     timer = setTimeout(tick, dwell()); }
 
   svg.addEventListener('pointerdown', e => { if (q('.decision').hidden || !e.target.closest('.handle')) return;

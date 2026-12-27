@@ -31,10 +31,17 @@
     }).catch(e=>{courseRequest=null;throw e;});
     return courseRequest;
   }
+  let caseScripts;
+  function prepareCases(){
+    if (!caseScripts) caseScripts=Promise.all(['cases','evidence','playcase'].map(name=>
+      script('/library/js/'+name+'.js?v=play-2')
+    )).catch(err=>{caseScripts=null;throw err});
+    return caseScripts;
+  }
   function model(p) {
     if (LIB.sims[p.id]) return Promise.resolve();
     const file=p.id==='streaks-hot-hand-and-gamblers-fallacy'?'streaks':p.id;
-    if (!pending.has(file)) pending.set(file,script('/library/sims/'+file+'.js?v=decisions-2').then(()=>{
+    if (!pending.has(file)) pending.set(file,script('/library/sims/'+file+'.js?v=play-2').then(()=>{
       if (!LIB.sims[p.id]) throw Error();
     }).finally(()=>pending.delete(file)));
     return pending.get(file);
@@ -72,7 +79,7 @@
     bow.setAttribute('aria-label',title); bow.title=title;
   }
   function positionBow() {
-    (root.querySelector('.jumprow, .chips')||intro.querySelector('.kickrow')).append(bow);
+    (root.querySelector('.jumprow, .subline')||intro.querySelector('.kickrow')).append(bow);
     labelBow();
   }
   function visit(href,focus=false) {
@@ -159,10 +166,10 @@
     root.setAttribute('aria-busy','true');
     root.replaceChildren(LIB.h('h1','ptitle',formal?p.name:p.question));
     try {
-      await model(p);
+      await Promise.all([model(p),prepareCases()]);
       if (seq!==revision) return;
       currentModel=p;
-      cleanup=LIB.renderPage(root,p,formal,(row,v)=>filter({[row]:v}));
+      cleanup=LIB.renderPage(root,p,formal);
       positionBow();
     } catch (err) {
       if (seq!==revision) return;

@@ -38,7 +38,7 @@ button:hover:not(:disabled),a.btn:hover{border-color:var(--tone);box-shadow:0 2p
 .callout,.trafficledger>.fork{border-color:var(--pig)}
 main h1,.label{color:var(--tone)}
 
-</style><style>.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 02</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
+</style><style>.trialChoices{display:flex;gap:8px;flex-wrap:wrap;margin:.65rem 0}.trialChoices button{min-height:44px}.trialChoices button[aria-pressed=true]{background:var(--pig);color:var(--over)}.trialMove{margin:1rem 0;border-block:1px solid var(--line);padding:.75rem 0}.trialMove svg{width:min(100%,320px);display:block}.trialChoices+div:not(:empty){padding:.75rem 0;font-weight:600}.studyNote{border-inline-start:5px solid var(--pig);padding:.6em 1em;background:color-mix(in srgb,var(--pig) 9%,transparent);font-size:1rem;line-height:1.5}</style><script defer src="/theme.js?v=appbar-3" data-classroom="4870"></script></head><body><header><span class="brand">MCS*4870</span><strong>Market Day · 02</strong><button data-do="rules">How to play</button><button data-do="mode">Theme</button></header><main id="main" tabindex="-1" style="outline:0"></main><footer><span class="grow" id="saved"></span><button data-do="reset">Start over</button></footer><dialog id="rules"></dialog><script>
 const id=2,meta=["Green Light", "Judge", "Whose time counts when I run a queue?", "Run the entrance to a weekend market. Move people through and keep an eye on the longest wait.", "Each tap admits the first vehicle in one lane. Its number tells you how many people are inside. Vehicles arrive before each light.", "Every vehicle still waiting gains one mark per light. The longest wait includes anyone left at closing. Six lights make a rush. You decide what a good rush looks like.", "Choose a lane for each green light.", "5", "rush", "People in", "Longest wait", "Wait first", "At one light, which group did you let through? What did the other group give up?", "Compare the same light. Were the queues the same? How did you weigh group size against time already spent waiting?", "how we weighed the number admitted against the longest wait", "Choose a priority and one exception. What outcome could get worse?", "Which customer would you serve first when a queue gets long?"],poster="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 307\" role=\"img\" aria-label=\"Market gate\"><rect x=\"0\" y=\"0\" width=\"460\" height=\"307\" rx=\"22\" fill=\"#09071A\"/><rect x=\"9\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"46\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"83\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"120\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"157\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"194\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"231\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"268\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"305\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"342\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><rect x=\"379\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#FAF9F6\"/><rect x=\"416\" y=\"7\" width=\"35\" height=\"20\" rx=\"6\" fill=\"#E4A917\"/><path d=\"M42 144H410\" stroke=\"#FAF9F6\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M368 46V237\" stroke=\"#E4A917\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"240\" y=\"65\" width=\"102\" height=\"49\" rx=\"8\" fill=\"#99D4AB\"/><rect x=\"316\" y=\"77\" width=\"44\" height=\"37\" rx=\"8\" fill=\"#99D4AB\"/><rect x=\"324\" y=\"81\" width=\"23\" height=\"17\" rx=\"4\" fill=\"#09071A\"/><circle cx=\"263\" cy=\"113\" r=\"12\" fill=\"#09071A\"/><circle cx=\"263\" cy=\"113\" r=\"6\" fill=\"#e1f2ef\"/><circle cx=\"336\" cy=\"113\" r=\"12\" fill=\"#09071A\"/><circle cx=\"336\" cy=\"113\" r=\"6\" fill=\"#e1f2ef\"/><rect x=\"250\" y=\"74\" width=\"56\" height=\"24\" rx=\"3\" fill=\"#FAF9F6\"/><text x=\"278\" y=\"91\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\" font-weight=\"bold\" fill=\"#09071A\">5 IN</text><circle cx=\"290\" cy=\"213\" r=\"19\" fill=\"#E4A917\"/><circle cx=\"340\" cy=\"213\" r=\"19\" fill=\"#E4A917\"/><path d=\"M290 213l22 -28 28 28h-27l-14 -35h-9M321 178h12\" stroke=\"#FAF9F6\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"127\" y=\"212\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"22\" font-weight=\"bold\" fill=\"#E4A917\">1 waiting</text><text x=\"230\" y=\"284\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"20\" font-weight=\"bold\" fill=\"#FAF9F6\">Market gate</text></svg>";
 const streets=[[[2,1],[5,0],[2,0],[0,1],[2,5],[5,4]],[[5,1],[6,1],[3,0],[0,4],[1,2],[4,0]],[[1,1],[4,0],[1,1],[6,0],[2,0],[1,1]],[[1,4],[0,3],[6,1],[0,2],[5,1],[0,6]],[[2,1],[3,0],[2,0],[1,4],[0,4],[0,2]]];
 function wave(){return streets[[[0,1,2,3,4],[2,4,0,1,3]][r][j]].map(x=>r?[x[1],x[0]]:x)}
@@ -213,10 +213,30 @@ function roundQuestion(L){
  const x=L.find(x=>x.conflicts.length);
 return x?x.events[x.conflicts[0].at]+' The smaller group had waited longer. Who paid for your choice? What would make you switch lanes?':'Would you ever admit a smaller group first? How long would it have to wait?'
 }
+function testMove(L,i){
+ const x=L[i],line=x.events[x.conflicts[0]?.at]||x.events.find(e=>!e.includes('empty'))||x.events[0],groups=[...line.matchAll(/([AB]) (\d+) waiting (\d+)/g)];
+ if(!groups.length)return null;
+ return [line.split(' →')[0]+'. Open one lane. Waits are in lights.',groups.map(g=>'Open '+g[1]),z=>{
+ const g=groups[z],other=groups[1-z];return g[2]+' admitted. '+(other?other[2]+' in '+other[1]+' now wait '+(+other[3]+1)+' lights.':'The other lane is empty.')+' Originally '+line.split(' → ')[1]}]
+}
+function addOptions(el,labels,run){
+ const controls=document.createElement('div'),output=document.createElement('div');output.setAttribute('role','status');
+ controls.className='trialChoices';el.after(controls,output);
+ labels.forEach((label,k)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{for(const other of controls.children)other.setAttribute('aria-pressed',String(b===other));
+   const result=run(k);output.textContent=result.text||result;
+   if(result.art)output.insertAdjacentHTML('beforeend',result.art);
+  };controls.append(b)
+ });
+}
 function studyReview(){
  const box=document.getElementById('main'),phase=s.phase;
  function note(text){const el=document.createElement('p');el.className='studyNote';el.textContent=text;return el}
  const rule=submit.replace(/<\/?b>/g,'');
+ if(phase==='play'&&v.conflicts?.length===1&&v.conflicts[0].at===v.t-1){
+ const el=note(v.events.at(-1)+' The smaller group had waited longer. Which wait would you defend?');box.prepend(el);
+}
  if(phase==='welcome'){
   const fine=[...box.querySelectorAll('small')].find(el=>el.textContent.includes('2:50'));
   if(fine){const d=document.createElement('details');d.innerHTML='<summary>Due 2:50 pm · handwritten worksheet + full individual AI chat</summary>';fine.replaceWith(d);d.append(fine)}
@@ -227,7 +247,16 @@ function studyReview(){
  if(phase==='prompt'&&area){
   const save=document.createElement('button');save.type='button';save.textContent='Save my round 1 prompt';
   save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='lab-2-round-1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-  area.after(save);area.before(note('Before you switch tabs, predict one result your new rule would change. This download saves the prompt only. Submit the worksheet and full chat to CourseLink by 2:50 pm.'));
+  area.after(save);area.before(note('Predict one result your new rule would change. The download saves only your prompt. Submit the worksheet and full chat by 2:50 pm.'));
+  const move=testMove(s.records[0],s.index);
+  if(move){
+   const trial=document.createElement('section');trial.className='trialMove';
+   const heading=document.createElement('h3');heading.textContent='Before round 2 · Test your rule';
+   const prompt=note(move[0]);trial.append(heading,prompt);
+   const start=box.querySelector('[data-do="start"]');if(start)start.parentElement.before(trial);else box.append(trial);
+   addOptions(prompt,move[1],move[2]);
+   const small=document.createElement('small');small.textContent='Practice only. Your original record stays unchanged.';trial.append(small)
+  }
  }
  if((phase==='final'||(phase==='reflect'&&true))&&s.records[0].length){
   const r=phase==='final'?1:0;

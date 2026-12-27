@@ -121,7 +121,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.opts input:focus-
 button.primary,button.on,.scale-options.worded button[aria-pressed=true] .option-num{background:var(--pig);color:var(--over)}
 button.primary:hover,#add:disabled{background:var(--tone);color:white}
 
-</style><script defer src="/theme.js?v=appbar-3" data-classroom="4880"></script><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
+</style><script defer src="/theme.js?v=appbar-3" data-classroom="4880"></script><style>.trycase{min-width:0;border:1px solid #cdc9c2;border-top:4px solid var(--pig);border-radius:10px;padding:1rem;margin:1rem 0}.trycase legend{font-weight:600;padding:0 .5rem}.trycase button{min-height:44px;white-space:normal;margin:.25rem 0}.trycase button[aria-pressed=true]{background:var(--tone);color:white}.result .secondary{font-size:1rem;font-weight:500}.trycase #effect:empty{display:none}</style><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
 const page=$('page'),bounds=m=>[m.lo,m.lo+m.labels.length-1].map(e=>e*(m.sum?m.key.length:1));
 function calc(m,ans){
  if(ans.length!==m.items.length||!ans.every(x=>Number.isInteger(x)&&x>=m.lo&&x<m.lo+m.labels.length))throw Error('Complete every item.');
@@ -152,14 +152,23 @@ function beginMeasure(n,m,lab,offline){
   page.innerHTML=`<article class="result" aria-labelledby="trait">${prefix}
    <h1 tabindex="-1" id="trait">${esc(m.name)}</h1>
    <div class="mainScore"><span class="score">${raw}</span> <span>on a scale of ${lo}–${hi}</span></div>
-   <p class="write">Write <strong>${raw}</strong> in your score box on the worksheet.</p>
+   ${res.other==null?'':'<p class="secondary">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. Keep this one for yourself.</p>'}   <p class="meaning"><b>What does a higher score suggest?</b><br>${readings[n-1]}</p>
+   <p>Strong cooperation can coexist with strong competition.</p>
+   <fieldset class="trycase"><legend>Try a private decision</legend><p>A rival team asks to share transport to a sales competition. An empty seat costs you nothing. Do you share?</p>
+    <button type="button" aria-pressed="false">Offer the seat</button> <button type="button" aria-pressed="false">Decline</button>
+    <p role="status" id="effect"></p>
+   </fieldset>
+      <p class="meaning">When have you helped a competing team? Your private competition score describes a separate tendency. Both can be high.</p>   <p class="write">Write <strong>${raw}</strong> in your score box on the worksheet.</p>
    <div class="ref"><strong id="rank">${ref.method==='Estimated'?'Estimated · ':''}${rank}</strong><br>Compared with ${ref.n.toLocaleString('en-US')} ${ref.group}.</div>
    ${offline?'<p>This offline copy keeps your score on this device. Compare scores with your partner.</p>':'<p class="in-class">Add your score once, when asked in class.</p><button class="primary" id="add">Add my score to class</button><p id="receipt" role="status">Only your '+esc(m.name)+' score and lab number are sent.</p>'}
    <p class="worksheet-step"><b>CourseLink Dropbox</b> · Submit a photo or scan of your handwritten worksheet separately by <strong>4:20 pm</strong>.</p>
-   <p class="meaning"><b>What does a higher score suggest?</b><br>${readings[n-1]}</p>
-   ${res.other==null?'':'<p class="secondary">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. Keep this one for yourself.</p>'}
-   <p class="meaning">When have you helped a competing team? Your private competition score describes a separate tendency. Both can be high.</p><details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
+<details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
   </article>`;
+  const decisions=page.querySelectorAll('.trycase button');
+  decisions.forEach((button,i)=>button.onclick=()=>{
+   decisions.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   $('effect').textContent=['They arrive on time and compete against you. Cooperation on transport leaves the contest intact.','They pay for a taxi and still compete. What did keeping the seat empty protect?'][i];
+  });
   $('trait').focus({preventScroll:true});scrollTo(0,0);
   if(offline)return;
   const add=$('add'),receipt=$('receipt');
