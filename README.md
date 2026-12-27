@@ -10,6 +10,7 @@ branch, so a push publishes. The concept library has its own notes in [library/R
 | `/` (`index.html`) | home |
 | `research/` | publications, filterable by topic and application |
 | `teaching/` | [MCS*4870](https://sandeepmishra.ca/teaching/#mcs4870) and [MCS*4880](https://sandeepmishra.ca/teaching/#mcs4880), course links and optional simulations by topic |
+| `teaching/market-day/` and `teaching/discovery/` | classroom examples and the two lab directories |
 | `library/` | concept library |
 | `consulting/` | Adaptive Ventures Consulting |
 | `lab/` | current and former students |
@@ -34,7 +35,7 @@ Songbook uses the shared theme and the existing sheet. Bump the shell version in
 - **Publication:** in `research/index.html`, add an `<li>` under its year. `data-t` (topics) and `data-a`
   (applications) drive the filter chips; a `*` marks a student or postdoctoral collaborator. The entry count
   updates itself.
-- **Course:** in `teaching/index.html`, update each course section, term, authenticated CourseLink URLs and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from the library. Keep the topic lists, worksheets, full lecture decks, tests and keys off the public site. If the course lineup changes, update the Teaching menu in every shared header. Check touch, keyboard and pointer navigation.
+- **Course:** in `teaching/index.html`, update each course section, term, the CourseLink home URL, local schedules and study topic lists and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from the library. CourseLink is the only resource link behind sign-in. Keep worksheets, full lecture decks, tests and keys private. Preserve the old /teaching/labs/ course fragments as shortcuts to the corresponding class lists. If the course lineup changes, update the Teaching menu in every shared header. Check touch, keyboard and pointer navigation.
 - **Student:** in `lab/index.html`, add an `<li>` to the right section; wrap the name in a link if they have a page.
 - **Music project:** `music/index.html` has a commented template.
 
