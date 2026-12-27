@@ -103,6 +103,24 @@ body:has(.measure) main{max-width:1040px}
 .result summary{cursor:pointer;color:#005f77;font-weight:600}
 .result .meaning,.result .secondary{font-size:16px;margin:14px 0}
 @media(max-width:540px){#add{width:100%}.result{font-size:16px}.mainScore .score{font-size:40px}.result .ref{padding:12px}}
+</style><style id="pigments39">
+:root{--pig:#AC411B;--tone:#9F3914;--bright:#FFA584;--over:#fff;--wash:color-mix(in srgb,var(--pig) 9%,white)}
+
+body{background:#FAF9F6;color:#333138}
+#page article,#page .measure,.lead,.ref{border-color:var(--pig)}
+#page .measure,.ref{border-top-color:var(--pig)}
+#page .measure{border-left-color:#dfdad5;border-bottom-color:#dfdad5;border-right-color:#dfdad5}
+.measure-head h1,.measure .cue,#step,.labline,#sample,.ref strong,.mainScore .score,.result summary,.scale-options .option-num,#page h1{color:var(--tone)}
+.ref,.result .equal>div:first-child,mark,.scale-options button:hover,.scale-options.worded button .option-num{background:var(--wash);color:var(--tone)}
+.steps-meter .completed{background:color-mix(in srgb,var(--tone) 55%,white)}
+.steps-meter .here{background:var(--tone)}
+#page .sticky progress,progress{accent-color:var(--tone)}
+button:focus-visible,select:focus-visible,input:focus-visible,.opts input:focus-visible+span{outline-color:var(--tone)}
+.scale-options button:hover{border-color:var(--tone)}
+.scale-options button[aria-pressed=true],.opts input:checked+span{color:var(--tone);border-color:var(--tone);background:var(--wash);box-shadow:inset 0 0 0 1px var(--tone)}
+button.primary,button.on,.scale-options.worded button[aria-pressed=true] .option-num{background:var(--pig);color:var(--over)}
+button.primary:hover,#add:disabled{background:var(--tone);color:white}
+
 </style><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
 const page=$('page'),bounds=m=>[m.lo,m.lo+m.labels.length-1].map(e=>e*(m.sum?m.key.length:1));
 function calc(m,ans){
