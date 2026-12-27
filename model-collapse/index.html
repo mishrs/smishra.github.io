@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0a0a09">
+<meta name="theme-color" content="#09071A">
 <meta name="description" content="Model Collapse · Collective, Studio and Imprints.">
 <title>Model Collapse</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/model-collapse/mc-32.png">
@@ -27,7 +27,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
 <style>
-:root{color-scheme:dark;--paper:#f6f1e4;--ink:#0a0a09;--pink:#ff72a9;--grey:#b9b7b1;--rule:1px solid #565551;--code:"IBM Plex Mono",Menlo,monospace}
+:root{color-scheme:dark;--paper:#FAF9F6;--ink:#09071A;--pink:#E4A917;--grey:#C0BFD1;--rule:1px solid #4D485F;--code:"IBM Plex Mono",Menlo,monospace}
 *{box-sizing:border-box}body{margin:auto;width:min(91vw,1320px);min-height:100svh;background:var(--ink);color:var(--paper);font:500 17px/1.4 "Space Grotesk","Avenir Next",sans-serif;letter-spacing:-.025em;display:flex;flex-direction:column}
 a,button{color:inherit;text-decoration:none}button{border:0;background:none;font:inherit;cursor:pointer;padding:0}a:hover,button:hover,[aria-current=page],[aria-pressed=true]{color:var(--pink)}:focus-visible{outline:2px solid var(--pink);outline-offset:5px}
 [hidden]{display:none!important}svg{display:block;width:100%}p,h1,h2,figure,dl,dd{margin:0}
@@ -49,7 +49,7 @@ h1{font-size:clamp(47px,6vw,90px);line-height:.98;letter-spacing:-.064em;margin:
 h2{font-size:clamp(24px,2.5vw,42px);line-height:1;letter-spacing:-.045em}
 .copy{font-size:clamp(18px,1.55vw,23px);line-height:1.48;font-weight:400;max-width:46ch}
 .copy+.copy{margin-top:16px}
-.print{max-width:100%;aspect-ratio:1;overflow:hidden;background:#0e0e0e}
+.print{max-width:100%;aspect-ratio:1;overflow:hidden;background:#09071A}
 .print svg{width:100%;height:auto}
 dl,.project{margin-top:32px;border-bottom:var(--rule)}
 dl div,.project{border-top:var(--rule);padding:16px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -124,11 +124,13 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 footer a:last-child{justify-self:end}
 footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
 @media(max-width:640px){footer{grid-template-columns:1fr 1fr;gap:4px;font-size:11px}footer .location{grid-column:1/-1;grid-row:2;justify-self:center}footer a:last-child{grid-column:2;grid-row:1}footer svg{display:none}}
-body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true]){background:#000;--ink:#000}
+body:has(#collective:not([hidden]) .choices button:first-child[aria-pressed=true]){background:#09071A;--ink:#09071A}
 #collective .orb circle,#studio .print svg>circle{transform-box:fill-box;transform-origin:center;scale:1}
 .split .print svg{height:var(--art-width)}
 footer #logo{display:block;width:44px;height:44px;flex:none}
 @media(max-width:760px){footer #logo{width:30px;height:30px}footer a:first-child{gap:6px}}
+/* The original pink-and-ivory mark sits directly on Midnight. */
+footer #logo > rect:first-child{fill:transparent}
 </style></head>
 <body>
 <header>
@@ -139,15 +141,15 @@ footer #logo{display:block;width:44px;height:44px;flex:none}
 </nav></header>
 <main>
 <section class="hero" id="home">
-<button type="button" id="cycle" aria-label="Show next figure"><svg id="figure" viewBox="0 0 740 410" role="img" aria-label="Ivory ellipses converging on a pink point"></svg>
+<button type="button" id="cycle" aria-label="Show next figure"><svg id="figure" viewBox="0 0 740 410" role="img" aria-label="Porcelain ellipses converging on a saffron point"></svg>
 </button>
 <div id="picker" role="group" aria-label="Choose artwork"></div>
 </section>
 <section class="split" id="collective" hidden>
-<div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A rose planet and five moons on intersecting ivory orbits">
+<div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A saffron planet and five moons on intersecting porcelain orbits">
 <defs><clipPath id="planet"><circle cx="300" cy="300" r="155"/></clipPath></defs>
-<path fill="#000000" d="M0 0H600V600H0z"/>
-<g stroke="#f6f1e4" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#ff72a9"/><rect x="120" y="259" width="360" height="1.0" fill="#000000"/><rect x="120" y="270" width="360" height="1.55" fill="#000000"/><rect x="120" y="281" width="360" height="2.1" fill="#000000"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#000000"/><rect x="120" y="303" width="360" height="3.2" fill="#000000"/><rect x="120" y="314" width="360" height="3.75" fill="#000000"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#000000"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#000000"/><rect x="120" y="347" width="360" height="5.4" fill="#000000"/><rect x="120" y="358" width="360" height="5.95" fill="#000000"/><rect x="120" y="369" width="360" height="6.5" fill="#000000"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#000000"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#000000"/><rect x="120" y="402" width="360" height="8.15" fill="#000000"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#000000"/><rect x="120" y="424" width="360" height="9.25" fill="#000000"/><rect x="120" y="435" width="360" height="9.8" fill="#000000"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#000000"/></g></g><g class="orb" fill="#f6f1e4"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#f6f1e4" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#000000" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#000000" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#000000" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#000000" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#000000" stroke-width="4"/></g><path fill="#ff72a9" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
+<path fill="#09071A" d="M0 0H600V600H0z"/>
+<g stroke="#FAF9F6" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#E4A917"/><rect x="120" y="259" width="360" height="1.0" fill="#09071A"/><rect x="120" y="270" width="360" height="1.55" fill="#09071A"/><rect x="120" y="281" width="360" height="2.1" fill="#09071A"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#09071A"/><rect x="120" y="303" width="360" height="3.2" fill="#09071A"/><rect x="120" y="314" width="360" height="3.75" fill="#09071A"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#09071A"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#09071A"/><rect x="120" y="347" width="360" height="5.4" fill="#09071A"/><rect x="120" y="358" width="360" height="5.95" fill="#09071A"/><rect x="120" y="369" width="360" height="6.5" fill="#09071A"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#09071A"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#09071A"/><rect x="120" y="402" width="360" height="8.15" fill="#09071A"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#09071A"/><rect x="120" y="424" width="360" height="9.25" fill="#09071A"/><rect x="120" y="435" width="360" height="9.8" fill="#09071A"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#09071A"/></g></g><g class="orb" fill="#FAF9F6"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#FAF9F6" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#09071A" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#09071A" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#09071A" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#09071A" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#09071A" stroke-width="4"/></g><path fill="#E4A917" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
 <article><h1>Collective</h1>
 <p class="copy">I like to play music with people in corporeal life. I play drums. The Collective is everyone I play with. Other people play instruments with notes (I call them note wielders).</p>
 <a class="project" href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer"><svg class="record-logo" aria-hidden="true" width="58" height="58" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#040611"/><g fill="none" stroke-width="5"><circle cx="50" cy="50" r="45" stroke="#557BD5"/><circle cx="50" cy="50" r="38" stroke="#DE5081"/><circle cx="50" cy="50" r="31" stroke="#FFB678"/></g><path fill="#FFF9E8" d="M21 7Q22 18 32 18 22 19 21 29 20 19 10 18 20 17 21 7"/><text x="49" y="64" text-anchor="middle" fill="#FFF9E8" font-size="48" font-weight="800" letter-spacing="-2">ts</text></svg><div><h2>tasty shapes</h2><small>I play drums in this Guelph lounge band.</small></div><b aria-label="Visit tasty shapes">↗</b></a>
@@ -155,10 +157,10 @@ footer #logo{display:block;width:44px;height:44px;flex:none}
 <section class="split" id="studio" hidden>
 <article><h1>Studio</h1>
 <p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and with a lot of DI.</p>
-</article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped ivory arches above a pink horizon">
-<rect width="600" height="600" fill="#100f12"/><g stroke="#f6f1e4" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#ff72a9"/><circle cx="300" cy="270" r="80" fill="#100f12"/>
-<path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#f6f1e4"/>
-<path d="M0 398H600" stroke="#ff72a9" stroke-width="4"/><g fill="none" stroke-width="1.6"><path d="M10 405.0h580" stroke="#ff72a9"/><path d="M27 405.95h546" stroke="#ff72a9"/><path d="M44 408.8h512" stroke="#ff72a9"/><path d="M61 413.55h478" stroke="#ff72a9"/><path d="M78 420.2h444" stroke="#ff72a9"/><path d="M95 428.75h410" stroke="#ff72a9"/><path d="M112 439.2h376" stroke="#ff72a9"/><path d="M129 451.55h342" stroke="#ff72a9"/><path d="M146 465.8h308" stroke="#ff72a9"/><path d="M163 481.95h274" stroke="#ff72a9"/><path d="M180 500.0h240" stroke="#ff72a9"/><path d="M197 519.95h206" stroke="#ff72a9"/><path d="M214 541.8h172" stroke="#ff72a9"/><path d="M231 565.55h138" stroke="#ff72a9"/><path d="M45 417l-130 180M555 417l130 180" stroke="#f6f1e4"/><path d="M56 417l-130 180M544 417l130 180" stroke="#f6f1e4"/><path d="M67 417l-130 180M533 417l130 180" stroke="#f6f1e4"/><path d="M78 417l-130 180M522 417l130 180" stroke="#f6f1e4"/><path d="M89 417l-130 180M511 417l130 180" stroke="#f6f1e4"/><path d="M100 417l-130 180M500 417l130 180" stroke="#f6f1e4"/><path d="M111 417l-130 180M489 417l130 180" stroke="#f6f1e4"/><path d="M122 417l-130 180M478 417l130 180" stroke="#f6f1e4"/><path d="M133 417l-130 180M467 417l130 180" stroke="#f6f1e4"/><path d="M144 417l-130 180M456 417l130 180" stroke="#f6f1e4"/></g></svg></div>
+</article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped porcelain arches above a saffron horizon">
+<rect width="600" height="600" fill="#09071A"/><g stroke="#FAF9F6" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#E4A917"/><circle cx="300" cy="270" r="80" fill="#09071A"/>
+<path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#FAF9F6"/>
+<path d="M0 398H600" stroke="#E4A917" stroke-width="4"/><g fill="none" stroke-width="1.6"><path d="M10 405.0h580" stroke="#E4A917"/><path d="M27 405.95h546" stroke="#E4A917"/><path d="M44 408.8h512" stroke="#E4A917"/><path d="M61 413.55h478" stroke="#E4A917"/><path d="M78 420.2h444" stroke="#E4A917"/><path d="M95 428.75h410" stroke="#E4A917"/><path d="M112 439.2h376" stroke="#E4A917"/><path d="M129 451.55h342" stroke="#E4A917"/><path d="M146 465.8h308" stroke="#E4A917"/><path d="M163 481.95h274" stroke="#E4A917"/><path d="M180 500.0h240" stroke="#E4A917"/><path d="M197 519.95h206" stroke="#E4A917"/><path d="M214 541.8h172" stroke="#E4A917"/><path d="M231 565.55h138" stroke="#E4A917"/><path d="M45 417l-130 180M555 417l130 180" stroke="#FAF9F6"/><path d="M56 417l-130 180M544 417l130 180" stroke="#FAF9F6"/><path d="M67 417l-130 180M533 417l130 180" stroke="#FAF9F6"/><path d="M78 417l-130 180M522 417l130 180" stroke="#FAF9F6"/><path d="M89 417l-130 180M511 417l130 180" stroke="#FAF9F6"/><path d="M100 417l-130 180M500 417l130 180" stroke="#FAF9F6"/><path d="M111 417l-130 180M489 417l130 180" stroke="#FAF9F6"/><path d="M122 417l-130 180M478 417l130 180" stroke="#FAF9F6"/><path d="M133 417l-130 180M467 417l130 180" stroke="#FAF9F6"/><path d="M144 417l-130 180M456 417l130 180" stroke="#FAF9F6"/></g></svg></div>
 </section>
 </main>
 <footer><a href="#home" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a0a09"/><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#f6f1e4" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#ff72a9"/></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
@@ -241,8 +243,8 @@ function makeHome(m){
   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
   svg.append(el);return el
  }
- const lines=Array.from({length:m===3?48:38},()=>shape(m===5||m===6?'path':'ellipse',{stroke:'#f6f1e4','stroke-width':1.1,fill:'none'}))
- const dot=shape('circle',{fill:'#ff72a9'})
+ const lines=Array.from({length:m===3?48:38},()=>shape(m===5||m===6?'path':'ellipse',{stroke:'#FAF9F6','stroke-width':1.1,fill:'none'}))
+ const dot=shape('circle',{fill:'#E4A917'})
  function ring(el,x,y,w,h,a=0){
   el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('rx',w);el.setAttribute('ry',h)
   el.setAttribute('transform','rotate('+a+' '+x+' '+y+')')
@@ -304,7 +306,7 @@ function init(){
  const rings=sequence('#collective .print svg>g:first-of-type ellipse'),moons=document.querySelector('.orb')
  const stars=document.querySelector('#collective .print svg>path:last-child')
  const shade=document.querySelector('#studio .print svg>circle:last-of-type'),spark=document.querySelector('#studio .print svg>path:first-of-type')
- const lines=sequence('#studio .print svg>g:last-child path[stroke="#ff72a9"]')
+ const lines=sequence('#studio .print svg>g:last-child path[stroke="#E4A917"]')
  const loop=document.querySelector('#orbit'),logo=document.querySelector('#logo')
  const cards=sequence('main>section[id]')
  const inView=new Set()
@@ -355,7 +357,7 @@ function init(){
   choose(choices[initial]?initial:0)
   gallery[id]=()=>{if(!selected)return false;frames.forEach(fn=>fn(t));return true}
  }
- const rose='#ff72a9',paper='#f6f1e4',black='#100f12',cos=Math.cos
+ const rose='#E4A917',paper='#FAF9F6',black='#09071A',cos=Math.cos
  function make(parent,name,attrs){
   const el=document.createElementNS('http://www.w3.org/2000/svg',name)
   for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)

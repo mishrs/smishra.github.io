@@ -61,7 +61,12 @@ a:hover{text-decoration-color:var(--link-hover)}
 .top .house:focus-visible{outline-offset:3px}
 body main h1,body main h2,body .libintro h1{font-family:var(--serif);font-weight:600}
 body .libintro>p{font-family:var(--sans)}
-.home-art{display:block;width:min(100%,23rem);margin:2rem 0 0}
+.homepage{display:flex;flex-direction:column;min-height:100svh}
+.homepage .wrap{width:100%}
+.home-art{margin-top:auto;width:100%;pointer-events:none;overflow:hidden}
+.home-art svg{display:block;width:100%;height:max(8rem,17.5vw);opacity:.86}
+:root[data-theme="dark"] .home-art svg{opacity:.92}
+@media print{.home-art{display:none}.homepage{display:block;min-height:auto}}
 /* Teaching drop-down: opens on mouse-over or keyboard focus; touch screens go straight to the Teaching page */
 .top .menu{position:relative}
 .top .sub{display:none;position:absolute;z-index:30;top:100%;left:50%;transform:translateX(-50%);padding-top:.5rem;width:max-content;max-width:min(30rem,90vw)}
