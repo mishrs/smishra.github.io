@@ -53,8 +53,12 @@
 .portfolio .description{display:flex;flex-direction:column;flex:1}
 .portfolio .entry h3{margin:.32rem 0 0;font:600 1.42rem/1.2 var(--serif);color:var(--title)}
 .portfolio .entry p{margin:.45rem 0 .8rem}
-.portfolio .activity{margin-top:auto;justify-content:space-between}
-.portfolio .activity a:first-child{padding:.6rem 0}
+.portfolio .activity{margin-top:auto;justify-content:flex-start;gap:.5rem;flex-wrap:nowrap}
+.portfolio .activity a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;padding:.52rem .86rem;border:1px solid var(--link);border-radius:var(--control-radius);text-decoration:none;font:600 .94rem/1.3 var(--sans)}
+.portfolio .activity a:first-child{color:var(--link);background:color-mix(in srgb,var(--link) 5%,var(--paper));border-color:var(--line)}
+.portfolio .activity a:first-child:is(:hover,:focus-visible){color:var(--ink);border-color:var(--focus);background:var(--rule)}
+@media(max-width:380px){.portfolio .activity a{font-size:.89rem;padding-inline:.62rem}}
+@media(max-width:300px){.portfolio .activity{flex-wrap:wrap}}
 .document table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem}
 .document .subnav{margin:0}
 .document th,.document td{border-bottom:var(--fine);text-align:left;padding:.68rem .7rem .68rem 0;vertical-align:top}
@@ -165,20 +169,7 @@
 
 .portfolio [data-panels]{scroll-margin-top:.85rem}
 
-/* Keep the class visible while moving between its materials. */
-.course-nav{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:1.3rem;padding-block:.6rem;border-block:1px solid var(--line)}
-.course-nav a{display:flex;align-items:center;justify-content:center;text-decoration:none;font:500 .92rem/1.35 var(--sans);color:var(--muted);min-height:42px;padding:.5rem .95rem;border-radius:var(--control-radius)}
-.course-nav a:hover{background:var(--rule);color:var(--ink)}
-.course-nav a[aria-current]{background:var(--link);color:var(--paper);font-weight:600}
-.course-nav a .short{display:none}
 .course-nav+.portfolio .intro{padding-top:1.8rem}
 .teaching.portfolio.single-course .term{padding-top:1.6rem}
+.teaching.portfolio.single-course #library{display:none}
 .teaching.portfolio.single-course .course-info:target{box-shadow:none;padding-left:0;scroll-margin-top:100vh}
-@media(max-width:580px){
- .course-nav{gap:.15rem;margin-top:1rem;justify-content:space-between}
- .course-nav a{font-size:.86rem;padding-inline:.55em}
- .course-nav .prefix,.course-nav .long{display:none}
- .course-nav a .short{display:inline}
-}
-@media(max-width:350px){.course-nav a{padding-inline:.38em;font-size:.8rem}}
-@media print{.course-nav{display:none}}

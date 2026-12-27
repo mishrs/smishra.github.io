@@ -233,3 +233,19 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  .portfolio .fold-panel:not([hidden]),details.foldable[open]>:not(summary),.portfolio details[open]>:not(summary){animation:unfold .16s ease-out}
  @keyframes unfold{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
+
+/* Three teaching destinations. Keep their position and type weight stable when selected. */
+.course-nav{display:flex;align-items:stretch;justify-content:center;gap:.4rem;margin-top:1.3rem;padding-block:.6rem;border-block:1px solid var(--line)}
+.course-nav a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:600 .92rem/1.35 var(--sans);color:var(--muted);min-height:42px;padding:.5rem .95rem;border-radius:var(--control-radius)}
+.course-nav a:hover{background:var(--rule);color:var(--ink)}
+.course-nav a[aria-current]{background:var(--link);color:var(--paper)}
+.course-nav a span+span::before{content:" · ";white-space:pre}
+.course-nav+.libintro{padding-top:1.8rem}
+@media(max-width:660px){
+ .course-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12rem;margin-top:1rem}
+ .course-nav a{flex-direction:column;padding:.45rem .1rem;font-size:.86rem;line-height:1.28}
+ .course-nav a span+span::before{content:none}
+ .course-nav .words{max-width:8ch}
+}
+@media(max-width:350px){.course-nav a{font-size:.8rem}}
+@media print{.course-nav{display:none}}

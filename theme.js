@@ -110,5 +110,34 @@
     document.title = active === 'all' ? 'Teaching | Sandeep Mishra' : 'MCS*'+active+' | Sandeep Mishra';
   }
   update();
-  if (overview) window.addEventListener('hashchange',update);
+  if (!overview) return;
+  // A class fragment selects a view. Native anchor navigation scrolls to the old
+  // position of that class before the other content has been hidden.
+  function selectClass(e) {
+    const a = e.target.closest('a[data-course]');
+    if (!a || !['4870','4880'].includes(a.dataset.course) || e.defaultPrevented ||
+        e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const top = window.scrollY;
+    if (location.hash !== a.hash) history.pushState(null,'',a.href);
+    update();
+    if (a.closest('#teaching-links')) {
+      courses.querySelector('[aria-current]').focus({preventScroll:true});
+    }
+    // Cancel any pending smooth scroll to the old position of a menu link.
+    window.scrollTo({top,behavior:'instant'});
+  }
+  courses.addEventListener('click',selectClass);
+  document.getElementById('teaching-links').addEventListener('click',selectClass);
+  const back = document.querySelector('footer a[href="#"]');
+  if (back) back.addEventListener('click', e => {
+    if (e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const selected = courses.querySelector('[aria-current]');
+    if (!selected) return;
+    e.preventDefault();
+    selected.focus({preventScroll:true});
+    window.scrollTo({top:0});
+  });
+  window.addEventListener('popstate',update);
+  window.addEventListener('hashchange',update);
 })();
