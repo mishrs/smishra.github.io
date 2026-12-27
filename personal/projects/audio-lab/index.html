@@ -493,7 +493,41 @@ function reportDriveError(e){say("status",e.message||"Drive could not load the t
 function authorize(action){if(driveBusy)return;if(token&&Date.now()<expires){Promise.resolve(action()).catch(reportDriveError);return}if(!client){say("status","Preparing Google access… Click Open current round again when ready.");setupGoogle().then(()=>say("status","Google Drive is ready. Click Open current round.")).catch(reportDriveError);return}authAction=action;try{client.requestAccessToken({prompt:""})}catch(e){authAction=null;reportDriveError(e)}}
 async function driveRequest(path){if(!token||Date.now()>=expires)throw Error("Drive session expired. Click Open from Google Drive to reconnect.");const r=await fetch("https://www.googleapis.com/drive/v3/"+path,{headers:{Authorization:"Bearer "+token},cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"});if(r.status===401){token=null;throw Error("Drive session expired. Connect again.")}if(!r.ok)throw Error("Google Drive returned "+r.status+". Try selecting the file again.");return r}
 async function listDrive(){let all=[],page="";do{const p=new URLSearchParams({q:"trashed = false and mimeType = 'application/json'",fields:"nextPageToken,files(id,name,size,modifiedTime)",orderBy:"modifiedTime desc",pageSize:"100"});if(page)p.set("pageToken",page);const r=await (await driveRequest("files?"+p)).json();all.push(...(r.files||[]).filter(f=>!f.name.startsWith("AudioLab-Result--")));page=r.nextPageToken||""}while(page);listed=all;libRender();$("drive-library").hidden=false}
+async function unpackMix8(p){
+ if(!Array.isArray(p.variants)||p.variants.length!==6)throw Error("Incomplete song list");
+ p.slap=[];
+ for(const row of p.variants){
+  if(!Array.isArray(row)||row.length!==8)throw Error("Incomplete mix");
+  const pcm=[],size=1920000;
+  for(let i=0;i<8;i++){
+   const str=atob(row[i]),packed=new Uint8Array(str.length);
+   for(let k=0;k<str.length;k++)packed[k]=str.charCodeAt(k);
+   const reader=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+   const bytes=new Uint8Array(size*2);let n=0;
+   while(true){const {done,value}=await reader.read();if(done)break;
+    if(n+value.length>bytes.length){await reader.cancel();throw Error("Oversized audio");}
+    bytes.set(value,n);n+=value.length}
+   if(n!==bytes.length)throw Error("Incomplete audio");
+   const samples=new Uint16Array(size);
+   for(let k=0;k<size;k++)samples[k]=bytes[k]|bytes[k+size]<<8;
+   pcm.push(samples);
+  }
+  for(let j of [0,4]){
+   const [a,b,c,d]=pcm.slice(j,j+4);
+   for(let k=0;k<size;k++){c[k]+=a[k]+b[k]+d[k];b[k]+=a[k];d[k]+=a[k]}
+  }
+  for(let i=0;i<8;i++){
+   const bytes=new Uint8Array(size*2),v=pcm[i];
+   for(let k=0;k<size;k++){const sample=v[k]+(i<4?0:pcm[i-4][k]);bytes[2*k]=sample;bytes[2*k+1]=sample>>>8}
+   let raw='';for(let k=0;k<bytes.length;k+=12288)raw+=String.fromCharCode(...bytes.subarray(k,k+12288));
+   row[i]=btoa(raw);
+  }
+  p.slap.push(row.splice(4));
+ }
+ delete p.encoding;return p
+}
 async function unpackRoom(p){
+ if(p?.id==='ts-1226-space-slap'&&p.encoding==='mix8-v1')return unpackMix8(p);
  if(p?.design!=="roomFour"||p.encoding!=="delta-deflate-v1")return p;
  if(!Array.isArray(p.variants)||p.variants.length!==6)throw Error("Invalid room pack");
  const size=3840000;
@@ -517,6 +551,8 @@ async function unpackRoom(p){
  delete p.encoding;return p
 }
 function volumeRound(pack,source){
+const combo=pack.id==='ts-1226-space-slap';
+let slapOn=false;
 if(pack.id==='ts-1226-space-blind'){
  pack={...pack,title:'Room and Hall',labels:['A · Neither','B · Hall','C · Room + Hall','D · Room']};
 }
@@ -547,7 +583,15 @@ if(pair){
  root.querySelector('h1 + p').textContent='Which mix gives the melody more presence while keeping the band together?';
  root.querySelector('#msg').textContent='1 and 2 switch mixes instantly · Space plays or pauses';
 }
-if(roomFour && pack.id==='ts-1226-space-blind'){
+if(combo){
+ root.querySelector('aside').replaceChildren(...['Vocal slap off','Vocal slap on'].map(label=>{const b=document.createElement('button');b.textContent=label;return b}));
+ const bar=root.querySelector('aside');bar.hidden=false;bar.style.display='flex';
+ root.querySelectorAll('aside button').forEach(b=>{b.style.flex='1';b.style.padding='12px 4px'});
+ root.querySelector('h1 + p').textContent='Shared reflections −3 dB · Vocal plate on · Slap boost +0.5 dB when enabled';
+ root.querySelector('aside + p').textContent='Room and Hall · Choose a combination below. Both settings follow you across songs.';
+ root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
+ root.querySelector('#msg').textContent='1–4 switch ambience · S toggles vocal slap · Space plays or pauses';
+}else if(roomFour && pack.id==='ts-1226-space-blind'){
  root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('h1 + p').textContent='Which mix keeps the band together and Xine clear?';
  root.querySelector('aside + p').textContent='All four keep the vocal plate and −3 dB shared reflections. Slap is off.';
@@ -565,7 +609,7 @@ document.body.append(host);
 document.querySelector('header').hidden=true;
 document.querySelector('main').style.display='none';document.querySelector('header').style.display='none';
 window.scrollTo(0,0);
-function decode(index,c,context){const p=pack,raw=atob(p.variants[c][index]),num=Math.round(p.duration*p.sampleRate),buf=context.createBuffer(2,num,p.sampleRate),left=buf.getChannelData(0),right=buf.getChannelData(1);if(raw.length!==num*4)throw Error("Corrupt audio data.");
+function decode(index,c,context){const p=pack,raw=atob(combo&&index>=4?p.slap[c][index-4]:p.variants[c][index]),num=Math.round(p.duration*p.sampleRate),buf=context.createBuffer(2,num,p.sampleRate),left=buf.getChannelData(0),right=buf.getChannelData(1);if(raw.length!==num*4)throw Error("Corrupt audio data.");
  for(let i=0,k=0;i<num;i++,k+=4){let a=raw.charCodeAt(k)|raw.charCodeAt(k+1)<<8,b=raw.charCodeAt(k+2)|raw.charCodeAt(k+3)<<8;left[i]=(a<<16>>16)/32768;right[i]=(b<<16>>16)/32768}return buf
 }
 
@@ -574,26 +618,26 @@ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
 let r=0,v=0,ctx,buf=[],nodes=[],gains=[],at=0,zero=0,ticket=0,busy=false;
 const time=()=>nodes.length?(ctx.currentTime-zero+20)%20:at;
 function paint(){
- for(let [list,k] of [[songs,clipIndex(r)],[levels,r>>1],[versions,v],[votes,saved[r]?.vote]])list.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ for(let [list,k] of [[songs,clipIndex(r)],[levels,combo?Number(slapOn):r>>1],[versions,v],[votes,saved[r]?.vote]])list.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
  let n=Object.values(saved).filter(x=>x.vote!=null).length;
  $('#count').textContent=n+' / 6 voted';$('#prompt').textContent=(trio?'Best → worst · ':'Favourite · ')+songs[clipIndex(r)].textContent+' · '+(trio?'Full':levels[r>>1].textContent.split(' ·')[0]);play.textContent=busy?'Loading…':nodes.length?'Pause':'Play';
  $('#next').textContent=n===6?'Review votes':'Next round →';
 }
 function stop(){at=time();ticket++;busy=false;for(let n of nodes){n.stop();n.disconnect()}for(let g of gains)g.disconnect();nodes=[];gains=[];paint()}
 function round(k){stop();r=k;at=0;if(!fixed)v=0;note.value=saved[r]?.note||'';paint()}
-function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v]?gainFor(r):0,ctx.currentTime,.004));paint()}
+function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v]+(slapOn?4:0)?gainFor(r):0,ctx.currentTime,.004));paint()}
 async function run(){
  const id=++ticket,j=clipIndex(r);busy=true;paint();
  try{ctx??=new AudioContext({sampleRate:48000});await ctx.resume();
- if(roomFour&&!buf[j])buf=[];if(!buf[j])buf[j]=pack.variants[j].map((_,index)=>decode(index,j,ctx));
+ if(roomFour&&!buf[j])buf=[];if(!buf[j])buf[j]=(combo?pack.variants[j].concat(pack.slap[j]):pack.variants[j]).map((_,index)=>decode(index,j,ctx));
  const clips=await buf[j];if(id!==ticket)return;
  const when=ctx.currentTime+.04;zero=when-at;
- clips.forEach((clip,i)=>{let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=clip;n.loop=true;g.gain.value=i===maps[r][v]?gainFor(r):0;n.connect(g).connect(ctx.destination);nodes.push(n);gains.push(g);n.start(when,at)});
+ clips.forEach((clip,i)=>{let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=clip;n.loop=true;g.gain.value=i===maps[r][v]+(slapOn?4:0)?gainFor(r):0;n.connect(g).connect(ctx.destination);nodes.push(n);gains.push(g);n.start(when,at)});
  busy=false;paint()
  }catch(e){stop();buf[j]=null;$('#msg').textContent='Playback failed. Try Chrome or Safari. '+e.message}
 }
 play.onclick=()=>nodes.length||busy?stop():run();
-songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&nodes.length>0;round(trio?j:(r&~1)+j);if(resume)run()});levels.forEach((b,j)=>b.onclick=()=>round(2*j+clipIndex(r)));versions.forEach((b,i)=>b.onclick=()=>choose(i));
+songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&nodes.length>0;round(trio?j:(r&~1)+j);if(resume)run()});levels.forEach((b,j)=>b.onclick=()=>{if(combo){slapOn=!!j;choose(v)}else round(2*j+clipIndex(r))});versions.forEach((b,i)=>b.onclick=()=>choose(i));
 function store(x){saved[r]={...saved[r],...x};try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('#msg').textContent='Keep this tab open and save votes before closing.'}paint();$('#results').textContent='';queueVolume()}
 votes.forEach((b,i)=>b.onclick=()=>store({vote:i}));note.oninput=()=>store({note:note.value});
 function summary(){return Array.from({length:6},(_,k)=>[songs[clipIndex(k)].textContent,trio?"Full":levels[k>>1].textContent,votes[saved[k]?.vote]?.textContent||'Pending',saved[k]?.note||''].join(' · ')).join('\n')}
@@ -601,7 +645,7 @@ $('#next').onclick=()=>{for(let i=1;i<=6;i++){let j=(r+i)%6;if(saved[j]?.vote==n
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain'}));a.download='Audio-Lab-votes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 pos.oninput=()=>{let t=+pos.value,go=nodes.length||busy;stop();at=t;if(go)run()};
 setInterval(()=>{let t=time();if(nodes.length&&ctx.currentTime<zero+at)t=at;pos.value=t;$('output').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:20'},80);
-window.onkeydown=e=>{if(root.activeElement===note||e.repeat||e.metaKey||e.ctrlKey)return;if(e.code==='Space'){e.preventDefault();play.click()}if(/^[1-4]$/.test(e.key)&&Number(e.key)<=width)choose(+e.key-1)};round(0)
+window.onkeydown=e=>{if(root.activeElement===note||e.repeat||e.metaKey||e.ctrlKey)return;if(e.code==='Space'){e.preventDefault();play.click()}if(combo&&e.code==='KeyS')levels[Number(!slapOn)].click();if(/^[1-4]$/.test(e.key)&&Number(e.key)<=width)choose(+e.key-1)};round(0)
 
 songs.forEach((b,i)=>b.textContent=pack.clips[i].label);
 root.querySelector('h1').textContent=pack.title;
