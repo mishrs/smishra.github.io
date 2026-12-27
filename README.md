@@ -55,3 +55,8 @@ Decision Principles is the public name at /library/. A principle is the idea, a 
 Teaching itself opens the list. The old arrow split one action into two small targets. Keep the two courses and Decision Principles in the persistent top menu. Omit secondary navigation rows and breadcrumbs. The Teaching overview remains at /teaching/. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
 
 Use soft rectangles for navigation, actions and expandable sections. Reserve pills for selectors that toggle a state, including Decision Principles filters. Keep the header words plain until active or hovered. Keep the homepage instructor shortcut and the home link on inner pages.
+
+### Teaching and Decision Principles
+Students should be able to open a principle from a class, explore it, and return to the same open resource. Both URLs use the same header and navigation code. Keep /library/ and its existing #/p/ links shareable. Load individual models on demand. Check each catalog ID against the simulation filename before publishing. The streaks model has a shorter filename. Verify Back, reload, theme, filters and ordinary clicks from both entry points.
+
+Use the same IBM Plex hierarchy, ink, tinted controls and spacing throughout. Keep pills for stateful filters. Keep slideshow controls visible in their own row except when presenting in fullscreen.

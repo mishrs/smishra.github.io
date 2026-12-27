@@ -1,38 +1,184 @@
-// app: routes between the map (#/ with optional chips) and a principle page (#/p/<id>), and owns the bowtie toggle
-'use strict';
+// The two class views and Decision Principles keep one header and one browser history.
+// Each public address is still an entry point. Load only the model the visitor opens.
 (() => {
-  const root = document.getElementById('main'), bow = document.getElementById('bowtie');
-  let formal = LIB.store.get('library-formal') === '1', cleanup = null;
-  const encode = sel => Object.entries(sel).map(([r, v]) => encodeURIComponent(r) + '=' + encodeURIComponent(v)).join('&');
-  const decode = s => Object.fromEntries((s || '').split('&').filter(Boolean).map(kv => kv.split('=').map(decodeURIComponent)));
-  const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
-
-  function route() {
-    if (cleanup) { cleanup(); cleanup = null; }
-    const m = location.hash.match(/^#\/p\/([\w-]+)/);
-    const p = m && LIB.principles.find(x => x.id === m[1]);
-    document.body.classList.toggle('onpage', !!p);                          // a principle page keeps the intro's title and drops its description
-    if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' | Decision Principles | Sandeep Mishra'; }
-    else { const sel = decode((location.hash.split('?')[1]) || ''); LIB.renderMap(root, sel, formal, next => go('#/?' + encode(next)));
-      document.title = 'Decision Principles | Sandeep Mishra'; }
-    placeBow();
-    window.scrollTo(0, 0);
+  'use strict';
+  const top = document.querySelector('.top'), trigger=top.querySelector('.teaching-menu button');
+  const root = document.querySelector('#main'), intro = document.querySelector('.libintro');
+  const bow = document.querySelector('#bowtie'), styles=document.querySelector('#principle-styles');
+  // Every published principle has a model. Load it on selection.
+  LIB.hasModel=id=>LIB.principles.some(item=>item.id===id);
+  let courses=document.querySelector('main.teaching'), formal=LIB.store.get('library-formal')==='1';
+  let courseRequest, cleanup, revision=0, lastURL, lastMap='/library/', currentModel;
+  const pending=new Map();
+  function script(src) {
+    return new Promise((resolve,reject) => {
+      const el=document.createElement('script');
+      el.onload=resolve; el.onerror=reject; el.src=src; document.head.append(el);
+    });
   }
-  // the casual/formal bowtie sits with the pills: after the three "jump to" pills on the map, after the chip line on a principle page
-  function placeBow() {
-    (root.querySelector('.jumprow') || root.querySelector('.chips') || document.querySelector('.kickrow')).appendChild(bow);
+  function prepareCourses() {
+    if (courses) return Promise.resolve();
+    if (!courseRequest) courseRequest=fetch('/teaching/').then(async response=>{
+      if (!response.ok) throw Error();
+      const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+      const main=doc.querySelector('main.teaching');
+      main.hidden=true;
+      intro.before(main);
+      try {
+        await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=1')]);
+        courses=main;
+      } catch (e) {main.remove();throw e;}
+    }).catch(e=>{courseRequest=null;throw e;});
+    return courseRequest;
   }
-  function setBow() {
-    const name = formal ? 'formal names; switch to casual questions' : 'casual questions; switch to formal names';
-    bow.setAttribute('aria-pressed', formal); bow.setAttribute('aria-label', name); bow.title = name;
+  function model(p) {
+    if (LIB.sims[p.id]) return Promise.resolve();
+    const file=p.id==='streaks-hot-hand-and-gamblers-fallacy'?'streaks':p.id;
+    if (!pending.has(file)) pending.set(file,script('/library/sims/'+file+'.js?v=decisions-2').then(()=>{
+      if (!LIB.sims[p.id]) throw Error();
+    }).finally(()=>pending.delete(file)));
+    return pending.get(file);
   }
-  bow.onclick = () => { formal = !formal; LIB.store.set('library-formal', formal ? '1' : '0'); setBow();
-    const title = root.querySelector('.ptitle'), sub = root.querySelector('.psub');
-    if (title && sub) {
-      const old = title.textContent; title.textContent = sub.textContent; sub.textContent = old;
-      title.classList.toggle('formal',formal);
-    } else route();
+  // Keep the questions in view on phones. Opening Filters exposes the same
+  // three independent groups of switches, and does not reset the selection.
+  let expanded=false;
+  function prepareFilters() {
+    const rows=root.querySelector('.chiprows'), jumps=rows.querySelector('.jumprow');
+    const count=rows.querySelectorAll('.chip.on').length;
+    const button=LIB.h('button','show-filters',count?'Filters · '+count:'Filters');
+    const panel=LIB.h('div','filter-options');
+    panel.id='filter-options';
+    button.type='button';
+    button.setAttribute('aria-controls',panel.id);
+    panel.append(...Array.from(rows.children).filter(el=>el!==jumps));
+    const clear=root.querySelector('.filterline');
+    if (clear) panel.append(clear);
+    jumps.append(button);
+    rows.append(panel);
+    function show(on) {
+      expanded=on;
+      panel.hidden=!on;
+      button.setAttribute('aria-expanded',String(on));
+    }
+    show(expanded);
+    button.onclick=()=>show(!expanded);
+    rows.onkeydown=e=>{
+      if(e.key==='Escape' && expanded){show(false);button.focus();}
+    };
+  }
+  function labelBow() {
+    const title=formal?'Show everyday questions':'Show formal names';
+    bow.setAttribute('aria-pressed',String(formal));
+    bow.setAttribute('aria-label',title); bow.title=title;
+  }
+  function positionBow() {
+    (root.querySelector('.jumprow, .chips')||intro.querySelector('.kickrow')).append(bow);
+    labelBow();
+  }
+  function visit(href,focus=false) {
+    const url=new URL(href,location.href);
+    if (url.href!==location.href) history.pushState(null,'',url);
+    if (focus) trigger.focus({preventScroll:true});
+    render(true);
+  }
+  function filter(selection) {
+    const params=new URLSearchParams(selection).toString();
+    const focused=document.activeElement;
+    const label=focused?.textContent;
+    visit('/library/'+(params?'#/?'+params:''));
+    const buttons=Array.from(root.querySelectorAll('.filter-options button'));
+    (buttons.find(b=>b.textContent===label)||root.querySelector('.show-filters'))?.focus({preventScroll:true});
+  }
+  function setView(active) {
+    const library=active==='principles';
+    top.dataset.course=active;
+    top.querySelectorAll('#teaching-links a').forEach(a=>{
+      if (a.dataset.course===active) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+    if (courses) courses.hidden=library;
+    intro.hidden=root.hidden=!library;
+    styles.media=library?'all':'not all';
+    const canonical=document.querySelector('link[rel=canonical]');
+    if (canonical) canonical.href=location.origin+location.pathname;
+  }
+  async function render(force=false) {
+    if (!force && lastURL===location.href) return;
+    lastURL=location.href;
+    const seq=++revision, library=location.pathname==='/library/';
+    const active=library?'principles':(/^#mcs(4870|4880)$/.exec(location.hash)?.[1]||'all');
+    if (!library && !courses) {
+      try {await prepareCourses();}
+      catch {if(seq===revision) location.reload();return;}
+      if(seq!==revision) return;
+    }
+    if (cleanup) {cleanup();cleanup=null;}
+    currentModel=null;
+    setView(active);
+    document.body.classList.remove('onpage');
+    if (!library) {
+      courses.querySelector('.intro').hidden=active!=='all';
+      courses.querySelectorAll('.course-info').forEach(s=>s.hidden=active!=='all'&&s.id!=='mcs'+active);
+      courses.classList.toggle('single-course',active!=='all');
+      document.title=(active==='all'?'Teaching':'MCS*'+active)+' | Sandeep Mishra';
+      if (force || active!=='all') window.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    const id=/^#\/p\/([\w-]+)/.exec(location.hash)?.[1];
+    const p=LIB.principles.find(item=>item.id===id);
+    root.removeAttribute('aria-busy');
+    if (!p) {
+      lastMap=location.pathname+location.hash;
+      const params=new URLSearchParams(location.hash.split('?')[1]||'');
+      LIB.renderMap(root,Object.fromEntries(params),formal,filter);
+      prepareFilters();
+      document.title='Decision Principles | Sandeep Mishra';
+      positionBow();
+      if (force) requestAnimationFrame(()=>{if(seq===revision) window.scrollTo({top:0,behavior:'instant'});});
+      return;
+    }
+    document.title=p.name+' | Decision Principles | Sandeep Mishra';
+    document.body.classList.add('onpage');
+    root.setAttribute('aria-busy','true');
+    root.replaceChildren(LIB.h('h1','ptitle',formal?p.name:p.question));
+    try {
+      await model(p);
+      if (seq!==revision) return;
+      currentModel=p;
+      cleanup=LIB.renderPage(root,p,formal,(row,v)=>filter({[row]:v}));
+      positionBow();
+    } catch (err) {
+      if (seq!==revision) return;
+      const retry=LIB.h('button','retry','Try again');
+      retry.onclick=()=>render(true);
+      root.append(LIB.h('p','','This model could not load.'),retry);
+    } finally {if (seq===revision) root.removeAttribute('aria-busy');}
+  }
+  bow.onclick=()=>{
+    formal=!formal;LIB.store.set('library-formal',formal?'1':'0');labelBow();
+    if (!currentModel) {render(true);bow.focus({preventScroll:true});return;}
+    const title=root.querySelector('.ptitle'),sub=root.querySelector('.psub');
+    [title.textContent,sub.textContent]=[sub.textContent,title.textContent];
+    title.classList.toggle('formal',formal);
   };
-  window.addEventListener('hashchange', route);
-  setBow(); route();
+  document.addEventListener('click',e=>{
+    if (e.defaultPrevented || e.button!==0 || e.altKey || e.metaKey || e.shiftKey || e.ctrlKey) return;
+    const a=e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const url=new URL(a.href);
+    if(url.origin!==location.origin || url.search) return;
+    if(url.pathname==='/teaching/' && !/^#mcs48[78]0$/.test(url.hash))return;
+    if(!['/library/','/teaching/'].includes(url.pathname))return;
+    e.preventDefault();
+    // A course menu reopens the last selection. The library title returns to the index.
+    const fromMenu=!!a.closest('#teaching-links');
+    const restore=(fromMenu && url.pathname==='/library/' && location.pathname==='/teaching/') ||
+      (a.closest('.libintro') && currentModel);
+    visit(restore?lastMap:url.href,fromMenu);
+  });
+  window.addEventListener('popstate',()=>render());
+  window.addEventListener('hashchange',()=>render());
+  render();
+  if (!courses) prepareCourses().catch(()=>{});
 })();

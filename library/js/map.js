@@ -44,7 +44,7 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
     jumps.appendChild(jump);
     t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; t.style.borderBottomColor = fam.col; sec.appendChild(t);
     const grid = h('div', 'cards');
-    const live = p => !!LIB.sims[p.id];                                     // simulated principles first; an unbuilt simulation's sketch is greyed
+    const live = p => !!LIB.sims[p.id] || !!LIB.hasModel?.(p.id);                                     // simulated principles first; an unbuilt simulation's sketch is greyed
     [...items.filter(live), ...items.filter(p => !live(p))].forEach((p, k) => {
       const on = live(p), a = h('a', on ? 'card' : 'card soon'); a.href = '#/p/' + p.id;
       if (!LIB.mapSeen) { a.classList.add('enter'); a.style.setProperty('--i', k); }   // first visit only: cards arrive in reading order

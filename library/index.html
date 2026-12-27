@@ -25,9 +25,13 @@
 <meta name="description" content="Explore how people form beliefs, make choices and interact through 65 working models.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=appbar-3">
-<link rel="stylesheet" href="css/site.css?v=decisions-2">
+<link rel="stylesheet" href="/teaching/courses.css?v=1">
+<link rel="stylesheet" href="/teaching/portfolio.css?v=teaching-3">
+<link id="principle-styles" rel="stylesheet" href="/library/css/site.css?v=decisions-2">
+<link rel="stylesheet" href="/teaching/space.css?v=1">
+<link rel="canonical" href="https://sandeepmishra.ca/library/">
 </head>
-<body>
+<body class="teaching-space" data-teaching-app>
 <div class="wrap">
   <header class="top" data-course="principles">
     <a class="house" href="/" aria-label="Home" title="Home">
@@ -53,13 +57,13 @@
       <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
     </button>
   </header>
-  <section class="intro libintro" aria-labelledby="lib-h">
+  <section class="intro libintro" aria-labelledby="principle-title">
     <div class="kickrow">
       <button id="bowtie" class="chip" aria-pressed="false" title="switch between casual questions and formal names">
         <svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 2 L12 6.5 L12 9.5 L2 14 Z M26 2 L16 6.5 L16 9.5 L26 14 Z"/><rect x="11.5" y="5.5" width="5" height="5" rx="1.2"/></svg>
       </button>
     </div>
-    <h1 id="lib-h"><a href="#/">Decision Principles</a></h1>
+    <h1 id="principle-title"><a href="#/">Decision Principles</a></h1>
     <p>Choose a question to explore the principle behind it. Change one part of the model and see what happens. Filter by discipline, application or course.</p>
   </section>
   <main id="main"></main>
@@ -67,85 +71,15 @@
     <span>Sandeep Mishra, University of Guelph</span>
   </footer>
 </div>
-
-<!-- core and data -->
-<script src="js/core.js?v=decisions-2"></script>
-<script src="data/taxonomy.js"></script>
-<script src="data/principles.js"></script>
-<!-- the player -->
-<script src="js/stage.js?v=decisions-2"></script>
-<script src="js/kit.js?v=decisions-2"></script>
-<!-- simulations: one file each, named by the principle's id -->
-<script src="sims/adverse-selection.js?v=decisions-2"></script>
-<script src="sims/advertising-goodwill.js?v=decisions-2"></script>
-<script src="sims/ambiguity-aversion.js?v=decisions-2"></script>
-<script src="sims/anchoring.js?v=decisions-2"></script>
-<script src="sims/availability.js?v=decisions-2"></script>
-<script src="sims/bargaining.js?v=decisions-2"></script>
-<script src="sims/base-rates.js?v=decisions-2"></script>
-<script src="sims/batna-and-zopa.js?v=decisions-2"></script>
-<script src="sims/bayesian-updating.js?v=decisions-2"></script>
-<script src="sims/beauty-contest.js?v=decisions-2"></script>
-<script src="sims/bet-hedging.js?v=decisions-2"></script>
-<script src="sims/calibration.js?v=decisions-2"></script>
-<script src="sims/causal-inference.js?v=decisions-2"></script>
-<script src="sims/centipede-game.js?v=decisions-2"></script>
-<script src="sims/change-detection.js?v=decisions-2"></script>
-<script src="sims/comparative-advantage.js?v=decisions-2"></script>
-<script src="sims/comparative-judgment.js?v=decisions-2"></script>
-<script src="sims/contingency-learning.js?v=decisions-2"></script>
-<script src="sims/coordination.js?v=decisions-2"></script>
-<script src="sims/costly-signaling.js?v=decisions-2"></script>
-<script src="sims/defaults.js?v=decisions-2"></script>
-<script src="sims/el-farol.js?v=decisions-2"></script>
-<script src="sims/equivalence-and-meaningful-effects.js?v=decisions-2"></script>
-<script src="sims/error-management.js?v=decisions-2"></script>
-<script src="sims/expected-utility-and-risk-premiums.js?v=decisions-2"></script>
-<script src="sims/explore-and-exploit.js?v=decisions-2"></script>
-<script src="sims/fixed-pie-and-incompatibility-bias.js?v=decisions-2"></script>
-<script src="sims/hamiltons-rule.js?v=decisions-2"></script>
-<script src="sims/hawk-dove.js?v=decisions-2"></script>
-<script src="sims/hotellings-law.js?v=decisions-2"></script>
-<script src="sims/indirect-reciprocity.js?v=decisions-2"></script>
-<script src="sims/informational-cascades.js?v=decisions-2"></script>
-<script src="sims/inspection-game.js?v=decisions-2"></script>
-<script src="sims/intertemporal-choice.js?v=decisions-2"></script>
-<script src="sims/law-of-small-numbers.js?v=decisions-2"></script>
-<script src="sims/learning-from-feedback.js?v=decisions-2"></script>
-<script src="sims/lens-model.js?v=decisions-2"></script>
-<script src="sims/logrolling.js?v=decisions-2"></script>
-<script src="sims/marginal-value-theorem.js?v=decisions-2"></script>
-<script src="sims/mental-accounting.js?v=decisions-2"></script>
-<script src="sims/multiattribute-utility.js?v=decisions-2"></script>
-<script src="sims/multiple-comparisons.js?v=decisions-2"></script>
-<script src="sims/noise-and-bias.js?v=decisions-2"></script>
-<script src="sims/optimal-stopping.js?v=decisions-2"></script>
-<script src="sims/overfitting.js?v=decisions-2"></script>
-<script src="sims/present-bias.js?v=decisions-2"></script>
-<script src="sims/probability-weighting.js?v=decisions-2"></script>
-<script src="sims/public-goods.js?v=decisions-2"></script>
-<script src="sims/rational-inattention.js?v=decisions-2"></script>
-<script src="sims/reciprocity.js?v=decisions-2"></script>
-<script src="sims/reference-dependence-and-loss-aversion.js?v=decisions-2"></script>
-<script src="sims/regression-to-the-mean.js?v=decisions-2"></script>
-<script src="sims/risk-sensitive-choice.js?v=decisions-2"></script>
-<script src="sims/screening.js?v=decisions-2"></script>
-<script src="sims/signaling.js?v=decisions-2"></script>
-<script src="sims/streak-selection-bias.js?v=decisions-2"></script>
-<script src="sims/streaks.js?v=decisions-2"></script>
-<script src="sims/survivorship-bias.js?v=decisions-2"></script>
-<script src="sims/trust-game.js?v=decisions-2"></script>
-<script src="sims/ultimatum-game.js?v=decisions-2"></script>
-<script src="sims/value-of-information.js?v=decisions-2"></script>
-<script src="sims/volunteers-dilemma.js?v=decisions-2"></script>
-<script src="sims/war-of-attrition.js?v=decisions-2"></script>
-<script src="sims/winners-curse.js?v=decisions-2"></script>
-<script src="sims/wisdom-of-crowds.js?v=decisions-2"></script>
-<!-- pages -->
-<script src="js/covers.js?v=illustrated-1"></script>
-<script src="js/map.js"></script>
-<script src="js/page.js?v=appbar-3"></script>
-<script src="js/app.js?v=decisions-2"></script>
-<script src="/theme.js?v=appbar-3"></script>
+<script src="/theme.js?v=space-1"></script>
+<script src="/library/js/core.js?v=decisions-2"></script>
+<script src="/library/data/taxonomy.js"></script>
+<script src="/library/data/principles.js"></script>
+<script src="/library/js/covers.js?v=illustrated-1"></script>
+<script src="/library/js/stage.js?v=decisions-2"></script>
+<script src="/library/js/kit.js?v=decisions-2"></script>
+<script src="/library/js/map.js?v=space-1"></script>
+<script src="/library/js/page.js?v=appbar-3"></script>
+<script src="/library/js/app.js?v=space-1"></script>
 </body>
 </html>

@@ -150,7 +150,7 @@
   }
 
   const courses = scope.querySelector('.top[data-course]');
-  if (!courses) return;
+  if (!courses || document.body.hasAttribute('data-teaching-app')) return;
   const overview = document.querySelector('main.teaching.portfolio');
   function update() {
     const active = overview ? (location.hash.match(/^#mcs(4870|4880)$/) || [])[1] || 'all' : courses.dataset.course;

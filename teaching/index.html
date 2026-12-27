@@ -27,9 +27,11 @@
 <link rel="stylesheet" href="/style.css?v=appbar-3">
 <link rel="stylesheet" href="/teaching/courses.css?v=1">
 <link rel="stylesheet" href="/teaching/portfolio.css?v=teaching-3">
+<link id="principle-styles" rel="stylesheet" href="/library/css/site.css?v=decisions-2" media="not all">
+<link rel="stylesheet" href="/teaching/space.css?v=1">
 <link rel="canonical" href="https://sandeepmishra.ca/teaching/">
 </head>
-<body>
+<body class="teaching-space" data-teaching-app>
 <div class="wrap">
   <header class="top" data-course="all">
     <a class="house" href="/" aria-label="Home" title="Home">
@@ -149,17 +151,31 @@
       <p>Explore 65 principles through interactive models of belief, choice and social interaction</p>
     </section>
   </main>
-  <footer>
+  <section hidden class="intro libintro" aria-labelledby="principle-title">
+    <div class="kickrow">
+      <button id="bowtie" class="chip" aria-pressed="false" title="switch between casual questions and formal names">
+        <svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 2 L12 6.5 L12 9.5 L2 14 Z M26 2 L16 6.5 L16 9.5 L26 14 Z"/><rect x="11.5" y="5.5" width="5" height="5" rx="1.2"/></svg>
+      </button>
+    </div>
+    <h1 id="principle-title"><a href="#/">Decision Principles</a></h1>
+    <p>Choose a question to explore the principle behind it. Change one part of the model and see what happens. Filter by discipline, application or course.</p>
+  </section>
+  <main hidden id="main"></main>
+  <footer class="sitefoot">
     <span>Sandeep Mishra, University of Guelph</span>
   </footer>
 </div>
-<script src="/theme.js?v=appbar-3"></script>
+<script src="/theme.js?v=space-1"></script>
 <script src="/library/js/core.js?v=decisions-2"></script>
 <script src="/library/data/taxonomy.js"></script>
 <script src="/library/data/principles.js"></script>
 <script src="/library/js/covers.js?v=illustrated-1"></script>
+<script src="/library/js/stage.js?v=decisions-2"></script>
+<script src="/library/js/kit.js?v=decisions-2"></script>
+<script src="/library/js/map.js?v=space-1"></script>
+<script src="/library/js/page.js?v=appbar-3"></script>
 <script src="/teaching/courses.js?v=1"></script>
-
 <script src="/teaching/panels.js?v=1"></script>
+<script src="/library/js/app.js?v=space-1"></script>
 </body>
 </html>
