@@ -24,16 +24,17 @@ LIB.sims['multiattribute-utility'] = () => {
     lever: {name: 'how tightly cheap goes with far', min: 0, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '% tight'},
     init: {x: 0.5, lever: 0.6, show: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: p => Math.round(clamp(wx.inv(p), 0, 1) * 20) / 20},
+    decision: {"key": "Right · higher rent. Higher · longer commute.", "step": 2, "label": "Rent weight %", "ask": "Can an apartment lose on rent and commute yet be the best choice using only those two costs?", "choices": ["Yes", "No"], "why": "A place worse on both loses to the cheaper, closer option at every positive weighting."},
     beats: [
       {set: {show: true}, cap: 'Forty apartments for rent. Across, the monthly rent; up, the commute in minutes. Cheaper ones tend to be farther out.'},
       {set: {ctl: true}, cap: 'This sets how much rent matters to you against commute. Each apartment\'s score adds the two, weighted by how much each matters; the ringed apartment scores best.'},
       {set: {x: 1}, cap: 'Care only about rent: the cheapest wins, and with it a long ride.'},
       {set: {x: 0}, cap: 'Care only about commute: the closest wins, at a high rent.'},
-      {set: {bench: true}, cap: 'Mint apartments form the frontier: no other is both cheaper and closer. Multiattribute utility says that whatever your weights, the winner is one of them.'},
+      {set: {bench: true}, cap: 'Green apartments form the frontier: no other is both cheaper and closer. Multiattribute utility says that whatever your weights, the winner is one of them.'},
       {set: {x: 0.6}, cap: 'Weights state your goals; the model only makes choosing consistent with them. The counters show the trade you accept.'},
       {set: {slider: true}, cap: 'What if cheap apartments were reliably far away? Try the slider.'},
-      {set: {lever: 0.95}, cap: 'When rent and commute trade off tightly, more apartments sit on the frontier, and your weights decide more of the choice.'},
-      {explore: true, cap: 'Your turn: drag your weight on rent, and the slider.'}],
+      {set: {lever: 0.95}, cap: "The model puts rent and travel on comparable scales. An apartment can avoid being worse on both and still never win at any weight."},
+      {explore: true, cap: "Sweep from commute to rent. Does every apartment on the frontier become your pick?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.ax = K.axisX(svg, {x0: rentX(900), x1: rentX(2100), y: comY(0), ticks: [1000, 1500, 2000].map(v => [rentX(v), '$' + v.toLocaleString('en-US')]), title: 'rent a month'});

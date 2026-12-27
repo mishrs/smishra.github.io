@@ -153,12 +153,12 @@ function beginMeasure(n,m,lab,offline){
    <h1 tabindex="-1" id="trait">${esc(m.name)}</h1>
    <div class="mainScore"><span class="score">${raw}</span> <span>on a scale of ${lo}–${hi}</span></div>
    <p class="write">Write <strong>${raw}</strong> in your score box on the worksheet.</p>
-   <div class="ref"><strong id="rank">${rank}</strong><br>Compared with ${ref.n.toLocaleString('en-US')} ${ref.group}.</div>
+   <div class="ref"><strong id="rank">${ref.method==='Estimated'?'Estimated · ':''}${rank}</strong><br>Compared with ${ref.n.toLocaleString('en-US')} ${ref.group}.</div>
    ${offline?'<p>This offline copy keeps your score on this device. Compare scores with your partner.</p>':'<p class="in-class">Add your score once, when asked in class.</p><button class="primary" id="add">Add my score to class</button><p id="receipt" role="status">Only your '+esc(m.name)+' score and lab number are sent.</p>'}
    <p class="worksheet-step"><b>CourseLink Dropbox</b> · Submit a photo or scan of your handwritten worksheet separately by <strong>4:20 pm</strong>.</p>
    <p class="meaning"><b>What does a higher score suggest?</b><br>${readings[n-1]}</p>
    ${res.other==null?'':'<p class="secondary">Your private '+esc(m.extra)+' score is <b>'+res.other.toFixed(2)+'</b>. Keep this one for yourself.</p>'}
-   <details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
+   <p class="meaning">When did you last check whether your reading of someone else’s priorities was accurate?</p><details><summary>How does this comparison work?</summary><p>A percentile tells you where your score falls in a research sample. A score near the 50th percentile sits near the middle. ${method} We round to the nearest five percentile points. Your class results are separate.</p><p>${esc(ref.source)}</p></details>
   </article>`;
   $('trait').focus({preventScroll:true});scrollTo(0,0);
   if(offline)return;
@@ -192,13 +192,14 @@ function beginMeasure(n,m,lab,offline){
  const total=m.items.length,answers=Array(total).fill(null);
  const anchors=m.labels.map(label=>String(label).replace(/^\d+\s*(?:=|·)?\s*/,''));
  const labelled=anchors.every(Boolean);
- let at=0,busy=false,advancing=false;
+ let at=0,busy=false,advancing=false,lastAnswer=-1;
  page.innerHTML=`<article class="measure">
   <div class="labline">${prefix}</div>
   <div class="measure-head"><h1>${esc(lab)}</h1><span id="step"></span></div>
   <div class="steps-meter" aria-hidden="true">${m.items.map(()=>'<i></i>').join('')}</div>
   <form id="quiz" autocomplete="off">
-   <div id="oneItem"></div>
+   <div id="scope"></div><div id="oneItem"></div>
+   <button type="button" id="undo" hidden></button><p id="uniform" role="status" hidden>You chose the same number every time. Use Back to review any answers, or continue if that fits.</p>
    <div class="item-controls"><button type="button" id="previous">← Back</button><span id="hint"></span><button type="button" id="next" hidden>Next →</button><button type="submit" class="primary" id="finish" hidden disabled>See my result</button></div>
    <p role="alert" id="problem"></p>
   </form>
@@ -210,6 +211,10 @@ function beginMeasure(n,m,lab,offline){
  function showActions(){
   const final=at===total-1,answered=answers[at]!==null;
   back.disabled=at===0||busy;
+  $('scope').hidden=at!==0;
+  $('uniform').hidden=!final||!answered||!answers.every(x=>x===answers[0]);
+  $('undo').hidden=lastAnswer<0||busy;
+  if(lastAnswer>=0)$('undo').textContent='Undo item '+(lastAnswer+1)+' · you chose '+answers[lastAnswer];
   next.hidden=advancing||final||!answered;next.disabled=busy;
   submit.hidden=!final;submit.disabled=busy||answers.includes(null);
   hint.textContent=final||answered?'':'Select an answer to continue';
@@ -241,7 +246,7 @@ function beginMeasure(n,m,lab,offline){
  area.onclick=e=>{
   const b=e.target.closest('[data-answer]');
   if(!b||busy||advancing)return;
-  answers[at]=Number(b.dataset.answer);
+  lastAnswer=at;answers[at]=Number(b.dataset.answer);
   advancing=at<total-1;showActions();
   if(!advancing)return;
   const prior=at;
@@ -254,6 +259,7 @@ function beginMeasure(n,m,lab,offline){
    e.preventDefault();list[(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()
   }
  };
+ $('undo').onclick=()=>{if(busy||lastAnswer<0)return;const i=lastAnswer;lastAnswer=-1;answers[i]=null;render(i)};
  back.onclick=()=>render(at-1);next.onclick=()=>render(at+1);
  form.onsubmit=e=>{
   e.preventDefault();if(busy||advancing||at!==total-1||answers.includes(null))return;

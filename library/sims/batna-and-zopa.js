@@ -19,6 +19,7 @@ LIB.sims['batna-and-zopa'] = () => {
     lever: {name: 'cost of the drive to the next sale', min: 0, max: 30, step: 1, fmt: v => '$' + v},
     init: {x: 35, lever: 10, show: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(20), x1: wx(80), toX: s => wx(s.x), fromX: p2 => Math.round(clamp(wx.inv(p2), 20, 80))},
+    decision: {"key": "Each seller has a minimum from $20 to $80.", "step": 2, "label": "Walk-away price $", "ask": "If a better outside option costs less, what happens to your maximum price here?", "choices": ["It falls", "It rises"], "why": "A cheaper equivalent alternative lowers the most you should pay."},
     beats: [
       {set: {show: true}, cap: 'Forty garage sales have the lamp you want. Each dot is the lowest price that seller would take.'},
       {set: {ctl: true}, cap: 'Your walk-away price: you haggle with sellers below it and leave the rest. Set too low, you walk from deals worth taking.'},
@@ -27,8 +28,8 @@ LIB.sims['batna-and-zopa'] = () => {
       {set: {x: 70}, cap: 'Set it higher to feel flexible, and you pay more than driving on would have cost.'},
       {set: {slider: true}, cap: 'What if the drive to the next sale cost more? Try the slider.'},
       {set: {lever: 25}, cap: 'A worse alternative widens the zone: more deals are worth taking, and sellers can ask more.'},
-      {set: {x: 65}, cap: 'Your walk-away price should move with your alternative, and nothing else.'},
-      {explore: true, cap: 'Your turn: drag your walk-away price and the slider.'}],
+      {set: {x: 65}, cap: "The alternative now costs $65 in total. For the same lamp on otherwise equal terms, that sets your ceiling."},
+      {explore: true, cap: "Move the alternative and match it. What delivery charge would make two equal sticker prices different?"}],
     probe: s => ({...tally(s.x, s.lever), batna: batna(s.lever)}),
     build(svg) {
       E.zone = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
@@ -37,6 +38,7 @@ LIB.sims['batna-and-zopa'] = () => {
       E.batna = K.vline(svg, {y0: 120, y1: 380, label: 'your alternative', labelY: 112, dash: true});
       E.h = K.handle(svg, {y0: 136, y1: 372, label: '← haggle', anchor: 'end', knobY: 380});
       E.waxis = K.axisX(svg, {x0: wx(20), x1: wx(80), y: RY, ticks: [20, 50, 80].map(v => [wx(v), '$' + v]), title: 'your walk-away price'});
+      E.h.trackX = p => wx(px.inv(p));
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {

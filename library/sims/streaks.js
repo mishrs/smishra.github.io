@@ -29,16 +29,17 @@ LIB.sims['streaks-hot-hand-and-gamblers-fallacy'] = () => {
     lever: {name: 'form after the change', min: 0.55, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '% hits'},
     init: {x: 3, lever: 0.8, one: false, all: false, line: false, hot: false, reveal: false, bench: false, slider: false},
     track: {x0: RX0, x1: RX1, toX: s => kx(s.x), fromX: px => clamp(xk(px), KMIN, KMAX)},
+    decision: {"key": "Read each row across 20 throws. Filled squares are hits.", "step": 3, "label": "Hits in a row", "ask": "A known fair player hits four in a row. Is the next dart due to miss?", "choices": ["Due to miss", "Still even odds"], "why": "The next dart is independent. An unknown player’s streak raises a different question about whether their skill changed."},
     beats: [
       {set: {one: true}, cap: 'A friend throws twenty darts at the pub. Dark squares are hits, pale squares misses.'},
       {set: {all: true}, cap: 'Forty friends, twenty throws each. Some are on a run of form, some are just lucky. Which is which?'},
       {set: {line: true}, cap: 'Your rule: call someone hot once they hit this many in a row. It starts at three.'},
-      {set: {hot: true}, cap: 'Purple bars mark the runs that meet it. At three in a row, almost everyone looks hot: the hot hand, seen everywhere.'},
-      {set: {reveal: true}, cap: 'Now the truth. Blue friends threw at a steady 50% all night; pink friends got better partway through. Outlined rows are your mistakes.'},
+      {set: {hot: true}, cap: 'Indigo bars mark the runs that meet it. At three in a row, almost everyone looks hot: the hot hand, seen everywhere.'},
+      {set: {reveal: true}, cap: 'Now the truth. Teal friends threw at a steady 50% all night; wine friends got better partway through. Outlined rows are your mistakes.'},
       {set: {x: 8}, cap: 'Raise the rule to eight in a row: luck is rarely called hot, and most real changes in form go unnoticed.'},
-      {set: {bench: true}, cap: 'No rule removes both mistakes. A fair thrower hits four in a row about half the time in twenty throws, so the fewest mistakes come at five.'},
+      {set: {bench: true}, cap: "In these 40 records, a cutoff of five minimizes total mistakes. A different group or a different cost for missing real changes could move it."},
       {set: {x: 'best'}, cap: 'At five, some luck still looks hot and some real form still slips by. A streak is evidence, never proof.'},
-      {explore: true, cap: 'Your turn: drag the rule, and change how much better the form gets.'}],
+      {explore: true, cap: "Find a cutoff that catches more real changes. How many lucky players does it flag?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.rows = rows.map((row, i) => { const g = el('g', {class: 'mv'}, svg), p = pos(i);

@@ -20,16 +20,17 @@ LIB.sims['causal-inference'] = () => {
     lever: {name: 'how much the front row really helps', min: 0, max: 6, step: 0.5, fmt: v => '+' + v + ' points'},
     init: {x: 0, lever: 1, show: false, means: false, reveal: false, ctl: false, slider: false},
     track: {x0: rx(0), x1: rx(1), toX: s => rx(s.x), fromX: px => Math.round(clamp(rx.inv(px), 0, 1) * 20) / 20},
+    decision: {"key": "Front row on the left, back row on the right. Height shows grades.", "step": 2, "label": "Random seats %", "ask": "Would moving the same students to the front recover the whole gap?", "choices": ["All of it", "Only part"], "why": "Motivation affects both seat choice and grades. Changing a seat leaves motivation intact."},
     beats: [
-      {set: {show: true}, cap: 'Sixty students pick their own seats. Each dot is one student\'s grade, front row or back.'},
+      {set: {show: true}, cap: "Sixty students choose seats. Each dot is a grade. Would the same students score higher if they sat in front?"},
       {set: {means: true}, cap: 'The front row averages well ahead. Does sitting up front raise your grade?'},
-      {set: {reveal: true}, cap: 'The hidden factor: motivated students (pink) choose the front and also study more. Most of the gap is theirs.'},
+      {set: {reveal: true}, cap: 'The hidden factor: motivated students (wine) choose the front and also study more. Most of the gap is theirs.'},
       {set: {ctl: true}, cap: 'Suppose the teacher assigns some seats at random. This sets how many.'},
-      {set: {x: 1}, cap: 'Assign every seat at random: motivated students land in both rows, and the gap shrinks to what the seat itself does. Motivation was the confound.'},
+      {set: {x: 1}, cap: "Now seats are balanced within motivation groups. The gap is close to the true effect. Chance can still leave a small difference."},
       {set: {slider: true}, cap: 'What if the front row helped more, or not at all? Try the slider.'},
       {set: {lever: 0}, cap: 'If the seat does nothing, random seats show nothing, while chosen seats still show a gap.'},
       {set: {x: 0}, cap: 'Back to chosen seats: a big gap with no cause in the seat at all. Randomizing is what separates the seat from the student.'},
-      {explore: true, cap: 'Your turn: drag the share of random seats and the slider.'}],
+      {explore: true, cap: "Set the real boost to zero. Compare chosen and balanced seats. What caused the gap?"}],
     probe: s => { const m = means(s); return {gap: m.front - m.back}; },
     build(svg) {
       E.axis = K.axisY(svg, {x: 120, y0: gy(50), y1: gy(100), ticks: [60, 70, 80, 90].map(v => [gy(v), String(v)])});

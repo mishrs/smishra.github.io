@@ -22,8 +22,9 @@ LIB.sims['rational-inattention'] = () => {
     lever: {name: 'what a worse cereal costs you', min: 10, max: 600, step: 10, fmt: v => v + ' lines\' worth per point of taste'},
     init: {x: 0, lever: 150, show: false, ctl: false, bench: false, slider: false},
     track: {x0: nx(0), x1: nx(NMAX), toX: s => nx(s.x), fromX: px => Math.round(clamp(nx.inv(px), 0, NMAX))},
+    decision: {"key": "Each row is a trip. The first box is the one you pick.", "step": 2, "label": "Lines per box", "ask": "Reading one more line on each of six boxes costs how many lines per trip?", "choices": ["One", "Six"], "why": "The information cost repeats for every box. The gain depends on how bad a mistaken pick would be."},
     beats: [
-      {set: {show: true}, cap: 'Forty trips down the cereal aisle, six boxes each. Each row is a trip, boxes in the order they appeal to you; mint is the one you would actually like best.'},
+      {set: {show: true}, cap: 'Forty trips down the cereal aisle, six boxes each. Each row is a trip, boxes in the order they appeal to you; green is the one you would actually like best.'},
       {set: {ctl: true}, cap: 'You take the leftmost box. This sets how many label lines you read per box. Reading none, you go by the front of the box and often pick wrong.'},
       {set: {x: NMAX}, cap: 'Read ten lines a box: you usually find the best, and the trip becomes an afternoon of reading.'},
       {set: {bench: true}, cap: 'Rational inattention treats attention as a budget: read until one more line is worth less than the wrong picks it would prevent.'},
@@ -31,7 +32,7 @@ LIB.sims['rational-inattention'] = () => {
       {set: {slider: true}, cap: 'What if a worse cereal cost you more? Try the slider.'},
       {set: {lever: 500}, cap: 'With more at stake, each line saves more than it costs, and attention is worth spending.'},
       {set: {x: 'best'}, cap: 'Read more when more rides on the choice. Inattention is a sensible budget, not a lapse.'},
-      {explore: true, cap: 'Your turn: drag the lines you read, and the slider.'}],
+      {explore: true, cap: "Read one more line on every box. Does the smaller shortfall repay 240 extra lines over forty trips?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

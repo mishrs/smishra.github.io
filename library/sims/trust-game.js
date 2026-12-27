@@ -18,16 +18,17 @@ LIB.sims['trust-game'] = () => {
     lever: {name: 'friends who keep everything', min: 0, max: 0.8, step: 0.05, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 5, lever: 0.25, show: false, ctl: false, money: false, slider: false},
     track: {x0: xx(0), x1: xx(M), toX: s => xx(s.x), fromX: px => Math.round(clamp(xx.inv(px), 0, M))},
+    decision: {"key": "Further right means a larger share sent back. A third breaks even.", "step": 1, "label": "Amount sent $", "ask": "You send $10 and it triples. How much must come back to break even?", "choices": ["$10", "$15"], "why": "Returning one third of $30 covers your original $10. Include friends who return zero in the average."},
     beats: [
       {set: {show: true}, cap: 'Forty friends each run a market stall. Money you put in triples, and the friend decides how much comes back. Each dot is the share one friend would return.'},
-      {set: {ctl: true}, cap: 'This is what you hand each friend in the trust game, out of $10. Mint friends return more than a third, so you come out ahead with them.'},
+      {set: {ctl: true}, cap: 'This is what you hand each friend in the trust game, out of $10. Green friends return more than a third, so you come out ahead with them.'},
       {set: {money: true}, cap: 'Game theory says a selfish friend returns nothing, so you should hand over nothing. That is the solid line.'},
       {set: {x: 0}, cap: 'Hand over nothing and you lose nothing, but you forgo the gains from every friend who would have paid you back.'},
-      {set: {x: M}, cap: 'Most people send something, and most friends return something. Against these friends, trusting fully pays, though not by much.'},
+      {set: {x: M}, cap: "These friends return fixed shares. Including those who return zero, the mean exceeds one third. Sending the full $10 earns money here."},
       {set: {slider: true}, cap: 'What if more friends kept everything? Try the slider.'},
       {set: {lever: 0.6}, cap: 'When most keep everything, full trust loses money.'},
       {set: {x: 0}, cap: 'Whether trust pays is a fact about who you deal with, not a rule of the game.'},
-      {explore: true, cap: 'Your turn: drag what you hand over, and the slider.'}],
+      {explore: true, cap: "Compare sending $0 and $10. Change the share who keep everything until the sign of your gain flips."}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: rx(0), x1: rx(0.75), y: 380, ticks: [[rx(0), 'keeps it all'], [rx(1 / 3), 'a third: break even'], [rx(0.7), '70%']], title: 'share sent back'});
@@ -46,6 +47,6 @@ LIB.sims['trust-game'] = () => {
       K.show([E.money], s.money); LIB.moveTo(E.mline, xx(0), 0); K.show(E.mline, s.money);
       K.show([E.xaxis, E.knob], s.ctl); LIB.moveTo(E.knob, xx(s.x), 0); K.set(E.knob, '$' + s.x);
       const t = tally(s.x, s.lever);
-      return {counts: [Math.round(t.kept), Math.round(t.missed)], show: s.ctl, total: `net ${t.net >= 0 ? '+' : '−'}$${Math.abs(Math.round(t.net))}`};
+      return {counts: [Math.round(t.kept), Math.round(t.missed)], show: s.ctl, total: `mean return ${(100*fr.reduce((a,f)=>a+back(f,s.lever),0)/N).toFixed(1)}% · net ${t.net >= 0 ? '+' : '−'}$${Math.abs(Math.round(t.net))}`};
     }};
 };

@@ -16,6 +16,7 @@ LIB.sims['hamiltons-rule'] = () => {
       0.25: 'half-sibling, 1/4', 0.5: 'sibling, 1/2'})[v] || ('r = ' + v.toFixed(3))},
     init: {x: 2, lever: 0.125, show: false, line: false, bench: false, slider: false},
     track: {x0: sx(1), x1: sx(16), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 1, 16) * 2) / 2},
+    decision: {"key": "Right · cost to you. Higher · benefit to them.", "step": 2, "label": "Benefit per unit cost ×", "ask": "Should the same benefit motivate help more strongly for a closer relative here?", "choices": ["Yes", "No"], "why": "The model weights the recipient’s fitness benefit by relatedness. Money is only a stand-in."},
     beats: [
       {set: {show: true}, cap: 'Sixty requests from a cousin. Each dot is one: across, what helping costs you; up, what it gives them.'},
       {set: {line: true}, cap: 'Your rule: help when their benefit is at least this many times your cost. You help above the line. Outlined dots are mistakes.'},
@@ -24,7 +25,7 @@ LIB.sims['hamiltons-rule'] = () => {
       {set: {slider: true}, cap: 'What if they were more closely related to you? Try the slider.'},
       {set: {lever: 0.5}, cap: 'A sibling shares one gene in two, so far smaller benefits justify the same cost.'},
       {set: {x: 2}, cap: 'Move the line to twice the cost. Benefit and cost here are in fitness; money only stands in for them.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: "Find the break-even benefit for each relative. At equality is there a net gain?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);

@@ -20,17 +20,18 @@ LIB.sims['base-rates'] = () => {
     lever: {name: 'how common fraud is', min: 0.02, max: 0.4, step: 0.01, fmt: v => Math.round(v * 100) + '% of payments'},
     init: {x: 1, lever: 0.05, show: false, reveal: false, line: false, bench: false, slider: false},
     track: {x0: xp(-3), x1: xp(5.2), toX: s => xp(s.x), fromX: px => xp.inv(px)},
+    decision: {"key": "Top row · legitimate payments. Bottom · fraud. Oddity increases to the right.", "step": 3, "label": "Alert threshold", "ask": "Will lowering the line to −0.4 catch the sixth fraud?", "choices": ["Yes", "No"], "why": "The sixth fraud still looks ordinary. Sixty more legitimate payments just froze."},
     beats: [
       {set: {show: true}, cap: 'Your bank scores every card payment for how odd it looks. Each dot is one payment this year.'},
-      {set: {reveal: true}, cap: 'Most are yours. The pink ones are fraud: they tend to look odder, but only one payment in twenty is fraud.'},
+      {set: {reveal: true}, cap: 'Most are yours. The wine ones are fraud: they tend to look odder, but only one payment in twenty is fraud.'},
       {set: {line: true}, cap: 'Past this line an alert freezes your card. Outlined dots are mistakes.'},
-      {set: {x: -0.4}, cap: 'Lower the line: every fraud is caught, and your card is frozen again and again for your own payments.'},
-      {set: {bench: true}, cap: 'If a missed fraud costs four needless freezes, Bayes\' theorem puts the fewest costly mistakes at this line.'},
-      {set: {x: 'best'}, cap: 'Even here, most alerts are your own payments. A good test cannot beat a rare thing being rare.'},
+      {set: {x: -0.4}, cap: "You froze 60 more legitimate payments. The same fraud slipped through. Can you spot it to the left of the line?"},
+      {set: {bench: true}, cap: "A miss costs four freezes. The marker minimizes that cost on these 120 payments. In a new case you would need the odds of fraud given the score."},
+      {set: {x: 'best'}, cap: "At this line 12 of 17 alerts are legitimate. With only six frauds even a few false alarms can dominate."},
       {set: {slider: true}, cap: 'What if fraud were more common? Try the slider.'},
       {set: {lever: 0.3}, cap: 'Make fraud common: the same odd payment is now often fraud, and the best line moves left.'},
       {set: {x: 'best'}, cap: 'Move to the new best line. The same alert means more when the thing it warns of is common.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: "Set fraud to 5%. Find the missed payment. How many false freezes buy all six catches?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s); },
     probe: s => ({...tally(s.x, s), best: best(s)}),          // for tests: the counts behind a state
     build(svg) {
@@ -53,6 +54,6 @@ LIB.sims['base-rates'] = () => {
       LIB.moveTo(E.bench, xp(best(s)), 0); K.show(E.bench, s.bench);
       const t = tally(s.x, s), alerts = t.fa + t.hit;
       return {counts: [t.fa, t.miss], show: s.line && s.reveal,
-        total: alerts ? `${alerts} alerts, ${t.hit} of them fraud` : 'no alerts'};
+        total: `${alerts} alerts · ${t.hit} of ${nF(s)} frauds caught · cost ${t.fa+CMISS*t.miss} freezes`};
     }};
 };

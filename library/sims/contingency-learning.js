@@ -21,15 +21,16 @@ LIB.sims['contingency-learning'] = () => {
     lever: {name: 'how often the plant thrives anyway', min: 0.1, max: 0.85, step: 0.05, fmt: v => Math.round(v * 100) + '% of days'},
     init: {x: 0.3, lever: 0.4, show: false, ctl: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(DMAX), toX: s => dx(s.x), fromX: p => Math.round(clamp(dx.inv(p), 0, DMAX) * 20) / 20},
+    decision: {"key": "Left · watered. Right · no water. Top · thriving.", "step": 2, "label": "Watering benefit pts", "ask": "If plants thrive almost every day, can watering feel more helpful than it is?", "choices": ["Yes", "No"], "why": "Frequent good days can reinforce watering while the learner is still figuring out the background rate."},
     beats: [
       {set: {show: true}, cap: 'Forty days of watering a plant or not, and the plant thriving or not. Each square is a day, sorted into the four combinations.'},
-      {set: {ctl: true}, cap: 'This sets how much watering really raises the chance the plant thrives. The counters compare the control you learn with the control you have.'},
+      {set: {ctl: true}, cap: "The squares show one 40-day history. Learned control averages 300 simulated learners. Compare what they learn with the actual change in success."},
       {set: {bench: true}, cap: 'Real control is how much more often the plant thrives when watered than when not: the gap between the two columns. Animals and people learn this gap, called contingency.'},
       {set: {x: 0}, cap: 'Make watering useless: both columns thrive at about the same rate, yet after forty days you have still learned a little control that isn\'t there.'},
       {set: {slider: true}, cap: 'What if the plant thrived most days anyway? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When thriving is common, useless watering is followed by many good days, and learning credits it with control it lacks.'},
       {set: {x: 0.15}, cap: 'With a little real control on a sea of good days, you learn more than you have: an illusion of control. Where good outcomes are rare, the error runs the other way, and real control goes unnoticed.'},
-      {explore: true, cap: 'Your turn: drag the real control, and the slider.'}],
+      {explore: true, cap: "At 80% background success try adding 50 points. How much room is really left?"}],
     probe: s => ({learned: learn(s.x, s.lever), real: real(s.x, s.lever)}),
     build(svg) {
       E.grid = K.group(svg);
@@ -51,6 +52,6 @@ LIB.sims['contingency-learning'] = () => {
       K.set(E.rate, `thrived: ${ga} of 20 days watered, ${gn} of 20 not`); K.show(E.rate, s.bench);
       K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + ' pts');
       LIB.moveTo(E.bench, dx(0), 0); K.show(E.bench, s.bench);
-      return {counts: [Math.round(learn(s.x, s.lever) * 100), Math.round(real(s.x, s.lever) * 100)], show: s.ctl, total: ''};
+      return {counts: [Math.round(learn(s.x, s.lever) * 100), Math.round(real(s.x, s.lever) * 100)], show: s.ctl, total: s.x+s.lever>1.00001 ? 'Success reaches 100%. The actual gain stops here.' : 'One plant shown · learning averaged over 300 histories'};
     }};
 };

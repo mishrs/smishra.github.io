@@ -43,7 +43,7 @@ LIB.kit = (() => {
     return g;
   };
   // the best-rule marker: a dark triangle under an axis with a short label
-  K.marker = (svg, {y, label = 'best', col = COL.DARK, up = true}) => {
+  K.marker = (svg, {y, label = 'best', col = COL.OLIVE, up = true}) => {
     const g = K.group(svg);
     el('path', {d: up ? `M0,${y} l-6,10 h12 z` : `M0,${y} l-6,-10 h12 z`, fill: col}, g);
     txt(g, 0, up ? y + 26 : y - 16, label, {size: 12.5, anchor: 'middle', fill: col});

@@ -8,6 +8,7 @@ LIB.sims['overfitting'] = () => {
   const r = rng(19), train = [], test = [];
   for (let i = 0; i < N; i++) train.push({x: -1 + 2 * (i + 0.5) / N + 0.04 * gauss(r), e: gauss(r)});
   for (let i = 0; i < N; i++) test.push({x: -1 + 2 * (i + 0.25) / N, e: gauss(r)});
+  const fresh = Array.from({length:120}, () => ({x:2*r()-1,e:gauss(r)}));
   const yv = (p, sd) => truth(p.x) + sd * p.e;
   // least squares on 1, x, …, x^d (normal equations with a tiny ridge, solved by Gaussian elimination)
   const fit = (d, sd) => { const m = d + 1, A = Array.from({length: m}, () => Array(m + 1).fill(0));
@@ -24,21 +25,22 @@ LIB.sims['overfitting'] = () => {
   let E = {};
   return {
     counters: [{label: 'miss on last month', sub: 'the days the rule was fitted to', col: COL.BLUE},
-      {label: 'miss on new days', sub: 'the days that count', col: COL.PINK}],
+      {label: 'validation error', sub: 'wine dots · days used to choose', col: COL.PINK}],
     lever: {name: 'how noisy each day is', min: 0.1, max: 0.8, step: 0.05, fmt: v => '±' + v.toFixed(2)},
     init: {x: 1, lever: 0.35, show: false, curve: false, ctl: false, reveal: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(DMAX), toX: s => dx(s.x), fromX: px2 => Math.round(clamp(dx.inv(px2), 0, DMAX))},
+    decision: {"key": "Right · stronger morning wind. Higher · warmer day.", "step": 3, "label": "Polynomial degree", "ask": "Will a curve closer to last month’s days predict new days better?", "choices": ["Always", "Sometimes"], "why": "A flexible curve can fit random weather that will not repeat. Look at the validation days next."},
     beats: [
       {set: {show: true}, cap: 'Last month\'s weather: each dot is one day, how warm it was against the morning wind.'},
       {set: {curve: true}, cap: 'A rule predicts warmth from the wind. This one is a straight line: simple, and it misses the bend.'},
-      {set: {ctl: true}, cap: 'This sets how many bends the rule may have.'},
-      {set: {x: 9}, cap: 'Nine bends: the rule threads every day of last month. On those days it barely misses.'},
-      {set: {reveal: true}, cap: 'Now new days from the same weather (pink). The wiggles that fitted last month\'s noise miss them badly.'},
-      {set: {bench: true}, cap: 'The fewest misses on new days come from a rule with a few bends. Past that, more bends are overfitting.'},
+      {set: {ctl: true}, cap: "Degree controls flexibility. Zero gives a flat line and one a straight slope. Higher degrees let the curve turn."},
+      {set: {x: 9}, cap: "Degree nine fits last month closely. Can this much detail survive a change of days?"},
+      {set: {reveal: true}, cap: "Wine days are a validation sample. The curve learned some quirks of last month that fail here."},
+      {set: {bench: true}, cap: "Degree three gives the smallest error on the validation days. Once we use them to choose, we need independent days to judge the choice."},
       {set: {x: 'best'}, cap: 'Fitting the past better is not predicting the future better. Past a point, extra detail learns the noise.'},
       {set: {slider: true}, cap: 'What if each day were noisier? Try the slider.'},
       {set: {lever: 0.75}, cap: 'With noisier days there is more noise to learn, and an even simpler rule does best.'},
-      {explore: true, cap: 'Your turn: drag the bends and the slider.'}],
+      {explore: true, cap: "Compare degree 1 with 9. Pick using the validation days, then test that choice on fresh days."}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...errs(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
@@ -48,12 +50,12 @@ LIB.sims['overfitting'] = () => {
       LIB.txt(E.axes, px(-1), py(2.6) - 4, '↑ how warm', {size: 12.5});
       E.tr = K.dots(svg, N, 6.5); E.te = K.dots(svg, N, 6.5);
       E.curve = K.curve(svg, {col: COL.PURPLE, w: 3});
-      E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: RY, ticks: K.range(0, DMAX, 3).map(d => [dx(d), String(d)]), title: 'bends in the rule'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best on new days', up: false});
+      E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: RY, ticks: K.range(0, DMAX, 3).map(d => [dx(d), String(d)]), title: 'polynomial degree'});
+      E.bench = K.marker(svg, {y: RY - 30, label: 'best on validation days', up: false});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
-      train.forEach((p, i) => { LIB.moveTo(E.tr[i], px(p.x), py(clamp(yv(p, s.lever), -2.6, 2.6))); K.paint(E.tr[i], {fill: COL.DARK, vis: s.show}); });
+      train.forEach((p, i) => { LIB.moveTo(E.tr[i], px(p.x), py(clamp(yv(p, s.lever), -2.6, 2.6))); K.paint(E.tr[i], {fill: COL.BLUE, vis: s.show}); });
       test.forEach((p, i) => { LIB.moveTo(E.te[i], px(p.x), py(clamp(yv(p, s.lever), -2.6, 2.6))); K.paint(E.te[i], {fill: COL.PINK, vis: s.reveal}); });
       K.show(E.axes, s.show);
       const f = fit(s.x, s.lever), pts = []; for (let x = -1; x <= 1.0001; x += 0.01) pts.push([px(x), py(clamp(f(x), -2.6, 2.6))]);
@@ -61,6 +63,6 @@ LIB.sims['overfitting'] = () => {
       K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, String(s.x));
       LIB.moveTo(E.bench, dx(best(s.lever)), 0); K.show(E.bench, s.bench);
       const e = errs(s.x, s.lever);
-      return {counts: [e.train.toFixed(2), e.test.toFixed(2)], show: s.reveal, total: ''};
+      return {counts: [e.train.toFixed(2), e.test.toFixed(2)], show: s.reveal, total: s.slider ? `Independent check · error ${rmse(f,fresh,s.lever).toFixed(2)} on 120 other days` : ''};
     }};
 };

@@ -20,16 +20,17 @@ LIB.sims['costly-signaling'] = () => {
     lever: {name: 'what being trusted is worth', min: 4, max: 30, step: 1, fmt: v => '$' + v + ' a phone'},
     init: {x: 0.5, lever: 12, show: false, ctl: false, kind: false, bench: false, slider: false},
     track: {x0: cx(0), x1: cx(WMAX), toX: s => cx(s.x), fromX: px => Math.round(clamp(cx.inv(px), 0, WMAX) * 4) / 4},
+    decision: {"key": "Left means a shorter promise. Right means a longer warranty.", "step": 3, "label": "Warranty years", "ask": "Will making a warranty longer always help buyers tell quality apart?", "choices": ["Always", "Only up to a point"], "why": "A promise can become too costly even for a good seller."},
     beats: [
       {set: {show: true}, cap: 'Forty phone shops each promise free repairs for a number of years. Each dot is a shop at the promise it offers.'},
-      {set: {kind: true}, cap: 'Mint shops sell phones that rarely break; coral ones break often. You can\'t see this; you can see the promise.'},
+      {set: {kind: true}, cap: 'Green shops sell phones that rarely break; rust ones break often. You can\'t see this; you can see the promise.'},
       {set: {ctl: true}, cap: 'You trust promises at least this long. A short promise costs any shop little, so unreliable shops make it too.'},
       {set: {bench: true}, cap: 'This is the handicap principle: a long promise costs a shop whose phones break far more than one whose phones don\'t, so past a point only reliable shops can afford it.'},
       {set: {x: 2}, cap: 'Require a promise in the shaded range, and every promise you trust is honest: no unreliable shop can afford to make it.'},
       {set: {slider: true}, cap: 'What if being trusted were worth more to a shop? Try the slider.'},
       {set: {lever: 26}, cap: 'When trust pays more, unreliable shops can afford longer promises, and the old cutoff gets fooled.'},
       {set: {x: 4}, cap: 'The honest range moves up. What keeps a signal honest is that faking it costs more than it pays.'},
-      {explore: true, cap: 'Your turn: drag the promise you require, and the slider.'}],
+      {explore: true, cap: "Find the shortest warranty that keeps imitators out without losing genuine sellers."}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
       E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
@@ -37,6 +38,7 @@ LIB.sims['costly-signaling'] = () => {
       E.dots = K.dots(svg, N, 7);
       E.h = K.handle(svg, {y0: 130, y1: 372, label: 'trust from here →', knobY: 380});
       E.caxis = K.axisX(svg, {x0: cx(0), x1: cx(WMAX), y: RY, ticks: [0, 2, 4, 6].map(v => [cx(v), v + ' yr']), title: 'promise you require'});
+      E.h.trackX = p => cx(wx.inv(p));
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {

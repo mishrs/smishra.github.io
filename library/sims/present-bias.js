@@ -16,6 +16,7 @@ LIB.sims['present-bias'] = () => {
     lever: {name: 'how much the workout is worth to you', min: 4, max: 11, step: 0.5, fmt: v => v.toFixed(1) + ' / 12'},
     init: {x: 1, lever: 8, show: false, plan: false, ctl: false, bench: false, slider: false},
     track: {x0: bx(0.3), x1: bx(1), toX: s => bx(s.x), fromX: px => Math.round(Math.min(1, Math.max(0.3, bx.inv(px))) * 20) / 20},
+    decision: {"key": "Workouts get harder to the right. Compare Sunday with Monday.", "step": 2, "label": "Weight on later benefits", "ask": "Would you prepay on Sunday to make sure you go on Monday?", "choices": ["Prepay", "Stay flexible"], "why": "Prepaying helps when Monday’s temptation would break the plan. Other Mondays may need no pressure."},
     beats: [
       {set: {show: true}, cap: 'Thirty Mondays. Each dot is how hard that morning\'s workout feels, from easy to awful.'},
       {set: {plan: true}, cap: 'On Sunday you plan to go whenever the workout is worth more than it costs: every Monday left of this line.'},
@@ -25,7 +26,7 @@ LIB.sims['present-bias'] = () => {
       {set: {slider: true}, cap: 'What if the workout were worth more to you? Try the slider.'},
       {set: {lever: 10}, cap: 'A workout worth more survives more Mondays, but the gap between plan and action stays.'},
       {set: {x: 0.4}, cap: 'A strong pull of now: many plans fold. Committing ahead (a prepaid class, a friend waiting) helps only on the Mondays that would fold, and costs on the rest.'},
-      {explore: true, cap: 'Your turn: drag the pull of now and the slider.'}],
+      {explore: true, cap: "Find how many plans need support. What flexibility would you give up by committing every week?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axis = K.axisX(svg, {x0: cx(0), x1: cx(12), y: 330, ticks: [[cx(0), 'easy'], [cx(12), 'awful']], title: 'how hard the workout feels'});

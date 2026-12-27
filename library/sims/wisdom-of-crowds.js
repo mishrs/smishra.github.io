@@ -19,6 +19,7 @@ LIB.sims['wisdom-of-crowds'] = () => {
     lever: {name: 'how much your friends copy each other', min: 0, max: 0.95, step: 0.05, fmt: v => Math.round(v * 100) + '% shared'},
     init: {x: 1, lever: 0, show: false, truth: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 0, 1) * 20) / 20},
+    decision: {"key": "The pumpkin weighs 40 kg. Left guesses are low, right guesses high.", "step": 2, "label": "Weight on your guess %", "ask": "If friends share some errors, is their average still useful?", "choices": ["Yes", "No"], "why": "The independent part of each guess still helps. More copying makes each extra guess worth less."},
     beats: [
       {set: {show: true}, cap: 'Forty fall fairs, one pumpkin each. Each dot is your guess of its weight, relative to the truth.'},
       {set: {truth: true}, cap: 'The line is the true weight. Your guesses scatter widely around it.'},
@@ -28,8 +29,8 @@ LIB.sims['wisdom-of-crowds'] = () => {
       {set: {x: 'best'}, cap: 'Averaging works because independent errors point in different directions.'},
       {set: {slider: true}, cap: 'What if your friends copied each other before guessing? Try the slider.'},
       {set: {lever: 0.8}, cap: 'When they copy, their errors move together, three guesses act like one, and your own guess deserves more weight.'},
-      {set: {x: 'best'}, cap: 'The crowd is wise only when its members err independently.'},
-      {explore: true, cap: 'Your turn: drag your weight and the slider.'}],
+      {set: {x: 'best'}, cap: "Shared errors survive averaging. At 80% shared error, averaging three friends still cuts variance by about 13% compared with one friend."},
+      {explore: true, cap: "At 80% shared error compare trusting yourself completely with giving yourself about half the weight."}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({...stats(s.x, s.lever), wStar: wStar(s.lever)}),
     build(svg) {

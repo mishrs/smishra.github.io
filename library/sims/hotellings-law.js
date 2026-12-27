@@ -18,6 +18,7 @@ LIB.sims['hotellings-law'] = () => {
     lever: {name: 'where your rival stands', min: 0, max: 1, step: 0.01, fmt: v => Math.round(v * L) + ' m along'},
     init: {x: 0.75, lever: 0.25, show: false, ctl: false, bench: false, slider: false},
     track: {x0: cx(0), x1: cx(1), toX: s => cx(s.x), fromX: px => Math.round(clamp(cx.inv(px), 0, 1) * 100) / 100},
+    decision: {"key": "The beach runs from 0 to 1,000 metres. Tied customers split.", "step": 2, "label": "Cart position m", "ask": "Would the most convenient locations for customers necessarily be stable for sellers?", "choices": ["Yes", "No"], "why": "Each cart can chase market share by moving inward even if customers at the ends walk farther."},
     beats: [
       {set: {show: true}, cap: 'Forty sunbathers along a beach, two ice cream carts at the same prices. Everyone walks to the nearer cart.'},
       {set: {ctl: true}, cap: 'You stand three-quarters of the way along, your rival a quarter. You split the beach, and nobody walks far.'},
@@ -26,8 +27,8 @@ LIB.sims['hotellings-law'] = () => {
       {set: {slider: true}, cap: 'What if your rival moved? Try the slider.'},
       {set: {lever: 0.5}, cap: 'Your rival reasons the same way and moves to the middle.'},
       {set: {x: 'best'}, cap: 'So do you. Now neither can gain by moving.'},
-      {set: {bench: true}, cap: 'Both carts in the middle is Hotelling\'s equilibrium: the two sell the same thing from the same spot, and sunbathers at the ends walk twice as far.'},
-      {explore: true, cap: 'Your turn: drag your cart and the slider.'}],
+      {set: {bench: true}, cap: "With equal prices and buyers splitting ties, both carts can hold the middle. Customers at the ends still face a long walk."},
+      {explore: true, cap: "Fix your rival at the centre. Can you gain buyers and reduce total walking at once?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

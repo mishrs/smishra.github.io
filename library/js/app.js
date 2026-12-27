@@ -26,7 +26,13 @@
     const name = formal ? 'formal names; switch to casual questions' : 'casual questions; switch to formal names';
     bow.setAttribute('aria-pressed', formal); bow.setAttribute('aria-label', name); bow.title = name;
   }
-  bow.onclick = () => { formal = !formal; LIB.store.set('library-formal', formal ? '1' : '0'); setBow(); route(); };
+  bow.onclick = () => { formal = !formal; LIB.store.set('library-formal', formal ? '1' : '0'); setBow();
+    const title = root.querySelector('.ptitle'), sub = root.querySelector('.psub');
+    if (title && sub) {
+      const old = title.textContent; title.textContent = sub.textContent; sub.textContent = old;
+      title.classList.toggle('formal',formal);
+    } else route();
+  };
   window.addEventListener('hashchange', route);
   setBow(); route();
 })();

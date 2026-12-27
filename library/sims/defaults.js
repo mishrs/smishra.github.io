@@ -19,6 +19,7 @@ LIB.sims['defaults'] = () => {
     lever: {name: 'how much people\'s needs differ', min: 0.5, max: 6, step: 0.5, fmt: v => '±' + v + ' points'},
     init: {x: 0, lever: 2, show: false, ctl: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(16), toX: s => dx(s.x), fromX: px => Math.round(clamp(dx.inv(px), 0, 16) * 2) / 2},
+    decision: {"key": "Each dot marks an ideal contribution, from 0% to 16%.", "step": 2, "label": "Default saving %", "ask": "Does requiring an active choice eliminate every cost?", "choices": ["Yes", "No"], "why": "Choosing takes effort. A default saves that effort for people already near their preferred rate."},
     beats: [
       {set: {show: true}, cap: 'Fifty new employees. Each dot is the share of pay one of them ideally saves for retirement.'},
       {set: {ctl: true}, cap: 'The form comes with a contribution filled in. Changing it takes effort, so people far from it switch and people close to it stay. Here the default is zero.'},
@@ -28,7 +29,7 @@ LIB.sims['defaults'] = () => {
       {set: {slider: true}, cap: 'What if people\'s needs differed more? Try the slider.'},
       {set: {lever: 6}, cap: 'When needs differ widely, no default fits many people, and most must decide anyway.'},
       {set: {x: 'best'}, cap: 'Then asking everyone to choose costs little extra. When people are alike and put things off, a good default does more.'},
-      {explore: true, cap: 'Your turn: drag the default and the slider.'}],
+      {explore: true, cap: "Find a default cheaper overall than active choice. Who is still saving the wrong amount?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...costs(s.x, s.lever), best: best(s.lever), activeChoice: N * KEFF}),
     build(svg) {
@@ -49,6 +50,6 @@ LIB.sims['defaults'] = () => {
       K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, s.x + '%');
       LIB.moveTo(E.bench, dx(best(s.lever)), 0); K.show(E.bench, s.bench);
       const c = costs(s.x, s.lever);
-      return {counts: [Math.round(c.misfit), c.effort], show: s.ctl, total: `${c.sw} switch; making all ${N} choose costs ${N * KEFF}`};
+      return {counts: [Math.round(c.misfit), c.effort], show: s.ctl, total: `${Math.round(c.misfit+c.effort)} total cost · ${c.sw} switch · making all ${N} choose costs ${N * KEFF}`};
     }};
 };

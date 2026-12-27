@@ -20,9 +20,10 @@ LIB.sims['comparative-advantage'] = () => {
     lever: {name: 'how long your roommate takes to cook a meal', min: 1, max: 6, step: 0.5, fmt: v => v + ' h (yours: 1 h)'},
     init: {x: Math.round(r0(4) * 100) / 100, lever: 4, show: false, ctl: false, bench: false, slider: false},
     track: {x0: rx(0), x1: rx(1), toX: s => rx(s.x), fromX: p => Math.round(clamp(rx.inv(p), 0, 1) * 100) / 100},
+    decision: {"key": "Each set pairs a meal with a cleaning.", "step": 2, "label": "Roommate cleaning %", "ask": "Should the faster cook always do the cooking?", "choices": ["Always", "It depends"], "why": "Compare the cleaning each person gives up to cook a meal. Relative costs decide the split."},
     beats: [
       {set: {show: true}, cap: 'You and a roommate each have twenty hours a week for chores. You are faster at both: a meal takes you one hour and a cleaning two; your roommate takes four and three. Each square is one chore done.'},
-      {set: {ctl: true}, cap: 'This sets how your roommate splits their hours; you balance yours around it. Right now each of you does your own cooking and cleaning.'},
+      {set: {ctl: true}, cap: "Each set needs one meal and one cleaning. Think of half a set as half the work. Move your roommate’s hours between cooking and cleaning."},
       {set: {x: 0}, cap: 'Have your roommate do only cooking, the chore they are slowest at next to you, and fewer chores get done.'},
       {set: {bench: true}, cap: 'Comparative advantage: give each chore to whoever gives up the least of the other chore to do it. A meal costs your roommate one and a third cleanings; it costs you half of one.'},
       {set: {x: 'best'}, cap: 'So your roommate cleans and you cook, topping up the cleaning. More gets done, though you are faster at everything.'},
@@ -30,7 +31,7 @@ LIB.sims['comparative-advantage'] = () => {
       {set: {lever: 1.5}, cap: 'At an hour and a half a meal, a meal costs each of you half a cleaning. With the same trade-off, specializing gains nothing.'},
       {set: {lever: 1}, cap: 'Faster still, and the advantage flips: a meal now costs your roommate only a third of a cleaning.'},
       {set: {x: 'best'}, cap: 'Now your roommate does most of the cooking and you do the cleaning. Who does what follows relative costs, not who is faster.'},
-      {explore: true, cap: 'Your turn: drag how your roommate splits their hours, and the slider.'}],
+      {explore: true, cap: "Move an hour toward cleaning. Which task now limits the number of complete sets?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...prod(s.x, s.lever), own: own(s.lever), best: best(s.lever)}),
     build(svg) {

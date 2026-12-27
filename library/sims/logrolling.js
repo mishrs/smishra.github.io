@@ -21,6 +21,7 @@ LIB.sims['logrolling'] = () => {
     lever: {name: 'how much your roommate minds vacuuming', min: 1, max: 5, step: 0.5, fmt: v => v + ' points an hour'},
     init: {x: 0, lever: 3, show: false, ctl: false, front: false, slider: false},
     track: {x0: tx(-1), x1: tx(1), toX: s => tx(s.x), fromX: px => Math.round(clamp(tx.inv(px), -1, 1) * 20) / 20},
+    decision: {"key": "Right means more misery for you. Higher means more for them.", "step": 2, "label": "Your vacuuming share %", "ask": "Can both of you dislike the new split less without reducing the hours worked?", "choices": ["Yes", "No"], "why": "You dislike dishes more. Your roommate dislikes vacuuming more. Exchange the hours you each dread."},
     beats: [
       {set: {show: true}, cap: 'Four hours of dishes and four of vacuuming a week. You hate dishes; your roommate hates vacuuming. The dot is how miserable each of you is.'},
       {set: {ctl: true}, cap: 'Splitting every chore down the middle feels fair. It leaves each of you doing two hours of the chore you hate.'},
@@ -29,8 +30,8 @@ LIB.sims['logrolling'] = () => {
       {set: {front: true}, cap: 'The line is every such deal, the frontier. Any point on it beats the even split for someone; which one is fair, the frontier doesn\'t say.'},
       {set: {x: -0.6}, cap: 'Trade the other way, taking on dishes to look generous, and you give away what matters most to you for little.'},
       {set: {slider: true}, cap: 'What if your roommate minded vacuuming less? Try the slider.'},
-      {set: {lever: 1}, cap: 'If they mind both chores equally, trading helps only you: the gains come from caring about different things.'},
-      {explore: true, cap: 'Your turn: drag the deal and the slider.'}],
+      {set: {lever: 1}, cap: "Now your roommate minds either chore equally. You still do more dishes than you want. Your cost is 10.4 instead of 8, while theirs stays at 4."},
+      {explore: true, cap: "Set their vacuuming cost to one. Compare doing all the vacuuming with an even split. Who gains?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.ax = K.axisX(svg, {x0: ux(0), x1: ux(16), y: uy(0), ticks: [0, 8, 16].map(v => [ux(v), String(v)]), title: 'your misery, points a week'});
@@ -51,6 +52,6 @@ LIB.sims['logrolling'] = () => {
       K.show([E.taxis, E.knob, E.deal], s.ctl); LIB.moveTo(E.knob, tx(s.x), 0);
       K.set(E.deal, `you: ${((1 - s.x) * 2).toFixed(1)} h dishes, ${((1 + s.x) * 2).toFixed(1)} h vacuuming`);
       const t = tally(s.x, w);
-      return {counts: [Math.round(t.table), Math.round(t.away)], show: s.ctl, total: ''};
+      return {counts: [t.table.toFixed(1), t.away.toFixed(1)], show: s.ctl, total: `Your cost ${m.you.toFixed(1)} (even ${e.you}) · theirs ${m.them.toFixed(1)} (even ${e.them})`};
     }};
 };

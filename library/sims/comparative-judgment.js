@@ -17,16 +17,17 @@ LIB.sims['comparative-judgment'] = () => {
     lever: {name: 'how different the wines really are', min: 0.2, max: 1.5, step: 0.1, fmt: v => '± ' + v.toFixed(1) + ' points'},
     init: {x: 0.6, lever: 0.8, show: false, truth: false, ctl: false, bench: false, slider: false},
     track: {x0: mx(0), x1: mx(MMAX), toX: s => mx(s.x), fromX: p => Math.round(clamp(mx.inv(p), 0, MMAX) * 20) / 20},
+    decision: {"key": "Left panel · tasted apart. Right · tasted together.", "step": 2, "label": "Memory drift", "ask": "Which tasting will suffer more as memory fades?", "choices": ["A week apart", "Side by side"], "why": "A delayed comparison depends on remembering the first glass. A simultaneous one keeps both available."},
     beats: [
       {set: {show: true}, cap: 'Forty pairs of wines. Left: each wine tasted alone, a week apart. Right: the same pair tasted side by side. Each dot is how much better you judged the first wine; one row per pair.'},
-      {set: {truth: true}, cap: 'Coral dots ranked the pair the wrong way round. Far more of them sit on the left.'},
+      {set: {truth: true}, cap: 'Rust dots ranked the pair the wrong way round. Far more of them sit on the left.'},
       {set: {ctl: true}, cap: 'This sets how much your memory of a wine drifts. Tasting alone, you compare each wine with what you remember, and memory adds noise.'},
       {set: {x: 0}, cap: 'With a perfect memory, tasting alone would be as good as tasting side by side.'},
       {set: {x: MMAX}, cap: 'With a fuzzy memory, many pairs flip when tasted alone. Side by side, nothing changes.'},
       {set: {bench: true}, cap: 'Every judgment is a comparison (Thurstone\'s law of comparative judgment). Tasting alone, the comparison is with a memory, and memory adds its own noise.'},
       {set: {slider: true}, cap: 'What if the wines differed more? Try the slider.'},
       {set: {lever: 1.5}, cap: 'Large differences survive a fuzzy memory; small ones need the other glass beside you.'},
-      {explore: true, cap: 'Your turn: drag how much your memory drifts, and the slider.'}],
+      {explore: true, cap: "Increase drift while holding wine differences fixed. Which error count stays put?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.heads = K.group(svg); LIB.txt(E.heads, ax(0), 96, 'tasted alone', {size: 13.5, anchor: 'middle'}); LIB.txt(E.heads, bx(0), 96, 'side by side', {size: 13.5, anchor: 'middle'});

@@ -21,6 +21,7 @@ LIB.sims['reference-dependence-and-loss-aversion'] = () => {
     lever: {name: 'how much more a loss hurts than a gain pleases', min: 1, max: 3, step: 0.25, fmt: v => '×' + v.toFixed(2)},
     init: {x: 85, lever: 2.25, show: false, ref: false, offers: false, bench: false, slider: false},
     track: {x0: rx(80), x1: rx(95), toX: s => rx(s.x), fromX: px => Math.round(clamp(rx.inv(px), 80, 95))},
+    decision: {"key": "The grade is 85. Move the expectation against it.", "step": 3, "label": "Expected grade", "ask": "If losses and gains carry equal weight, can someone still gamble to recover a shortfall?", "choices": ["Yes", "No"], "why": "The value curve still bends below the expected grade. That alone can make a recovery gamble attractive."},
     beats: [
       {set: {show: true}, cap: 'You got 85 on a test. The curve is how good each possible grade feels, measured from what you expected.'},
       {set: {ref: true}, cap: 'Gains feel good, losses hurt about twice as much, and both flatten out. Right now you expected 85, so 85 feels neutral.'},
@@ -29,7 +30,7 @@ LIB.sims['reference-dependence-and-loss-aversion'] = () => {
       {set: {bench: true}, cap: 'Judged by expected points, the good flips are worth taking and the losing ones are not, whatever you expected. Reference dependence makes the expectation matter.'},
       {set: {slider: true}, cap: 'What if a loss hurt no more than a gain pleases? Try the slider.'},
       {set: {lever: 1}, cap: 'With no loss aversion, the pull to gamble back to 90 remains: it comes from the curve\'s bend in losses, not from loss aversion.'},
-      {explore: true, cap: 'Your turn: drag what you expected and the slider.'}],
+      {explore: true, cap: "Keep the grade at 85. Change expectations from 80 to 90 with equal loss and gain weights."}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);

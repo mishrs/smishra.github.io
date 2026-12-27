@@ -13,21 +13,22 @@ LIB.sims['bayesian-updating'] = () => {
   let E = {};
   return {
     counters: [{label: 'average miss', sub: 'stars, your updated beliefs', col: COL.PINK},
-      {label: 'best possible miss', sub: 'stars, at the best weight', col: COL.BLUE}],
+      {label: 'miss at model weight', sub: 'stars, on these 30 restaurants', col: COL.BLUE}],
     lever: {name: 'how far one review strays from the truth', min: 0.2, max: 2, step: 0.1, fmt: v => '±' + v.toFixed(1) + ' stars'},
     init: {x: 1, lever: 0.8, show: false, rev: false, est: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(0), x1: wx(1), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 0, 1) * 20) / 20},
+    decision: {"key": "Ratings rise from one to five stars. The prior sits at three.", "step": 3, "label": "Weight on review %", "ask": "Would a more reliable reviewer move your estimate further?", "choices": ["Further", "Less far"], "why": "A more precise review carries more information relative to the same prior."},
     beats: [
       {set: {show: true}, cap: 'Thirty restaurants you\'d heard were average. Rings mark how good each really is.'},
       {set: {rev: true}, cap: 'Then one friend reviews each. Ticks mark the reviews: right on average, but each strays.'},
       {set: {est: true}, cap: 'Dots are your updated beliefs. Right now you believe each review completely.'},
       {set: {ctl: true}, cap: 'This sets how far one review moves you from what you\'d heard.'},
-      {set: {x: 0}, cap: 'Ignore the reviews: every place stays "average", and the real stars and duds are missed.'},
+      {set: {x: 0}, cap: "The marker weights a review by its precision relative to your prior. It is a model benchmark. Ratings are bounded and these 30 restaurants can favour another weight."},
       {set: {bench: true}, cap: 'Bayesian updating weighs the review against what you knew, each by how reliable it is.'},
       {set: {x: 'best'}, cap: 'Move part of the way. One review is evidence, not a verdict.'},
       {set: {slider: true}, cap: 'What if one review were more reliable? Try the slider.'},
       {set: {lever: 0.3}, cap: 'A reliable reviewer deserves more weight: the best move gets bigger.'},
-      {explore: true, cap: 'Your turn: drag how far you move and the slider.'}],
+      {explore: true, cap: "Set scatter to two stars. Compare 10% and 15%. Would the winner repeat with new restaurants?"}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(wStar(s.lever) * 20) / 20; },
     probe: s => ({miss: miss(s.x, s.lever), best: miss(wStar(s.lever), s.lever), wStar: wStar(s.lever)}),
     build(svg) {
@@ -37,7 +38,7 @@ LIB.sims['bayesian-updating'] = () => {
         return {g, ln: el('line', {stroke: COL.LIGHT, 'stroke-width': 1.5}, g), tick: el('line', {y1: -7, y2: 7, stroke: COL.CORAL, 'stroke-width': 2.5}, g),
           ring: el('circle', {r: 6.5, fill: 'none', stroke: COL.DARK, 'stroke-width': 1.5}, g), dot: el('circle', {r: 5, fill: COL.PURPLE}, g)}; });
       E.waxis = K.axisX(svg, {x0: wx(0), x1: wx(1), y: RY, ticks: [[wx(0), 'not at all'], [wx(1), 'all the way']], title: 'how far one review moves you'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
+      E.bench = K.marker(svg, {y: RY - 30, label: 'model', up: false});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {

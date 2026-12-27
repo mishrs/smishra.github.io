@@ -20,9 +20,10 @@ LIB.sims['screening'] = () => {
     lever: {name: 'how much cheaper the cheap plan is', min: 150, max: 600, step: 25, fmt: v => '$' + v + ' a year'},
     init: {x: 200, lever: 300, show: false, kind: false, ctl: false, bench: false, slider: false},
     track: {x0: kx(0), x1: kx(DMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, DMAX) / 50) * 50},
+    decision: {"key": "A driver to the right of the deductible prefers the cheaper plan.", "step": 2, "label": "Deductible $", "ask": "If you keep raising the deductible, will only risky drivers leave the cheaper plan?", "choices": ["Only risky drivers", "Both types eventually"], "why": "The deductible costs risky drivers more in expectation. A high enough one deters safe drivers too."},
     beats: [
       {set: {show: true}, cap: 'Forty drivers choose between full cover and a plan $300 a year cheaper with a deductible. Each dot is the deductible at which that driver stops wanting the cheap plan.'},
-      {set: {kind: true}, cap: 'Mint drivers rarely claim; coral ones often do. The insurer can\'t tell them apart.'},
+      {set: {kind: true}, cap: 'Green drivers rarely claim; rust ones often do. The insurer can\'t tell them apart.'},
       {set: {ctl: true}, cap: 'This is the deductible. Drivers to its right take the cheap plan. At $200, everyone does, risky drivers included.'},
       {set: {bench: true}, cap: 'A risky driver expects to pay the deductible often, so a high one scares them off long before it scares off safe drivers. A menu built on that difference screens them.'},
       {set: {x: 1000}, cap: 'In the shaded range, each driver\'s choice reveals their type: safe drivers take the deductible, risky ones pay for full cover.'},
@@ -30,7 +31,7 @@ LIB.sims['screening'] = () => {
       {set: {slider: true}, cap: 'What if the cheap plan were cheaper still? Try the slider.'},
       {set: {lever: 500}, cap: 'A bigger discount tempts risky drivers at higher deductibles: the screening range moves up.'},
       {set: {x: 1600}, cap: 'The test works because it costs one type more than the other.'},
-      {explore: true, cap: 'Your turn: drag the deductible and the slider.'}],
+      {explore: true, cap: "Find both ends of the separating range. Which driver switches first at each end?"}],
     probe: s => ({...tally(s.x, s.lever), ...band(s.lever)}),
     build(svg) {
       E.shade = el('rect', {y: 120, height: 260, fill: COL.MINT, 'fill-opacity': 0.25, class: 'mv'}, svg);
@@ -38,6 +39,7 @@ LIB.sims['screening'] = () => {
       E.dots = K.dots(svg, N, 7);
       E.h = K.handle(svg, {y0: 136, y1: 372, label: 'cheap plan →', knobY: 380});
       E.kaxis = K.axisX(svg, {x0: kx(0), x1: kx(DMAX), y: RY, ticks: [0, 1500, 3000].map(v => [kx(v), '$' + v.toLocaleString('en-US')]), title: 'the deductible you set'});
+      E.h.trackX = p => kx(dx.inv(p));
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {

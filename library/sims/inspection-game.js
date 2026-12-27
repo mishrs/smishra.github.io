@@ -16,6 +16,7 @@ LIB.sims['inspection-game'] = () => {
     lever: {name: 'the fine for a padded claim', min: 5, max: 45, step: 1, fmt: v => v.toFixed(0)},
     init: {x: 0.5, lever: 15, q: 0.3, show: false, reveal: false, ctl: false, chart: false, slider: false},
     track: {x0: CX0, x1: CX1, toX: s => cxp(s.x), fromX: px => clamp((px - CX0) / (CX1 - CX0), 0, 1)},
+    decision: {"key": "The curve shows settled cost. The claims can take time to adjust.", "step": 3, "label": "Claims checked %", "ask": "If the fine rises, can fewer checks still deter padding?", "choices": ["Yes", "No"], "why": "A larger loss when caught can offset a lower chance of being checked. Give responses time to settle."},
     beats: [
       {set: {show: true}, cap: 'Roommates claim money back from the grocery fund. Each dot is one claim.'},
       {set: {reveal: true}, cap: 'Some claims are padded. Padding gains 5 if nobody checks, and costs a fine of 15 if someone does.'},
@@ -26,8 +27,8 @@ LIB.sims['inspection-game'] = () => {
       {set: {x: 'best'}, cap: 'So check just that often.'},
       {set: {slider: true}, cap: 'What would change that? What if the fine were bigger? Try the slider.'},
       {set: {lever: 40}, cap: 'Raise it: padding now stops paying at a lower checking rate.'},
-      {set: {x: 'best'}, cap: 'So you can check far less and padding stays down. A bigger fine does the work that watching did.'},
-      {explore: true, cap: 'Your turn: drag the checking rate and the slider.'}],
+      {set: {x: 'best'}, cap: "At this fine, fewer checks deter padding. Watch the crowd adjust. The curve shows settled cost while the counters follow the current month."},
+      {explore: true, cap: "Compare the immediate cost after a fine change with the cost after claims adjust."}],
     resolve(s) { if (s.x === 'best') s.x = bestP(s.lever); },
     tick(s, dt) { if (!s.ctl) return false; const t = qBest(s.x, s.lever), q = s.q + (t - s.q) * Math.min(1, dt * 2.2);
       const moved = Math.abs(q - s.q) > 1e-4; s.q = Math.abs(t - q) < 1e-3 ? t : q; return moved; },

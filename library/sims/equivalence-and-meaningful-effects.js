@@ -17,15 +17,16 @@ LIB.sims['equivalence-and-meaningful-effects'] = () => {
     lever: {name: 'trips per study', min: 5, max: 400, step: 5, fmt: v => v + ' trips each way'},
     init: {x: 3, lever: 10, show: false, zero: false, ctl: false, slider: false},
     track: {x0: gx(0.5), x1: gx(6), toX: s => gx(s.x), fromX: px => Math.round(Math.min(6, Math.max(0.5, gx.inv(px))) * 2) / 2},
+    decision: {"key": "Faster on the left, slower on the right. Zero means equal mean time.", "step": 2, "label": "Meaningful gap min", "ask": "If an interval crosses zero, have you established the routes are close enough?", "choices": ["Yes", "Need a margin"], "why": "The interval might still include delays large enough to matter. Choose a tolerance before seeing more trips."},
     beats: [
-      {set: {show: true}, cap: 'Is the new route to work any slower? Forty friends each time ten trips both ways. Each bar is one friend\'s estimate, with the range it most likely falls in.'},
+      {set: {show: true}, cap: "Forty friends compare routes. Each times ten trips each way. Each bar is a 95% confidence interval for the difference in mean travel time."},
       {set: {zero: true}, cap: 'Most bars cross zero: "no significant difference". That does not show the routes are the same.'},
       {set: {ctl: true}, cap: 'Decide first what difference would matter to you. The shaded band is that margin: here, three minutes either way.'},
       {set: {x: 1}, cap: 'Care about one minute: almost no bar fits inside the band, so ten trips cannot show the routes are the same.'},
       {set: {slider: true}, cap: 'What if each friend timed many more trips? Try the slider.'},
       {set: {lever: 400}, cap: 'Four hundred trips: the bars shrink, most now exclude zero, and the new route is "significantly" slower, by about a minute.'},
-      {set: {x: 3}, cap: 'With a three-minute margin, an equivalence test on those same bars shows the routes are the same for every purpose you care about.'},
-      {explore: true, cap: 'Your turn: drag the margin and the slider.'}],
+      {set: {x: 3}, cap: "Thirty studies both exclude zero and fit inside ±3 minutes. A detectable mean delay can be small enough to ignore. Reliability is a separate question."},
+      {explore: true, cap: "At 400 trips compare one and three minutes. Can a detectable difference be small enough to ignore?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.band = el('rect', {class: 'mv', y: 96, height: 290, fill: '#EEF4FB'}, svg);

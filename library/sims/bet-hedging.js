@@ -15,9 +15,10 @@ LIB.sims['bet-hedging'] = () => {
   return {
     counters: [{label: 'savers wiped out', sub: 'fell below a tenth of what they started with', col: COL.CORAL},
       {label: 'growth given up', sub: '% a year, against the best stake', col: COL.BLUE}],
-    lever: {name: 'chance a year goes well', min: 0.52, max: 0.8, step: 0.02, fmt: v => Math.round(v * 100) + '%'},
+    lever: {name: 'chance a year goes well', min: 0.52, max: 0.8, step: 0.01, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 0.05, lever: 0.6, show: false, ctl: false, bench: false, slider: false},
     track: {x0: fx(0), x1: fx(1), toX: s => fx(s.x), fromX: px => Math.round(clamp(fx.inv(px), 0, 0.99) * 100) / 100},
+    decision: {"key": "Time runs right. Height shows multiples of starting savings.", "step": 2, "label": "Stake %", "ask": "You win six years in ten. Would you stake 70% each year?", "choices": ["Stake 70%", "Stake less"], "why": "A 70% loss leaves 30%. Even a 70% gain next year only brings that to 51% of where you started."},
     beats: [
       {set: {show: true}, cap: 'Each year you put part of your savings into a side business: it doubles that stake six years in ten and loses it otherwise. Each line is one saver\'s forty years.'},
       {set: {ctl: true}, cap: 'This sets the share of savings you stake each year. At five percent, everyone grows, slowly.'},
@@ -27,7 +28,7 @@ LIB.sims['bet-hedging'] = () => {
       {set: {slider: true}, cap: 'What if the bet went well more often? Try the slider.'},
       {set: {lever: 0.75}, cap: 'A better bet deserves a bigger stake, still well short of everything.'},
       {set: {x: 'best'}, cap: 'The same logic is why organisms hedge their bets: lineages are judged by growth over generations, not one good year.'},
-      {explore: true, cap: 'Your turn: drag the stake and the slider.'}],
+      {explore: true, cap: "At a 75% win chance compare staking 50% and 70%. Who survives the worst runs?"}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(fStar(s.lever) * 100) / 100; },
     probe: s => ({...tally(s.x, s.lever), g: growth(s.x, s.lever), gStar: growth(fStar(s.lever), s.lever)}),
     build(svg) {

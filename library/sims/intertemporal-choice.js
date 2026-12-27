@@ -18,18 +18,19 @@ LIB.sims['intertemporal-choice'] = () => {
     lever: {name: 'chance a day that the promise lapses', min: 0.004, max: 0.04, step: 0.002, fmt: v => (v * 100).toFixed(1) + '% a day'},
     init: {x: 80, lever: 0.012, show: false, curve: false, line: false, reveal: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(DMAX), toX: s => dx(s.x), fromX: px => Math.round(clamp(dx.inv(px), 0, DMAX))},
+    decision: {"key": "Longer delays run right. Height shows the chance of payment.", "step": 3, "label": "Longest wait days", "ask": "At a 60% chance of repayment, take $20 now or wait for $30?", "choices": ["Take $20", "Wait"], "why": "The later offer averages $18 at that probability. The break-even chance is two thirds."},
     beats: [
       {set: {show: true}, cap: 'Forty times a friend offers $20 now or $30 later. Each dot is one offer, by how long "later" is.'},
       {set: {curve: true}, cap: 'Promises lapse: each day there is a small chance your friend forgets. The curve is the chance the $30 still comes.'},
       {set: {line: true}, cap: 'Your rule: wait for the $30 if it comes within this many days; otherwise take the $20.'},
-      {set: {reveal: true}, cap: 'Now see which promises came through (filled) and which lapsed (hollow). Outlined dots are your mistakes.'},
+      {set: {reveal: true}, cap: "Filled promises came through, hollow ones lapsed. The outlines show hindsight losses. A sound bet can still lose."},
       {set: {bench: true}, cap: 'Under hazard discounting, waiting pays while the chance of the $30 times $30 beats $20: until that chance falls to two in three.'},
       {set: {x: 'best'}, cap: 'Impatience here is not weakness: a later reward really is less certain.'},
       {set: {slider: true}, cap: 'What if promises lapsed faster? Try the slider.'},
       {set: {lever: 0.03}, cap: 'With a forgetful friend, promises fade fast, and the best wait gets much shorter.'},
-      {set: {x: 'best'}, cap: 'When you are unsure how reliable someone is, the right discount is steep for short waits and flatter for long ones: the hyperbolic shape people show.'},
-      {explore: true, cap: 'Your turn: drag how long you\'ll wait and the slider.'}],
-    resolve(s) { if (s.x === 'best') s.x = Math.round(clamp(dStar(s.lever), 0, DMAX)); },
+      {set: {x: 'best'}, cap: "A fixed daily hazard gives exponential survival. Here the break-even wait is about 13.5 days. If you must choose whole days, wait up to 13."},
+      {explore: true, cap: "Find the longest worthwhile wait. Double the lapse rate and compare your deadline."}],
+    resolve(s) { if (s.x === 'best') s.x = Math.floor(clamp(dStar(s.lever), 0, DMAX)); },
     probe: s => ({...tally(s.x, s.lever), dStar: dStar(s.lever), got: offers.reduce((a, o) => a + (o.d <= s.x ? (kept(o, s.lever) ? LATER : 0) : NOW), 0)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: dx(0), x1: dx(DMAX), y: 360, ticks: [0, 30, 60, 90].map(v => [dx(v), v + ' days']), title: 'how long until the $30'});

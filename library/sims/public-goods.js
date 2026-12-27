@@ -14,6 +14,7 @@ LIB.sims['public-goods'] = () => {
     lever: {name: 'how much the others match what you put in', min: 0, max: 1, step: 0.05, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 3, lever: 0, people: false, pot: false, ctl: false, bench: false, slider: false},
     track: {x0: TX0, x1: TX1, toX: s => tx(s.x), fromX: px => Math.round(clamp((px - TX0) / (TX1 - TX0), 0, 1) * 10)},
+    decision: {"key": "Each dot is one hour. The group divides the multiplied pot equally.", "step": 3, "label": "Hours given", "ask": "If others stay at three hours, who gains from your next hour?", "choices": ["Me personally", "The group overall"], "why": "You give up one and get 0.4 back. Across all four people the return is 1.6."},
     beats: [
       {set: {people: true}, cap: 'A group project: four of you, ten hours each. Each dot is an hour.'},
       {set: {pot: true}, cap: 'Hours given go into a pot that is multiplied by 1.6 and shared by all four. Right now everyone gives three.'},
@@ -24,7 +25,7 @@ LIB.sims['public-goods'] = () => {
       {set: {slider: true}, cap: 'What would change that? What if the others matched what you give? Try the slider.'},
       {set: {lever: 0.8}, cap: 'Turn it up: since you give nothing, they now give almost nothing too.'},
       {set: {x: 10}, cap: 'Give ten and they follow, so giving everything is now best for you too. When others respond to what you give, cooperation pays the giver.'},
-      {explore: true, cap: 'Your turn: drag your hours and the slider.'}],
+      {explore: true, cap: "Compare zero and ten hours with fixed partners. Then let them respond. When does giving pay you?"}],
     build(svg) {
       E.labels = NAMES.map((n, i) => txt(svg, PX[i], 112, n, {size: 14, anchor: 'middle', fill: i ? COL.MID : COL.BLUE, weight: i ? 400 : 600}));
       E.ends = PX.map(x => txt(svg, x, 300, '', {size: 13, anchor: 'middle'}));

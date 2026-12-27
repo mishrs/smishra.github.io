@@ -22,9 +22,10 @@ LIB.sims['value-of-information'] = () => {
     lever: {name: 'what a dud costs you', min: 1, max: 12, step: 1, fmt: v => v + ' weekends\' worth'},
     init: {x: 0, lever: 5, show: false, reveal: false, ctl: false, bench: false, slider: false},
     track: {x0: bx(0), x1: bx(2.5), toX: s => bx(s.x), fromX: px => Math.round(clamp(bx.inv(px), 0, 2.5) * 20) / 20},
+    decision: {"key": "Left · pass. Middle · inspect. Right · buy.", "step": 3, "label": "Inspection half-width", "ask": "If a bike looks certain to be a dud, is it worth losing a weekend to inspect it?", "choices": ["Inspect", "Pass"], "why": "Inspection is most useful when it could reverse the decision and avoid a costly mistake."},
     beats: [
       {set: {show: true}, cap: 'Fifty used bikes listed online. Each dot is one listing, by how good it looks from the photos.'},
-      {set: {reveal: true}, cap: 'Half are sound (blue) and half are duds (coral). Duds tend to look worse, but plenty look fine.'},
+      {set: {reveal: true}, cap: 'Half are sound (blue) and half are duds (rust). Duds tend to look worse, but plenty look fine.'},
       {set: {ctl: true}, cap: 'Buy what looks good, pass on what looks bad, and go see the ones in the shaded band. A viewing costs a weekend and tells you the truth.'},
       {set: {x: 2.2}, cap: 'Go see almost everything: no duds, and forty-odd weekends gone.'},
       {set: {bench: true}, cap: 'If a dud costs five weekends\' worth, the best band sits here. The value of information is highest where the listing leaves you unsure.'},
@@ -32,7 +33,7 @@ LIB.sims['value-of-information'] = () => {
       {set: {slider: true}, cap: 'What if a dud cost you more? Try the slider.'},
       {set: {lever: 12}, cap: 'When a dud is costly, more listings are worth a look.'},
       {set: {x: 'best'}, cap: 'Move to the new best band: higher stakes buy more looking.'},
-      {explore: true, cap: 'Your turn: drag the band and the slider.'}],
+      {explore: true, cap: "Raise the cost of a dud. Find the first listing you would now spend a weekend checking."}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

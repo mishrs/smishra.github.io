@@ -16,22 +16,23 @@ LIB.sims['risk-sensitive-choice'] = () => {
     if (!gig && pg > ps + 0.02) safeWrong++; if (gig && ps > pg + 0.02) gigWrong++; } return {safeWrong, gigWrong}; };
   let E = {};
   return {
-    counters: [{label: 'played safe when safe couldn\'t cover it', sub: 'months the gig had the better chance', col: COL.BLUE},
-      {label: 'gambled when safe would cover it', sub: 'months the shifts had the better chance', col: COL.CORAL}],
+    counters: [{label: 'gig had better odds', sub: 'chose shifts · gap over 2 pts', col: COL.BLUE},
+      {label: 'shifts had better odds', sub: 'chose gig · gap over 2 pts', col: COL.CORAL}],
     lever: {name: 'how widely the gig pays', min: 150, max: 700, step: 25, fmt: v => '±$' + v},
     init: {x: 1400, lever: 400, show: false, curves: false, line: false, bench: false, slider: false},
     track: {x0: rx(600), x1: rx(1500), toX: s => rx(s.x), fromX: px => Math.round(clamp(rx.inv(px), 600, 1500) / 10) * 10},
+    decision: {"key": "Right · higher rent. Higher · better chance of covering it.", "step": 3, "label": "Switch rent $", "ask": "At $1,040 rent, which job gives a better chance of covering it at the opening spread?", "choices": ["Shifts", "Commission"], "why": "Shifts cover it about 31% of the time and commission about 41%. Either job can fall short."},
     beats: [
       {set: {show: true}, cap: 'Forty months, each with a different rent to cover. Steady shifts pay about $1000; a commission gig pays a little less on average, but swings widely.'},
-      {set: {curves: true}, cap: 'The curves are each option\'s chance of covering a given rent: blue for the shifts, coral for the gig.'},
+      {set: {curves: true}, cap: 'The curves are each option\'s chance of covering a given rent: blue for the shifts, rust for the gig.'},
       {set: {line: true}, cap: 'Your rule: take the gig when the rent is above this line. Outlined months chose the option with the worse chance.'},
-      {set: {x: 700}, cap: 'Gamble almost always: when rent is low, you throw away a sure thing for a coin flip.'},
-      {set: {bench: true}, cap: 'The best line is where the curves cross: below it the shifts are likelier to cover the rent; above it only the gamble can.'},
-      {set: {x: 'best'}, cap: 'When safe can\'t reach the need, the risky option is the sensible one, though it pays less on average.'},
+      {set: {x: 700}, cap: "Take the gig for almost any rent. You give up a good chance of covering lower rents with shifts."},
+      {set: {bench: true}, cap: "At the crossing both jobs give the same chance. Above it commission is more likely to cover rent. Shifts can still succeed."},
+      {set: {x: 'best'}, cap: "Choose the better probability. We only count mistakes when the options differ by more than two percentage points."},
       {set: {slider: true}, cap: 'What if the gig swung less widely? Try the slider.'},
       {set: {lever: 200}, cap: 'A tamer gig rarely reaches beyond the shifts, so the switch moves to higher rents.'},
       {set: {x: 'best'}, cap: 'Where you switch depends on your need relative to what safe can deliver: your relative state.'},
-      {explore: true, cap: 'Your turn: drag the switch point and the slider.'}],
+      {explore: true, cap: "Find the crossing. Narrow the gig’s spread and see whether the threshold moves."}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(cross(s.lever) / 10) * 10; },
     probe: s => ({...tally(s.x, s.lever), cross: cross(s.lever)}),
     build(svg) {
@@ -53,6 +54,6 @@ LIB.sims['risk-sensitive-choice'] = () => {
       K.show(E.axis, s.show); LIB.moveTo(E.h, rx(s.x), 0); K.show(E.h, s.line);
       LIB.moveTo(E.bench, rx(cross(sg)), 0); K.show(E.bench, s.bench);
       const t = tally(s.x, sg);
-      return {counts: [t.safeWrong, t.gigWrong], show: s.line, total: ''};
+      return {counts: [t.safeWrong, t.gigWrong], show: s.line, total: `At $1,040 rent · shifts ${Math.round(pSafe(1040)*100)}% · gig ${Math.round(pGig(1040,s.lever)*100)}%`};
     }};
 };

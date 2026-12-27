@@ -25,8 +25,9 @@ LIB.sims['reciprocity'] = () => {
     lever: {name: 'chance you share the flat next week', min: 0.5, max: 0.97, step: 0.01, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 3, lever: 0.9, show: false, ctl: false, bench: false, slider: false},
     track: {x0: kx(0), x1: kx(KMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, KMAX))},
+    decision: {"key": "Read each roommate’s record one week at a time from the left.", "step": 2, "label": "Misses forgiven", "ask": "Someone misses their turn once. Would you stop covering immediately?", "choices": ["Stop", "Give another chance"], "why": "A missed turn can be an accident. Another chance can rescue a long partnership or reward a freeloader."},
     beats: [
-      {set: {show: true}, cap: 'Forty roommates, one row each. Every week you cover their dishes; mint means they covered yours too, coral means they didn\'t.'},
+      {set: {show: true}, cap: 'Forty roommates, one row each. Every week you cover their dishes; green means they covered yours too, rust means they didn\'t.'},
       {set: {ctl: true}, cap: 'Your rule: how many misses in a row you forgive before you stop covering. Grey is after you stopped.'},
       {set: {x: 0}, cap: 'Forgive nothing and freeloaders cost you a week each, but honest slips end good partnerships too.'},
       {set: {x: KMAX}, cap: 'Forgive five in a row and you keep the good ones, but you do weeks of freeloaders\' dishes.'},
@@ -34,8 +35,8 @@ LIB.sims['reciprocity'] = () => {
       {set: {x: 'best'}, cap: 'Here you lose least to freeloaders and to your own impatience together.'},
       {set: {slider: true}, cap: 'What if you were less likely to share the flat next week? Try the slider.'},
       {set: {lever: 0.6}, cap: 'When the partnership will likely end soon, a freeloader costs as much but a good partner is worth less.'},
-      {set: {x: 'best'}, cap: 'Then the best rule forgives less: reciprocity is worth defending only when you\'ll deal again.'},
-      {explore: true, cap: 'Your turn: drag how much you forgive, and the slider.'}],
+      {set: {x: 'best'}, cap: "Here the best rule forgives less. With fewer weeks left, there is less time for a rescued partnership to repay the cost."},
+      {explore: true, cap: "Shorten the likely tenancy. When does forgiving one more slip stop paying for you?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {

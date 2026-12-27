@@ -23,6 +23,7 @@ LIB.sims['error-management'] = () => {
     lever: {name: 'how clearly you can see', min: 0.6, max: 3.2, step: 0.1, fmt: v => v.toFixed(1)},
     init: {x: 0, lever: 1.6, show: false, reveal: false, line: false, bench: false, slider: false},
     track: {x0: xp(-3.9), x1: xp(3.9), toX: s => xp(s.x), fromX: px => zp(px)},
+    decision: {"key": "Evidence looks more deliberate as you move right.", "step": 3, "label": "Accusation threshold", "ask": "If a false accusation costs twice a missed theft, would you demand stronger evidence?", "choices": ["Stronger", "Weaker"], "why": "A higher bar protects innocent roommates while letting more thefts pass."},
     beats: [
       {set: {show: true}, cap: 'Leftovers keep going missing from the shared fridge. Each dot is one time.'},
       {set: {reveal: true}, cap: 'Some were taken, some tossed by mistake. The further right, the more suspicious it looked.'},
@@ -34,7 +35,7 @@ LIB.sims['error-management'] = () => {
       {set: {slider: true}, cap: 'What would help? What if you could see more clearly? Try the slider.'},
       {set: {lever: 2.8}, cap: 'Turn it up: the two crowds pull apart, and both counters fall.'},
       {set: {x: 'best'}, cap: 'Move to the new best line. Moving a line only trades one mistake for the other; seeing better is what cuts both.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: "Try to reduce both errors by moving the threshold. Then improve the evidence instead."}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.shade = el('rect', {class: 'mv', x: 0, y: 92, width: 1000, height: AX - 92, fill: '#F7F1F4'}, svg);

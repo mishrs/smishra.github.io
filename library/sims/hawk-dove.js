@@ -17,9 +17,10 @@ LIB.sims['hawk-dove'] = () => {
     lever: {name: 'damage when both insist', min: 5, max: 24, step: 1, fmt: v => v + ' (the spot is worth 4)'},
     init: {x: 0.1, lever: 10, show: false, ctl: false, pays: false, bench: false, slider: false},
     track: {x0: qx(0), x1: qx(1), toX: s => qx(s.x), fromX: px => Math.round(clamp(qx.inv(px), 0, 1) * 20) / 20},
+    decision: {"key": "Compare what insisting and yielding pay against the same crowd.", "step": 2, "label": "Drivers insisting %", "ask": "If crashes cost twice as much, will the stable share insisting rise or fall?", "choices": ["Rise", "Fall"], "why": "A costlier collision makes insisting less attractive against the same population."},
     beats: [
       {set: {show: true}, cap: 'Forty times, two drivers reach the same parking spot. Each pair is drawn side by side.'},
-      {set: {ctl: true}, cap: 'This sets how often a driver insists (coral) rather than yields (blue). When few insist, insisting gets you the spot.'},
+      {set: {ctl: true}, cap: 'This sets how often a driver insists (rust) rather than yields (blue). When few insist, insisting gets you the spot.'},
       {set: {x: 0.9}, cap: 'When most insist, most meetings end in a dented bumper: damage that costs more than the spot is worth.'},
       {set: {pays: true}, cap: 'The lines show what insisting and yielding pay against the drivers out there. Whichever pays more spreads.'},
       {set: {bench: true}, cap: 'They pay the same where four drivers in ten insist, the spot\'s worth divided by the damage. Away from it the rarer choice does better and grows, so this hawk–dove mix is stable.'},
@@ -27,7 +28,7 @@ LIB.sims['hawk-dove'] = () => {
       {set: {slider: true}, cap: 'What if a crash did more damage? Try the slider.'},
       {set: {lever: 20}, cap: 'With costlier crashes, insisting must be rarer to pay its way.'},
       {set: {x: 'best'}, cap: 'The stable mix is the value of the spot over the cost of the fight.'},
-      {explore: true, cap: 'Your turn: drag how often drivers insist, and the slider.'}],
+      {explore: true, cap: "Double the crash cost. Find where yielding and insisting pay equally."}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(qStar(s.lever) * 20) / 20; },
     probe: s => ({...tally(s.x, s.lever), qStar: qStar(s.lever), H: payH(s.x, s.lever), D: payD(s.x)}),
     build(svg) {

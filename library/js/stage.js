@@ -10,26 +10,114 @@ LIB.mountStage = (host, sim) => {
   const wrap = h('div', 'stagewrap'), box = h('div', 'stagebox');
   wrap.appendChild(box); host.appendChild(wrap);
   box.innerHTML = `
+    <div class="controls">
+      <button class="back" aria-label="previous step">◀ back</button>
+      <button class="play">▶ play</button>
+      <button class="next" aria-label="next step">next ▶</button>
+      <button class="jump">Explore</button><div class="pips"></div>
+      <span class="mode"></span>
+    </div>
     <div class="caption" aria-live="polite"></div>
-    <svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg>
+    <div class="pausepoint" hidden><strong></strong><div></div></div>
+    <div class="reflection" role="status" hidden></div>
+    <div class="diagram"><svg class="stage" viewBox="50 56 940 386" role="img" aria-label="simulation"></svg></div>
+    <div class="reading"></div><div class="charttools"><button class="zoom" aria-pressed="false">Enlarge chart</button><details><summary>Chart labels</summary><div class="keytext"></div></details></div>
+    <label class="decision" hidden><span></span> <b></b><input type="range"></label>
     <div class="row">
       <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
       <div class="counter"><b></b><span class="clab"></span><span class="csub"></span></div>
       <div class="lever"><span class="levname"></span><span class="levval"></span><input type="range"></div>
     </div>
     <div class="tally" aria-live="polite"></div>
-    <div class="controls">
-      <button class="back" aria-label="previous step">◀ back</button>
-      <button class="play">▶ play</button>
-      <button class="next" aria-label="next step">next ▶</button>
-      <div class="pips"></div>
-      <span class="mode"></span>
-    </div>`;
+    <div class="compare" hidden><button class="pin">Save comparison</button> <button class="restore" hidden>Restore</button><p role="status"></p></div>`;
   const q = s => box.querySelector(s), svg = q('svg'), counters = [...box.querySelectorAll('.counter')], inp = q('.lever input');
   let st, beat = 0, explore = false, timer = null, dragging = false, alive = true, last = performance.now();
 
   sim.build(svg);
-  sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].querySelector('.clab').textContent = c.label;
+  const d = sim.decision, track = sim.track, control = q('.decision input'), lastStep = sim.beats.length-1;
+  const panel = q('.pausepoint'), reflection = q('.reflection');
+  let choice = '', saved = null, resume = 0, experiment = null, grid = [], gridKey, current;
+  const num = n => String(+n.toFixed(3));
+  function value(x) {
+    if (d.label === 'Probability %') return num(100 * 10**x)+'%';
+    if (d.label === 'Your vacuuming share %') return num((1+x)*50)+'%';
+    if (d.label === 'First-round cutoff') return num(50+10*x);
+    if (d.label === 'Cart position m') return num(x*1000)+' m';
+    if (d.label === 'Night to take' && x===11) return 'never';
+    if (d.label === 'Watering benefit pts') return num(x*100)+' pts';
+    if (d.label.endsWith('%')) return num(100*x)+'%';
+    if (d.label.endsWith('$')) return '$'+num(x);
+    return num(x);
+  }
+  // Let the native control follow the same snapped stops as the drawing.
+  function setRange() {
+    const lo = track.fromX(track.x0), hi = track.fromX(track.x1);
+    const key = lo+'|'+hi;
+    if (key !== gridKey) {
+      gridKey = key;
+      const count = Math.min(1200, Math.max(500, Math.round((hi-lo)*100)));
+      grid = [...new Set(Array.from({length:count+1},(_,i) =>
+        +track.fromX(track.x0+(track.x1-track.x0)*i/count).toFixed(6)))];
+      control.min = 0; control.max = grid.length-1; control.step = 1;
+    }
+    control.value = grid.reduce((a,x,i)=>Math.abs(x-st.x)<Math.abs(grid[a]-st.x)?i:a,0);
+    control.setAttribute('aria-valuetext',value(st.x));
+    q('.decision b').textContent = value(st.x);
+  }
+  control.setAttribute('aria-label',d.label);
+  q('.decision span').textContent = d.label;
+  q('.zoom').onclick = () => {
+    const large = q('.diagram').classList.toggle('large');
+    q('.zoom').textContent = large ? 'Fit chart' : 'Enlarge chart';
+    q('.zoom').setAttribute('aria-pressed',large);
+    q('.diagram').tabIndex = large ? 0 : -1;
+  };
+  function focusStage() {
+    const y = box.getBoundingClientRect().top;
+    if (Math.abs(y-10)>25) box.scrollIntoView({block:'start'});
+  }
+  q('.jump').onclick = () => {
+    stop();
+    if (explore) { experiment = {...st}; go(resume); }
+    else { resume = beat; go(lastStep); if (experiment) { st = {...experiment}; draw(); } }
+    focusStage();
+  };
+  q('.reading').textContent = d.key;
+  panel.querySelector('strong').textContent = d.ask;
+  for (const answer of d.choices) {
+    const btn = h('button','answer',answer);
+    btn.onclick = () => { stop(); choice = answer; go(d.step); q('.next').focus({preventScroll:true}); focusStage(); };
+    panel.querySelector('div').appendChild(btn);
+  }
+  function adjust(key,v) {
+    stop();
+    if (!explore) {
+      resume = beat;
+      const prior = st;
+      beat = lastStep; explore = true; st = stateAt(beat);
+      st.x = prior.x; st.lever = prior.lever;
+    }
+    st[key] = v;
+    if (sim.normalize) sim.normalize(st);
+    draw();
+  }
+  control.oninput = () => adjust('x',grid[+control.value]);
+  q('.pin').onclick = () => {
+    saved = {state:{...st},summary:current};
+    q('.compare p').textContent = 'Saved · '+current;
+    q('.restore').hidden = false; q('.pin').textContent = 'Replace comparison';
+  };
+  q('.restore').onclick = () => { stop(); st = {...saved.state}; draw(); };
+  function chartLabels() {
+    const labels = [...svg.querySelectorAll('text')].filter(t => !t.closest('[visibility="hidden"]') &&
+      !t.closest('[style*="opacity: 0;"],[style*="visibility: hidden"]') && t.textContent.trim()).map(t=>t.textContent.trim());
+    const text = [...new Set(labels)].join(' · ');
+    if (q('.keytext').textContent !== text) q('.keytext').textContent = text;
+    svg.setAttribute('aria-label',d.label+'. '+sim.beats[beat].cap+' '+text);
+  }
+  q('.charttools details').ontoggle = chartLabels;
+
+  sim.counters.forEach((c, i) => { counters[i].style.borderColor = c.col; counters[i].style.setProperty('--pigment',c.col); counters[i].querySelector('.clab').textContent = c.label;
     counters[i].querySelector('.csub').textContent = c.sub; });
   q('.levname').textContent = sim.lever.name; inp.setAttribute('aria-label', sim.lever.name); inp.min = sim.lever.min; inp.max = sim.lever.max; inp.step = sim.lever.step;
   sim.beats.forEach((b, i) => { const p = h('button', 'pip'); p.setAttribute('aria-label', 'step ' + (i + 1));
@@ -50,15 +138,19 @@ LIB.mountStage = (host, sim) => {
   }
   function stateAt(i) { const s = Object.assign({}, sim.init);
     for (let k = 0; k <= i; k++) { Object.assign(s, sim.beats[k].set || {}); if (sim.resolve) sim.resolve(s); }
-    if (st && 'q' in st) s.q = st.q;                       // a responding crowd carries on from where it was
+    if (st && 'q' in st && i > beat) s.q = st.q;                       // a responding crowd carries on from where it was
     return s; }
-  function go(i) { beat = clamp(i, 0, sim.beats.length - 1); st = stateAt(beat); explore = !!sim.beats[beat].explore; draw(); }
+  function go(i) { const target = clamp(i, 0, lastStep);
+    if (explore && target!==lastStep) experiment = {...st};
+    if (target===lastStep && !explore) resume = beat;
+    if (target === 0) choice = '';
+    st = stateAt(target); beat = target; explore = !!sim.beats[beat].explore; draw(); }
   LIB.lastCheck = checkSteps;                                  // for tests
   const shown = [null, null], tweens = [0, 0];
   function count(i, target) {                                // counters count up or down to their new value
     const el = counters[i].querySelector('b'), dec = (String(target).split('.')[1] || '').length, to = +target, from = shown[i];
     cancelAnimationFrame(tweens[i]);
-    if (from == null || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
+    if (reduce || explore || from == null || isNaN(to) || from === to) { el.textContent = target; shown[i] = to; return; }
     const t0 = performance.now(), dur = 550;
     const step = t => { const k = Math.min(1, (t - t0) / dur), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
       el.textContent = v.toFixed(dec); shown[i] = k < 1 ? v : to; if (k < 1) tweens[i] = requestAnimationFrame(step); };
@@ -83,37 +175,56 @@ LIB.mountStage = (host, sim) => {
   function draw() {
     const before = new Map([...svg.querySelectorAll('.mv')].map(e => [e, isOn(e)]));
     const b = sim.beats[beat], out = sim.render(st);
-    q('.caption').textContent = b.cap;
+    if(q('.caption').textContent!==b.cap) q('.caption').textContent = b.cap;
+    panel.hidden = explore || beat !== d.step-1;
+    reflection.hidden = explore || beat !== d.step;
+    const feedback = (choice ? 'You chose “'+choice+'”. ' : '')+d.why;
+    if (reflection.textContent !== feedback) reflection.textContent = feedback;
+    q('.jump').textContent = explore ? 'Resume '+(resume+1) : 'Explore';
+    q('.compare').hidden = !explore;
+    const handle = svg.querySelector('.handle');
+    const active = explore || (handle && handle.style.opacity !== '0' && handle.style.visibility !== 'hidden' && handle.getAttribute('visibility') !== 'hidden');
+    q('.decision').hidden = !active;
+    if (active) setRange();
+    current = d.label+' '+value(st.x)+' · '+sim.lever.name+' '+sim.lever.fmt(st.lever)+' · '+
+      sim.counters.map((c,i)=>c.label+' '+out.counts[i]).join(' · ')+' '+(out.total||'');
+    chartLabels();
+    q('.row').hidden = !out.show && !st.slider && !explore;
+    q('.row').setAttribute('aria-label',out.show?current:d.label);
+    q('.tally').hidden = !(out.show && out.total);
     counters.forEach((c, i) => { c.classList.toggle('off', !out.show); count(i, out.counts[i]); });
     q('.lever').classList.toggle('off', !(st.slider || explore)); inp.disabled = !(st.slider || explore); inp.value = st.lever;
     q('.levval').textContent = sim.lever.fmt(st.lever);
-    const ta = q('.tally'); ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
+    const ta = q('.tally'); if(ta.textContent!==(out.total||'')) ta.textContent = out.total || ''; ta.classList.toggle('off', !(out.show && out.total));
     box.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
-    q('.back').disabled = beat === 0; q('.next').disabled = beat === sim.beats.length - 1;
+    q('.back').disabled = beat === 0;
+    if (!timer) q('.play').textContent = explore ? '↻ replay' : '▶ play';
+    q('.next').textContent = !panel.hidden ? 'skip ▶' : 'next ▶'; q('.next').disabled = beat === sim.beats.length - 1;
     q('.mode').textContent = explore ? 'explore' : `${beat + 1} / ${sim.beats.length}`;
     if (problems.length) q('.caption').textContent = 'this simulation breaks the one-change rule: ' + problems.join('; ');
     if (!dragging) reveal(before);
   }
   // autoplay waits for the motion to settle, then for the caption to be read
   const dwell = () => 1400 + 55 * sim.beats[beat].cap.length;
-  function stop() { clearTimeout(timer); timer = null; q('.play').textContent = '▶ play'; }
+  function stop() { clearTimeout(timer); timer = null; q('.play').textContent = beat===lastStep ? '↻ replay' : '▶ play'; }
   function play() { if (timer) return stop(); if (beat === sim.beats.length - 1) go(0);
     q('.play').textContent = '❚❚ pause';
-    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); timer = setTimeout(tick, dwell()); };
+    const tick = () => { if (beat >= sim.beats.length - 1) return stop(); go(beat + 1); if (!panel.hidden || explore) return stop(); timer = setTimeout(tick, dwell()); };
     timer = setTimeout(tick, dwell()); }
 
-  svg.addEventListener('pointerdown', e => { if (!e.target.closest('.handle')) return;
-    dragging = true; svg.classList.add('dragging'); svg.setPointerCapture(e.pointerId); stop(); explore = true; e.preventDefault(); });
+  svg.addEventListener('pointerdown', e => { if (q('.decision').hidden || !e.target.closest('.handle')) return;
+    dragging = e.target.closest('.handle'); svg.classList.add('dragging'); svg.setPointerCapture(e.pointerId); stop(); e.preventDefault(); });
   svg.addEventListener('pointermove', e => { if (!dragging) return;
     const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    st.x = sim.track.fromX(clamp(p.x, sim.track.x0, sim.track.x1)); draw(); });
+    adjust('x',sim.track.fromX(clamp(dragging.trackX ? dragging.trackX(p.x) : p.x, sim.track.x0, sim.track.x1))); });
   const endDrag = () => { dragging = false; svg.classList.remove('dragging'); };
   svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
-  inp.addEventListener('input', () => { stop(); explore = true; st.lever = +inp.value; draw(); });   // touching the slider, like dragging, hands control to the reader
+  inp.addEventListener('input', () => { adjust('lever',+inp.value); });   // touching the slider, like dragging, hands control to the reader
   q('.back').onclick = () => { stop(); go(beat - 1); };
   q('.next').onclick = () => { stop(); go(beat + 1); };
-  q('.play').onclick = play;
-  const onKey = e => { if (e.target.tagName === 'INPUT') return;
+  q('.play').onclick = () => { focusStage(); play(); };
+  q('.controls').addEventListener('click',e=>{ if (e.target.closest('button') && beat===1) focusStage(); });
+  const onKey = e => { if (e.target.closest('input,textarea,select,summary,a,[contenteditable=true]') || e.metaKey || e.altKey || e.ctrlKey) return;
     if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); }
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(); } };
   document.addEventListener('keydown', onKey);

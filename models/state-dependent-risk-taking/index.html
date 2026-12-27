@@ -37,7 +37,7 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>:root[data-theme="dark"]{--wine:#EEA1BF;--rust:#FFA584;--olive:#D3D589;--malachite:#99D4AB;--petrol:#86D3D9;--ultramarine:#AEC5F2;--indigo:#C5B6EF}</style></head>
 <body>
 <style>
 .sitehead{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -126,7 +126,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
   </div>
   <p id="cap" aria-live="polite"></p>
   <div class="ctl">
-    <button id="back">◀ back</button><button id="play">▶ play</button><button id="next">next ▶</button>
+    <button id="back">◀ back</button><button id="play">▶ play</button><button id="next">next ▶</button><button id="explore">Explore</button>
     <div class="pips" id="pips"></div><span id="mode"></span>
   </div>
 </section>
@@ -155,6 +155,11 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 </main>
 
 <style>
+#m-lin,#m-q,#m-qa,#m-qb,#m-dv{overflow-wrap:anywhere}
+#stage #explore{background:var(--cta-bg);color:var(--cta-ink)}
+#stage .pip.on{background:var(--saffron)}
+#knobs input[type=range]{accent-color:var(--link)}
+#knobs .kn:focus-within {outline:2px solid var(--saffron);outline-offset:4px}
 #knobs{max-width:1240px;margin:18px auto 0;padding:0 24px}
 #knobs .card{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 22px;transition:opacity .4s}
 #knobs.locked .card{opacity:.55}
@@ -189,9 +194,11 @@ const SR = (() => {
   const r = (P, x) => wr(P, x) - En(P, x);                 // (1.3)
   const clamped = P => [0, 1].some(x => P.p0 + P.p1 * x < -1e-12 || P.p0 + P.p1 * x > 1 + 1e-12);
   // the four routes of (1.4) at state x; dp/dx is 0 wherever p is held at 0 or 1
-  const routes = (P, x) => { const raw = P.p0 + P.p1 * x, dp = raw < 0 || raw > 1 ? 0 : P.p1, pv = p(P, x);
+  const routes = (P, x) => { const raw = P.p0 + P.p1 * x, dp = raw < 0 || raw > 1 || (x===0 && raw===0 && P.p1<0) || (x===1 && raw===1 && P.p1<0) || (x===1 && raw===0 && P.p1>0) ? 0 : P.p1, pv = p(P, x);
     const prob = (Es(P, x) - Ef(P, x)) * dp, gain = pv * P.s1, buffer = (1 - pv) * P.f1, traj = -P.n1;
-    return {prob, gain, buffer, traj, total: prob + gain + buffer + traj}; };
+    const total = prob + gain + buffer + traj, flat = gain + buffer + traj;
+    const corner = x>0 && x<1 && Math.abs(prob)>1e-10 && (Math.abs(raw)<1e-10 || Math.abs(raw-1)<1e-10);
+    return {prob, gain, buffer, traj, total, corner, left: P.p1>0 ? total : flat, right: P.p1>0 ? flat : total}; };
   // (1.6): r = a x^2 + b x + c
   const quad = P => ({a: P.p1 * (P.s1 - P.f1),
     b: P.p0 * (P.s1 - P.f1) + P.p1 * (P.s0 - P.f0) - (P.n1 - P.f1),
@@ -255,8 +262,8 @@ if (typeof module !== 'undefined') Object.assign(module.exports, {INIT, BEATS, P
 // colours are read from the site theme and re-read when the light/dark toggle fires 'themechange'
 let COL, LN;
 function readCol() { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
-  COL = {A: g('--chart-a'), B: g('--chart-b'), DARK: g('--ink'), MID: g('--muted'), LIGHT: g('--line'), RULE: g('--rule'), CARD: g('--card'), SEL: g('--pole-a'), SELA: document.documentElement.dataset.theme === 'dark' ? .2 : .5};
-  LN = {s: [COL.DARK, 2, [2, 4]], f: [COL.MID, 2.5, [7, 5]], wr: [COL.A, 4, []], n: [COL.B, 4, []]}; }
+  COL = {SUCCESS:g('--malachite'),FAIL:g('--wine'),GAIN:g('--ultramarine'),BUFFER:g('--olive'),A: g('--chart-a'), B: g('--chart-b'), DARK: g('--ink'), MID: g('--muted'), LIGHT: g('--line'), RULE: g('--rule'), CARD: g('--card'), SEL: g('--pole-a'), SELA: document.documentElement.dataset.theme === 'dark' ? .2 : .5};
+  LN = {s: [document.documentElement.dataset.theme==='dark'?COL.DARK:COL.SUCCESS, 2, [2, 4]], f: [document.documentElement.dataset.theme==='dark'?COL.MID:COL.FAIL, 2.5, [7, 5]], wr: [COL.A, 4, []], n: [COL.B, 4, []]}; }
 readCol();
 const $ = s => document.querySelector(s);
 const f2 = v => (Math.abs(v) < 5e-3 ? 0 : +v).toFixed(2), sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
@@ -351,6 +358,7 @@ function drawWho() {
 }
 
 // ---- the readout and the four routes at the marked state
+const slopes = R => 'At the probability limit the slope changes. Left '+sg(R.left)+' · right '+sg(R.right)+'.';
 function drawSide() {
   const x = st.x, pv = SR.p(st, x), w = SR.wr(st, x), n = SR.En(st, x), rr = w - n, R = SR.routes(st, x);
   const max = Math.max(1, ...['prob', 'gain', 'buffer', 'traj', 'total'].map(k => Math.abs(R[k])));
@@ -362,16 +370,21 @@ function drawSide() {
     <span>if it fails, E<sub>f</sub></span><span>${f2(SR.Ef(st, x))}</span><span>taking it, w<sub>r</sub></span><span>${f2(w)}</span>
     <span>avoiding it, w<sub>n</sub></span><span>${f2(n)}</span><span>benefit of risk, r</span><span>${sg(rr)}</span>
     <span class="act">${rr > 1e-9 ? 'takes the risk' : rr < -1e-9 ? 'avoids the risk' : 'indifferent'}</span></div>
-    <h3>Four routes: how r changes with state (1.4)</h3>
+    ${R.corner ? '<h3>One-sided slopes</h3><p>'+slopes(R)+'</p>' : `<h3>Four routes (1.4)</h3>
     ${row('probability of success', R.prob, COL.A)}
-    ${row('gain on success', R.gain, COL.DARK)}
-    ${row('buffer against failure', R.buffer, COL.MID)}
+    ${row('gain on success', R.gain, document.documentElement.dataset.theme==='dark'?COL.DARK:COL.GAIN)}
+    ${row('buffer against failure', R.buffer, document.documentElement.dataset.theme==='dark'?COL.MID:COL.BUFFER)}
     ${row('safe trajectory', R.traj, COL.B)}
-    ${row('total, ∂r/∂x', R.total, COL.DARK, 'tot')}`;
+    ${row('total, ∂r/∂x', R.total, COL.DARK, 'tot')}`}`;
 }
 
 // ---- the math, with live values
-const K = (id, tex) => katex.render(tex, $(id), {throwOnError: false, displayMode: false});
+const K = (id, tex) => {
+  if (window.katex) return window.katex.render(tex, $(id), {throwOnError:false,displayMode:false});
+  $(id).textContent = tex.replace(/\\(?:begin|end)\{aligned\}|&/g,'').replace(/\\\\/g,' · ')
+    .replace(/\\frac\{\\partial (\w+)\}\{\\partial x\}/g,'d$1/dx').replace(/\\partial/g,'∂')
+    .replace(/\\(?:text|qquad|quad|,|;)|[{}]/g,' ');
+};
 const lin = (a, b) => `${num(a)} ${b < 0 ? '-' : '+'} ${num(Math.abs(b))}x`;
 function drawMath() {
   const P = st, x = P.x;
@@ -383,6 +396,7 @@ function drawMath() {
   K('#m-d', String.raw`\frac{\partial r}{\partial x} = (E_s-E_f)\frac{\partial p}{\partial x} + p\frac{\partial E_s}{\partial x} + (1-p)\frac{\partial E_f}{\partial x} - \frac{\partial E_n}{\partial x}`);
   const R = SR.routes(P, x);
   K('#m-dv', String.raw`= ${f2(R.prob)} + ${f2(R.gain)} + ${f2(R.buffer)} - ${f2(-R.traj)} = ${f2(R.total)}`);
+  if (R.corner) $('#m-dv').textContent = slopes(R);
   const q = SR.quad(P);
   K('#m-q', String.raw`r = ax^2 + bx + c`);
   K('#m-qa', String.raw`a = p_1(s_1-f_1) = ${f2(q.a)}`);
@@ -390,6 +404,18 @@ function drawMath() {
   K('#m-qc', String.raw`c = p_0(s_0-f_0) - (n_0-f_0) = ${f2(q.c)}`);
   $('#m-qn').textContent = Math.abs(q.a) < 1e-9 ? 'a = 0: r is a straight line, so risk-taking is by those in good state only, poor state only, everyone or no one.'
     : q.a < 0 ? 'a < 0: r bends downward, which allows risk-taking by intermediates only.' : 'a > 0: r bends upward, which allows risk-taking by the extremes only.';
+  const clipped = SR.clamped(P);
+  $('.blk[data-l="5"] h3').textContent = clipped ? 'Two probability regions' : 'The linear model as a quadratic in state (1.6)';
+  if (clipped) {
+    const ceiling = P.p1>0, edge = ((ceiling?1:0)-P.p0)/P.p1;
+    const a = (ceiling?P.s0:P.f0)-P.n0, b = (ceiling?P.s1:P.f1)-P.n1;
+    $('#m-lin').textContent = 'p = clamp('+lin(P.p0,P.p1)+', 0, 1) · success '+lin(P.s0,P.s1)+' · failure '+lin(P.f0,P.f1)+' · safe '+lin(P.n0,P.n1);
+    $('#m-q').textContent = 'Probability reaches '+(ceiling?1:0)+' at x ≈ '+edge.toFixed(4)+'.';
+    $('#m-qa').textContent = edge>0 ? 'Before the limit, r = '+f2(q.a)+'x² '+sg(q.b)+'x '+sg(q.c) : '';
+    $('#m-qb').textContent = 'After the limit, r = '+lin(a,b);
+    $('#m-qc').textContent = '';
+    $('#m-qn').textContent = 'Past the limit, state can still change the payoffs. The probability contribution drops to zero.';
+  }
   document.querySelectorAll('.blk').forEach(b => { const l = +b.dataset.l;
     b.classList.toggle('later', !explore && st.layer < l); b.classList.toggle('now', !explore && st.layer === l); });
   const box = $('#math'), now = box.querySelector('.blk.now');
@@ -429,6 +455,8 @@ function draw() {
   $('#cap').textContent = problems.length ? 'This walkthrough breaks the one-change rule: ' + problems.join('; ') : BEATS[beat].cap;
   document.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
   $('#back').disabled = beat === 0; $('#next').disabled = beat === BEATS.length - 1;
+  $('#explore').textContent=explore?'Resume walkthrough':'Explore';
+  if(explore) $('#cap').textContent='Try Figure 1e. Who gains from risk in the middle? Raise the baseline chance of success and watch the shaded region move.';
   $('#mode').textContent = explore ? 'explore' : `${beat + 1} / ${BEATS.length}`;
 }
 function go(i) { beat = Math.max(0, Math.min(BEATS.length - 1, i)); st = stateAt(beat); explore = !!BEATS[beat].explore; if (explore) st.layer = 5; preset = ''; draw(); }
@@ -439,6 +467,8 @@ function play() { if (timer) return stop(); if (beat === BEATS.length - 1) go(0)
   timer = setTimeout(tick, dwell()); }
 $('#back').onclick = () => { stop(); go(beat - 1); };
 $('#next').onclick = () => { stop(); go(beat + 1); };
+let resumeAt=0;
+$('#explore').onclick=()=>{stop();if(explore) go(resumeAt);else{resumeAt=beat;go(BEATS.length-1)}};
 $('#play').onclick = play;
 document.addEventListener('keydown', e => { if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
   if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });

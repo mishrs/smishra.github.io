@@ -11,21 +11,22 @@ LIB.sims['noise-and-bias'] = () => {
     const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / N); return {m, off: m - TRUE, sd}; };
   let E = {};
   return {
-    counters: [{label: 'steady offset', sub: 'grams, the same every day', col: COL.CORAL},
+    counters: [{label: 'absolute sample offset', sub: 'grams from 1000 on average', col: COL.CORAL},
       {label: 'day-to-day scatter', sub: 'grams, typical spread', col: COL.BLUE}],
-    lever: {name: 'how much the scale scatters', min: 4, max: 50, step: 2, fmt: v => '±' + v + ' g'},
+    lever: {name: 'how much the scale scatters', min: 4, max: 50, step: 1, fmt: v => '±' + v + ' g'},
     init: {x: 0, lever: 25, show: false, target: false, mean: false, ctl: false, bench: false, slider: false},
     track: {x0: cx(-20), x1: cx(80), toX: s => cx(s.x), fromX: px => Math.round(clamp(cx.inv(px), -20, 80))},
+    decision: {"key": "Left · too light. Right · too heavy. The bag weighs 1,000 g.", "step": 4, "label": "Correction g", "ask": "After subtracting the known 40 g bias, will this month average exactly 1000 g?", "choices": ["Exactly", "Not necessarily"], "why": "The daily errors still average about 2 g above zero this month. The fixed bias is gone."},
     beats: [
       {set: {show: true}, cap: 'You weigh the same kilogram bag of flour every morning for a month. Each dot is one morning\'s reading.'},
       {set: {target: true}, cap: 'The bag weighs exactly 1000 g. Every reading misses it.'},
-      {set: {mean: true}, cap: 'Two different things go wrong: the readings centre 40 g too high (offset), and they wander from day to day (scatter).'},
+      {set: {mean: true}, cap: "The scale adds 40 g every day. In this month the errors average another 2 g, so the observed offset is 42 g."},
       {set: {ctl: true}, cap: 'You can correct the scale by subtracting a fixed amount from every reading.'},
       {set: {bench: true}, cap: 'Subtracting the offset is the best a fixed correction can do: it removes the bias and leaves the noise.'},
-      {set: {x: 40}, cap: 'Subtract 40 g: the offset is gone, and the scatter is untouched. No correction can remove it.'},
+      {set: {x: 40}, cap: "Removing the fixed 40 g leaves 2 g of sample offset. The daily scatter is unchanged."},
       {set: {slider: true}, cap: 'Scatter is fixed only by a steadier scale. What if the scale scattered less? Try the slider.'},
       {set: {lever: 6}, cap: 'A steadier scale: now the readings sit close to the truth. Average squared error is offset squared plus scatter squared.'},
-      {explore: true, cap: 'Your turn: drag the correction and the slider.'}],
+      {explore: true, cap: "Try to remove scatter with a fixed correction. Now change the scale’s precision."}],
     build(svg) {
       E.axis = K.axisX(svg, {x0: xg(880), x1: xg(1120), y: AX, ticks: [900, 950, 1000, 1050, 1100].map(v => [xg(v), v + ' g'])});
       E.target = K.vline(svg, {y0: 104, y1: AX, label: 'the real weight', labelY: 96});

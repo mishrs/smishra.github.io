@@ -21,17 +21,19 @@ LIB.sims['optimal-stopping'] = () => {
     lever: {name: 'apartments you will see', min: 5, max: 20, step: 1, fmt: v => v + ' apartments'},
     init: {x: 1, lever: 10, show: false, ctl: false, reveal: false, bench: false, slider: false},
     track: {x0: RX0, x1: RX1, toX: s => RX0 + (RX1 - RX0) * s.x / (s.lever - 1), fromX: px => Math.round(clamp((px - RX0) / (RX1 - RX0), 0, 1) * (lastN - 1))},
+    decision: {"key": "Each row is one hunt. Taller bars mean better apartments.", "step": 3, "label": "Apartments to skip", "ask": "Ten places, random order, no return. How many would you use only to learn the market?", "choices": ["Three", "Seven"], "why": "Three gives the highest long-run chance here. Skipping seven often lets the winner slip away."},
     beats: [
       {set: {show: true}, cap: 'Apartment hunting: you\'ll see ten, in random order, and each must be taken or lost on the spot. Each row is one hunt; taller bars are better places.'},
-      {set: {ctl: true}, cap: 'Your rule: look at the first few without taking any, then take the first one better than all of those. Purple marks what you took.'},
-      {set: {reveal: true}, cap: 'Pink rings mark the best of each ten. Looking at only one, you jump too soon and usually miss it.'},
+      {set: {ctl: true}, cap: "You know the number of places, see only relative ranks and cannot go back. Skip a few, then take the next record. Only the very best wins."},
+      {set: {reveal: true}, cap: 'Wine rings mark the best of each ten. Looking at only one, you jump too soon and usually miss it.'},
       {set: {x: 7}, cap: 'Look at seven: the best one has often already gone by while you were looking.'},
-      {set: {bench: true}, cap: 'Mathematicians call this the secretary problem, and the answer is to look at about 37% of them, then leap. No rule finds the best more often.'},
+      {set: {bench: true}, cap: "With ten apartments skip three. The familiar 37% rule is a guide for large pools. Compare the exact probability with thirty actual hunts."},
       {set: {x: 'best'}, cap: 'Even the best rule finds the very best only about four hunts in ten. It wins by losing in the least bad way.'},
       {set: {slider: true}, cap: 'What if you had more apartments to see? Try the slider.'},
       {set: {lever: 20}, cap: 'With twenty to see, look at about seven first. The share stays near 37%.'},
       {set: {x: 'best'}, cap: 'Move to the new best. The rule assumes a known number of options, random order, no going back, and only the very best counts.'},
-      {explore: true, cap: 'Your turn: drag how many you only look at, and the slider.'}],
+      {explore: true, cap: "With 20 places compare seven and ten. Does the long-run winner also win these thirty hunts?"}],
+    normalize(s) { s.x = clamp(s.x,0,s.lever-1); },
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); s.x = clamp(s.x, 0, s.lever - 1); },
     probe: s => ({...tally(s.lever, s.x), best: best(s.lever), p: pBest(s.lever, s.x)}),
     build(svg) {
@@ -55,6 +57,6 @@ LIB.sims['optimal-stopping'] = () => {
       K.show([E.axis, E.knob], s.ctl); LIB.moveTo(E.knob, kx(k), 0); K.set(E.knob, k + ' of ' + n);
       LIB.moveTo(E.bench, kx(best(n)), 0); K.show(E.bench, s.bench);
       const t = tally(n, k);
-      return {counts: [t.early, t.passed], show: s.reveal, total: `best found in ${H - t.early - t.passed} of ${H} hunts`};
+      return {counts: [t.early, t.passed], show: s.reveal, total: `${(100*pBest(n,k)).toFixed(1)}% long-run chance · best found in ${H - t.early - t.passed} of ${H} hunts`};
     }};
 };

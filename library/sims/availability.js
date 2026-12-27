@@ -19,15 +19,16 @@ LIB.sims['availability'] = () => {
     lever: {name: 'how much more vivid the vivid ones are', min: 0.5, max: 4, step: 0.25, fmt: v => '×' + v},
     init: {x: 0, lever: 2, show: false, diag: false, ctl: false, bench: false, slider: false},
     track: {x0: wx(0), x1: wx(2), toX: s => wx(s.x), fromX: px => Math.round(clamp(wx.inv(px), 0, 2) * 20) / 20},
+    decision: {"key": "Right means more frequent. Higher means more memorable.", "step": 3, "label": "Vividness weight", "ask": "If sharks get more airtime, does the actual risk change here?", "choices": ["Yes", "No"], "why": "The frequencies stay fixed. Only the weight memory gives a vivid event changes."},
     beats: [
-      {set: {show: true}, cap: 'Twelve risks. Across: how often each really happens. Up: how often it feels like it happens.'},
+      {set: {show: true}, cap: "Each dot is a risk. These example frequencies are invented to isolate what vivid memories do to our judgments."},
       {set: {diag: true}, cap: 'On this diagonal, a risk feels exactly as common as it is.'},
       {set: {ctl: true}, cap: 'Memory does not sample cases at random: it brings back the ones that mattered most. This sets how much vividness weighs.'},
       {set: {x: 1}, cap: 'Weigh vividness fully: plane crashes and sharks swell, falls at home and heart disease shrink.'},
       {set: {bench: true}, cap: 'For judging how often something happens, vividness should weigh nothing. The availability heuristic lets it weigh in.'},
       {set: {slider: true}, cap: 'What if the vivid risks were more vivid still? Try the slider.'},
-      {set: {lever: 3.5}, cap: 'The more vivid the vivid ones, the further judgments stray. Recalling what matters is useful for acting, and costly for counting.'},
-      {explore: true, cap: 'Your turn: drag the vividness weight and the slider.'}],
+      {set: {lever: 3.5}, cap: "Watch how far the dots move. The same five risks can clear the doubling threshold even as the size of their errors grows."},
+      {explore: true, cap: "Make a shark attack look twice as common. Which quiet risks shrink?"}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.axes = K.group(svg);
@@ -58,6 +59,6 @@ LIB.sims['availability'] = () => {
       K.show([E.waxis, E.knob], s.ctl); LIB.moveTo(E.knob, wx(s.x), 0); K.set(E.knob, s.x.toFixed(2));
       LIB.moveTo(E.bench, wx(0), 0); K.show(E.bench, s.bench);
       const t = tally(s.x, s.lever);
-      return {counts: [t.over, t.under], show: s.ctl, total: ''};
+      return {counts: [t.over, t.under], show: s.ctl, total: `Shark attack · judged ${Math.pow(10,judged(R[1],s.x,s.lever)-R[1][1]).toFixed(1)}× its example frequency`};
     }};
 };

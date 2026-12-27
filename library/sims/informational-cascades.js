@@ -1,5 +1,5 @@
 'use strict';
-// informational cascades (Bikhchandani, Hirshleifer & Welch 1992): two food stalls, one better (mint). Twenty people choose in turn; each
+// informational cascades (Bikhchandani, Hirshleifer & Welch 1992): two food stalls, one better (green). Twenty people choose in turn; each
 // gets a private hint that is right with chance p (lever) and sees the earlier choices. Everyone follows their hint until one stall leads
 // by k, then copies the line (drag k). For each person, copying at a lead of two is right (BHW); the line then stops carrying news.
 // Counted over forty evenings: people who copied a wrong line, and people whose hint led them away from a line that was right
@@ -22,8 +22,9 @@ LIB.sims['informational-cascades'] = () => {
     lever: {name: 'how good each person\'s hint is', min: 0.55, max: 0.9, step: 0.05, fmt: v => 'right ' + Math.round(v * 100) + '% of the time'},
     init: {x: KMAX, lever: 0.65, show: false, ctl: false, bench: false, slider: false},
     track: {x0: kx(1), x1: kx(KMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 1, KMAX))},
+    decision: {"key": "Each row is a queue. Read from the first chooser on the left.", "step": 2, "label": "Lead needed to copy", "ask": "If seven people follow the first two, do you have nine independent hints?", "choices": ["Nine", "Possibly only two"], "why": "After the lead becomes decisive, followers may reveal nothing about their own hints."},
     beats: [
-      {set: {show: true}, cap: 'Forty evenings at two food stalls; mint is the better one. Twenty people choose in turn, each with a private hint and a view of who went where.'},
+      {set: {show: true}, cap: 'Forty evenings at two food stalls; green is the better one. Twenty people choose in turn, each with a private hint and a view of who went where.'},
       {set: {ctl: true}, cap: 'This is the lead at which people stop trusting their hint and copy the line. Here everyone holds out for a lead of eight.'},
       {set: {x: 2}, cap: 'For any one person, copying once a stall leads by two is right: two people\'s hints outweigh your one.'},
       {set: {bench: true}, cap: 'But once everyone does that, the line freezes after a few people: an informational cascade. The rest copy, and their hints are never heard.'},
@@ -31,7 +32,7 @@ LIB.sims['informational-cascades'] = () => {
       {set: {x: 1}, cap: 'Copy any lead at all, and the first chooser decides the evening, right or wrong.'},
       {set: {slider: true}, cap: 'What if each person\'s hint were better? Try the slider.'},
       {set: {lever: 0.85}, cap: 'With better hints, lines go wrong less often, but they still stop carrying news once they freeze.'},
-      {explore: true, cap: 'Your turn: drag the lead people copy, and the slider.'}],
+      {explore: true, cap: "Find a queue that locks onto the wrong stall. What happens when private hints improve?"}],
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
       E.rows = eve.map(() => { const g = K.group(svg); const cells = []; for (let j = 0; j < Q; j++) cells.push(el('rect', {x: cx(j), y: 0, width: 21, height: 5, rx: 1}, g)); return {g, cells}; });

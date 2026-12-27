@@ -22,22 +22,23 @@ LIB.sims['multiple-comparisons'] = () => {
     lever: {name: 'how many charms you test', min: 20, max: 100, step: 10, fmt: v => v + ' charms'},
     init: {x: 1.96, lever: 20, show: false, line: false, reveal: false, bench: false, slider: false},
     track: {x0: xp(-3), x1: xp(6), toX: s => xp(s.x), fromX: px => clamp(xp.inv(px), -3, 6)},
+    decision: {"key": "Right means a larger apparent improvement on the exam.", "step": 3, "label": "Threshold z", "ask": "If you test 100 charms at the same cutoff, will flukes be easier to find?", "choices": ["Easier", "Harder"], "why": "Each useless charm gets another chance to cross the line. The chance of at least one fluke grows."},
     beats: [
       {set: {show: true}, cap: 'You test twenty lucky charms on your exam scores. Each dot is one charm: further right, a bigger boost.'},
       {set: {line: true}, cap: 'The usual rule calls a charm a hit past this line, where a useless charm lands one time in forty.'},
-      {set: {reveal: true}, cap: 'Now the truth: two charms really help, in pink. The rest do nothing, and one still crossed the line.'},
+      {set: {reveal: true}, cap: 'Now the truth: two charms really help, in wine. The rest do nothing, and one still crossed the line.'},
       {set: {slider: true}, cap: 'What if you tested many more charms? Try the slider.'},
       {set: {lever: 100}, cap: 'Test a hundred: more useless charms cross the line by chance alone, and the hits fill with flukes.'},
-      {set: {bench: true}, cap: 'Counting a fluke and a missed effect alike, the fewest mistakes now sit further out: a correction for multiple comparisons.'},
-      {set: {x: 'best'}, cap: 'The more you test, the higher the bar a hit must clear. The cost is that real but modest effects slip below it.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {set: {bench: true}, cap: "Knowing which charms work, we can minimize total mistakes in hindsight. A real study needs its error rule before the results arrive."},
+      {set: {x: 'best'}, cap: "False hits fall from three to zero. One real effect is missed either way. A higher bar can cost real discoveries in other samples."},
+      {explore: true, cap: "With 100 tests find a cutoff keeping the chance of any fluke below 5%. Which real effects survive?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     build(svg) {
       E.shade = LIB.el('rect', {class: 'mv', x: 0, y: 92, width: 0, height: AX - 92, fill: '#F7F1F4'}, svg);
       E.axis = K.axisX(svg, {x0: xp(-3), x1: xp(6), y: AX, ticks: [[xp(-3), 'worse'], [xp(0), 'no change'], [xp(6), 'much better']],
         title: 'how much the charm seemed to raise your score'});
       E.dots = K.dots(svg, MAX, 6.5);
-      E.bench = K.marker(svg, {y: AX + 52, label: 'fewest mistakes'});
+      E.bench = K.marker(svg, {y: AX + 52, label: 'hindsight minimum'});
       E.line = K.handle(svg, {y0: 96, y1: AX + 6, label: 'hit →', knobY: AX + 6});
     },
     render(s) {
@@ -50,6 +51,6 @@ LIB.sims['multiple-comparisons'] = () => {
       LIB.moveTo(E.bench, xp(best(s.lever)), 0); K.show(E.bench, s.bench);
       const t = tally(s.x, s.lever), p = 1 - Math.pow(1 - pAbove(s.x), s.lever - REAL.length);
       return {counts: [t.fa, t.miss], show: s.reveal,
-        total: `chance of at least one fluke: ${Math.round(p * 100)}%`};
+        total: `independent normal tests · chance of a fluke: ${Math.round(p * 100)}%`};
     }};
 };

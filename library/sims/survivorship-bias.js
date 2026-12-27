@@ -17,6 +17,7 @@ LIB.sims['survivorship-bias'] = () => {
     lever: {name: 'how much faster weak buildings come down', min: 0.005, max: 0.06, step: 0.005, fmt: v => (v * 100).toFixed(1) + '% a year at worst'},
     init: {x: 0, lever: 0.03, show: false, all: false, ctl: false, up: false, slider: false},
     track: {x0: yx(0), x1: yx(YMAX), toX: s => yx(s.x), fromX: px => Math.round(clamp(yx.inv(px), 0, YMAX) / 5) * 5},
+    decision: {"key": "Compare the original buildings with those still standing.", "step": 2, "label": "Years elapsed", "ask": "If only strong performers remain, does that prove the original group improved?", "choices": ["Yes", "No"], "why": "The average can rise because weak performers disappear, even if no individual improves."},
     beats: [
       {set: {show: true}, cap: 'Sixty houses built in the same decade. Each bar is how well one was built.'},
       {set: {all: true}, cap: 'The dashed line is their average quality: middling, as builders always were.'},
@@ -25,7 +26,7 @@ LIB.sims['survivorship-bias'] = () => {
       {set: {up: true}, cap: 'The survivors (solid line) are far better built than the decade\'s average. "They don\'t build them like they used to" is survivorship bias: they never did; the rest fell down.'},
       {set: {slider: true}, cap: 'What if weak and strong houses came down at closer rates? Try the slider.'},
       {set: {lever: 0.01}, cap: 'When weak and strong fall at closer rates, survivors are a fairer sample, and the gap shrinks.'},
-      {explore: true, cap: 'Your turn: drag the years and the slider.'}],
+      {explore: true, cap: "Start at year zero and advance a century. Compare survivors with everyone who started."}],
     probe: s => stats(s),
     build(svg) {
       E.base = el('line', {x1: 84, x2: bx(N), y1: by(0), y2: by(0), stroke: COL.LIGHT, 'stroke-width': 2}, svg);

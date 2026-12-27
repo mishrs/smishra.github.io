@@ -13,7 +13,8 @@ LIB.sims['probability-weighting'] = () => {
       {label: 'given up below the odds', sub: '$, on a near-sure $1000', col: COL.BLUE}],
     lever: {name: 'how strongly odds are bent', min: 0.3, max: 1, step: 0.05, fmt: v => v === 1 ? 'not at all' : 'γ = ' + v.toFixed(2)},
     init: {x: -2, lever: 0.65, show: false, diag: false, ctl: false, bench: false, slider: false},
-    track: {x0: lx(-3), x1: lx(0), toX: s => lx(s.x), fromX: px2 => Math.round(clamp(lx.inv(px2), -3, -0.0044) * 20) / 20},
+    track: {x0: lx(-3), x1: lx(0), toX: s => lx(s.x), fromX: px2 => Math.round(clamp(lx.inv(px2), -3, -0.0001) * 100) / 100},
+    decision: {"key": "Right · actual chance. Higher · decision weight.", "step": 2, "label": "Probability %", "ask": "At a 1% chance of $1,000, what is the average payout?", "choices": ["$10", "About $67"], "why": "The mean is $10. A decision weight near 6.7% makes the ticket feel much more valuable."},
     beats: [
       {set: {show: true}, cap: 'The curve is how much weight people give a chance when they choose: across, the real odds; up, the weight they act on.'},
       {set: {diag: true}, cap: 'On the diagonal, a chance counts for exactly what it is. The curve sits above it for rare events and below it for likely ones.'},
@@ -22,7 +23,7 @@ LIB.sims['probability-weighting'] = () => {
       {set: {bench: true}, cap: 'Where the probability-weighting curve crosses the diagonal, at about one in three, chances are weighted as they are.'},
       {set: {slider: true}, cap: 'What if odds were bent less? Try the slider.'},
       {set: {lever: 1}, cap: 'Without the bend, every chance counts for what it is, and both overpayments vanish. Buying insurance can still be sensible: it protects against a loss you cannot afford.'},
-      {explore: true, cap: 'Your turn: drag the odds and the slider.'}],
+      {explore: true, cap: "Straighten the weighting curve. Can protecting against a large loss still be worth paying for?"}],
     probe: s => { const p = Math.pow(10, s.x), ww = w(p, s.lever); return {p, w: ww, over: Math.max(0, ww - p) * PRIZE, under: Math.max(0, p - ww) * PRIZE, cross: cross(s.lever)}; },
     build(svg) {
       E.axes = K.group(svg);

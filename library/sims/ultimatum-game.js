@@ -16,15 +16,16 @@ LIB.sims['ultimatum-game'] = () => {
     lever: {name: 'how much being behind hurts', min: 0, max: 2, step: 0.1, fmt: v => 'α = ' + v.toFixed(1)},
     init: {x: 1, lever: 0.5, show: false, ctl: false, money: false, fair: false, slider: false},
     track: {x0: ox(0), x1: ox(10), toX: s => ox(s.x), fromX: px => Math.round(clamp(ox.inv(px), 0, 10))},
+    decision: {"key": "Offers run from $0 to $10. The line sets the least you accept.", "step": 2, "label": "Minimum accepted $", "ask": "Would you reject a $1 offer if rejecting leaves you with nothing?", "choices": ["Accept", "Reject"], "why": "Accepting wins on cash alone. Rejecting can make sense if the unequal split itself costs you enough."},
     beats: [
       {set: {show: true}, cap: 'The ultimatum game: forty times, someone splits a $20 refund with you. They propose; you accept, or you both get nothing. Each dot is one offer to you.'},
       {set: {ctl: true}, cap: 'Your rule: accept anything at or above this. Accepting any dollar is more than nothing.'},
       {set: {money: true}, cap: 'For money alone, the best minimum is one dollar: every rejection throws money away.'},
-      {set: {x: 6}, cap: 'Most people reject offers well below half. Demand $6, and you turn down a good deal of money.'},
+      {set: {x: 6}, cap: "Suppose unequal splits bother you enough to demand $6. How much cash would you turn down to enforce that minimum?"},
       {set: {fair: true}, cap: 'Inequity aversion explains it: being far behind hurts. With this much aversion, offers below $5 feel worse than nothing.'},
       {set: {slider: true}, cap: 'What if being behind hurt more? Try the slider.'},
       {set: {lever: 1.5}, cap: 'With stronger aversion, only near-even splits are worth taking. The gap between the two lines is a preference, not a miscalculation.'},
-      {explore: true, cap: 'Your turn: drag your minimum and the slider.'}],
+      {explore: true, cap: "Compare your minimum with the cash-only rule. What does refusing unfair offers cost?"}],
     probe: s => ({...tally(s.x, s.lever), fs: fs(s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: ox(0), x1: ox(10), y: RY, ticks: [0, 2, 4, 6, 8, 10].map(v => [ox(v), '$' + v]), title: 'offer to you (of $20)'});

@@ -14,21 +14,22 @@ LIB.sims['anchoring'] = () => {
   let E = {};
   return {
     counters: [{label: 'average miss', sub: '$ thousands, your estimates', col: COL.PINK},
-      {label: 'best possible miss', sub: '$ thousands, at the best adjustment', col: COL.BLUE}],
+      {label: 'miss at model weight', sub: '$ thousands, on these 30 houses', col: COL.BLUE}],
     lever: {name: 'how far asking prices stray from value', min: 10, max: 120, step: 5, fmt: v => '±$' + v + 'k'},
     init: {x: 0.15, lever: 50, show: false, ask: false, est: false, ctl: false, bench: false, slider: false},
     track: {x0: ax(0), x1: ax(1), toX: s => ax(s.x), fromX: px => Math.round(clamp(ax.inv(px), 0, 1) * 20) / 20},
+    decision: {"key": "Rings show value. Ticks show asking prices. Dots show estimates.", "step": 4, "label": "Adjustment %", "ask": "Which would you trust more if sellers began guessing wildly?", "choices": ["Asking price", "My own reading"], "why": "A noisier asking price deserves less weight when your own reading stays as reliable."},
     beats: [
       {set: {show: true}, cap: 'Thirty houses. Rings mark what each is really worth.'},
       {set: {ask: true}, cap: 'Ticks mark the asking prices. They stray from value, but they carry information about it.'},
       {set: {est: true}, cap: 'Dots are your estimates. You start at the asking price and adjust toward your own read of the house, but only a little.'},
       {set: {ctl: true}, cap: 'This sets how far you adjust away from the asking price.'},
       {set: {x: 1}, cap: 'Adjust all the way and ignore the asking price: you throw away what it tells you.'},
-      {set: {bench: true}, cap: 'The best adjustment weighs the asking price and your read by how reliable each is.'},
-      {set: {x: 'best'}, cap: 'Here the asking price is worth listening to. Anchoring is the pull beyond this point.'},
+      {set: {bench: true}, cap: "The model balances two independent sources of error. The marker gives its long-run weight. These 30 houses can favour a different weight."},
+      {set: {x: 'best'}, cap: "Here the model still uses the asking price. Giving it extra weight beyond that is anchoring."},
       {set: {slider: true}, cap: 'What if asking prices strayed further from value? Try the slider.'},
-      {set: {lever: 110}, cap: 'When asking prices stray far, they deserve less weight, and the same small adjustment now leaves you badly anchored.'},
-      {explore: true, cap: 'Your turn: drag the adjustment and the slider.'}],
+      {set: {lever: 110}, cap: "With noisier asking prices the marker moves right. Your adjustment is still 60%."},
+      {explore: true, cap: "Set scatter to $120k. Try 80% and 90%. Does the model weight win on these 30 houses?"}],
     resolve(s) { if (s.x === 'best') s.x = Math.round(kStar(s.lever) * 20) / 20; },
     probe: s => ({miss: miss(s.x, s.lever), best: miss(kStar(s.lever), s.lever), kStar: kStar(s.lever)}),
     build(svg) {
@@ -39,7 +40,7 @@ LIB.sims['anchoring'] = () => {
         const ring = el('circle', {r: 6.5, fill: 'none', stroke: COL.DARK, 'stroke-width': 1.5}, g);
         const dot = el('circle', {r: 5, fill: COL.PURPLE}, g); return {g, ln, tick, ring, dot}; });
       E.aaxis = K.axisX(svg, {x0: ax(0), x1: ax(1), y: RY, ticks: [[ax(0), 'asking price'], [ax(1), 'your read']], title: 'how far you adjust'});
-      E.bench = K.marker(svg, {y: RY - 30, label: 'best', up: false});
+      E.bench = K.marker(svg, {y: RY - 30, label: 'model', up: false});
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {

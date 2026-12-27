@@ -18,6 +18,7 @@ LIB.sims['regression-to-the-mean'] = () => {
     lever: {name: 'how much a round is luck', min: 0.1, max: 0.9, step: 0.05, fmt: v => Math.round(v * 100) + '% luck'},
     init: {x: -1, lever: 0.5, show: false, diag: false, ctl: false, means: false, bench: false, slider: false},
     track: {x0: px(-3), x1: px(1.5), toX: s => px(s.x), fromX: px2 => clamp(px.inv(px2), -3, 1.5)},
+    decision: {"key": "Right · first-round score. Higher · next-round score.", "step": 3, "label": "First-round cutoff", "ask": "A player rebounds after a terrible round. Did your pep talk cause it?", "choices": ["Yes", "Cannot tell"], "why": "Selecting unusually poor scores also selects bad luck. Some rebound is expected with no intervention."},
     beats: [
       {set: {show: true}, cap: 'Eighty friends play two rounds of mini golf. Each dot is one friend: first round across, next round up.'},
       {set: {diag: true}, cap: 'On this diagonal, the next round matches the first. Few friends sit on it.'},
@@ -27,7 +28,7 @@ LIB.sims['regression-to-the-mean'] = () => {
       {set: {x: -2}, cap: 'Pick only the very worst rounds: they bounce back even further. The worse the round, the more of it was bad luck.'},
       {set: {slider: true}, cap: 'What if a round were less about luck? Try the slider.'},
       {set: {lever: 0.15}, cap: 'Make rounds mostly skill: a bad round now predicts a bad next round, and the bounce shrinks.'},
-      {explore: true, cap: 'Your turn: drag the line and the slider.'}],
+      {explore: true, cap: "Make skill more important. Does an unusually bad first round still predict a bounce?"}],
     build(svg) {
       E.axes = K.group(svg);
       el('line', {x1: px(-3.2), x2: px(3.2), y1: py(-3.2), y2: py(-3.2), stroke: COL.LIGHT, 'stroke-width': 2}, E.axes);

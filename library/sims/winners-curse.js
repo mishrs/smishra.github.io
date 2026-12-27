@@ -20,6 +20,7 @@ LIB.sims['winners-curse'] = () => {
     lever: {name: 'how far estimates stray', min: 5, max: 40, step: 1, fmt: v => '±$' + v},
     init: {x: 0, lever: 20, show: false, ctl: false, bench: false, slider: false},
     track: {x0: sx(0), x1: sx(0.5), toX: s => sx(s.x), fromX: px => Math.round(clamp(sx.inv(px), 0, 0.5) * 100) / 100},
+    decision: {"key": "Jar values run from $40 to $160. Compare bids with the contents.", "step": 2, "label": "Bid reduction %", "ask": "You win the jar. What does that tell you about your estimate relative to the others?", "choices": ["Likely high", "Likely low"], "why": "Winning selects the most optimistic bid. Even accurate estimates on average can be high among wins."},
     beats: [
       {set: {show: true}, cap: 'A jar of coins at a fundraiser holds $100. Forty times, you and four others bid on it, each going by a guess; the others bid 20% under theirs. Each row is one auction; the ring is your bid.'},
       {set: {ctl: true}, cap: 'This sets how far below your estimate you bid. Bid your honest estimate and you win only when you guessed highest, usually too high.'},
@@ -29,7 +30,7 @@ LIB.sims['winners-curse'] = () => {
       {set: {slider: true}, cap: 'What if everyone\'s estimates strayed further? Try the slider.'},
       {set: {lever: 30}, cap: 'The noisier the estimates, the more the highest one overshoots, and the bigger the shade you need.'},
       {set: {x: 'best'}, cap: 'Move to the new best shade.'},
-      {explore: true, cap: 'Your turn: drag your shade and the slider.'}],
+      {explore: true, cap: "Cut the bid until profit turns positive. How many wins did you give up?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
@@ -49,6 +50,6 @@ LIB.sims['winners-curse'] = () => {
       K.show([E.saxis, E.knob], s.ctl); LIB.moveTo(E.knob, sx(s.x), 0); K.set(E.knob, Math.round(s.x * 100) + '%');
       LIB.moveTo(E.bench, sx(best(s.lever)), 0); K.show(E.bench, s.bench);
       const t = tally(s.x, s.lever);
-      return {counts: [t.loss, t.missed], show: s.ctl, total: `won ${t.wins}, profit $${Math.round(t.profit)}`};
+      return {counts: [t.loss, t.missed], show: s.ctl, total: `won ${t.wins}, profit ${t.profit<0?"−":""}$${Math.abs(Math.round(t.profit))}`};
     }};
 };

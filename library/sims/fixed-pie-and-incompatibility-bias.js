@@ -22,9 +22,10 @@ LIB.sims['fixed-pie-and-incompatibility-bias'] = () => {
     lever: {name: 'how far their priorities sit from yours', min: 0.1, max: 0.6, step: 0.05, fmt: v => '± ' + v.toFixed(2)},
     init: {x: 0, lever: 0.35, show: false, kind: false, zone: false, ctl: false, bench: false, slider: false},
     track: {x0: mx(0), x1: mx(1), toX: s => mx(s.x), fromX: p => Math.round(clamp(mx.inv(p), 0, 1) * 20) / 20},
+    decision: {"key": "Right · more important to you. Higher · more important to them.", "step": 2, "label": "Assumed similarity %", "ask": "Does wanting different things always mean a harder negotiation?", "choices": ["Yes", "No"], "why": "Different priorities let each side give up something inexpensive to gain something valuable."},
     beats: [
       {set: {show: true}, cap: 'Forty issues from your lease talks: rent, parking, pets, painting, lease length. Each dot is one issue: across, how much it matters to you; up, how much it matters to the other side.'},
-      {set: {kind: true}, cap: 'Mint issues are ones you both want the same outcome on. Grey ones pull in opposite directions.'},
+      {set: {kind: true}, cap: 'Green issues are ones you both want the same outcome on. Grey ones pull in opposite directions.'},
       {set: {zone: true}, cap: 'In the shaded zones your priorities differ enough to trade: give on what matters little to you, get what matters a lot.'},
       {set: {ctl: true}, cap: 'This sets how far you assume their priorities mirror yours. Here you see them as they are.'},
       {set: {x: 0.8}, cap: 'Assume the pie is fixed: their priorities look like yours, the dots slide onto the diagonal, trades vanish from view, and shared interests look like fights.'},
@@ -32,7 +33,7 @@ LIB.sims['fixed-pie-and-incompatibility-bias'] = () => {
       {set: {x: 0.3}, cap: 'Even partly mirroring their priorities hides trades and turns some shared interests into fights.'},
       {set: {slider: true}, cap: 'What if their priorities differed more from yours? Try the slider.'},
       {set: {lever: 0.55}, cap: 'When priorities really differ more, there are more trades to find, and seeing their priorities as they are is worth more.'},
-      {explore: true, cap: 'Your turn: drag how far you assume they mirror you, and the slider.'}],
+      {explore: true, cap: "Compare what you think the landlord values with their real priorities. Count hidden trades."}],
     probe: s => tally(s.x, s.lever),
     build(svg) {
       E.zones = K.group(svg);

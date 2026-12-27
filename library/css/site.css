@@ -11,7 +11,7 @@ footer.sitefoot { margin-top: 0; padding: 1.25rem 0 2.5rem; font-size: .9rem; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--dark); }
 /* simulations and sketches are drawn in the light palette, so in the dark theme they sit on a light panel */
-[data-theme="dark"] svg.stage, [data-theme="dark"] .thumb { background: #FFFFFF; border-radius: 8px; }
+[data-theme="dark"] svg.stage, [data-theme="dark"] .thumb { background: var(--porcelain); border-radius: 8px; }
 .chip.on { color: var(--sel-ink) !important; background: var(--sel-bg) !important; border-color: var(--sel-bg) !important; }
 a { color: inherit; }
 #main a, #main a:hover { text-decoration: none; }
@@ -104,4 +104,70 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
   .lever.off { display: none; }
   .caption { font-size: 16.5px; }
   .placeholder { flex-direction: column; align-items: flex-start; }
+}
+
+/* The decision stays beside its evidence. */
+.onpage .libintro { display:none }
+.onpage #main { padding-top:10px }
+.onpage .ptitle { font-size:clamp(21px,3vw,28px); line-height:1.2; margin-top:6px }
+.stagebox { scroll-margin-top:10px }
+.stagebox [hidden] { display:none!important }
+.stagebox .controls { margin:0 0 10px; gap:6px; border-block:1px solid var(--line); padding:7px 0 }
+.stagebox button:not(.pip) { min-height:38px; font-size:14px }
+.stagebox .next,.stagebox .answer:hover { background:var(--ink); color:var(--paper) }
+.stagebox .pip { width:20px;height:32px;background:radial-gradient(circle,var(--light) 4px,transparent 5px) }
+.stagebox .pip.on { background:radial-gradient(circle,var(--ink) 5px,transparent 6px) }
+.stagebox .pips { gap:0 }
+.stagebox .caption { min-height:0; margin:8px 0 }
+.stagebox .pausepoint,.stagebox .reflection,.stagebox .compare p:not(:empty) { background:color-mix(in srgb,var(--ink) 5%,var(--paper)); padding:12px 15px; border-left:3px solid var(--saffron); font-size:16px; line-height:1.4; margin:10px 0 }
+.pausepoint button { margin:8px 8px 0 0 }
+.stagebox .diagram { overflow:auto; scrollbar-width:thin }
+.stagebox .diagram.large svg.stage { min-width:1030px }
+.stagebox svg.stage { touch-action:pan-y pinch-zoom }
+.stagebox svg.stage .handle { touch-action:none }
+.charttools { display:flex; align-items:baseline; gap:16px; font-size:14px; color:var(--mid) }
+.charttools summary { cursor:pointer }
+.charttools .zoom { padding:0; border:none; background:none; white-space:nowrap; color:inherit; text-decoration:underline; text-underline-offset:3px }
+.stagebox .decision { display:block; border-block:1px solid var(--line); font-size:16px; padding:6px 0 }
+.decision b { float:right; font-variant-numeric:tabular-nums }
+.stagebox input { display:block; width:100%; height:32px; margin:0; accent-color:var(--ink) }
+.stagebox .decision input { accent-color:var(--indigo) }
+.stagebox .row { gap:12px }
+.stagebox .counter .csub {font-size:14px}
+.stagebox .compare {margin-top:12px}
+.stagebox .compare p {max-width:none}
+.stagebox button:focus-visible,.stagebox input:focus-visible {outline:3px solid var(--focus); outline-offset:2px}
+@media(max-width:760px){
+.stagebox .pips {display:none}
+.stagebox .controls {gap:4px}
+.stagebox .controls button:not(.pip) { padding:5px 8px; font-size:14px; min-height:42px }
+.stagebox .mode {font-size:12px}
+.stagebox .row {grid-template-columns:1fr 1fr}
+.stagebox .lever {grid-column:1/-1}
+.stagebox .lever.off {display:none}
+.stagebox .counter {padding-left:8px}
+.stagebox .counter b {font-size:24px}
+.stagebox .counter .csub,.stagebox .counter .clab {font-size:14px}
+}
+
+.stagebox .reading {font-size:15px;line-height:1.35;color:var(--muted);padding-top:4px}
+.stagebox svg.stage {background:var(--porcelain);border-radius:8px}
+.stagebox .handle circle {stroke:var(--saffron);stroke-width:4px}
+.stagebox .decision input{accent-color:var(--indigo)}
+.stagebox .lever input{accent-color:var(--petrol)}
+.stagebox .controls .next,.stagebox .pin {background:var(--cta-bg);border-color:var(--cta-bg);color:var(--cta-ink)}
+.stagebox .controls .next:disabled {display:none}
+.stagebox .answer {border-color:var(--link);color:var(--link);font-weight:600}
+.stagebox .answer:hover {background:var(--sel-bg);color:var(--sel-ink)}
+.stagebox .pausepoint {background:color-mix(in srgb,var(--saffron) 12%,var(--paper))}
+.stagebox .reflection {border-color:var(--malachite);background:color-mix(in srgb,var(--malachite) 10%,var(--paper))}
+.stagebox .pip.on {background:radial-gradient(circle,var(--cta-bg) 5px,transparent 6px)}
+.stagebox .lever {border-color:var(--petrol)}
+.stagebox .charttools {justify-content:space-between}
+[data-theme="dark"] .stagebox input {accent-color:var(--saffron)}
+[data-theme="dark"] .stagebox .counter {border-left-color:color-mix(in srgb,var(--pigment) 60%,white)!important}
+@media(max-width:760px){
+.stagebox .diagram:not(.large) svg text {visibility:hidden}
+.stagebox .reading {color:var(--ink);font-size:15px}
+.stagebox .controls {position:sticky;top:0;background:var(--paper);z-index:3}
 }

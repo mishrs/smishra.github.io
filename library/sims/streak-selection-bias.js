@@ -19,16 +19,17 @@ LIB.sims['streak-selection-bias'] = () => {
     lever: {name: 'the streak you look after', min: 1, max: 4, step: 1, fmt: v => v + (v > 1 ? ' hits' : ' hit') + ' in a row'},
     init: {x: 20, lever: 3, show: false, truth: false, avg: false, ctl: false, slider: false},
     track: {x0: tx(10), x1: tx(TMAX), toX: s => tx(s.x), fromX: px => Math.round(clamp(tx.inv(px), 10, TMAX) / 5) * 5},
+    decision: {"key": "After-streak hit rates run from 0% to 100%. Halfway is even odds.", "step": 2, "label": "Throws per person", "ask": "After three hits, is the next dart from a fair thrower less likely to hit?", "choices": ["Less likely", "Still 50%"], "why": "The next dart remains fair. Averaging each player’s short record after selecting streaks changes the statistic."},
     beats: [
       {set: {show: true}, cap: 'Sixty friends throw twenty darts each. Each dot is one friend\'s hit rate on the throw right after three hits in a row.'},
       {set: {truth: true}, cap: 'Every one of them is a fair thrower: each dart hits half the time, streak or no streak.'},
       {set: {avg: true}, cap: 'Yet their average after a streak sits well below 50%. Measured this way, fair throwers look as if they go cold: streak-selection bias.'},
-      {set: {ctl: true}, cap: 'The cause is the count, not the throwers: in a short run, the throws right after a streak are more often misses. This sets how many throws each friend makes.'},
-      {set: {x: 120}, cap: 'With 120 throws each, the average closes in on 50%. The bias belongs to short sequences.'},
-      {set: {x: 10}, cap: 'With only ten throws, it is stronger still. A test that expects 50% here is tilted against finding a hot hand.'},
+      {set: {ctl: true}, cap: "Each qualifying player gets equal weight even when one has only a single follow-up dart. Players with no follow-up drop out."},
+      {set: {x: 120}, cap: "With 120 throws the average is 46%. More chances per player tend to reduce the selection effect."},
+      {set: {x: 10}, cap: "With ten throws the average is 39%. It is below 46% but above the 37% at twenty. A single sample need not move smoothly."},
       {set: {slider: true}, cap: 'What if you looked after a shorter streak? Try the slider.'},
-      {set: {lever: 1}, cap: 'Look after a single hit: the bias shrinks. The longer the streak you condition on, the bigger it gets.'},
-      {explore: true, cap: 'Your turn: drag the throws and the slider.'}],
+      {set: {lever: 1}, cap: "After a single hit the sample average rounds to 50%. The next dart was fair under both rules."},
+      {explore: true, cap: "Compare 10, 20 and 120 throws. How many players actually contribute a rate at each length?"}],
     build(svg) {
       E.axis = K.axisX(svg, {x0: xr(0), x1: xr(1), y: AX, ticks: [0, 0.25, 0.5, 0.75, 1].map(v => [xr(v), Math.round(v * 100) + '%'])});
       E.truth = K.vline(svg, {y0: 104, y1: AX, label: 'every thrower\'s real rate', labelY: 96});
@@ -47,8 +48,8 @@ LIB.sims['streak-selection-bias'] = () => {
       K.show(E.axis, s.show); LIB.moveTo(E.truth, xr(0.5), 0); K.show(E.truth, s.truth);
       LIB.moveTo(E.avg, xr(m), 0); LIB.moveTo(E.avgtxt, xr(m), 114); K.set(E.avgtxt, `average ${Math.round(m * 100)}%`);
       K.show([E.avg, E.avgtxt], s.avg);
-      const none = rs.length - ok.length; K.set(E.none, none ? `${none} never had such a streak` : ''); K.show(E.none, s.show);
+      const none = rs.length - ok.length; K.set(E.none, none ? `${none} without a follow-up` : ''); K.show(E.none, s.show);
       K.show([E.taxis, E.knob], s.ctl); LIB.moveTo(E.knob, tx(s.x), 0); K.set(E.knob, s.x + ' throws');
-      return {counts: [ok.filter(v => v < 0.5).length, ok.filter(v => v > 0.5).length], show: s.avg, total: ''};
+      return {counts: [ok.filter(v => v < 0.5).length, ok.filter(v => v > 0.5).length], show: s.avg, total: `${ok.length} of 60 contribute · mean of individual rates ${Math.round(m*100)}%`};
     }};
 };

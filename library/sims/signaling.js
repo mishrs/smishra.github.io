@@ -22,17 +22,18 @@ LIB.sims['signaling'] = () => {
     lever: {name: 'how widely candidates\' skills range', min: 30, max: 100, step: 5, fmt: v => '0 to ' + v + ' points'},
     init: {x: 0, lever: 100, show: false, ctl: false, bench: false, slider: false},
     track: {x0: bx(0), x1: bx(BMAX), toX: s => bx(s.x), fromX: px => Math.round(clamp(bx.inv(px), 0, BMAX))},
+    decision: {"key": "True skill increases to the right. Each band shares a claim.", "step": 2, "label": "Conflict in points", "ask": "If everyone wants a higher rating, can words still carry useful information?", "choices": ["Yes", "No"], "why": "Small conflicts can leave several credible skill bands. Greater conflict can collapse them into one."},
     beats: [
       {set: {show: true}, cap: 'Forty job candidates, each dot one candidate\'s true skill. Each tells the employer how skilled they are, and nobody can check.'},
       {set: {ctl: true}, cap: 'This sets how far candidates\' interests diverge from the employer\'s: how many points higher they want to be rated than they are. With no conflict, every claim is believed.'},
-      {set: {x: 3}, cap: 'A little conflict: claims now only place candidates in bands. Within a band, everyone says the same thing, and the employer reads the band\'s middle.'},
+      {set: {x: 3}, cap: "The bands show the most information sustainable here. Candidates in a band make the same claim. Less informative talk is possible too."},
       {set: {x: 10}, cap: 'More conflict, fewer bands. Talk still carries information, just coarser.'},
       {set: {bench: true}, cap: 'Crawford and Sobel\'s result: the more interests diverge, the fewer distinctions free talk can carry. Past a quarter of the range, it carries none.'},
       {set: {x: 26}, cap: 'Here every candidate makes the same claim, and the employer learns nothing. Cheap talk works only as far as interests line up.'},
       {set: {slider: true}, cap: 'What if candidates\' skills ranged more narrowly? Try the slider.'},
       {set: {lever: 40}, cap: 'The same conflict is larger next to a narrow range: bands merge, and back at a conflict of ten…'},
       {set: {x: 10}, cap: '…only one band survives. What matters is the conflict relative to the differences worth telling apart.'},
-      {explore: true, cap: 'Your turn: drag the conflict, and the slider.'}],
+      {explore: true, cap: "Find the first conflict level that leaves one band. Increase the range of skill and try again."}],
     probe: s => ({...tally(s.x, s.lever)}),
     build(svg) {
       E.bandG = K.group(svg); E.bandRects = Array.from({length: N}, () => el('rect', {y: 120, height: 255, class: 'mv'}, E.bandG));

@@ -2,8 +2,11 @@
 'use strict';
 window.LIB = {sims: {}, principles: [], chipRows: []};
 LIB.NS = 'http://www.w3.org/2000/svg';
-LIB.COL = {CYAN: '#62D6F7', PINK: '#C8709A', BLUE: '#648EE1', MINT: '#89F0C4', APRICOT: '#F5C167', CORAL: '#CD6F61',
-  PURPLE: '#9E75CD', YELLOW: '#FBE87D', DARK: '#3D3935', MID: '#7A716A', LIGHT: '#D9D4CF'};
+// Deep Warm. Use the same pigments on a porcelain drawing surface in both themes.
+// Historical drawing keys are retained for existing covers and the three families.
+LIB.COL = {CYAN:'#105D66', PINK:'#810A3B', BLUE:'#304B80', MINT:'#266344',
+  APRICOT:'#E4A917', CORAL:'#AC411B', PURPLE:'#493B78', YELLOW:'#E4A917',
+  OLIVE:'#606326', DARK:'#09071A', MID:'#504C56', LIGHT:'#CDC9C2'};
 LIB.rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 LIB.gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };

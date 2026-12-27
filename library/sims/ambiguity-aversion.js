@@ -17,15 +17,16 @@ LIB.sims['ambiguity-aversion'] = () => {
     lever: {name: 'the known jar\'s share of favourites', min: 0.2, max: 0.6, step: 0.02, fmt: v => Math.round(v * 100) + '%'},
     init: {x: 0, lever: 0.44, show: false, known: false, ctl: false, bench: false, slider: false},
     track: {x0: ax(0), x1: ax(0.5), toX: s => ax(s.x), fromX: px => Math.round(clamp(ax.inv(px), 0, 0.5) * 50) / 50},
+    decision: {"key": "Each jar ranges from 0% to 100% favourites.", "step": 2, "label": "Downside allowance %", "ask": "Would you draw from a jar with 44% favourites or take an unknown mix?", "choices": ["Known 44%", "Unknown mix"], "why": "With all mixes equally likely, the unknown jar averages 50%. A cautious chooser may value its worst plausible mix more."},
     beats: [
       {set: {show: true}, cap: 'Forty times you draw one candy from a jar you know nothing about. Each dot is one unknown jar\'s real share of your favourite: on average, half.'},
       {set: {known: true}, cap: 'Or draw from a jar you can see: 44% favourites. On average the unknown jar is better.'},
-      {set: {ctl: true}, cap: 'Ambiguity aversion judges the unknown jar by the worst share you think plausible. This sets how far below half you fear it could be.'},
+      {set: {ctl: true}, cap: "Assume every mix is equally likely. Over many draws the unknown jar averages half favourites. The cost below compares your choice with that average."},
       {set: {x: 0.2}, cap: 'Fear it could be as low as 30%: you take the known jar every time, paying six cents a draw for certainty, and pass up every richer jar.'},
       {set: {bench: true}, cap: 'Someone who goes by the average alone fears nothing: half beats 44%, so they take the unknown jar.'},
       {set: {slider: true}, cap: 'What if the jar you can see held fewer favourites? Try the slider.'},
       {set: {lever: 0.28}, cap: 'Make the known jar poor enough and even a wary chooser takes the unknown one. This is a preference, not an error: the counters are what it costs.'},
-      {explore: true, cap: 'Your turn: drag how much you fear the unknown, and the slider.'}],
+      {explore: true, cap: "Find the smallest downside allowance that changes your choice. What does that caution cost?"}],
     probe: s => ({...tally(s.x, s.lever), unknown: takeUnknown(s.x, s.lever)}),
     build(svg) {
       E.axis = K.axisX(svg, {x0: sx(0), x1: sx(1), y: 300, ticks: [0, 0.25, 0.5, 0.75, 1].map(v => [sx(v), Math.round(v * 100) + '%']), title: 'share of favourites'});

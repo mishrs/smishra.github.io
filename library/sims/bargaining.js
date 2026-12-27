@@ -19,6 +19,7 @@ LIB.sims['bargaining'] = () => {
     lever: {name: 'cost of waiting for the buyer', min: 0.05, max: 0.5, step: 0.01, fmt: v => Math.round(v * 100) + '% a round (yours: 10%)'},
     init: {x: 0.1, lever: 0.1, show: false, ctl: false, bench: false, slider: false},
     track: {x0: dx(0), x1: dx(1), toX: s => dx(s.x), fromX: px => Math.round(clamp(dx.inv(px), 0, 1) * 100) / 100},
+    decision: {"key": "The seller needs $100. The buyer can pay $200.", "step": 3, "label": "Share demanded %", "ask": "If the buyer has to move tomorrow, would you ask for more or less?", "choices": ["More", "Less"], "why": "Delay is expensive for this buyer. Your bargaining position improves, but a particular buyer can still walk away."},
     beats: [
       {set: {show: true}, cap: 'You\'d sell your old couch for $100; forty buyers would each pay up to $200. The $100 between is the surplus. Each dot is the most of it a buyer will concede.'},
       {set: {ctl: true}, cap: 'This is the share of the surplus you demand. Ask for little and every buyer agrees, but you leave money with them.'},
@@ -27,8 +28,8 @@ LIB.sims['bargaining'] = () => {
       {set: {x: 'best'}, cap: 'Against these buyers, the demand that brings in the most money sits a little under that split, since some concede less.'},
       {set: {slider: true}, cap: 'What if waiting cost the buyer more than it costs you? Try the slider.'},
       {set: {lever: 0.35}, cap: 'A buyer who can\'t wait, moving next week, concedes more. Patience is bargaining power.'},
-      {set: {x: 'best'}, cap: 'Move to the new best demand.'},
-      {explore: true, cap: 'Your turn: drag your demand and the slider.'}],
+      {set: {x: 'best'}, cap: "At 35% waiting cost the bargaining model predicts about $184. Asking $175 earns the most across these 40 one-shot offers."},
+      {explore: true, cap: "At 35% waiting cost compare asking $175 with $184. Who walks away?"}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever), rub: share(s.lever)}),
     build(svg) {
@@ -37,6 +38,7 @@ LIB.sims['bargaining'] = () => {
       E.rub = K.vline(svg, {y0: 112, y1: 380, label: 'offers-and-counteroffers split', labelY: 104, dash: true});
       E.h = K.handle(svg, {y0: 130, y1: 372, label: 'your demand', knobY: 380});
       E.daxis = K.axisX(svg, {x0: dx(0), x1: dx(1), y: RY, ticks: [[dx(0), 'none'], [dx(0.5), 'half'], [dx(1), 'all']], title: 'share of the surplus you ask'});
+      E.h.trackX = p => dx(sx.inv(p));
       E.knob = K.knob(svg, {y: RY, label: ''});
     },
     render(s) {
@@ -46,6 +48,6 @@ LIB.sims['bargaining'] = () => {
       LIB.moveTo(E.h, sx(s.x), 0); K.show(E.h, s.ctl);
       K.show([E.daxis, E.knob], s.ctl); LIB.moveTo(E.knob, dx(s.x), 0); K.set(E.knob, '$' + Math.round(100 + s.x * GAP));
       const t = tally(s.x, s.lever);
-      return {counts: [Math.round(t.given), t.lost], show: s.ctl, total: `you collect $${Math.round(t.got)} over the $100s`};
+      return {counts: [Math.round(t.given), t.lost], show: s.ctl, total: `ask $${Math.round(100+100*s.x)} · total surplus $${Math.round(t.got)}`};
     }};
 };

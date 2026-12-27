@@ -20,6 +20,7 @@ LIB.sims['coordination'] = () => {
     lever: {name: 'how much guests differ', min: 1, max: 6, step: 0.5, fmt: v => '± ' + v + ' dancers'},
     init: {x: 5, lever: 3, show: false, ctl: false, bench: false, slider: false},
     track: {x0: kx(0), x1: kx(KMAX), toX: s => kx(s.x), fromX: px => Math.round(clamp(kx.inv(px), 0, KMAX))},
+    decision: {"key": "One party per group. Watch for the first dancer.", "step": 2, "label": "Dancers needed", "ask": "Can a few guests willing to dance first change the whole room?", "choices": ["Yes", "No"], "why": "One dancer can meet somebody else’s threshold. If nobody starts, the chain never begins."},
     beats: [
       {set: {show: true}, cap: 'Forty parties of thirty. Each guest dances once enough others are: a few need nobody, most want six or seven first. Each bar is how many end up dancing.'},
       {set: {ctl: true}, cap: 'You join once this many are dancing. Waiting for five, most nights stay dead: nobody goes first.'},
@@ -27,8 +28,8 @@ LIB.sims['coordination'] = () => {
       {set: {bench: true}, cap: 'In a threshold cascade one dancer often decides the night, so the best rule is to go first or almost first.'},
       {set: {x: 'best'}, cap: 'Here you balance dancing alone against letting nights fizzle.'},
       {set: {slider: true}, cap: 'What if guests differed less in what they need to see? Try the slider.'},
-      {set: {lever: 1}, cap: 'When everyone needs about the same, nobody goes first and every room stays dead, though the average guest is no shyer than before.'},
-      {explore: true, cap: 'Your turn: drag when you join, and the slider.'}],
+      {set: {lever: 1}, cap: "Here no party starts. You made zero mistakes by this score, yet nobody danced. Could you start a chain by going first?"},
+      {explore: true, cap: "When nobody dances, go first. Compare nights that take off with nights spent alone."}],
     resolve(s) { if (s.x === 'best') s.x = best(s.lever); },
     probe: s => ({...tally(s.x, s.lever), best: best(s.lever)}),
     build(svg) {
