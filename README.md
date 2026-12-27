@@ -50,3 +50,8 @@ opening files directly will not load the styles).
 Use a rounded control with a chevron when details open in place. Keep the parent visible and mark the active control in saffron. Use an ordinary link for a different page. Use native details for static sections. The teaching panels reuse the live schedule, topic list, lab directory and rubric. Keep those URLs and their plain links for printing, sharing and script-free access.
 
 Decision Principles is the public name at /library/. A principle is the idea, a model is how a visitor explores it, and a lab is a class activity. Preserve existing model IDs and hash links.
+
+### Navigation and controls
+Teaching itself opens the list. The old arrow split one action into two small targets. Keep All courses, both class links and Decision Principles in that list. The course row stays visible on the overview, class, schedule, study topic and lab directory pages so the current class can be recognized without opening a menu. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
+
+Use soft rectangles for navigation, actions and expandable sections. Reserve pills for selectors that toggle a state, including Decision Principles filters. Keep the header words plain until active or hovered. Keep the homepage instructor shortcut and the home link on inner pages.

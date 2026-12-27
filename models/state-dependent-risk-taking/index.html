@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=fold-1">
+<link rel="stylesheet" href="/style.css?v=nav-2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
@@ -60,10 +60,11 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
       <ul>
         <li><a href="/research/">Research</a></li>
         <li class="menu teaching-menu">
-          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <a href="/teaching/">Teaching</a>
           <div class="sub" id="teaching-links"><div>
-            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
-            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/teaching/" data-course="all">All courses</a>
+            <a href="/teaching/#mcs4870" data-course="4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880" data-course="4880">MCS*4880 · Negotiation</a>
             <a href="/library/">Decision Principles</a>
           </div>
         </li>
@@ -447,6 +448,6 @@ document.addEventListener('themechange', () => { readCol(); draw(); });
 go(0);
 }
 </script>
-<script src="/theme.js?v=teaching-w27"></script>
+<script src="/theme.js?v=nav-2"></script>
 </body>
 </html>

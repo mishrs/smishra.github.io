@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=fold-1">
+<link rel="stylesheet" href="/style.css?v=nav-2">
 <link rel="stylesheet" href="kitchen-v3.css?v=8">
 <style>
 #recipe-sheet {position:absolute;left:-10000px;top:0;width:7.2in;visibility:hidden;
@@ -34,16 +34,17 @@
 <body><div class="wrap">
 <header class="top">
     <a class="house" href="/" aria-label="Home" title="Home">
-      <svg viewBox="0 0 19 19" aria-hidden="true"><path d="M1.6 8.8 9.5 1.9l7.9 6.9M3.8 7.4v9.7h11.4V7.4M7.6 17.1v-5h3.8v5"/></svg>
+      <img src="/brand/Groove-C.svg" width="40" height="40" alt="">
     </a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
         <li class="menu teaching-menu">
-          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <a href="/teaching/">Teaching</a>
           <div class="sub" id="teaching-links"><div>
-            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
-            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/teaching/" data-course="all">All courses</a>
+            <a href="/teaching/#mcs4870" data-course="4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880" data-course="4880">MCS*4880 · Negotiation</a>
             <a href="/library/">Decision Principles</a>
           </div>
         </li>
@@ -84,6 +85,6 @@
 </form></dialog>
 </main>
 <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
-</div><script src="/theme.js?v=teaching-w27"></script><script src="kitchen-v3.js?v=9" defer></script>
+</div><script src="/theme.js?v=nav-2"></script><script src="kitchen-v3.js?v=9" defer></script>
 <script src="kitchen-connect.js?v=8" defer></script><script src="kitchen-extras.js?v=8" defer></script><script src="kitchen-nutrition.js?v=8" defer></script>
 <script src="kitchen-editor.js?v=8" defer></script></body></html>

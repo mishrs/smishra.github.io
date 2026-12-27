@@ -19,47 +19,96 @@
   window.addEventListener('afterprint', function () { if (before) root.dataset.theme = before; before = null; });
 })();
 
-// The page link remains usable without scripting. Keep touch and keyboard independent of hover.
+// The Teaching link still opens the overview without JavaScript.
 (function () {
-  var menu = document.querySelector('.top .teaching-menu');
-  if (!menu) return;
-  var toggle = menu.querySelector('button'), panel = menu.querySelector('.sub');
-  var open = false;
-  function position() {
-    if (!open) return;
-    panel.style.marginLeft = '';
-    var r = panel.getBoundingClientRect();
-    var shift = Math.max(12 - r.left, Math.min(0, document.documentElement.clientWidth - r.right - 12));
-    panel.style.marginLeft = shift + 'px';
+  const list = document.querySelector('.top nav ul');
+  if (!list) return;
+  const teaching = list.querySelector('.teaching-menu');
+  if (!teaching) return;
+  const more = document.createElement('li');
+  more.className = 'menu more';
+  more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
+  list.querySelectorAll('li:nth-child(n+3) a').forEach(link => {
+    more.querySelector('.sub>div').append(link.cloneNode(true));
+  });
+  if (more.querySelector('[aria-current]')) more.firstChild.setAttribute('aria-current','true');
+  list.append(more);
+  list.classList.add('enhanced');
+  const link = teaching.firstElementChild;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = link.textContent;
+  if (link.hasAttribute('aria-current') || teaching.querySelector('.sub [aria-current]')) {
+    button.setAttribute('aria-current','true');
   }
-  function show(value) {
-    open = value;
-    toggle.setAttribute('aria-expanded', String(open));
-    position();
+  link.replaceWith(button);
+  for (const menu of [teaching,more]) {
+    const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
+    trigger.setAttribute('aria-controls',panel.id);
+    trigger.setAttribute('aria-expanded','false');
+    let pinned = false;
+    function place() {
+      panel.style.marginLeft = '';
+      const r = panel.getBoundingClientRect();
+      panel.style.marginLeft = Math.max(12-r.left, Math.min(0,document.documentElement.clientWidth-r.right-12))+'px';
+    }
+    function show() {
+      trigger.setAttribute('aria-expanded','true');
+      place();
+    }
+    function close() {
+      pinned = false;
+      trigger.setAttribute('aria-expanded','false');
+    }
+    trigger.addEventListener('click', () => {
+      if (pinned) return close();
+      pinned = true;
+      show();
+    });
+    menu.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') show();
+    });
+    menu.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) close();
+    });
+    trigger.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      pinned = true;
+      show();
+      panel.querySelector('a').focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+        if (menu.contains(document.activeElement)) trigger.focus();
+        close();
+      }
+    });
+    function outside(e) { if (!menu.contains(e.target)) close(); }
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+    panel.addEventListener('click',close);
+    window.addEventListener('resize',close);
+    window.addEventListener('pagehide',close);
   }
-  toggle.hidden = false;
-  toggle.addEventListener('click', function () { show(!open); });
-  menu.addEventListener('pointerenter', function (e) {
-    if (e.pointerType === 'mouse' && !open) show(true);
-  });
-  menu.addEventListener('pointerleave', function (e) {
-    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) show(false);
-  });
-  menu.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown' && !panel.contains(e.target)) {
-      e.preventDefault(); show(true); panel.querySelector('a').focus();
+
+  const courses = document.querySelector('.course-nav');
+  if (!courses) return;
+  const overview = document.querySelector('main.teaching.portfolio');
+  function update() {
+    const active = overview ? (location.hash.match(/^#mcs(4870|4880)$/) || [])[1] || 'all' : courses.dataset.course;
+    for (const a of document.querySelectorAll('.course-nav a, #teaching-links [data-course]')) {
+      if (a.dataset.course === active) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
     }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (open && e.key === 'Escape') {
-      show(false);
-      if (menu.contains(document.activeElement)) toggle.focus();
-    }
-  });
-  function outside(e) { if (!menu.contains(e.target)) show(false); }
-  document.addEventListener('pointerdown', outside);
-  document.addEventListener('focusin', outside);
-  panel.addEventListener('click', function () { show(false); });
-  window.addEventListener('resize', position);
-  window.addEventListener('pagehide', function () { show(false); });
+    if (!overview) return;
+    overview.querySelector('.intro').hidden = active !== 'all';
+    overview.querySelectorAll('.course-info').forEach(section => {
+      section.hidden = active !== 'all' && section.id !== 'mcs'+active;
+    });
+    overview.classList.toggle('single-course',active !== 'all');
+    document.title = active === 'all' ? 'Teaching | Sandeep Mishra' : 'MCS*'+active+' | Sandeep Mishra';
+  }
+  update();
+  if (overview) window.addEventListener('hashchange',update);
 })();

@@ -41,20 +41,55 @@ a:hover{text-decoration-color:var(--link-hover)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
 .wrap{max-width:60rem;margin:0 auto;padding:0 var(--gutter)}
 
-/* header */
-.top{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding-top:1.5rem;font-family:var(--sans);font-size:.95rem}
-.top nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;list-style:none;margin:0;padding:0}
-.top nav a{color:var(--muted);text-decoration:none;padding:.15em .7em;border-radius:999px}
-.top nav a:hover{color:var(--ink)}
-@media (hover:hover){
-  .top nav ul>li:hover>a{box-shadow:inset 0 0 0 1.5px var(--sel-bg)}
-  .top nav ul>li:hover>a:not([aria-current="page"]){color:var(--ink);background-color:color-mix(in srgb,var(--sel-bg) 24%,transparent)}
-  .top nav ul>li:hover>a[aria-current="page"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--sel-bg) 32%,transparent)}
+/* Shared site navigation */
+:root{--control-radius:11px}
+body :is(button,select,.cta,.rel):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:var(--control-radius)}
+body #main :is(.chip,.rel,button):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:7px}
+body .kitchen a.cart-link{border-radius:var(--control-radius)}
+body .portfolio button[aria-pressed]{border-radius:999px}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding-top:1.5rem;font:400 .95rem/1.3 var(--sans)}
+.top nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem clamp(.25rem,2vw,1.4rem);list-style:none;margin:0;padding:0}
+.top nav ul>li{display:flex;align-items:center;position:relative;min-height:44px;margin:0;padding:0}
+.top nav ul>li>:is(a,button),.top nav .sub a{
+  display:flex;align-items:center;justify-content:center;min-height:40px;
+  padding:.4rem .7em;margin:0;cursor:pointer;text-decoration:none;
+  color:var(--muted);background:none;border:0;border-radius:var(--control-radius);
+  font:inherit;letter-spacing:normal;white-space:nowrap
 }
-@media (prefers-reduced-motion:no-preference){
-  .top nav ul>li>a{transition:background-color .14s,color .14s,box-shadow .14s}
+.top nav ul>li>:is(a,button):is(:hover,[aria-expanded=true]),.top nav .sub a:hover{color:var(--ink);background:var(--rule)}
+.top nav ul>li>[aria-current],.top nav ul>li>[aria-current]:is(:hover,[aria-expanded=true]){
+  color:var(--sel-ink);background:var(--sel-bg)
 }
-.top nav a[aria-current="page"]{color:var(--sel-ink);background:var(--sel-bg)}
+.top nav .sub{position:absolute;z-index:50;left:50%;top:100%;transform:translateX(-50%);padding-top:5px;width:max-content;max-width:calc(100vw - 24px);display:none}
+.top nav .sub>div{display:grid;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:.3rem;box-shadow:0 8px 24px #00000018}
+.top nav .sub a{justify-content:start;min-height:44px;white-space:normal}
+.top nav .sub a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--sel-bg) 23%,var(--card));font-weight:600}
+.top nav button[aria-expanded=true]+.sub,.top nav .menu:is(:hover,:focus-within)>a+.sub{display:block}
+.top nav ul>li.more{display:none}
+.top .house,.top .theme{width:44px;height:44px;padding:0;flex:none;align-self:center}
+.top .theme svg{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .top nav .sub>div{animation:open-list .16s ease-out}
+ @keyframes open-list{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:760px){
+ .top{gap:.2rem}
+ .top nav ul{gap:0 .14rem}
+ .top nav ul>li>:is(a,button){padding-inline:.54em}
+}
+@media(max-width:650px){
+ .top{padding-top:1rem;gap:0;justify-content:space-between}
+ .top .house{margin-right:0}
+ .top nav ul.enhanced>li:nth-child(n+3){display:none}
+ .top nav ul.enhanced>li.more{display:flex}
+ .top nav ul{justify-content:center;gap:0 clamp(0px,1vw,8px)}
+}
+@media(max-width:400px){
+ .top{margin-inline:-.5rem;font-size:.875rem}
+ .top nav ul>li>:is(a,button){padding-inline:.36em}
+ .top nav ul{gap:0 clamp(0px,calc(10vw - 32px),8px)}
+}
+@media print{body .top{display:none}}
 .house{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-right:auto;flex:none;color:var(--muted);border-radius:999px}
 .house:hover{color:var(--ink)}
 .house img{display:block;width:40px;height:40px}
@@ -67,14 +102,6 @@ body .libintro>p{font-family:var(--sans)}
 .home-art svg{display:block;width:100%;height:max(8rem,17.5vw);opacity:.86}
 :root[data-theme="dark"] .home-art svg{opacity:.92}
 @media print{.home-art{display:none}.homepage{display:block;min-height:auto}}
-/* Teaching drop-down: opens on mouse-over or keyboard focus; touch screens go straight to the Teaching page */
-.top .menu{position:relative}
-.top .sub{display:none;position:absolute;z-index:30;top:100%;left:50%;transform:translateX(-50%);padding-top:.5rem;width:max-content;max-width:min(30rem,90vw)}
-.top .sub>div{display:grid;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.35rem;box-shadow:0 8px 24px #0000001f}
-.top nav .sub a{border-radius:6px;padding:.45em .75em;line-height:1.35}
-.top nav .sub a:hover{background:var(--rule)}
-.top .menu:hover .sub,.top .menu:focus-within .sub{display:block}
-@media (hover:none){.top .menu:hover .sub,.top .menu:focus-within .sub{display:none}}
 .theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:999px}
 .theme:hover{color:var(--ink)}
 .theme svg{width:15px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -150,8 +177,6 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 @media (max-width:760px){
   .year,.personal{grid-template-columns:1fr;gap:.4rem}
   .yr{position:static}
-  .top{justify-content:space-between;align-items:flex-start;gap:.5rem}
-  .top nav ul{gap:.35rem .6rem}
   .covers{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -163,32 +188,12 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 .funding .stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
 .funding .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
 
-/* The Teaching link opens the overview. The adjacent control opens course links on touch and keyboard. */
-.top .teaching-menu{display:flex;align-items:center}
-.top .course-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:28px;width:28px;border:0;padding:0;background:none;color:var(--muted);border-radius:50%;cursor:pointer}
-.top .course-toggle[hidden]{display:none}
-.top .course-toggle:hover,.top .course-toggle[aria-expanded=true]{background:var(--rule);color:var(--ink)}
-.top .course-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-.top .teaching-menu .sub{left:0;transform:none;max-width:min(19rem,calc(100vw - 2rem))}
-.top .teaching-menu .sub a{display:flex;align-items:center;min-height:42px}
-.top .teaching-menu .sub a:last-child{border-top:1px solid var(--line);border-radius:0 0 6px 6px}
-.top .teaching-menu .sub a[aria-current=page]:hover{background:var(--sel-bg)}
-.top .teaching-menu button:not([hidden])+.sub{display:none}
-.top .teaching-menu button[aria-expanded=true]+.sub{display:block}
-.top nav ul{align-items:center}
-@media(max-width:760px){
- .top .teaching-menu .sub{left:50%;transform:translateX(-50%)}
- .top .course-toggle{width:34px;min-height:34px}
- .top nav ul{gap:.32rem .14rem}
- .top nav a{display:inline-block;padding:.25em .48em}
-}
-
 /* In-place controls have a chevron. A normal link still takes the reader elsewhere. */
 body :is(details.foldable,details.fold,.portfolio details,#more)>summary,
 body .portfolio button.fold-button {
   display:inline-flex;align-items:center;justify-content:space-between;gap:.75rem;
   list-style:none;cursor:pointer;min-height:42px;max-width:100%;width:fit-content;
-  padding:.52rem .86rem;border:1px solid var(--line);border-radius:12px;
+  padding:.52rem .86rem;border:1px solid var(--line);border-radius:var(--control-radius);
   font:600 .94rem/1.3 var(--sans);text-align:left;text-decoration:none;
   color:var(--ink);background:color-mix(in srgb,var(--link) 5%,var(--paper));
 }
@@ -205,7 +210,6 @@ body .portfolio button.fold-button[aria-expanded=true]{background:var(--sel-bg);
 body :is(details.foldable,details.fold,.portfolio details,#more)>summary:hover,
 body .portfolio button.fold-button:hover{border-color:var(--focus);text-decoration:none}
 body :is(details.foldable,details.fold,.portfolio details,#more)[open]>summary{margin-bottom:.75rem}
-body details.foldable>summary{border-radius:999px}
 body .foldable summary .count{font-size:.84em;color:inherit;opacity:.83;font-weight:400}
 body .foldable summary h2,body .foldable summary h3{font:inherit;color:inherit;border:none;margin:0;padding:0;letter-spacing:0;text-transform:none}
 .fold-list .project.course{padding-top:.65rem}
