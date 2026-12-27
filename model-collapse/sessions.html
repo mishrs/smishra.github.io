@@ -380,7 +380,8 @@ let pendingGroup=null;async function load(password){
  if(!response.ok)throw Error('network')
  const db=await response.json()
  if(db.v!==3)throw Error('version')
- let archive=[...db.open,...(password?await openArchive(password,db):db.locked.map(([d,p,n,l,seconds])=>[d,p,[],l,n,seconds]))]
+ const protectedRows=password?await openArchive(password,db):db.locked.map(([d,p,n,l,seconds])=>[d,p,[],l,n,seconds])
+ let archive=[...db.open,...protectedRows]
 function inListeningWindow(iso, now = new Date()) {
   const today = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'America/Toronto', year:'numeric', month:'2-digit', day:'2-digit'
@@ -390,14 +391,27 @@ function inListeningWindow(iso, now = new Date()) {
   return iso >= start.toISOString().slice(0,10) && iso <= today
 }
  archive=archive.filter(([date,,takes,,count=0])=>inListeningWindow(date)&&(takes.length>0||count>0))
- groups=await Promise.all(archive.map(async([d,p,t,label='',locked=0,seconds=0])=>{
+ groups=await Promise.all(archive.map(async row=>{
+ let [d,p,t,label='',locked=0,seconds=0]=row
  label=label.replace(/\s*\(sans\s+[^)]*\)/gi,'').trim()
- return {locked,seconds,label,iso:d,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
+ return {protectedSession:protectedRows.includes(row),roster:[...p].sort().join("|"),locked,seconds,label,iso:d,date:d?new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Undated',who:label.replace(/tasty shapes/gi,'tasty shapes')||(p.length?[...p,'Deep'].join(' · '):'Session'),t}
  }))
  gate.hidden=true;$('#room').hidden=$('#lock').hidden=!password;$('#count').textContent='LAST 60 DAYS / '+groups.length+' SESSIONS / '+groups.reduce((n,g)=>n+(g.locked||g.t.length),0)+' TAKES'
  groups.sort((a,b)=>b.iso.localeCompare(a.iso))
  sessions()
- if(password&&pendingGroup){const g=groups.find(g=>g.iso===pendingGroup.iso&&g.label===pendingGroup.label);pendingGroup=null;if(g)openSession(g)}
+ if(password&&pendingGroup){
+  const selected=pendingGroup
+  pendingGroup=null
+  const matches=groups.filter(g=>g.protectedSession&&g.iso===selected.iso&&g.t.length)
+  const g=matches.find(g=>g.label===selected.label&&g.roster===selected.roster)
+   ||matches.find(g=>g.label===selected.label)
+   ||(matches.length===1?matches[0]:matches.find(g=>g.roster===selected.roster&&g.t.length===selected.locked))
+  if(g){
+   openSession(g)
+   g.button.focus({preventScroll:true})
+   g.button.scrollIntoView({block:'start'})
+  }
+ }
  }catch(e){
  $('#info').textContent=e.name==='OperationError'?'Incorrect password. Try again.':'Sessions unavailable. Reload and try again.'
  $('#unlock').hidden=false;$('#pass').focus()
