@@ -737,7 +737,7 @@ function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v
 async function run(){
  const id=++ticket,j=clipIndex(r);busy=true;paint();
  try{ctx??=new AudioContext({sampleRate:48000});await ctx.resume();
- if(id!==ticket)return; if(roomFour&&!buf[j])buf=[]; if(explore&&!buf[j]){const ready=await decodeAmbience(pack.variants[j],ctx,()=>id===ticket,dual||spatial||returnTest||vocalTest);if(id!==ticket)return;buf[j]=ready;}if(!buf[j])buf[j]=(combo?pack.variants[j].concat(pack.slap[j]):pack.variants[j]).map((_,index)=>decode(index,j,ctx));
+ if(id!==ticket)return; if(roomFour&&!buf[j])buf=[]; if(explore&&!buf[j]){const loader=remoteSongs.get(pack.variants);const data=loader?await loader(j):pack.variants[j];if(id!==ticket)return;const ready=await decodeAmbience(data,ctx,()=>id===ticket,dual||spatial||returnTest||vocalTest);if(id!==ticket)return;buf[j]=ready;}if(!buf[j])buf[j]=(combo?pack.variants[j].concat(pack.slap[j]):pack.variants[j]).map((_,index)=>decode(index,j,ctx));
  const clips=await buf[j];if(id!==ticket)return;
  const when=ctx.currentTime+.04;zero=when-at;
  clips.forEach((clip,i)=>{let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=clip;n.loop=true;g.gain.value=i===maps[r][v]+(split&&stereo&&v?6:spatial?distanceIndex*4:highCharacter?6:slapOn?4:0)?gainFor(r):0;n.connect(g).connect(ctx.destination);nodes.push(n);gains.push(g);n.start(when,at)});
@@ -745,7 +745,7 @@ async function run(){
  }catch(e){stop();buf[j]=null;$('#msg').textContent='Playback failed. Try Chrome or Safari. '+e.message}
 }
 play.onclick=()=>nodes.length||busy?stop():run();
-songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&(nodes.length>0||busy);round(trio?j:(r&~1)+j);if(resume)run()});levels.forEach((b,j)=>b.onclick=()=>{if(split){stereo=!!j;choose(v)}else if(spatial){distanceIndex=j;choose(v)}else if(dual){highCharacter=!!j;choose(v)}else if(combo){slapOn=!!j;choose(v)}else round(2*j+clipIndex(r))});versions.forEach((b,i)=>b.onclick=()=>choose(i));
+songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&(nodes.length>0||busy);round(trio?j:(r&~1)+j);if(resume)run();else remoteSongs.get(pack.variants)?.(j).catch(()=>{})});levels.forEach((b,j)=>b.onclick=()=>{if(split){stereo=!!j;choose(v)}else if(spatial){distanceIndex=j;choose(v)}else if(dual){highCharacter=!!j;choose(v)}else if(combo){slapOn=!!j;choose(v)}else round(2*j+clipIndex(r))});versions.forEach((b,i)=>b.onclick=()=>choose(i));
 function store(x){saved[r]={...saved[r],...x};try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('#msg').textContent='Keep this tab open and save votes before closing.'}paint();$('#results').textContent='';queueVolume()}
 votes.forEach((b,i)=>b.onclick=()=>store({vote:i}));note.oninput=()=>store({note:note.value});
 function summary(){return Array.from({length:6},(_,k)=>[songs[clipIndex(k)].textContent,trio?"Full":levels[k>>1].textContent,votes[saved[k]?.vote]?.textContent||'Pending',saved[k]?.note||''].join(' · ')).join('\n')}
@@ -783,6 +783,42 @@ async function readLabPack(blob){
  }});
  return new Response(stream.pipeThrough(limit)).text();
 }
+const remoteSongs=new WeakMap();
+async function readRound(id){
+ const path='files/'+encodeURIComponent(id);
+ const info=await (await driveRequest(path+'?fields=size,version')).json();
+ if(Number(info.size)!==142777175)return JSON.parse(await readLabPack(await fetchLabAudio(id)));
+ const lengths=[23054520,23603564,23800488,23996480,24697340,23623856];
+ async function range(start,end){
+  const response=await driveRequest(path+'?alt=media','bytes='+start+'-'+end);
+  if(response.status!==206)throw Error('Drive could not load this song.');
+  const text=await response.text();
+  if(text.length!==end-start+1)throw Error('Incomplete song. Please retry.');
+  return text;
+ }
+ const head=await range(0,688);
+ if(!head.endsWith('"variants":[')||!head.includes('"ts-1226-split"'))return JSON.parse(await readLabPack(await fetchLabAudio(id)));
+ const starts=[];let cursor=head.length;
+ for(const n of lengths){starts.push(cursor);cursor+=n+1}
+ const tail=await range(cursor-1,Number(info.size)-1);
+ const pack=JSON.parse(head+lengths.map(()=>JSON.stringify(Array(13).fill(''))).join(',')+tail);
+ const cached=new Map();
+ remoteSongs.set(pack.variants,async j=>{
+  if(!cached.has(j)){
+   const start=starts[j],end=start+lengths[j]-1,mid=Math.floor((start+end)/2);
+   const task=Promise.all([range(start,mid),range(mid+1,end)]).then(parts=>{
+    const row=JSON.parse(parts.join(''));
+    if(row.length!==13||row.some(x=>typeof x!=='string'||x.length>5300000))throw Error('Invalid timing data');
+    return row;
+   }).catch(err=>{cached.delete(j);throw err});
+   cached.set(j,task);
+   if(cached.size>2)cached.delete(cached.keys().next().value);
+  }
+  return cached.get(j)
+ });
+ await remoteSongs.get(pack.variants)(0);
+ return pack;
+}
 async function fetchLabAudio(id){
  const path='files/'+encodeURIComponent(id);
  const meta=async()=> (await driveRequest(path+'?fields=size,version')).json();
@@ -808,7 +844,7 @@ async function fetchLabAudio(id){
  if((await meta()).version!==info.version)throw Error('Round changed during download. Please refresh.');
  return new Blob(parts);
 }
-async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const txt=await readLabPack(await fetchLabAudio(id));const p=validate(await unpackRoom(JSON.parse(txt)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
+async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const p=validate(await unpackRoom(await readRound(id)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
 function pickDrive(latest=false){const g=google.picker;const view=new g.DocsView(g.ViewId.DOCS).setMode(g.DocsViewMode.LIST).setMimeTypes("application/json");if(latest&&view.setQuery)view.setQuery("AudioLab-Current");new g.PickerBuilder().addView(view).setSelectableMimeTypes("application/json").setOAuthToken(token).setDeveloperKey(DRIVE.key).setAppId(DRIVE.app).setOrigin(location.origin).setTitle(latest?"Select AudioLab-Current.json":"Choose an Audio Lab test pack").setCallback(async data=>{if(data.action===g.Action.PICKED){const f=data.docs[0];try{await loadDrive(f.id,f.name||"test pack",f.sizeBytes)}catch(e){reportDriveError(e)}}else if(data.action===g.Action.CANCEL)say("status","Drive selection cancelled.")}).build().setVisible(true)}
 const currentName="AudioLab-Current.json";
 async function openLatest(){
