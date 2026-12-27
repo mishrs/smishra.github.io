@@ -1065,14 +1065,17 @@ html,body.slides,.slides .deck,.slides .frame{display:block!important;position:s
 .slides .frame .finalpair[data-market] li span{display:block;padding:0}
 .slides .frame .finalpair[data-purpose=course][data-build=marks] li:last-child{height:106px}
 .slides .frame .finalpair[data-purpose=course][data-build=marks] li div span{display:block}
-</style><style>/* Overlay navigation never changes the projected frame. */
+</style><style>/* Slideshow controls reserve space except in fullscreen. */
 @media screen {
   body.slides .lbar:has(#resume){
-    position:fixed;inset:0 0 auto;z-index:1000;margin:0;
-    transform:translateY(-105%);pointer-events:none;opacity:0;
-    background:var(--paper);box-shadow:0 2px 10px #0001;
+    position:relative;flex:0 0 auto;z-index:1000;margin:0;
+    background:var(--paper);
   }
-  body.slides .lbar:has(#resume):is(.at-top,:focus-within){
+  html[data-presenting] body.slides .lbar:has(#resume){
+    position:fixed;inset:0 0 auto;transform:translateY(-105%);
+    pointer-events:none;opacity:0;box-shadow:0 2px 10px #0001;
+  }
+  html[data-presenting] body.slides .lbar:has(#resume):is(.at-top,:focus-within){
     transform:none;pointer-events:auto;opacity:1;
   }
   body.slides{height:100dvh}
@@ -1231,16 +1234,19 @@ function theme(dark){
 }
 let darkStart=false;try{darkStart=localStorage.getItem('mcs-lecture-theme')==='dark'}catch{}
 theme(darkStart);$('lamp').onclick=()=>theme(pageRoot.dataset.theme!=='dark');
-// Reveal the toolbar at the top edge. Wheel and touch have the same one-bar travel.
+// Windowed controls have their own row. Only the fullscreen overlay auto-hides.
+const presenting=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const bar=document.querySelector('.lbar');
 let travel=0, lastWheel=0, approach=null, expire;
 function openBar(y=null){
+  if(!presenting())return;
   bar.classList.add('at-top');
   approach=y;travel=0;
   clearTimeout(expire);
   if(y!==null)expire=setTimeout(()=>{if(approach!==null&&!choosing())closeBar()},2500);
 }
 function closeBar(){
+  if(!presenting())return;
   bar.classList.remove('at-top');
   clearTimeout(expire);approach=null;travel=0;
   if(bar.contains(document.activeElement))document.activeElement.blur();
@@ -1284,7 +1290,13 @@ document.addEventListener('keydown',e=>{
 document.documentElement.addEventListener('pointerleave',e=>{
   if(e.clientY>5&&!choosing()&&e.pointerType==='mouse')closeBar()
 });
-function resetBar(){closeBar();requestAnimationFrame(fit)}
+function resetBar(){
+  const on=presenting();
+  pageRoot.toggleAttribute('data-presenting',on);
+  bar.classList.remove('at-top');
+  if(on)closeBar();
+  requestAnimationFrame(fit);
+}
 document.addEventListener('fullscreenchange',resetBar);
 document.addEventListener('webkitfullscreenchange',resetBar);
 
