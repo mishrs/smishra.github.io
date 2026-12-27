@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="description" content="Use your call log, deal values and selling time to compare sales decisions.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=teaching-3">
+<link rel="stylesheet" href="/style.css?v=appbar-3">
 <style>
 /* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
 :root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--pink:var(--chart-a);--blue:var(--focus)}
@@ -64,7 +64,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
             <a href="/teaching/#mcs4870" data-course="4870">MCS*4870 · AI</a>
             <a href="/teaching/#mcs4880" data-course="4880">MCS*4880 · Negotiation</a>
             <a href="/library/" data-course="principles">Decision Principles</a>
-          </div>
+          </div></div>
         </li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Sales performance</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
@@ -159,7 +159,7 @@ footer p{margin:6px 0}
 <p class="note">The call example uses 20%, 40%, 60% and 80% to show how the steps fit together. These are teaching examples, not industry averages. Your numbers stay in this browser tab.</p>
 <details class="fold" id="math"><summary>How to check the answer</summary><div id="detail"></div></details>
 </main>
-<footer><p><a href="/consulting/#simulations">Consulting · Simulations</a> · Sandeep Mishra, University of Guelph</p>
+<footer><p>Sandeep Mishra, University of Guelph</p>
 <p>I thank <strong>Loren Padelford</strong> and <strong>Mark Bergen</strong> for the insights into sales practice that helped shape this model.</p></footer>
 <script>
 'use strict';
@@ -407,7 +407,6 @@ $('controls').onchange=e=>{
 $('reset').onclick=()=>{
  data[page]={};
  if(['losses','invest','tradeoffs'].includes(page)){base=fresh();trial={...base,t:2};stage=1;rateKey='e';bounds=null}
- 
  show()
 };
 $('options').innerHTML=Object.entries(topics).map(([k,v])=>'<a href="#'+k+'">'+v[0]+'</a>').join('');
@@ -426,6 +425,6 @@ function route(){
 }
 window.addEventListener('hashchange',route);route();
 </script>
-<script src="/theme.js?v=teaching-3"></script>
+<script src="/theme.js?v=appbar-3"></script>
 </body>
 </html>

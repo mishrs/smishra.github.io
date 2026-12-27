@@ -8,7 +8,7 @@
 @font-face{font-family:"IBM Plex Serif";font-weight:600;font-style:italic;font-display:swap;src:url(/fonts/ibm-plex-serif-latin-600-italic.woff2) format("woff2")}
 
 /* Deep Warm. The four core pigments are also the course sequence. */
-:root{
+:root,:host{
   --saffron:#E4A917;--wine:#810A3B;--rust:#AC411B;--olive:#606326;
   --malachite:#266344;--petrol:#105D66;--ultramarine:#304B80;--indigo:#493B78;
   --porcelain:#FAF9F6;--midnight:#09071A;
@@ -24,7 +24,7 @@
   --gutter:clamp(1.25rem,5vw,4rem);
   --measure:38rem;
 }
-:root[data-theme="dark"]{
+:root[data-theme="dark"],:host([data-theme="dark"]){
   color-scheme:dark;
   --paper:var(--midnight);--ink:var(--porcelain);--muted:#C0BFD1;--line:#4D485F;--rule:#342F49;--card:#17142C;
   --title:var(--saffron);--label:#FFA584;--label-pad:0;--star:var(--saffron);--star-bg:transparent;
@@ -42,7 +42,7 @@ a:hover{text-decoration-color:var(--link-hover)}
 .wrap{max-width:60rem;margin:0 auto;padding:0 var(--gutter)}
 
 /* Shared site navigation */
-:root{--control-radius:11px}
+:root,:host{--control-radius:11px}
 body :is(button,select,.cta,.rel):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:var(--control-radius)}
 body #main :is(.chip,.rel,button):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:7px}
 body .kitchen a.cart-link{border-radius:var(--control-radius)}
@@ -234,18 +234,20 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  @keyframes unfold{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
 
-/* Three teaching destinations. Keep their position and type weight stable when selected. */
-.course-nav{display:flex;align-items:stretch;justify-content:center;gap:.4rem;margin-top:1.3rem;padding-block:.6rem;border-block:1px solid var(--line)}
-.course-nav a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:600 .92rem/1.35 var(--sans);color:var(--muted);min-height:42px;padding:.5rem .95rem;border-radius:var(--control-radius)}
-.course-nav a:hover{background:var(--rule);color:var(--ink)}
-.course-nav a[aria-current]{background:var(--link);color:var(--paper)}
-.course-nav a span+span::before{content:" · ";white-space:pre}
-.course-nav+.libintro{padding-top:1.8rem}
-@media(max-width:660px){
- .course-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12rem;margin-top:1rem}
- .course-nav a{flex-direction:column;padding:.45rem .1rem;font-size:.86rem;line-height:1.28}
- .course-nav a span+span::before{content:none}
- .course-nav .words{max-width:8ch}
+/* The site menu stays reachable. Nested tools and anchor targets clear its measured height. */
+@media screen {
+ html {scroll-padding-top:calc(var(--bar-height,60px) + 6px)}
+ body .wrap>header.top,body .sitehead {
+   position:sticky;top:0;z-index:100;background:var(--paper);
+   box-shadow:0 1px 0 var(--line);
+ }
+ body .wrap>header.top,body .sitehead header.top {padding-block:8px}
+ body .wrap>header.top::before,body .sitehead::before {
+   position:absolute;content:"";inset:0;z-index:-1;
+   box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);
+ }
+ body .stagebox .controls,body .kitchen .appbar,body .wrap .appbar {top:var(--bar-height,60px)}
+ body .yr,body .split .answer,body #math {top:calc(var(--bar-height,60px) + 10px)}
+ @media(min-width:961px){body #math {max-height:calc(100dvh - var(--bar-height,60px) - 24px)}}
+ body .top nav .sub>div {max-height:calc(100dvh - var(--bar-height,60px) - 8px);overflow:auto}
 }
-@media(max-width:350px){.course-nav a{font-size:.8rem}}
-@media print{.course-nav{display:none}}

@@ -121,7 +121,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.opts input:focus-
 button.primary,button.on,.scale-options.worded button[aria-pressed=true] .option-num{background:var(--pig);color:var(--over)}
 button.primary:hover,#add:disabled{background:var(--tone);color:white}
 
-</style><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
+</style><script defer src="/theme.js?v=appbar-3" data-classroom="4880"></script><main id="page"></main><script>const $=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),course=i=>i<8?'4870':'4880',fmt=x=>Number(x.toFixed(2)),sum=a=>a.reduce((x,y)=>x+y,0);
 const page=$('page'),bounds=m=>[m.lo,m.lo+m.labels.length-1].map(e=>e*(m.sum?m.key.length:1));
 function calc(m,ans){
  if(ans.length!==m.items.length||!ans.every(x=>Number.isInteger(x)&&x>=m.lo&&x<m.lo+m.labels.length))throw Error('Complete every item.');

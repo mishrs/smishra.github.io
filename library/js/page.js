@@ -8,7 +8,6 @@ LIB.findByName = name => { const k = name.toLowerCase().replace(/\s*\(.*?\)/g, '
 LIB.renderPage = (root, p, formal, openChip) => {
   const {h} = LIB, fam = LIB.family(p.family);
   root.innerHTML = '';
-  const back = h('a', 'back', '← all principles'); back.href = '#/'; root.appendChild(back);
 
   const chips = h('div', 'chips');
   const sh = h('a', 'chip famchip', `${p.family}: ${fam.q}`); sh.href = '#/'; sh.style.borderColor = fam.col; sh.style.background = fam.col + '40';

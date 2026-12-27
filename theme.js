@@ -21,7 +21,64 @@
 
 // The Teaching link still opens the overview without JavaScript.
 (function () {
-  const list = document.querySelector('.top nav ul');
+  // Student activities also run as self-contained downloads. Isolate the online
+  // menu from their worksheet, quiz and game styles and preserve offline play.
+  const course = document.currentScript?.dataset.classroom;
+  let scope = document;
+  if (course) {
+    const host = document.createElement('div');
+    host.id='class-menu';
+    document.body.prepend(host);
+    scope = host.attachShadow({mode:'open'});
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=appbar-3">
+    <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
+    header.top{padding-block:8px}.top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
+    @media print{:host{display:none}}</style>
+    <div class="wrap"><header class="top" data-course="${course}">
+    <a class="house" href="/" aria-label="Home" title="Home">
+      <img src="/brand/Groove-C.svg" width="40" height="40" alt="">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/research/">Research</a></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/" aria-current="page">Teaching</a>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870" data-course="4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880" data-course="4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Decision Principles</a>
+          </div></div>
+        </li>
+        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Sales performance</a></div></div></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/personal/">Personal</a></li>
+        </ul>
+    </nav>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
+      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
+    </button>
+  </header></div>`;
+    const toggle = document.querySelector('button[data-do="mode"]');
+    const bulb = scope.querySelector('.theme');
+    if (toggle) {
+      toggle.hidden = true;
+      const sync = () => {
+        const dark = document.documentElement.classList.contains('dark');
+        host.dataset.theme = dark?'dark':'light';
+        bulb.setAttribute('aria-pressed',String(!dark));
+      };
+      sync();
+      new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+      bulb.onclick = () => toggle.click();
+    } else bulb.remove();
+  }
+  const bar = scope.querySelector('.top');
+  if (bar && window.ResizeObserver) {
+    const measure = () => document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
+    new ResizeObserver(measure).observe(bar);
+    measure();
+  }
+  const list = scope.querySelector('.top nav ul');
   if (!list) return;
   const teaching = list.querySelector('.teaching-menu');
   if (!teaching) return;
@@ -80,11 +137,11 @@
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
-        if (menu.contains(document.activeElement)) trigger.focus();
+        if (menu.contains(scope.activeElement)) trigger.focus();
         close();
       }
     });
-    function outside(e) { if (!menu.contains(e.target)) close(); }
+    function outside(e) { if (!e.composedPath().includes(menu)) close(); }
     document.addEventListener('pointerdown',outside);
     document.addEventListener('focusin',outside);
     panel.addEventListener('click',close);
@@ -92,12 +149,12 @@
     window.addEventListener('pagehide',close);
   }
 
-  const courses = document.querySelector('.course-nav');
+  const courses = scope.querySelector('.top[data-course]');
   if (!courses) return;
   const overview = document.querySelector('main.teaching.portfolio');
   function update() {
     const active = overview ? (location.hash.match(/^#mcs(4870|4880)$/) || [])[1] || 'all' : courses.dataset.course;
-    for (const a of document.querySelectorAll('.course-nav a, #teaching-links [data-course]')) {
+    for (const a of scope.querySelectorAll('#teaching-links [data-course]')) {
       if (a.dataset.course === active) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     }
@@ -118,26 +175,12 @@
     if (!a || !['4870','4880'].includes(a.dataset.course) || e.defaultPrevented ||
         e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const top = window.scrollY;
     if (location.hash !== a.hash) history.pushState(null,'',a.href);
     update();
-    if (a.closest('#teaching-links')) {
-      courses.querySelector('[aria-current]').focus({preventScroll:true});
-    }
-    // Cancel any pending smooth scroll to the old position of a menu link.
-    window.scrollTo({top,behavior:'instant'});
+    button.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
   }
-  courses.addEventListener('click',selectClass);
   document.getElementById('teaching-links').addEventListener('click',selectClass);
-  const back = document.querySelector('footer a[href="#"]');
-  if (back) back.addEventListener('click', e => {
-    if (e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const selected = courses.querySelector('[aria-current]');
-    if (!selected) return;
-    e.preventDefault();
-    selected.focus({preventScroll:true});
-    window.scrollTo({top:0});
-  });
   window.addEventListener('popstate',update);
   window.addEventListener('hashchange',update);
 })();

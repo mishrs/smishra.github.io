@@ -1,10 +1,10 @@
 // covers: one drawing per principle, so no two cards look alike. Each pictures that principle's own idea.
-// Colour means family: the family colour carries the point, grey is context, dark marks a rule or choice.
+// Colour means family: the family colour carries the point, a tint gives context, indigo marks a rule or choice.
 'use strict';
 (() => {
-  const draw = (s, col) => {
-    const {el} = LIB, C = col, L = LIB.COL.LIGHT, D = LIB.COL.DARK;
-    const k = {C, L, D,
+  const draw = (s, col, ink) => {
+    const {el} = LIB, C = col, L = ink + "80", D = LIB.COL.PURPLE;
+    const k = {C, L, D, A: LIB.COL.YELLOW,
       dot: (x, y, f = C, r = 3.4, o = 1) => el('circle', {cx: x, cy: y, r, fill: f, opacity: o}, s),
       ring: (x, y, r, c = C, w = 2) => el('circle', {cx: x, cy: y, r, fill: 'none', stroke: c, 'stroke-width': w}, s),
       box: (x, y, w, h, f = C, o = 1) => el('rect', {x, y, width: w, height: h, rx: 2, fill: f, opacity: o}, s),
@@ -81,7 +81,116 @@
     'trust-game': k => { k.dot(20, 30, k.D, 8); k.dot(120, 30, k.C, 8); k.path('M30 22Q70 2 110 22', k.C, 3); k.path('M103 13l8 9-12 2', k.C, 1.8); k.path('M110 40Q70 60 32 40', k.L, 3); k.path('M39 49l-8-9 12-1', k.L, 1.8); },
     'centipede-game': k => { k.line(12, 16, 126, 16, k.L, 2); k.head(130, 16, 6, k.L); seq(6, i => { const x = 20 + i * 19; k.dot(x, 16, i % 2 ? k.D : k.C, 3.4); k.line(x, 20, x, 28, k.L); k.dot(x, 40, k.C, 2.4 + i * 1.3); }); },
     'screening': k => { k.dot(16, 30, k.L, 7); k.line(26, 30, 48, 30, k.L, 2); k.line(48, 30, 82, 13, k.L, 2); k.line(48, 30, 82, 47, k.L, 2); k.box(86, 5, 40, 16, k.C); k.box(86, 39, 40, 16, k.D); },
+    'multiattribute-utility': k => {
+      k.path('M12 6V54H132',k.D,2);
+      [[22,11],[32,26],[48,18],[57,36],[74,28],[88,41],[107,34],[120,47]].forEach(([x,y])=>k.dot(x,y,k.C,4));
+      k.line(18,14,106,52,k.D,2,true); k.ring(57,36,9,k.A,3);
+    },
+    'comparative-advantage': k => {
+      k.path('M12 8V52H130',k.D);k.path('M12 12L118 52',k.C,4); k.path('M12 24L48 52',k.L,4);
+      k.dot(12,12,k.A,5);k.dot(48,52,k.A,5);
+    },
+    'comparative-judgment': k => {
+      [0,69].forEach((x,i)=>{k.box(x+8,16,23,31,k.L);k.box(x+36,10,23,37);if(i)k.path('M76 53H129M76 49V53M129 49V53',k.D);else k.line(41,6,41,54,k.D,2,true)});
+    },
+    'contingency-learning': k => {
+      seq(24,i=>k.box(15+i%8*14,10+Math.floor(i/8)*15,11,11,[1,3,8,10,12,17,21].includes(i)?k.C:k.L));
+      k.line(69,5,69,56,k.D,2);
+    },
+    'fixed-pie-and-incompatibility-bias': k => {
+      k.path('M12 17H58M128 17H82M12 43H58M82 43H128',k.C,5);
+      [58,128,58].forEach((x,i)=>k.head(x,i===2?17:43,8));k.head(82,17,-8);
+    },
+    'lens-model': k => {
+      k.path('M12 30L70 10L128 30',k.C,4);k.path('M12 30L70 50L128 30',k.L,3);
+      [[12,30],[128,30],[70,10],[70,50]].forEach(([x,y],i)=>k.dot(x,y,i<2?k.D:k.A,6));
+    },
+    'rational-inattention': k => {
+      [30,38,26,44,32,36].forEach((h,i)=>k.box(9+i*21,54-h,16,h,i<3?k.C:k.L));
+      k.line(70,6,70,55,k.D,2,true);k.ring(38,19,9,k.A,3);
+    },
+    'signaling': k => {
+      seq(7,i=>{const x=14+18*i,y=48-i*5;k.line(x,y,x,10,k.L,2);k.dot(x,y,k.C,4);k.dot(x,10,k.D,3)});
+    },
   };
 
-  LIB.cover = (s, id, col) => { const f = COVERS[id]; if (f) f(draw(s, col)); return !!f; };
+  // The object on the left comes from the opening decision. The glyph on the right
+  // previews the structure of the problem. Coordinates are local to a 32-unit square.
+  const scenes = {
+    'adverse-selection':'M9 2H23Q26 2 26 5V27Q26 30 23 30H9Q6 30 6 27V5Q6 2 9 2ZM7 23H25M14 26H18M13 5H19M16 8L12 14L18 16L14 21',
+    'advertising-goodwill':'M4 12H24V19Q24 28 14 28T4 19ZM24 14Q35 14 24 22M2 30H28M10 9Q7 6 11 3M17 9Q14 6 18 3',
+    'ambiguity-aversion':'M9 6H23L27 12V27Q27 29 24 29H8Q5 29 5 27V12ZM8 2H24V6H8ZM10 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M18 22a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+    'anchoring':'M2 15L16 3L30 15M6 13V29H26V13M13 29V19H19V29M21 6V4H25V10',
+    'availability':'M16 3L30 28H2ZM16 12V19M16 23V24',
+    'bargaining':'M6 14V10Q6 5 11 5H21Q26 5 26 10V14M16 6V18M2 15Q5 11 8 15V19H24V15Q27 11 30 15V25H2ZM6 25V28M26 25V28',
+    'base-rates':'M3 6H29V26H3ZM3 11H29V14H3ZM7 21H14M21 19H25V22H21Z',
+    'batna-and-zopa':'M9 4H23L29 18H3ZM16 18V28M9 29H23M23 19V23',
+    'bayesian-updating':'M3 4H29L31 12Q27 18 24 12Q20 18 16 12Q12 18 8 12Q5 18 1 12ZM5 15V29H27V15M12 29V19H20V29',
+    'beauty-contest':'M8 4H24V12Q24 21 16 21T8 12ZM8 7H3Q3 16 9 16M24 7H29Q29 16 23 16M16 21V27M9 29H23',
+    'bet-hedging':'M4 10H28V29H4ZM10 10V5H22V10M4 16Q16 22 28 16M14 17H18V22H14Z',
+    'calibration':'M16 3A13 13 0 1 1 15.9 3M16 8V16L23 20',
+    'causal-inference':'M1 11L16 4L31 11L16 18ZM7 15V23Q16 29 25 23V15M30 12V23',
+    'centipede-game':'M9 5H23V9Q29 10 28 26Q28 30 24 30H8Q4 30 4 26Q3 10 9 9ZM7 3H25M7 22H25M10 17H14M18 14H22',
+    'change-detection':'M4 6H28V28H4ZM4 12H28M10 3V9M22 3V9M10 20L14 24L22 16',
+    'comparative-advantage':'M4 28L10 18L20 22L19 30ZM15 20L23 3M8 27L11 23M13 28L15 24M24 13H30M27 10V16',
+    'comparative-judgment':'M3 4H13L14 12Q14 18 8 18T2 12ZM8 18V27M4 28H12M19 4H29L30 12Q30 18 24 18T18 12ZM24 18V27M20 28H28M3 10H13M19 10H29',
+    'contingency-learning':'M7 19H25L22 29H10ZM16 19Q16 6 3 5Q4 16 16 15M16 15Q16 3 29 3Q28 14 16 15',
+    'coordination':'M11 24V7L27 3V20M11 24a4 3 -20 1 1-1-2M27 20a4 3 -20 1 1-1-2M11 12L27 8',
+    'costly-signaling':'M3 5H20V29H3ZM7 25H14M8 8H15M24 8L30 11V18Q30 23 24 26Q18 23 18 18V11ZM21 16L24 19L28 14',
+    'defaults':'M4 4H28V28H4ZM9 16L14 21L24 10',
+    'el-farol':'M4 9H22V29H4ZM22 12H29V21H22M4 9Q2 2 9 5Q14-1 17 5Q24 3 22 9M10 14V24M16 14V24',
+    'equivalence-and-meaningful-effects':'M4 26Q18 26 18 17V11Q18 6 28 6M4 26Q4 6 13 6H28M23 2L28 6L23 10M3 23V28H8',
+    'error-management':'M6 3H26V29H6ZM6 13H26M10 7V10M10 17V22M20 6L23 8L20 10Z',
+    'expected-utility-and-risk-premiums':'M3 8L23 3V8M3 8H29V27H3ZM29 14H19V21H29M23 17H24',
+    'explore-and-exploit':'M16 30V4M4 5H24L29 10L24 15H4ZM28 18H8L3 23L8 28H28Z',
+    'fixed-pie-and-incompatibility-bias':'M6 3H21L27 9V29H6ZM20 4V10H26M11 14H22M11 18H22M11 25L14 22L17 25L21 23',
+    'hamiltons-rule':'M16 28L4 15C-3 5 10 0 16 10C22 0 35 5 28 15ZM6 16H12L15 12L18 20L21 16H26',
+    'hawk-dove':'M3 15L8 6H24L29 15V24H3ZM3 15H29M7 19H10M22 19H25M6 24V28M26 24V28',
+    'hotellings-law':'M8 14L16 30L24 14ZM8 14Q2 13 7 9Q8 2 16 2Q24 2 25 9Q30 13 24 14M12 15L19 22M20 15L13 22',
+    'indirect-reciprocity':'M3 25L17 11Q15 1 25 3L20 8L24 12L29 7Q31 17 21 16L7 30Z',
+    'informational-cascades':'M3 12L6 4H26L29 12ZM5 12V26M27 12V26M2 21H30V27H2ZM12 5L11 12M20 5L21 12M7 28V30M25 28V30',
+    'inspection-game':'M6 3H26V29L21 26L16 29L11 26L6 29ZM10 9H21M10 14H18M10 20H15M20 20H22',
+    'intertemporal-choice':'M5 3H27M5 29H27M8 4Q8 12 16 16Q8 20 8 28M24 4Q24 12 16 16Q24 20 24 28M11 9H21M12 25L16 22L20 25Z',
+    'law-of-small-numbers':'M4 3V12Q4 18 9 18T14 12V3M9 3V29M24 29V3Q18 9 19 19H24',
+    'learning-from-feedback':'M9 8Q16-4 23 8L28 18Q30 30 16 30T4 18ZM10 20a6 6 0 1 0 12 0a6 6 0 1 0-12 0',
+    'lens-model':'M3 14Q8 3 14 14Q8 24 3 14ZM18 14Q24 3 29 14Q24 24 18 14ZM14 14H18M3 14L6 6M29 14L26 6M8 25H24',
+    'logrolling':'M16 4A12 12 0 1 1 15.9 4M16 9A7 7 0 1 1 15.9 9M25 4V10M22 7H28',
+    'marginal-value-theorem':'M16 12Q15 3 25 3Q25 12 16 12Q9 3 4 7Q7 14 16 12M5 18a5 5 0 1 0 10 0a5 5 0 1 0-10 0M17 18a5 5 0 1 0 10 0a5 5 0 1 0-10 0M11 25Q16 33 21 25',
+    'mental-accounting':'M6 10H26L22 29H10ZM13 21L20 3H27M8 16H24',
+    'multiattribute-utility':'M3 29H29M6 29V3H20V29M20 12H27V29M10 8H11M15 8H16M10 14H11M15 14H16M11 29V21H15V29M23 17H24M23 22H24',
+    'multiple-comparisons':'M16 16C0 18 1 5 9 8C5 0 19 0 16 16C13 0 27 0 23 8C31 5 32 18 16 16C32 14 31 27 23 24C27 32 13 32 16 16Q13 23 6 29',
+    'noise-and-bias':'M4 4H28L30 29H2ZM9 11Q16 5 23 11L20 17H12ZM16 16L19 10',
+    'optimal-stopping':'M14 19A9 9 0 1 1 19 14L30 25L25 30L22 27L24 25L20 21L18 23ZM7 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+    'overfitting':'M8 21Q0 20 4 13Q6 10 10 11C11 1 25 3 25 13Q33 16 27 21ZM10 25L8 29M17 25L15 29M24 25L22 29',
+    'present-bias':'M2 13H6V19H2ZM6 8H11V24H6ZM11 14H21V18H11ZM21 8H26V24H21ZM26 13H30V19H26Z',
+    'probability-weighting':'M4 4H28V28H4ZM10 10H11M21 10H22M16 16H17M10 22H11M21 22H22',
+    'public-goods':'M4 13L16 4L28 13V28H4ZM4 13H28M16 13V28M8 19H11M21 19H24',
+    'rational-inattention':'M5 7L11 3H28V25L22 29H5ZM5 7H22V29M22 7L28 3M9 12H18M9 17Q13 27 18 17Z',
+    'reciprocity':'M3 16H29Q26 25 16 25Q6 25 3 16ZM10 28H22M10 12Q6 9 10 5M17 12Q13 9 17 5M24 12Q20 9 24 5',
+    'reference-dependence-and-loss-aversion':'M5 3H27V29H5ZM10 10L14 14L22 7M10 20H22M10 24H18',
+    'regression-to-the-mean':'M13 26V3L26 9L13 14M7 24Q-1 29 13 29Q26 29 19 24M23 20a3 3 0 1 1 6 0a3 3 0 1 1-6 0',
+    'risk-sensitive-choice':'M2 14L16 3L30 14M6 13V28H26V13M20 16H14Q9 19 14 21H18Q23 24 17 25H12M16 14V27',
+    'screening':'M16 3L28 7V15Q28 24 16 30Q4 24 4 15V7ZM10 15L14 19L22 11',
+    'signaling':'M3 7H29V26H3ZM12 7V4H20V7M7 21Q11 14 15 21M9 13a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 13H25M19 18H23',
+    'streak-selection-bias':'M16 3A13 13 0 1 1 15.9 3M16 9A7 7 0 1 1 15.9 9M16 15V17M4 16H9M23 16H28',
+    'streaks-hot-hand-and-gamblers-fallacy':'M3 29L25 7M18 14V7L24 1V8H31L25 14ZM3 29L8 19L13 24Z',
+    'survivorship-bias':'M3 28H29M5 28V13L16 3L27 13V28M12 7L17 14L13 17L19 21L16 28',
+    'trust-game':'M6 3H26L23 9Q36 29 20 29H12Q-4 29 9 9ZM9 9H23M16 13V25M20 15H14Q9 18 15 19L18 20Q23 23 13 23',
+    'ultimatum-game':'M3 6H29V26H3ZM19 6V10M19 14V18M19 22V26M7 16a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+    'value-of-information':'M2 22a6 6 0 1 0 12 0a6 6 0 1 0-12 0M18 22a6 6 0 1 0 12 0a6 6 0 1 0-12 0M8 22L13 12H21L16 22H8M24 22L20 6H25M10 8H15M12 8L16 22',
+    'volunteers-dilemma':'M4 7H28V29H4ZM16 7V29M11 4L14 1L17 4M7 16L10 13L13 16M19 18L22 21L25 18',
+    'war-of-attrition':'M3 22L7 28H25L29 22ZM4 16H28M5 10H27M9 6L21 2',
+    'winners-curse':'M7 4H25V8H7ZM8 8L5 14V29H27V14L24 8M9 23a3 3 0 1 0 6 0a3 3 0 1 0-6 0M18 20a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+    'wisdom-of-crowds':'M16 9C-2 2-3 31 16 28C35 31 34 2 16 9ZM16 9Q5 18 16 28Q27 18 16 9Q16 4 12 2'
+  };
+  LIB.cover = (s,id,col) => {
+    const {el,COL}=LIB;
+    const ink=col===COL.BLUE?COL.CYAN:col===COL.MINT?COL.OLIVE:COL.PINK;
+    el('rect',{width:140,height:60,rx:6,fill:col,opacity:.09},s);
+    el('circle',{cx:27,cy:30,r:21,fill:col},s);
+    el('path',{d:scenes[id],transform:'translate(11 14)',stroke:'#FAF9F6','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},s);
+    const graph=el('g',{transform:'translate(51 12) scale(.60)'},s);
+    COVERS[id](draw(graph,col,ink));
+    return true;
+  };
 })();
