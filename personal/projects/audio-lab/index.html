@@ -636,7 +636,7 @@ if(combo){
  root.querySelector('#msg').textContent='1–4 switch ambience · S toggles vocal slap · Space plays or pauses';
 }else if(vocalTest){
  root.querySelector('h1 + p').textContent=timingTest?'FabFilter Timeless 3 · −9 dB trim · Single tap · Plate on · Shared ambience off':'94 ms left · 136 ms right · The vocal and horn plate stays on. Shared ambience stays off.';
- root.querySelector('aside + p').textContent=timingTest?'Off mutes only the delay. Compare centered taps with 94 ms left / 136 ms right.':'Off is your Dry mix. 0 dB is the original slap level. Only the vocal delay changes.';
+ root.querySelector('aside + p').textContent=timingTest?'Off mutes only the delay. Switch timings while the same phrase loops.':'Off is your Dry mix. 0 dB is the original slap level. Only the vocal delay changes.';
  const grid=root.querySelector('section');grid.style.display='grid';grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
  root.querySelectorAll('section button').forEach(b=>{b.style.fontSize='clamp(16px,3vw,22px)'});
  root.querySelector('#msg').textContent='1–6 switch settings · Space plays or pauses · Your selection follows you across songs';
