@@ -12,9 +12,9 @@
     const m = location.hash.match(/^#\/p\/([\w-]+)/);
     const p = m && LIB.principles.find(x => x.id === m[1]);
     document.body.classList.toggle('onpage', !!p);                          // a principle page keeps the intro's title and drops its description
-    if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' | Concept library | Sandeep Mishra'; }
+    if (p) { cleanup = LIB.renderPage(root, p, formal, (row, v) => go('#/?' + encode({[row]: v}))); document.title = p.name + ' | Decision Principles | Sandeep Mishra'; }
     else { const sel = decode((location.hash.split('?')[1]) || ''); LIB.renderMap(root, sel, formal, next => go('#/?' + encode(next)));
-      document.title = 'Concept library | Sandeep Mishra'; }
+      document.title = 'Decision Principles | Sandeep Mishra'; }
     placeBow();
     window.scrollTo(0, 0);
   }

@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="description" content="Sandeep Mishra outside work: strategy board games, science fiction and fantasy, and drumming in jazz, funk, and post-rock bands.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=teaching-w27">
+<link rel="stylesheet" href="/style.css?v=fold-1">
 <style>
 .music-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:0 0 1.6rem}
 .music-previews a,.project-preview{display:block;width:fit-content;max-width:100%}
@@ -55,10 +55,10 @@
           <div class="sub" id="teaching-links"><div>
             <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
             <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
-            <a href="/library/">Concept Library</a>
+            <a href="/library/">Decision Principles</a>
           </div>
         </li>
-        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
+        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Sales performance</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/" aria-current="page">Personal</a></li>
         </ul>
@@ -79,8 +79,7 @@
         <h2 id="projects-heading">Projects</h2>
         <p>I play and record music in Guelph. I also build tools for rehearsals, cooking and teaching.</p>
       </div>
-      <div class="year">
-        <h3 class="yr" id="music">Music</h3>
+      <details class="foldable project-group" open><summary><h3 id="music">Music</h3></summary>
         <div>
           <div class="music-previews">
             <div>
@@ -103,9 +102,8 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="year">
-        <h3 class="yr">Cooking</h3>
+      </details>
+      <details class="foldable project-group"><summary><h3>Cooking</h3></summary>
         <div>
           <a class="project-preview" href="/personal/projects/kitchen/"><strong>Kitchen</strong>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="80" height="80" aria-hidden="true">
@@ -117,11 +115,10 @@
 </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">Our recipe book, with tried and untried meals, checkable ingredients, and a large-text cooking mode.</p>
         </div>
-      </div>
-      <div class="year">
-        <h3 class="yr">Consulting</h3>
+      </details>
+      <details class="foldable project-group"><summary><h3>Consulting</h3></summary>
         <div>
-          <a class="project-preview" href="/consulting/#simulations"><strong>Consulting simulations</strong>
+          <a class="project-preview" href="/consulting/#simulations"><strong>Sales performance</strong>
             <svg viewBox="0 0 200 200" width="80" height="80" aria-hidden="true" style="background:#102c4b">
               <path stroke="#345470" stroke-width="2" d="M32 45H166M32 99H166M32 153H166M44 30V169M99 30V169M154 30V169"/>
 <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M34 148C93 148 80 51 162 51" stroke="#64dacf"/><path d="M34 53C96 53 98 146 162 146" stroke="#ffa975"/></g>
@@ -129,7 +126,7 @@
             </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">Interactive models for exploring decision tradeoffs, including <a href="/models/sales-timing/">the ecology of sales performance</a>.</p>
         </div>
-      </div>
+      </details>
     </section>
   </main>
 
@@ -139,5 +136,10 @@
   </footer>
 </div>
 <script src="/theme.js?v=teaching-w27"></script>
-</body>
+<script>
+function showProject(){
+  if (location.hash === '#music') document.querySelector('#music').closest('details').open=true;
+}
+window.addEventListener('hashchange',showProject);showProject();
+</script></body>
 </html>

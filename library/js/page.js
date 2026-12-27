@@ -8,7 +8,7 @@ LIB.findByName = name => { const k = name.toLowerCase().replace(/\s*\(.*?\)/g, '
 LIB.renderPage = (root, p, formal, openChip) => {
   const {h} = LIB, fam = LIB.family(p.family);
   root.innerHTML = '';
-  const back = h('a', 'back', '← library map'); back.href = '#/'; root.appendChild(back);
+  const back = h('a', 'back', '← all principles'); back.href = '#/'; root.appendChild(back);
 
   const chips = h('div', 'chips');
   const sh = h('a', 'chip famchip', `${p.family}: ${fam.q}`); sh.href = '#/'; sh.style.borderColor = fam.col; sh.style.background = fam.col + '40';
@@ -26,7 +26,7 @@ LIB.renderPage = (root, p, formal, openChip) => {
   if (LIB.sims[p.id]) mounted = LIB.mountStage(stage, LIB.sims[p.id]());
   else {
     const ph = h('div', 'placeholder'); ph.appendChild(LIB.thumb(p));
-    const msg = h('div'); msg.appendChild(h('div', 'case', p.scenario)); msg.appendChild(h('div', 'soon', 'simulation coming'));
+    const msg = h('div'); msg.appendChild(h('div', 'case', p.scenario)); msg.appendChild(h('div', 'soon', 'model coming'));
     ph.appendChild(msg); stage.appendChild(ph);
   }
 
@@ -39,7 +39,7 @@ LIB.renderPage = (root, p, formal, openChip) => {
   root.appendChild(rel);
 
   const foot = h('footer');
-  const src = h('span'); src.appendChild(document.createTextNode('sources: '));
+  const src = h('details', 'foldable'); src.appendChild(h('summary', '', 'Sources'));
   p.sources.forEach((s, i) => { if (i) src.appendChild(document.createTextNode(' · '));
     const a = h('a', null, s); a.href = LIB.scholar(s.replace(/\(.*?\)/g, '')); a.target = '_blank'; a.rel = 'noopener'; src.appendChild(a); });
   foot.appendChild(src); foot.appendChild(h('span', 'mark', 'sandeepmishra.ca/library'));
