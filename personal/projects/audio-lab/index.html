@@ -322,9 +322,9 @@ function validate(p){
  if(!p||(p.schema!=="audio-lab/v1"&&!(p.schema==="audio-lab/windows-v1"&&p.protocol==="feel1"&&p.study==="instinct")&&!(p.schema==="audio-lab/feel-v1"&&p.protocol==="feel1")&&!(p.schema==="audio-lab/sensitivity-v1"&&p.protocol==="sensitivity1"))||typeof p.id!=="string"||!Array.isArray(p.clips)||!Array.isArray(p.labels)||!Array.isArray(p.tests)||!Array.isArray(p.variants))throw Error("Unsupported test pack. Refresh Audio Lab and try again.");
  if(p.channels!==2||!finite(p.sampleRate)||p.sampleRate<8000||p.sampleRate>96000||!finite(p.duration)||p.duration<1||p.duration>120)throw Error("Unsupported audio format.");
  if(!p.clips.length||p.clips.length>40||p.labels.length<2||p.labels.length>12||!p.tests.length||p.tests.length>(rank9(p)?36:20)||p.variants.length!==p.clips.length)throw Error("Invalid comparison list.");
- if((p.id==='ts-1226-split'||['ts-1226-vocal6','ts-1226-delay','ts-1226-diffuse'].includes(p.id))||p.id==='ts-1226-return5'||p.id==='ts-1226-spacegrid'||p.id==='ts-1226-thick12'||p.id==='ts-1226-thickness6'||p.id==='ts-1226-character4'||p.id==='ts-1226-ff11'||p.id==='ts-1226-factory7'){
-  const count=p.id==='ts-1226-split'?7:['ts-1226-vocal6','ts-1226-delay','ts-1226-diffuse'].includes(p.id)?6:p.id==='ts-1226-return5'?5:p.id==='ts-1226-spacegrid'?4:p.id==='ts-1226-thick12'?6:p.id==='ts-1226-thickness6'?6:p.id==='ts-1226-character4'?4:p.id==='ts-1226-factory7'?7:11;
-  if(p.encoding!=='space11-v1'||p.variants.length!==6||p.labels.length!==count||p.variants.some(row=>!Array.isArray(row)||row.length!==(p.id==='ts-1226-split'?13:p.id==='ts-1226-thick12'||p.id==='ts-1226-spacegrid'?12:count)||row.some(x=>typeof x!=='string'||x.length>5300000)))throw Error('Invalid ambience pack');
+ if((p.id==='ts-1226-split'||['ts-1226-vocal6','ts-1226-delay','ts-1226-diffuse','ts-1226-plate-diffuse'].includes(p.id))||p.id==='ts-1226-return5'||p.id==='ts-1226-spacegrid'||p.id==='ts-1226-thick12'||p.id==='ts-1226-thickness6'||p.id==='ts-1226-character4'||p.id==='ts-1226-ff11'||p.id==='ts-1226-factory7'){
+  const count=p.id==='ts-1226-split'?7:['ts-1226-vocal6','ts-1226-delay','ts-1226-diffuse','ts-1226-plate-diffuse'].includes(p.id)?6:p.id==='ts-1226-return5'?5:p.id==='ts-1226-spacegrid'?4:p.id==='ts-1226-thick12'?6:p.id==='ts-1226-thickness6'?6:p.id==='ts-1226-character4'?4:p.id==='ts-1226-factory7'?7:11;
+  if(p.encoding!=='space11-v1'||p.variants.length!==6||p.labels.length!==count||p.variants.some(row=>!Array.isArray(row)||row.length!==(p.id==='ts-1226-plate-diffuse'?12:p.id==='ts-1226-split'?13:p.id==='ts-1226-thick12'||p.id==='ts-1226-spacegrid'?12:count)||row.some(x=>typeof x!=='string'||x.length>5300000)))throw Error('Invalid ambience pack');
  }else for(const [c,row] of p.variants.entries()){const expected=Math.round((p.study==="instinct"?p.clips[c].duration:p.duration)*p.sampleRate)*4;if(!Array.isArray(row)||row.length!==p.labels.length||row.some(v=>typeof v!=="string"||Math.floor(v.length*3/4)-expected>2||Math.floor(v.length*3/4)<expected))throw Error("Audio length does not match the pack.");}
  for(const t of p.tests)if(!Array.isArray(t.pair)||t.pair.length!==2||t.pair[0]===t.pair[1]||t.pair.some(v=>!Number.isInteger(v)||v<0||v>=p.labels.length))throw Error("Invalid pair.");
  return p
@@ -593,7 +593,8 @@ let distanceIndex=2;
 const returnTest=pack.id==='ts-1226-return5';
 const split=pack.id==='ts-1226-split';let stereo=split;
 const timingTest=split||pack.id==='ts-1226-delay';
-const diffuse=pack.id==='ts-1226-diffuse';
+const plateTest=pack.id==='ts-1226-plate-diffuse';let plateOff=false;
+const diffuse=plateTest||pack.id==='ts-1226-diffuse';
 const vocalTest=diffuse||timingTest||pack.id==='ts-1226-vocal6';
 const explore=vocalTest||returnTest||spatial||thickness||character||factory||pack.id==='ts-1226-ff11';
 const combo=pack.id==='ts-1226-space-slap';
@@ -643,6 +644,13 @@ if(combo){
  root.querySelector('aside + p').textContent='Choose the midpoint. Stereo puts the left tap 21 ms earlier and the right tap 21 ms later. Off mutes only the delay.';
  const grid=root.querySelector('section');grid.style.display='grid';grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';grid.firstElementChild.style.gridColumn='1 / -1';
  root.querySelectorAll('section button').forEach(b=>b.style.fontSize='clamp(16px,3vw,22px)');
+ }else if(plateTest){
+ const bar=root.querySelector('aside');bar.hidden=false;bar.style.display='flex';
+ bar.replaceChildren(...['Vocal plate on','Vocal plate off'].map(t=>{const b=document.createElement('button');b.textContent=t;b.style.flex='1';return b}));
+ root.querySelector('h1 + p').textContent='Timeless 3 · 75 ms stereo · 54 ms left / 96 ms right · −9 dB trim';
+ root.querySelector('aside + p').textContent='Diffuse · 0% keeps the original slap. The plate switch affects only Xine.';
+ const grid=root.querySelector('section');grid.style.display='grid';grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
+ root.querySelector('#msg').textContent='P toggles vocal plate · 1–6 switch Diffuse · Space plays or pauses';
  }else if(diffuse){
  root.querySelector('h1 + p').textContent='Timeless 3 · 75 ms stereo · 54 ms left / 96 ms right · −9 dB trim';
  root.querySelector('aside + p').textContent='0% keeps the original slap. Only Diffuse changes. Plate stays on and feedback stays at zero.';
@@ -732,26 +740,26 @@ let r=0,v=0,ctx,buf=[],nodes=[],gains=[],at=0,zero=0,ticket=0,busy=false;
 const time=()=>nodes.length?(ctx.currentTime-zero+20)%20:at;
 function paint(){
  if(split){const ms=[0,55,65,75,85,95,115][v];$('#msg').textContent=(v?(stereo?(ms-21)+' ms left / '+(ms+21)+' ms right':ms+' ms centered'):'Delay off')+' · 1–7 timing · S width · Space play/pause'}
- for(let [list,k] of [[songs,clipIndex(r)],[levels,split?Number(stereo):spatial?distanceIndex:dual?Number(highCharacter):combo?Number(slapOn):r>>1],[versions,v],[votes,saved[r]?.vote]])list.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ for(let [list,k] of [[songs,clipIndex(r)],[levels,plateTest?Number(plateOff):split?Number(stereo):spatial?distanceIndex:dual?Number(highCharacter):combo?Number(slapOn):r>>1],[versions,v],[votes,saved[r]?.vote]])list.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
  let n=Object.values(saved).filter(x=>x.vote!=null).length;
  $('#count').textContent=n+' / 6 voted';$('#prompt').textContent=(trio?'Best → worst · ':'Favourite · ')+songs[clipIndex(r)].textContent+' · '+(trio?'Full':levels[r>>1].textContent.split(' ·')[0]);play.textContent=busy?'Loading…':nodes.length?'Pause':'Play';
  $('#next').textContent=n===6?'Review votes':'Next round →';
 }
 function stop(){at=time();ticket++;busy=false;for(let n of nodes){n.stop();n.disconnect()}for(let g of gains)g.disconnect();nodes=[];gains=[];paint()}
 function round(k){stop();r=k;at=0;if(!fixed)v=0;note.value=saved[r]?.note||'';paint()}
-function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v]+(split&&stereo&&v?6:spatial?distanceIndex*4:highCharacter?6:slapOn?4:0)?gainFor(r):0,ctx.currentTime,.004));paint()}
+function choose(k){v=k;gains.forEach((g,i)=>g.gain.setTargetAtTime(i===maps[r][v]+(plateTest?(plateOff?6:0):split&&stereo&&v?6:spatial?distanceIndex*4:highCharacter?6:slapOn?4:0)?gainFor(r):0,ctx.currentTime,.004));paint()}
 async function run(){
  const id=++ticket,j=clipIndex(r);busy=true;paint();
  try{ctx??=new AudioContext({sampleRate:48000});await ctx.resume();
  if(id!==ticket)return; if(roomFour&&!buf[j])buf=[]; if(explore&&!buf[j]){const loader=remoteSongs.get(pack.variants);const data=loader?await loader(j):pack.variants[j];if(id!==ticket)return;const ready=await decodeAmbience(data,ctx,()=>id===ticket,dual||spatial||returnTest||vocalTest);if(id!==ticket)return;buf[j]=ready;}if(!buf[j])buf[j]=(combo?pack.variants[j].concat(pack.slap[j]):pack.variants[j]).map((_,index)=>decode(index,j,ctx));
  const clips=await buf[j];if(id!==ticket)return;
  const when=ctx.currentTime+.04;zero=when-at;
- clips.forEach((clip,i)=>{let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=clip;n.loop=true;g.gain.value=i===maps[r][v]+(split&&stereo&&v?6:spatial?distanceIndex*4:highCharacter?6:slapOn?4:0)?gainFor(r):0;n.connect(g).connect(ctx.destination);nodes.push(n);gains.push(g);n.start(when,at)});
+ clips.forEach((clip,i)=>{let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=clip;n.loop=true;g.gain.value=i===maps[r][v]+(plateTest?(plateOff?6:0):split&&stereo&&v?6:spatial?distanceIndex*4:highCharacter?6:slapOn?4:0)?gainFor(r):0;n.connect(g).connect(ctx.destination);nodes.push(n);gains.push(g);n.start(when,at)});
  busy=false;paint()
  }catch(e){stop();buf[j]=null;$('#msg').textContent='Playback failed. Try Chrome or Safari. '+e.message}
 }
 play.onclick=()=>nodes.length||busy?stop():run();
-songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&(nodes.length>0||busy);round(trio?j:(r&~1)+j);if(resume)run();else remoteSongs.get(pack.variants)?.(j).catch(()=>{})});levels.forEach((b,j)=>b.onclick=()=>{if(split){stereo=!!j;choose(v)}else if(spatial){distanceIndex=j;choose(v)}else if(dual){highCharacter=!!j;choose(v)}else if(combo){slapOn=!!j;choose(v)}else round(2*j+clipIndex(r))});versions.forEach((b,i)=>b.onclick=()=>choose(i));
+songs.forEach((b,j)=>b.onclick=()=>{const resume=fixed&&(nodes.length>0||busy);round(trio?j:(r&~1)+j);if(resume)run();else remoteSongs.get(pack.variants)?.(j).catch(()=>{})});levels.forEach((b,j)=>b.onclick=()=>{if(plateTest){plateOff=!!j;choose(v)}else if(split){stereo=!!j;choose(v)}else if(spatial){distanceIndex=j;choose(v)}else if(dual){highCharacter=!!j;choose(v)}else if(combo){slapOn=!!j;choose(v)}else round(2*j+clipIndex(r))});versions.forEach((b,i)=>b.onclick=()=>choose(i));
 function store(x){saved[r]={...saved[r],...x};try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('#msg').textContent='Keep this tab open and save votes before closing.'}paint();$('#results').textContent='';queueVolume()}
 votes.forEach((b,i)=>b.onclick=()=>store({vote:i}));note.oninput=()=>store({note:note.value});
 function summary(){return Array.from({length:6},(_,k)=>[songs[clipIndex(k)].textContent,trio?"Full":levels[k>>1].textContent,votes[saved[k]?.vote]?.textContent||'Pending',saved[k]?.note||''].join(' · ')).join('\n')}
@@ -759,7 +767,7 @@ $('#next').onclick=()=>{for(let i=1;i<=6;i++){let j=(r+i)%6;if(saved[j]?.vote==n
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain'}));a.download='Audio-Lab-votes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 pos.oninput=()=>{let t=+pos.value,go=nodes.length||busy;stop();at=t;if(go)run()};
 setInterval(()=>{let t=time();if(nodes.length&&ctx.currentTime<zero+at)t=at;pos.value=t;$('output').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:20'},80);
-window.onkeydown=e=>{if(root.activeElement===note||e.repeat||e.metaKey||e.ctrlKey)return;if(e.code==='Space'){e.preventDefault();play.click()}if(explore&&['ArrowLeft','ArrowRight'].includes(e.code)&&root.activeElement!==pos){e.preventDefault();choose((v+width+(e.code==='ArrowLeft'?-1:1))%width);return}if(spatial&&e.code==='KeyD')levels[(distanceIndex+1)%3].click();if(dual&&e.code==='KeyC')levels[Number(!highCharacter)].click();if(combo&&e.code==='KeyS')levels[Number(!slapOn)].click();if(split&&e.code==='KeyS')levels[Number(!stereo)].click();if((split?/^[1-7]$/:vocalTest||thickness?/^[1-6]$/:factory?/^[1-7]$/:/^[1-5]$/).test(e.key)&&Number(e.key)<=width)choose(+e.key-1)};round(0)
+window.onkeydown=e=>{if(root.activeElement===note||e.repeat||e.metaKey||e.ctrlKey)return;if(e.code==='Space'){e.preventDefault();play.click()}if(explore&&['ArrowLeft','ArrowRight'].includes(e.code)&&root.activeElement!==pos){e.preventDefault();choose((v+width+(e.code==='ArrowLeft'?-1:1))%width);return}if(plateTest&&e.code==='KeyP')levels[Number(!plateOff)].click();if(spatial&&e.code==='KeyD')levels[(distanceIndex+1)%3].click();if(dual&&e.code==='KeyC')levels[Number(!highCharacter)].click();if(combo&&e.code==='KeyS')levels[Number(!slapOn)].click();if(split&&e.code==='KeyS')levels[Number(!stereo)].click();if((split?/^[1-7]$/:vocalTest||thickness?/^[1-6]$/:factory?/^[1-7]$/:/^[1-5]$/).test(e.key)&&Number(e.key)<=width)choose(+e.key-1)};round(0)
 
 songs.forEach((b,i)=>b.textContent=pack.clips[i].label);
 root.querySelector('h1').textContent=pack.title;
@@ -793,9 +801,12 @@ const remoteSongs=new WeakMap();
 async function readRound(id){
  const path='files/'+encodeURIComponent(id);
  const info=await (await driveRequest(path+'?fields=size,version')).json();
- const isDiffuse=Number(info.size)===67453087,columns=isDiffuse?6:13;
- if(!isDiffuse&&Number(info.size)!==142777175)return JSON.parse(await readLabPack(await fetchLabAudio(id)));
- const lengths=isDiffuse?[11035291,11188915,11314791,11289527,11531543,11092115]:[23054520,23603564,23800488,23996480,24697340,23623856];
+ const prefix=Number(info.size)===124806897?await range(0,2047):'';
+ const indexed=prefix.startsWith('{"schema":')&&prefix.includes('"rowLengths":[')&&prefix.includes('"variants":[');
+ const isDiffuse=Number(info.size)===67453087,columns=indexed?12:isDiffuse?6:13;
+ if(!indexed&&!isDiffuse&&Number(info.size)!==142777175)return JSON.parse(await readLabPack(await fetchLabAudio(id)));
+ const indexedHead=indexed?prefix.slice(0,prefix.indexOf('"variants":[')+12):'';
+ const lengths=indexed?JSON.parse(indexedHead+']}').rowLengths:isDiffuse?[11035291,11188915,11314791,11289527,11531543,11092115]:[23054520,23603564,23800488,23996480,24697340,23623856];
  async function range(start,end){
   const response=await driveRequest(path+'?alt=media','bytes='+start+'-'+end);
   if(response.status!==206)throw Error('Drive could not load this song.');
@@ -803,8 +814,9 @@ async function readRound(id){
   if(text.length!==end-start+1)throw Error('Incomplete song. Please retry.');
   return text;
  }
- const head=await range(0,isDiffuse?678:688);
- if(!head.endsWith('"variants":[')||!head.includes(isDiffuse?'"ts-1226-diffuse"':'"ts-1226-split"'))return JSON.parse(await readLabPack(await fetchLabAudio(id)));
+ if(!Array.isArray(lengths)||lengths.length!==6||!lengths.every(n=>Number.isSafeInteger(n)&&n>0&&n<50000000))throw Error('Invalid song index');
+ const head=indexed?indexedHead:await range(0,isDiffuse?678:688);
+ if(!head.endsWith('"variants":[')||!head.includes(indexed?'"ts-1226-plate-diffuse"':isDiffuse?'"ts-1226-diffuse"':'"ts-1226-split"'))return JSON.parse(await readLabPack(await fetchLabAudio(id)));
  const starts=[];let cursor=head.length;
  for(const n of lengths){starts.push(cursor);cursor+=n+1}
  const tail=await range(cursor-1,Number(info.size)-1);
