@@ -322,8 +322,8 @@ function validate(p){
  if(!p||(p.schema!=="audio-lab/v1"&&!(p.schema==="audio-lab/windows-v1"&&p.protocol==="feel1"&&p.study==="instinct")&&!(p.schema==="audio-lab/feel-v1"&&p.protocol==="feel1")&&!(p.schema==="audio-lab/sensitivity-v1"&&p.protocol==="sensitivity1"))||typeof p.id!=="string"||!Array.isArray(p.clips)||!Array.isArray(p.labels)||!Array.isArray(p.tests)||!Array.isArray(p.variants))throw Error("Unsupported test pack. Refresh Audio Lab and try again.");
  if(p.channels!==2||!finite(p.sampleRate)||p.sampleRate<8000||p.sampleRate>96000||!finite(p.duration)||p.duration<1||p.duration>120)throw Error("Unsupported audio format.");
  if(!p.clips.length||p.clips.length>40||p.labels.length<2||p.labels.length>12||!p.tests.length||p.tests.length>(rank9(p)?36:20)||p.variants.length!==p.clips.length)throw Error("Invalid comparison list.");
- if(p.id==='ts-1226-vocal6'||p.id==='ts-1226-return5'||p.id==='ts-1226-spacegrid'||p.id==='ts-1226-thick12'||p.id==='ts-1226-thickness6'||p.id==='ts-1226-character4'||p.id==='ts-1226-ff11'||p.id==='ts-1226-factory7'){
-  const count=p.id==='ts-1226-vocal6'?6:p.id==='ts-1226-return5'?5:p.id==='ts-1226-spacegrid'?4:p.id==='ts-1226-thick12'?6:p.id==='ts-1226-thickness6'?6:p.id==='ts-1226-character4'?4:p.id==='ts-1226-factory7'?7:11;
+ if(['ts-1226-vocal6','ts-1226-delay'].includes(p.id)||p.id==='ts-1226-return5'||p.id==='ts-1226-spacegrid'||p.id==='ts-1226-thick12'||p.id==='ts-1226-thickness6'||p.id==='ts-1226-character4'||p.id==='ts-1226-ff11'||p.id==='ts-1226-factory7'){
+  const count=['ts-1226-vocal6','ts-1226-delay'].includes(p.id)?6:p.id==='ts-1226-return5'?5:p.id==='ts-1226-spacegrid'?4:p.id==='ts-1226-thick12'?6:p.id==='ts-1226-thickness6'?6:p.id==='ts-1226-character4'?4:p.id==='ts-1226-factory7'?7:11;
   if(p.encoding!=='space11-v1'||p.variants.length!==6||p.labels.length!==count||p.variants.some(row=>!Array.isArray(row)||row.length!==(p.id==='ts-1226-thick12'||p.id==='ts-1226-spacegrid'?12:count)||row.some(x=>typeof x!=='string'||x.length>5300000)))throw Error('Invalid ambience pack');
  }else for(const [c,row] of p.variants.entries()){const expected=Math.round((p.study==="instinct"?p.clips[c].duration:p.duration)*p.sampleRate)*4;if(!Array.isArray(row)||row.length!==p.labels.length||row.some(v=>typeof v!=="string"||Math.floor(v.length*3/4)-expected>2||Math.floor(v.length*3/4)<expected))throw Error("Audio length does not match the pack.");}
  for(const t of p.tests)if(!Array.isArray(t.pair)||t.pair.length!==2||t.pair[0]===t.pair[1]||t.pair.some(v=>!Number.isInteger(v)||v<0||v>=p.labels.length))throw Error("Invalid pair.");
@@ -591,7 +591,8 @@ const thickness=dual||pack.id==='ts-1226-thickness6';
 const spatial=pack.id==='ts-1226-spacegrid';
 let distanceIndex=2;
 const returnTest=pack.id==='ts-1226-return5';
-const vocalTest=pack.id==='ts-1226-vocal6';
+const timingTest=pack.id==='ts-1226-delay';
+const vocalTest=timingTest||pack.id==='ts-1226-vocal6';
 const explore=vocalTest||returnTest||spatial||thickness||character||factory||pack.id==='ts-1226-ff11';
 const combo=pack.id==='ts-1226-space-slap';
 let slapOn=false;
@@ -634,11 +635,11 @@ if(combo){
  root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('#msg').textContent='1–4 switch ambience · S toggles vocal slap · Space plays or pauses';
 }else if(vocalTest){
- root.querySelector('h1 + p').textContent='94 ms left · 136 ms right · The vocal and horn plate stays on. Shared ambience stays off.';
- root.querySelector('aside + p').textContent='Off is your Dry mix. 0 dB is the original slap level. Only the vocal delay changes.';
+ root.querySelector('h1 + p').textContent=timingTest?'FabFilter Timeless 3 · −9 dB trim · Single tap · Plate on · Shared ambience off':'94 ms left · 136 ms right · The vocal and horn plate stays on. Shared ambience stays off.';
+ root.querySelector('aside + p').textContent=timingTest?'Off mutes only the delay. Compare centered taps with 94 ms left / 136 ms right.':'Off is your Dry mix. 0 dB is the original slap level. Only the vocal delay changes.';
  const grid=root.querySelector('section');grid.style.display='grid';grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
  root.querySelectorAll('section button').forEach(b=>{b.style.fontSize='clamp(16px,3vw,22px)'});
- root.querySelector('#msg').textContent='1–6 switch levels · Space plays or pauses · Your selection follows you across songs';
+ root.querySelector('#msg').textContent='1–6 switch settings · Space plays or pauses · Your selection follows you across songs';
 }else if(returnTest){
  root.querySelector('h1 + p').textContent='Pro-R 2 · Mono · Distance 88.1% · Character 0% · Thickness −100%';
  root.querySelector('aside + p').textContent='Dry mutes the shared ambience. Current is your last setting. The vocal and horn plate stays on.';
