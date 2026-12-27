@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sandeep Mishra">
 <meta property="og:title" content="Teaching | Sandeep Mishra">
-<meta property="og:description" content="Courses taught by Sandeep Mishra at the University of Guelph, and a library of simulated principles from decision science.">
+<meta property="og:description" content="University of Guelph · MCS*4870 and MCS*4880. CourseLink, schedules, study topics, labs, rubrics and interactive simulations.">
 <meta property="og:url" content="https://sandeepmishra.ca/teaching/">
 <meta property="og:image" content="https://sandeepmishra.ca/brand/groove-c-share.png">
 <meta property="og:image:width" content="1200">
@@ -19,12 +19,13 @@
 <meta property="og:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Teaching | Sandeep Mishra">
-<meta name="twitter:description" content="Courses taught by Sandeep Mishra at the University of Guelph, and a library of simulated principles from decision science.">
+<meta name="twitter:description" content="University of Guelph · MCS*4870 and MCS*4880. CourseLink, schedules, study topics, labs, rubrics and interactive simulations.">
 <meta name="twitter:image" content="https://sandeepmishra.ca/brand/groove-c-share.png">
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
-<meta name="description" content="Courses taught by Sandeep Mishra at the University of Guelph, and a library of simulated principles from decision science.">
+<meta name="description" content="University of Guelph · MCS*4870 and MCS*4880. CourseLink, schedules, study topics, labs, rubrics and interactive simulations.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=groove-c">
+<link rel="stylesheet" href="/style.css?v=teaching-w27">
+<link rel="stylesheet" href="/teaching/courses.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -35,7 +36,14 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu"><a href="/teaching/" aria-current="page">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a></div></div></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/" aria-current="page">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Concept Library</a>
+          </div>
+        </li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
@@ -46,35 +54,96 @@
     </button>
   </header>
 
-  <main>
+  <main class="teaching">
     <section class="intro" aria-labelledby="teaching-h">
       <h1 id="teaching-h">Teaching</h1>
-      <p>I teach negotiation and artificial intelligence to undergraduate, graduate, and executive students in sales, marketing, and management programs. My teaching spans psychology, behavioural science, research methods and management, connecting principles of judgment and decision-making to practical problems.</p>
+      <p>I teach negotiation and artificial intelligence to undergraduate, graduate, and executive students in sales, marketing, and management programs.</p>
     </section>
-
-    <section class="project" id="labs" aria-labelledby="labs-h">
-      <div class="project-head">
-        <h2 id="labs-h">Course labs</h2>
-        <p>Each lab starts with a mini-lecture. In MCS*4870, you’ll play a Market Day game, compare decisions with a partner and try again after consulting any AI tool you can access. In MCS*4880, you’ll see how your score compares with a research sample and discuss the class results. I’ll bring the printed worksheets to class.</p>
-        <p class="links"><a href="/teaching/labs/#labs4870">MCS*4870 · Behavioural Strategy</a> &nbsp; <a href="/teaching/labs/#labs4880">MCS*4880 · Discovery</a></p>
-      </div>
+    <div id="labs">
+      <div class="term"><strong>Winter 2027</strong><span>CourseLink, schedules and study topics require a university sign-in</span></div>
+      <section class="course-info" id="mcs4870" aria-labelledby="name4870">
+        <h2 id="name4870"><span>MCS*4870</span> Behavioural Science and Technology in Sales</h2>
+        <p>Play a game, compare decisions in pairs or trios, consult AI and play again</p>
+        <div class="resources">
+          <a href="https://courselink.uoguelph.ca/d2l/home/1103104">CourseLink</a>
+          <a href="https://courselink.uoguelph.ca/d2l/le/content/1103104/viewContent/4723922/View">Schedule</a>
+          <a href="https://courselink.uoguelph.ca/d2l/le/content/1103104/viewContent/4724524/View">Study topics</a>
+          <a href="/teaching/labs/#labs4870">Market Day labs</a>
+          <a href="/teaching/labs/4870-rubric.html">Lab rubric</a>
+        </div>
+        <details id="simulations4870">
+          <summary>Explore simulations by topic</summary>
+          <p>Optional examples from the <a href="/library/">Concept Library</a> · select a question to open its simulation</p>
+          <h3>Lectures 1–5 · Labs 1–4</h3>
+          <ul class="sim-list">
+            <li><a href="/library/#/p/bayesian-updating"><strong>Base rates and Bayesian updating</strong><span>how much should one new fact move you?</span></a></li>
+            <li><a href="/library/#/p/causal-inference"><strong>Causation and prediction</strong><span>did it cause that, or did something else?</span></a></li>
+            <li><a href="/library/#/p/survivorship-bias"><strong>Data quality and selection bias</strong><span>what happened to the ones you can&#x27;t see?</span></a></li>
+            <li><a href="/library/#/p/learning-from-feedback"><strong>Expertise and feedback</strong><span>can you learn to tell?</span></a></li>
+            <li><a href="/library/#/p/calibration"><strong>Forecasting, uncertainty and calibration</strong><span>how wide should your guess be?</span></a></li>
+            <li><a href="/library/#/p/overfitting"><strong>Machine learning and generalization</strong><span>is the pattern too good to be true?</span></a></li>
+          </ul>
+          <h3>Lectures 6–9 · Labs 5–8</h3>
+          <ul class="sim-list">
+            <li><a href="/library/#/p/explore-and-exploit"><strong>Experimentation and iteration</strong><span>try something new, or stick with what you know?</span></a></li>
+            <li><a href="/library/#/p/wisdom-of-crowds"><strong>Group decision making and conformity</strong><span>should you trust your read, or the group&#x27;s?</span></a></li>
+            <li><a href="/library/#/p/inspection-game"><strong>Incentives and motivation</strong><span>how often should you check?</span></a></li>
+            <li><a href="/library/#/p/coordination"><strong>Leadership and coordination</strong><span>will anyone else get up?</span></a></li>
+            <li><a href="/library/#/p/logrolling"><strong>Negotiation, interests and joint gains</strong><span>can you both come out ahead?</span></a></li>
+            <li><a href="/library/#/p/present-bias"><strong>Time preferences and opportunity costs</strong><span>will future you follow through?</span></a></li>
+          </ul>
+        </details>
+      </section>
+      <section class="course-info" id="mcs4880" aria-labelledby="name4880">
+        <h2 id="name4880"><span>MCS*4880</span> Sales and Negotiation</h2>
+        <p>Compare your score with the class and a reference sample, then take turns as buyer and seller</p>
+        <div class="resources">
+          <a href="https://courselink.uoguelph.ca/d2l/home/1103106">CourseLink</a>
+          <a href="https://courselink.uoguelph.ca/d2l/le/content/1103106/viewContent/4723938/View">Schedule</a>
+          <a href="https://courselink.uoguelph.ca/d2l/le/content/1103106/viewContent/4724588/View">Study topics</a>
+          <a href="/teaching/labs/#labs4880">Discovery labs</a>
+          <a href="/teaching/labs/4880-rubric.html">Lab rubric</a>
+        </div>
+        <details id="simulations4880">
+          <summary>Explore simulations by topic</summary>
+          <p>Optional examples from the <a href="/library/">Concept Library</a> · select a question to open its simulation</p>
+          <h3>Lectures 1–5 · Labs 1–4</h3>
+          <ul class="sim-list">
+            <li><a href="/library/#/p/anchoring"><strong>Anchoring and first offers</strong><span>where did your number come from?</span></a></li>
+            <li><a href="/library/#/p/bargaining"><strong>Bargaining power</strong><span>how much of the gap should you get?</span></a></li>
+            <li><a href="/library/#/p/costly-signaling"><strong>Credibility and signalling</strong><span>can they afford to fake it?</span></a></li>
+            <li><a href="/library/#/p/screening"><strong>Information asymmetry and disclosure</strong><span>can a choice make them reveal themselves?</span></a></li>
+            <li><a href="/library/#/p/fixed-pie-and-incompatibility-bias"><strong>Zero-sum thinking</strong><span>do you really want opposite things?</span></a></li>
+            <li><a href="/library/#/p/batna-and-zopa"><strong>Zone of possible agreement (ZOPA)</strong><span>is there a deal to be had?</span></a></li>
+          </ul>
+          <h3>Lectures 6–9 · Labs 5–8</h3>
+          <ul class="sim-list">
+            <li><a href="/library/#/p/error-management"><strong>Attribution and conflict</strong><span>was it an accident, or on purpose?</span></a></li>
+            <li><a href="/library/#/p/comparative-advantage"><strong>Comparative advantage and opportunity cost</strong><span>who should do which job?</span></a></li>
+            <li><a href="/library/#/p/ultimatum-game"><strong>Fairness and justice sensitivity</strong><span>take the offer, or hold out for better?</span></a></li>
+            <li><a href="/library/#/p/reciprocity"><strong>Reciprocity</strong><span>will they return the favour?</span></a></li>
+            <li><a href="/library/#/p/logrolling"><strong>Tradeoffs and contingent agreements</strong><span>can you both come out ahead?</span></a></li>
+            <li><a href="/library/#/p/trust-game"><strong>Trust and relationship repair</strong><span>how much should you trust a stranger?</span></a></li>
+          </ul>
+        </details>
+      </section>
+    </div>
+    <section id="library" aria-labelledby="lib-h">
+      <h2 id="lib-h"><a href="/library/">Concept Library</a></h2>
+      <p>Explore all 65 interactive simulations in decision science, game theory, evolutionary biology and statistics</p>
     </section>
-
-    <section class="project" id="library" aria-labelledby="lib-h">
-      <div class="project-head">
-        <h2 id="lib-h">Concept Library</h2>
-        <p>Timeless, mathematically modelled principles from decision science, game theory, evolutionary biology and statistics, each with an everyday case and a simulation you can play and explore.</p>
-        <p class="links"><a href="/library/">Open the library</a></p>
-      </div>
-    </section>
-
-</main>
+  </main>
 
   <footer>
     <span>Sandeep Mishra, University of Guelph</span>
     <a href="#">Back to top</a>
   </footer>
 </div>
-<script src="/theme.js"></script>
+<script src="/theme.js?v=teaching-w27"></script>
+<script src="/library/js/core.js"></script>
+<script src="/library/data/taxonomy.js"></script>
+<script src="/library/data/principles.js"></script>
+<script src="/library/js/covers.js"></script>
+<script src="/teaching/courses.js?v=1"></script>
 </body>
 </html>

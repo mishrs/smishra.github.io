@@ -162,3 +162,23 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 .funding .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.25rem}
 .funding .stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
 .funding .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
+
+/* The Teaching link opens the overview. The adjacent control opens course links on touch and keyboard. */
+.top .teaching-menu{display:flex;align-items:center}
+.top .course-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:28px;width:28px;border:0;padding:0;background:none;color:var(--muted);border-radius:50%;cursor:pointer}
+.top .course-toggle[hidden]{display:none}
+.top .course-toggle:hover,.top .course-toggle[aria-expanded=true]{background:var(--rule);color:var(--ink)}
+.top .course-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.top .teaching-menu .sub{left:0;transform:none;max-width:min(19rem,calc(100vw - 2rem))}
+.top .teaching-menu .sub a{display:flex;align-items:center;min-height:42px}
+.top .teaching-menu .sub a:last-child{border-top:1px solid var(--line);border-radius:0 0 6px 6px}
+.top .teaching-menu .sub a[aria-current=page]:hover{background:var(--sel-bg)}
+.top .teaching-menu button:not([hidden])+.sub{display:none}
+.top .teaching-menu button[aria-expanded=true]+.sub{display:block}
+.top nav ul{align-items:center}
+@media(max-width:760px){
+ .top .teaching-menu .sub{left:50%;transform:translateX(-50%)}
+ .top .course-toggle{width:34px;min-height:34px}
+ .top nav ul{gap:.32rem .14rem}
+ .top nav a{display:inline-block;padding:.25em .48em}
+}

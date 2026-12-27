@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=groove-c">
+<link rel="stylesheet" href="/style.css?v=teaching-w27">
 <style>
 /* Colours: use only the role variables from /style.css, never hex values: --title (headings), --label (eyebrows),
    --ink / --muted (text), --card / --line / --rule (surfaces), --sel-bg + --sel-ink (selected chips),
@@ -102,7 +102,14 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a></div></div></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Concept Library</a>
+          </div>
+        </li>
         <li class="menu"><a href="/consulting/" aria-current="page">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
@@ -318,6 +325,6 @@ document.addEventListener('themechange', () => { last = null; draw(); });
 svg.addEventListener('pointerup', () => { drag = false; });
 pick(0);
 </script>
-<script src="/theme.js"></script>
+<script src="/theme.js?v=teaching-w27"></script>
 </body>
 </html>

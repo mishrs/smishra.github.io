@@ -1,0 +1,38 @@
+.teaching .intro{max-width:46rem;padding:clamp(1.75rem,4vw,3rem) 0 1.8rem}
+.teaching .intro p,.teaching .course-info p,.teaching #library p{margin:0;line-height:1.5}
+.teaching .term{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;color:var(--muted);font-size:.9rem;padding-bottom:.6rem}
+.teaching .term strong,.teaching .course-info h2 span{font:600 1rem/1.4 var(--sans);color:var(--label);letter-spacing:.025em}
+.teaching .course-info,.teaching #library{border-top:1px solid var(--line);padding:1.45rem 0 1.35rem;scroll-margin-top:1rem}
+.teaching .course-info:target{box-shadow:inset 4px 0 var(--bar);padding-left:1.25rem}
+.teaching .course-info h2{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:baseline;margin-bottom:.5rem}
+.teaching .course-info h2 span{white-space:nowrap}
+.teaching .resources{display:flex;gap:.1rem 1.4rem;align-items:center;flex-wrap:wrap;margin:.65rem 0 .15rem;font-weight:600}
+.teaching .resources a{display:inline-flex;align-items:center;min-height:44px}
+.teaching .resources a:first-child{background:var(--link);color:var(--paper);border-radius:6px;text-decoration:none;padding:0 1rem}
+.teaching .resources a:first-child:hover{background:var(--cta-bg);color:var(--cta-ink)}
+.teaching summary{color:var(--link);font-weight:600;cursor:pointer;padding:.55rem 0;width:fit-content;line-height:1.5}
+.teaching summary:hover{text-decoration:underline;text-underline-offset:4px}
+.teaching details p{color:var(--muted);font-size:.94rem}
+.teaching h3{font:600 1rem/1.35 var(--sans);color:var(--muted);margin:1.5rem 0 .7rem}
+.teaching .sim-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:0 0 1.2rem}
+.teaching .sim-list li{display:flex}
+.teaching .sim-list a{display:flex;flex-direction:column;align-items:start;gap:.3rem;width:100%;line-height:1.3;border-radius:.6rem;border:1px solid var(--line);background:var(--card);padding:.95rem;color:var(--ink);text-decoration:none}
+.teaching .sim-list a:hover,.teaching .sim-list a:focus-visible{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.teaching .sim-list svg{width:min(100%,140px);align-self:center;margin:.1rem auto .7rem}
+[data-theme=dark] .teaching .sim-list svg{background:var(--porcelain);border-radius:.35rem}
+.teaching .sim-list strong{color:var(--link);font-size:1rem}
+.teaching .sim-list span{font-size:.96rem}
+.teaching #library h2{margin-bottom:.55rem}
+@media(max-width:44rem){
+ .teaching .course-info h2{display:grid}
+ .teaching .resources{gap:.3rem 1rem}
+ .teaching .sim-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:31rem){
+ .teaching .resources{display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
+ .teaching .resources a:first-child{grid-column:1/-1;justify-content:center;margin-bottom:.3rem}
+ .teaching .sim-list{grid-template-columns:1fr}
+ .teaching .sim-list a:has(svg){display:grid;grid-template-columns:28% 1fr;column-gap:.85rem}
+ .teaching .sim-list svg{grid-row:1/3;margin:0}
+ .teaching .course-info:target{padding-left:.8rem}
+}

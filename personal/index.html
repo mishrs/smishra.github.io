@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Sandeep Mishra, University of Guelph. Multicolour record logo on porcelain.">
 <meta name="description" content="Sandeep Mishra outside work: strategy board games, science fiction and fantasy, and drumming in jazz, funk, and post-rock bands.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=groove-c">
+<link rel="stylesheet" href="/style.css?v=teaching-w27">
 <style>
 .music-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:0 0 1.6rem}
 .music-previews a,.project-preview{display:block;width:fit-content;max-width:100%}
@@ -50,7 +50,14 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a></div></div></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Concept Library</a>
+          </div>
+        </li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/" aria-current="page">Personal</a></li>
@@ -131,6 +138,6 @@
     <a href="#">Back to top</a>
   </footer>
 </div>
-<script src="/theme.js"></script>
+<script src="/theme.js?v=teaching-w27"></script>
 </body>
 </html>

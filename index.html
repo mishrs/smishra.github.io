@@ -25,7 +25,7 @@
 <meta name="description" content="Sandeep Mishra, Associate Professor of Marketing and Consumer Studies at the University of Guelph and Director of the Adaptive Ventures Lab. Research on state-dependent judgment and decision-making under risk.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>if(/^#(articles|other)$/.test(location.hash))location.replace("/research/"+location.hash)</script>
-<link rel="stylesheet" href="/style.css?v=arcade-2">
+<link rel="stylesheet" href="/style.css?v=teaching-w27">
 </head>
 <body class="homepage">
 <div class="wrap">
@@ -36,7 +36,14 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a></div></div></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Concept Library</a>
+          </div>
+        </li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
@@ -76,6 +83,6 @@
     <circle cx="1220" cy="210" r="75" fill="#810A3B"/><circle cx="1220" cy="210" r="42.5" fill="var(--paper)"/><circle cx="1220" cy="210" r="37.5" fill="#AC411B"/>
   </svg>
 </div>
-<script src="/theme.js"></script>
+<script src="/theme.js?v=teaching-w27"></script>
 </body>
 </html>

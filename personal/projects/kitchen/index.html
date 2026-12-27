@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=teaching-w27">
 <link rel="stylesheet" href="kitchen-v3.css?v=8">
 <style>
 #recipe-sheet {position:absolute;left:-10000px;top:0;width:7.2in;visibility:hidden;
@@ -39,7 +39,14 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu"><a href="/teaching/">Teaching</a><div class="sub"><div><a href="/library/">Concept Library</a></div></div></li>
+        <li class="menu teaching-menu">
+          <a href="/teaching/">Teaching</a><button class="course-toggle" type="button" aria-label="Teaching links" aria-expanded="false" aria-controls="teaching-links" hidden><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="sub" id="teaching-links"><div>
+            <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+            <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+            <a href="/library/">Concept Library</a>
+          </div>
+        </li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Simulations</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/" aria-current="page">Personal</a></li>
@@ -77,6 +84,6 @@
 </form></dialog>
 </main>
 <footer><a href="/personal/#projects">Projects</a><a href="#">Back to top</a></footer>
-</div><script src="/theme.js"></script><script src="kitchen-v3.js?v=9" defer></script>
+</div><script src="/theme.js?v=teaching-w27"></script><script src="kitchen-v3.js?v=9" defer></script>
 <script src="kitchen-connect.js?v=8" defer></script><script src="kitchen-extras.js?v=8" defer></script><script src="kitchen-nutrition.js?v=8" defer></script>
 <script src="kitchen-editor.js?v=8" defer></script></body></html>

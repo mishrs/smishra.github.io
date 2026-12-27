@@ -18,3 +18,48 @@
   window.addEventListener('beforeprint', function () { before = current(); root.dataset.theme = 'light'; });
   window.addEventListener('afterprint', function () { if (before) root.dataset.theme = before; before = null; });
 })();
+
+// The page link remains usable without scripting. Keep touch and keyboard independent of hover.
+(function () {
+  var menu = document.querySelector('.top .teaching-menu');
+  if (!menu) return;
+  var toggle = menu.querySelector('button'), panel = menu.querySelector('.sub');
+  var open = false;
+  function position() {
+    if (!open) return;
+    panel.style.marginLeft = '';
+    var r = panel.getBoundingClientRect();
+    var shift = Math.max(12 - r.left, Math.min(0, document.documentElement.clientWidth - r.right - 12));
+    panel.style.marginLeft = shift + 'px';
+  }
+  function show(value) {
+    open = value;
+    toggle.setAttribute('aria-expanded', String(open));
+    position();
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', function () { show(!open); });
+  menu.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse' && !open) show(true);
+  });
+  menu.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) show(false);
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' && !panel.contains(e.target)) {
+      e.preventDefault(); show(true); panel.querySelector('a').focus();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (open && e.key === 'Escape') {
+      show(false);
+      if (menu.contains(document.activeElement)) toggle.focus();
+    }
+  });
+  function outside(e) { if (!menu.contains(e.target)) show(false); }
+  document.addEventListener('pointerdown', outside);
+  document.addEventListener('focusin', outside);
+  panel.addEventListener('click', function () { show(false); });
+  window.addEventListener('resize', position);
+  window.addEventListener('pagehide', function () { show(false); });
+})();
