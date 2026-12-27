@@ -52,7 +52,7 @@ Use a rounded control with a chevron when details open in place. Keep the parent
 Decision Principles is the public name at /library/. A principle is the idea, a model is how a visitor explores it, and a lab is a class activity. Preserve existing model IDs and hash links.
 
 ### Navigation and controls
-Teaching itself opens the list. The old arrow split one action into two small targets. Keep the two courses and Decision Principles in the persistent top menu. Omit secondary navigation rows and breadcrumbs. The Teaching overview remains at /teaching/. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
+Teaching itself opens the list. The old arrow split one action into two small targets. Keep Teaching home first in the persistent Teaching menu, followed by both courses and Decision Principles. Removing the old course list had also hidden the only menu route to the overview. Preserve the original link when the label becomes a menu button. Omit secondary navigation rows and breadcrumbs. The Teaching home at /teaching/ introduces the instructor, both courses and three interactive examples. The schedules, rubrics and handouts belong inside each class. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
 
 Use soft rectangles for navigation, actions and expandable sections. Reserve pills for selectors that toggle a state, including Decision Principles filters. Keep the header words plain until active or hovered. Keep the homepage instructor shortcut and the home link on inner pages.
 
@@ -60,3 +60,6 @@ Use soft rectangles for navigation, actions and expandable sections. Reserve pil
 Students should be able to open a principle from a class, explore it, and return to the same open resource. Both URLs use the same header and navigation code. Keep /library/ and its existing #/p/ links shareable. Load individual models on demand. Check each catalog ID against the simulation filename before publishing. The streaks model has a shorter filename. Verify Back, reload, theme, filters and ordinary clicks from both entry points.
 
 Use the same IBM Plex hierarchy, ink, tinted controls and spacing throughout. Keep pills for stateful filters. Keep slideshow controls visible in their own row except when presenting in fullscreen.
+
+### Lab directories
+Show the same eight dated panels on the lab page and inside each course's Labs panel. The whole rectangle opens the activity. Keep the adjacent Mini-lecture link independent. Use illustrated scenes for Market Day and a different visual for each Discovery measure. Keep the chat samples out of the panels. Remove the detour through a sample exercise. Keep submission instructions, the schedule and the rubric within reach.

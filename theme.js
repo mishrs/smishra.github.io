@@ -98,7 +98,12 @@
   if (link.hasAttribute('aria-current') || teaching.querySelector('.sub [aria-current]')) {
     button.setAttribute('aria-current','true');
   }
+  // Keep the original destination available after enhancing the label into a menu.
   link.replaceWith(button);
+  link.textContent='Teaching home';
+  link.dataset.course='all';
+  link.removeAttribute('aria-current');
+  teaching.querySelector('#teaching-links>div').prepend(link);
   for (const menu of [teaching,more]) {
     const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);

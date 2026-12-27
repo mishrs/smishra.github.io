@@ -25,7 +25,7 @@
       main.hidden=true;
       intro.before(main);
       try {
-        await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=1')]);
+        await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=home-1')]);
         courses=main;
       } catch (e) {main.remove();throw e;}
     }).catch(e=>{courseRequest=null;throw e;});
@@ -117,6 +117,22 @@
     setView(active);
     document.body.classList.remove('onpage');
     if (!library) {
+      const home=courses.querySelector('.home-courses');
+      if (home) {
+        home.hidden=active!=='all';
+        courses.querySelector('#labs').hidden=active==='all';
+        // Reuse the current artwork instead of keeping a second copy of each illustration.
+        if (active==='all' && !home.querySelector('.course-art')) {
+          for(const link of home.querySelectorAll('.course-link')) {
+            const art=courses.querySelector(link.hash+' .work-art')?.firstElementChild;
+            if(!art)continue;
+            const frame=LIB.h('div','course-art');
+            frame.setAttribute('aria-hidden','true');
+            frame.append(art.cloneNode(true));
+            link.closest('article').prepend(frame);
+          }
+        }
+      }
       courses.querySelector('.intro').hidden=active!=='all';
       courses.querySelectorAll('.course-info').forEach(s=>s.hidden=active!=='all'&&s.id!=='mcs'+active);
       courses.classList.toggle('single-course',active!=='all');
@@ -168,7 +184,7 @@
     if (!a || a.target || a.hasAttribute('download')) return;
     const url=new URL(a.href);
     if(url.origin!==location.origin || url.search) return;
-    if(url.pathname==='/teaching/' && !/^#mcs48[78]0$/.test(url.hash))return;
+    if(url.pathname==='/teaching/' && url.hash && !/^#mcs48[78]0$/.test(url.hash))return;
     if(!['/library/','/teaching/'].includes(url.pathname))return;
     e.preventDefault();
     // A course menu reopens the last selection. The library title returns to the index.
@@ -176,6 +192,7 @@
     const restore=(fromMenu && url.pathname==='/library/' && location.pathname==='/teaching/') ||
       (a.closest('.libintro') && currentModel);
     visit(restore?lastMap:url.href,fromMenu);
+    if(a.closest('.home-courses, #library')) trigger.focus({preventScroll:true});
   });
   window.addEventListener('popstate',()=>render());
   window.addEventListener('hashchange',()=>render());

@@ -30,15 +30,9 @@
     list.append(instructions);
     const visitor = source.querySelector('.visitor');
     if (visitor) list.append(visitor);
-    source.querySelectorAll('.entry').forEach(entry => {
-      const item = pick(entry, '.description');
-      pick(item, 'p').remove();
-      const title = pick(item, 'h3');
-      const name = document.createElement('strong');
-      name.textContent = title.textContent;
-      title.replaceWith(name);
-      list.append(item);
-    });
+    const grid = pick(source, '.labgrid');
+    grid.querySelectorAll('article[id]').forEach(entry => entry.removeAttribute('id'));
+    list.append(grid);
     if (!list.querySelector('.activity')) throw Error('missing activities');
     return list;
   }
