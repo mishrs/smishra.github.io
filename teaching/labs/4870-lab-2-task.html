@@ -216,7 +216,7 @@ return x?x.events[x.conflicts[0].at]+' The smaller group had waited longer. Who 
 function studyReview(){
  const box=document.getElementById('main'),phase=s.phase;
  function note(text){const el=document.createElement('p');el.className='studyNote';el.textContent=text;return el}
- const rule=submit;
+ const rule=submit.replace(/<\/?b>/g,'');
  if(phase==='welcome'){
   const fine=[...box.querySelectorAll('small')].find(el=>el.textContent.includes('2:50'));
   if(fine){const d=document.createElement('details');d.innerHTML='<summary>Due 2:50 pm · handwritten worksheet + full individual AI chat</summary>';fine.replaceWith(d);d.append(fine)}
@@ -227,7 +227,7 @@ function studyReview(){
  if(phase==='prompt'&&area){
   const save=document.createElement('button');save.type='button';save.textContent='Save my round 1 prompt';
   save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='lab-2-round-1.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-  area.after(save);area.before(note('Before you switch tabs, predict one result your new rule would change. This download saves the prompt only. '+rule));
+  area.after(save);area.before(note('Before you switch tabs, predict one result your new rule would change. This download saves the prompt only. Submit the worksheet and full chat to CourseLink by 2:50 pm.'));
  }
  if((phase==='final'||(phase==='reflect'&&true))&&s.records[0].length){
   const r=phase==='final'?1:0;
