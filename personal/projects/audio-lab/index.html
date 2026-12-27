@@ -517,6 +517,9 @@ async function unpackRoom(p){
  delete p.encoding;return p
 }
 function volumeRound(pack,source){
+if(pack.id==='ts-1226-space-blind'){
+ pack={...pack,title:'Room and Hall',labels:['A · Neither','B · Hall','C · Room + Hall','D · Room']};
+}
 const roomFour=pack.design==="roomFour",pair=pack.design==="blendPair",trio=roomFour||pair||pack.design==="rankSlap3",width=roomFour?4:pair?2:trio?3:4;
 if(pack.duration!==20||pack.sampleRate!==48000||pack.clips.length!==(trio?6:2)||pack.labels.length!==width||!Array.isArray(pack.maps)||pack.maps.length!==6||!pack.maps.every(m=>Array.isArray(m)&&m.length===width&&new Set(m).size===width&&m.every(x=>Number.isInteger(x)&&x>=0&&x<width)))throw Error("Invalid listening rounds.");
 const fixed=roomFour||pair||trio&&pack.fixedLevels===true;
@@ -545,8 +548,9 @@ if(pair){
  root.querySelector('#msg').textContent='1 and 2 switch mixes instantly · Space plays or pauses';
 }
 if(roomFour && pack.id==='ts-1226-space-blind'){
+ root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('h1 + p').textContent='Which mix keeps the band together and Xine clear?';
- root.querySelector('aside + p').textContent='A–D stay fixed across songs. All four keep the vocal plate and −3 dB shared reflections. Slap is off.';
+ root.querySelector('aside + p').textContent='All four keep the vocal plate and −3 dB shared reflections. Slap is off.';
  root.querySelector('#msg').textContent='1–4 switch mixes · Space plays or pauses · Your selection follows you across songs';
 }else if(roomFour){
  root.querySelector('h1 + p').textContent='How much room brings the band together without making it sound distant?';
