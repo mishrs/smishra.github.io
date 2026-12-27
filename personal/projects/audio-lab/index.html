@@ -494,7 +494,7 @@ function loadScript(url){return new Promise((resolve,reject)=>{const s=document.
 function setupGoogle(){if(!sdk){sdk=Promise.all([window.google?.accounts?.oauth2?Promise.resolve():loadScript("https://accounts.google.com/gsi/client"),window.gapi?Promise.resolve():loadScript("https://apis.google.com/js/api.js")]).then(()=>new Promise((resolve,reject)=>gapi.load("picker",{callback:resolve,onerror:()=>reject(Error("Google Picker failed to load.")),timeout:15000,ontimeout:()=>reject(Error("Google Picker timed out."))}))).then(()=>{client=google.accounts.oauth2.initTokenClient({client_id:DRIVE.client,scope:DRIVE.scope,include_granted_scopes:false,callback:async r=>{const next=authAction;authAction=null;if(r.error||!r.access_token){say("status","Drive access was not granted. You can still open a local file.");return}if(!google.accounts.oauth2.hasGrantedAllScopes(r,DRIVE.scope)){say("status","Select the Drive file permission to continue.");return}token=r.access_token;expires=Date.now()+Number(r.expires_in||3600)*1000-30000;resultsFolder=null;if(state.pack&&!state.pack.demo)queueResult();if(Object.keys(readOutbox()).length)flushResults();say("drive","Open current round");$("disconnect").hidden=false;$("drive-library").hidden=false;try{await next?.()}catch(e){reportDriveError(e)}},error_callback:e=>{authAction=null;say("status",e.type==="popup_closed"?"Google sign-in cancelled.":"Google sign-in did not open. Try Chrome or allow popups.")}})}).catch(e=>{sdk=null;throw e})}return sdk}
 function reportDriveError(e){say("status",e.message||"Drive could not load the test.")}
 function authorize(action){if(driveBusy)return;if(token&&Date.now()<expires){Promise.resolve(action()).catch(reportDriveError);return}if(!client){say("status","Preparing Google access… Click Open current round again when ready.");setupGoogle().then(()=>say("status","Google Drive is ready. Click Open current round.")).catch(reportDriveError);return}authAction=action;try{client.requestAccessToken({prompt:""})}catch(e){authAction=null;reportDriveError(e)}}
-async function driveRequest(path){if(!token||Date.now()>=expires)throw Error("Drive session expired. Click Open from Google Drive to reconnect.");const r=await fetch("https://www.googleapis.com/drive/v3/"+path,{headers:{Authorization:"Bearer "+token},cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"});if(r.status===401){token=null;throw Error("Drive session expired. Connect again.")}if(!r.ok)throw Error("Google Drive returned "+r.status+". Try selecting the file again.");return r}
+async function driveRequest(path,range=null){if(!token||Date.now()>=expires)throw Error("Drive session expired. Click Open from Google Drive to reconnect.");const r=await fetch("https://www.googleapis.com/drive/v3/"+path,{headers:{Authorization:"Bearer "+token,...(range?{Range:range}:{})},cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"});if(r.status===401){token=null;throw Error("Drive session expired. Connect again.")}if(!r.ok)throw Error("Google Drive returned "+r.status+". Try selecting the file again.");return r}
 async function listDrive(){let all=[],page="";do{const p=new URLSearchParams({q:"trashed = false and mimeType = 'application/json'",fields:"nextPageToken,files(id,name,size,modifiedTime)",orderBy:"modifiedTime desc",pageSize:"100"});if(page)p.set("pageToken",page);const r=await (await driveRequest("files?"+p)).json();all.push(...(r.files||[]).filter(f=>!f.name.startsWith("AudioLab-Result--")));page=r.nextPageToken||""}while(page);listed=all;libRender();$("drive-library").hidden=false}
 async function unpackMix8(p){
  if(!Array.isArray(p.variants)||p.variants.length!==6)throw Error("Incomplete song list");
@@ -783,7 +783,32 @@ async function readLabPack(blob){
  }});
  return new Response(stream.pipeThrough(limit)).text();
 }
-async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const r=await driveRequest("files/"+encodeURIComponent(id)+"?alt=media");const txt=await readLabPack(await r.blob());const p=validate(await unpackRoom(JSON.parse(txt)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
+async function fetchLabAudio(id){
+ const path='files/'+encodeURIComponent(id);
+ const meta=async()=> (await driveRequest(path+'?fields=size,version')).json();
+ const info=await meta(),size=Number(info.size),step=12*1024*1024;
+ if(!Number.isSafeInteger(size)||size<=0||size>250000000)throw Error('Invalid audio pack size.');
+ if(size<=step)return (await driveRequest(path+'?alt=media')).blob();
+ const parts=[];let index=0,done=0;
+ async function worker(){
+  while(index*step<size){
+   const i=index++,start=i*step,end=Math.min(start+step,size)-1;
+   for(let attempt=0;attempt<3;attempt++){
+    try{
+     const response=await driveRequest(path+'?alt=media','bytes='+start+'-'+end);
+     if(response.status!==206)throw Error('Drive did not return a partial download.');
+     const part=await response.blob();
+     if(part.size!==end-start+1)throw Error('Incomplete audio download.');
+     parts[i]=part;done+=part.size;say('status','Loading audio · '+Math.floor(100*done/size)+'%');break;
+    }catch(e){if(attempt===2||!token)throw e}
+   }
+  }
+ }
+ await Promise.all([worker(),worker(),worker()]);
+ if((await meta()).version!==info.version)throw Error('Round changed during download. Please refresh.');
+ return new Blob(parts);
+}
+async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const txt=await readLabPack(await fetchLabAudio(id));const p=validate(await unpackRoom(JSON.parse(txt)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
 function pickDrive(latest=false){const g=google.picker;const view=new g.DocsView(g.ViewId.DOCS).setMode(g.DocsViewMode.LIST).setMimeTypes("application/json");if(latest&&view.setQuery)view.setQuery("AudioLab-Current");new g.PickerBuilder().addView(view).setSelectableMimeTypes("application/json").setOAuthToken(token).setDeveloperKey(DRIVE.key).setAppId(DRIVE.app).setOrigin(location.origin).setTitle(latest?"Select AudioLab-Current.json":"Choose an Audio Lab test pack").setCallback(async data=>{if(data.action===g.Action.PICKED){const f=data.docs[0];try{await loadDrive(f.id,f.name||"test pack",f.sizeBytes)}catch(e){reportDriveError(e)}}else if(data.action===g.Action.CANCEL)say("status","Drive selection cancelled.")}).build().setVisible(true)}
 const currentName="AudioLab-Current.json";
 async function openLatest(){
