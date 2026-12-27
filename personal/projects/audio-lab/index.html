@@ -322,7 +322,7 @@ function validate(p){
  if(!p||(p.schema!=="audio-lab/v1"&&!(p.schema==="audio-lab/windows-v1"&&p.protocol==="feel1"&&p.study==="instinct")&&!(p.schema==="audio-lab/feel-v1"&&p.protocol==="feel1")&&!(p.schema==="audio-lab/sensitivity-v1"&&p.protocol==="sensitivity1"))||typeof p.id!=="string"||!Array.isArray(p.clips)||!Array.isArray(p.labels)||!Array.isArray(p.tests)||!Array.isArray(p.variants))throw Error("Unsupported test pack. Refresh Audio Lab and try again.");
  if(p.channels!==2||!finite(p.sampleRate)||p.sampleRate<8000||p.sampleRate>96000||!finite(p.duration)||p.duration<1||p.duration>120)throw Error("Unsupported audio format.");
  if(!p.clips.length||p.clips.length>40||p.labels.length<2||p.labels.length>12||!p.tests.length||p.tests.length>(rank9(p)?36:20)||p.variants.length!==p.clips.length)throw Error("Invalid comparison list.");
- if(p.id==='ts-1226-explore11'){
+ if(p.id==='ts-1226-ff11'){
   if(p.encoding!=='space11-v1'||p.variants.length!==6||p.labels.length!==11||p.variants.some(row=>!Array.isArray(row)||row.length!==11||row.some(x=>typeof x!=='string'||x.length>5300000)))throw Error('Invalid ambience pack');
  }else for(const [c,row] of p.variants.entries()){const expected=Math.round((p.study==="instinct"?p.clips[c].duration:p.duration)*p.sampleRate)*4;if(!Array.isArray(row)||row.length!==p.labels.length||row.some(v=>typeof v!=="string"||Math.floor(v.length*3/4)-expected>2||Math.floor(v.length*3/4)<expected))throw Error("Audio length does not match the pack.");}
  for(const t of p.tests)if(!Array.isArray(t.pair)||t.pair.length!==2||t.pair[0]===t.pair[1]||t.pair.some(v=>!Number.isInteger(v)||v<0||v>=p.labels.length))throw Error("Invalid pair.");
@@ -582,7 +582,7 @@ async function unpackRoom(p){
  delete p.encoding;return p
 }
 function volumeRound(pack,source){
-const explore=pack.id==='ts-1226-explore11';
+const explore=pack.id==='ts-1226-ff11';
 const combo=pack.id==='ts-1226-space-slap';
 let slapOn=false;
 if(pack.id==='ts-1226-space-blind'){
@@ -624,11 +624,11 @@ if(combo){
  root.querySelectorAll('section button').forEach(b=>{b.style.flex='1 1 40%';b.style.fontSize='clamp(15px,3vw,21px)'});
  root.querySelector('#msg').textContent='1–4 switch ambience · S toggles vocal slap · Space plays or pauses';
 }else if(explore){
- root.querySelector('h1 + p').textContent='Compare your four references with seven single Pro-R 2 ambience settings. The vocal and horn plate stays on.';
- root.querySelector('aside + p').textContent='References';
+ root.querySelector('h1 + p').textContent='One shared Pro-R 2 ambience bus. Dry mutes that bus. The Pro-R 2 plate stays on vocals and horns throughout.';
+ root.querySelector('aside + p').textContent='Starting points · rebuilt in Pro-R 2';
  const group=root.querySelector('section');
  group.style.display='grid';group.style.gridTemplateColumns='repeat(auto-fit,minmax(min(135px,44%),1fr))';
- const label=document.createElement('small');label.textContent='FabFilter Pro-R 2 · single ambience bus';label.style.gridColumn='1 / -1';label.style.marginTop='8px';
+ const label=document.createElement('small');label.textContent='More Pro-R 2 settings';label.style.gridColumn='1 / -1';label.style.marginTop='8px';
  group.insertBefore(label,root.querySelectorAll('section button')[4]);
  root.querySelectorAll('section button').forEach(b=>{b.style.fontSize='16px';b.style.padding='12px 4px'});
  root.querySelector('#msg').textContent='Space plays or pauses · Arrow keys switch mixes · Your selection follows you across songs';
@@ -715,7 +715,18 @@ function queueVolume(){
 }
 new MutationObserver(()=>{root.querySelector('#sync').textContent=document.getElementById('sync-status').textContent}).observe(document.getElementById('sync-status'),{subtree:true,childList:true,characterData:true});
 }
-async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const r=await driveRequest("files/"+encodeURIComponent(id)+"?alt=media");const txt=await r.text();const p=validate(await unpackRoom(JSON.parse(txt)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
+async function readLabPack(blob){
+ const prefix=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+ if(prefix[0]!==31||prefix[1]!==139)return blob.text();
+ const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'));
+ const limit=new TransformStream({total:0,transform(chunk,controller){
+  this.total+=chunk.byteLength;
+  if(this.total>250000000)throw Error('Expanded pack exceeds 250 MB');
+  controller.enqueue(chunk);
+ }});
+ return new Response(stream.pipeThrough(limit)).text();
+}
+async function loadDrive(id,name,size){if(driveBusy)return;if(!/^[A-Za-z0-9_-]+$/.test(id))throw Error("Invalid Drive file identifier.");if(size&&Number(size)>250000000)throw Error("This test is too large for the browser. Use smaller test packs.");driveBusy=true;$("drive").disabled=true;$("open").disabled=true;$("disconnect").disabled=true;$("refresh-library").disabled=true;try{stop();say("status","Loading "+name+" from Drive…");const r=await driveRequest("files/"+encodeURIComponent(id)+"?alt=media");const txt=await readLabPack(await r.blob());const p=validate(await unpackRoom(JSON.parse(txt)));if(["volume4","rankSlap3","blendPair","roomFour"].includes(p.design)){volumeRound(p,id);return}init(p);driveFile=id;state.sourceFileId=id;persist();rememberFile(id);queueResult();say("status","Loaded from Google Drive · "+state.votes.length+" responses");await listDrive()}finally{driveBusy=false;$("drive").disabled=false;$("open").disabled=false;$("disconnect").disabled=false;$("refresh-library").disabled=false}}
 function pickDrive(latest=false){const g=google.picker;const view=new g.DocsView(g.ViewId.DOCS).setMode(g.DocsViewMode.LIST).setMimeTypes("application/json");if(latest&&view.setQuery)view.setQuery("AudioLab-Current");new g.PickerBuilder().addView(view).setSelectableMimeTypes("application/json").setOAuthToken(token).setDeveloperKey(DRIVE.key).setAppId(DRIVE.app).setOrigin(location.origin).setTitle(latest?"Select AudioLab-Current.json":"Choose an Audio Lab test pack").setCallback(async data=>{if(data.action===g.Action.PICKED){const f=data.docs[0];try{await loadDrive(f.id,f.name||"test pack",f.sizeBytes)}catch(e){reportDriveError(e)}}else if(data.action===g.Action.CANCEL)say("status","Drive selection cancelled.")}).build().setVisible(true)}
 const currentName="AudioLab-Current.json";
 async function openLatest(){
@@ -736,7 +747,7 @@ $("show-pack-help").onclick=()=>{const show=$("pack-help").hidden;$("pack-help")
 function makeDemo(){const sampleRate=12000,duration=4,n=sampleRate*duration,variants=[new Float32Array(n*2),new Float32Array(n*2)];let f=0;for(let i=0;i<n;i++){const t=i/sampleRate,beat=t%.5,bar=Math.floor(t/.5),freq=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][bar%8],env=Math.exp(-beat*5),bass=.16*Math.sin(2*Math.PI*freq*t)*env,kick=.18*Math.sin(2*Math.PI*(55*beat+14*(1-Math.exp(-beat*36))/36))*Math.exp(-beat*15),tone=.07*Math.sin(2*Math.PI*freq*2*t)*env+.04*Math.sin(2*Math.PI*freq*3*t)*env,hat=.022*(Math.sin(2*Math.PI*3101*t)+Math.sin(2*Math.PI*4723*t))*Math.exp(-(t%.25)*36),base=bass+kick+tone+hat;f+=.24*(base-f);const edge=Math.min(1,t/.012,(duration-t)/.012);for(let ch=0;ch<2;ch++){variants[0][i*2+ch]=base*edge;variants[1][i*2+ch]=(f*.83+base*.17)*edge}}
 const encoded=variants.map(x=>{let sum=0,peak=0;for(const v of x){sum+=v*v;peak=Math.max(peak,Math.abs(v))}const g=Math.min(.07/Math.sqrt(sum/x.length),.75/peak),bytes=new Uint8Array(x.length*2),dv=new DataView(bytes.buffer);for(let i=0;i<x.length;i++)dv.setInt16(i*2,Math.round(x[i]*g*32767),true);let raw="";for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)});return {schema:"audio-lab/v1",id:"audio-lab-public-example-v1",demo:true,title:"A short example",subtitle:"Synthetic four-second phrase · RMS-matched for demonstration",channels:2,sampleRate,duration,clips:[{label:"Example"}],labels:["Original synthetic phrase","Softened high frequencies"],tests:[{focus:"Tonal balance",prompt:"Listen for tone and brightness in the example.",title:"Tonal balance",pair:[0,1],meaning:"One version has a gentler high-frequency balance. The example illustrates the interface, not a measured production recommendation."}],variants:[encoded]}}
 $("demo").onclick=()=>{try{init({...makeDemo(),id:"example-abx-v2",protocol:"abx2"},"compact",true);driveFile=null;say("status","Example · preference and X matching");say("privacy-footnote","Example votes stay in this browser; they are not saved to Drive.")}catch(e){say("status","Couldn't load example: "+e.message)}};
-$("open").onclick=()=>$("file").click();$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{say("status","Reading test pack…");const localPack=validate(await unpackRoom(JSON.parse(await file.text())));if(["volume4","rankSlap3","blendPair","roomFour"].includes(localPack.design)){volumeRound(localPack,null);return}init(localPack);driveFile=null;queueResult()}catch(err){say("status",err.message)}finally{e.target.value=""}};
+$("open").onclick=()=>$("file").click();$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{say("status","Reading test pack…");const localPack=validate(await unpackRoom(JSON.parse(await readLabPack(file))));if(["volume4","rankSlap3","blendPair","roomFour"].includes(localPack.design)){volumeRound(localPack,null);return}init(localPack);driveFile=null;queueResult()}catch(err){say("status",err.message)}finally{e.target.value=""}};
 $("play").onclick=play;$("pause").onclick=pause;$("stop").onclick=()=>{stop();say("status","Stopped")};$("restart").onclick=()=>{stop();play()};$("a").onclick=()=>choose(0);$("b").onclick=()=>choose(1);$("previous").onclick=()=>showPage(page-1);$("next").onclick=()=>{if(state.pack&&page>=3&&page<lastStep()&&state.votes[state.trial]===null&&!state.revealed){if(fast())return;commitRating()}if(page===2){const n=firstUnvoted();showPage(n<0?lastStep():n+3);if(fast()&&n>=0)play()}else if(state.pack&&page===lastStep()-1&&!allDone())showPage(firstUnvoted()+3);else showPage(page+1)};
 $("mono").onclick=()=>{state.mono=!state.mono;pressed("mono",state.mono);if(state.master)state.master.channelCount=state.mono?1:2}
 function previewRating(){const n=Number($("preference").value),desc=ratingText(sliderCode(n));$("preference").dataset.side=n<0?"A":n>0?"B":"";say("preference-readout",desc);$("preference").setAttribute("aria-valuetext",desc)}
