@@ -119,6 +119,13 @@
     logo.title='Present lectures';
     logo.setAttribute('aria-label',logo.title);
     logo.removeAttribute('target');
+    logo.innerHTML=`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"
+      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6.5" width="24" height="15" rx="3"/>
+      <circle cx="18.5" cy="14" r="4.5"/>
+      <path d="M5.8 12.5h4.5m-4.5 3h4.5M7 21.5v2m14-2v2"/>
+      <circle cx="17.4" cy="12.9" r="1.2" stroke="none" fill="var(--bulb)"/>
+    </svg>`;
     logo.style.marginRight='0';
     bar.append(logo);
   }
