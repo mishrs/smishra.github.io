@@ -39,9 +39,10 @@ body main .sectors .sector{padding:1rem 0 0}
 #edit-fields .recipe-status input{width:1rem;min-height:1rem;padding:0}
 
 /* Keep one person per row. The two notes sit outside the column grid. */
+body .roster{max-width:44rem}
 body .roster .project.course ul{grid-template-columns:1fr;gap:0}
 body .roster .project.course li{
-  display:grid;grid-template-columns:32% minmax(0,1fr) 6rem;
+  display:grid;grid-template-columns:16.5rem minmax(0,1fr) 5.5rem;
   align-items:baseline;gap:1rem;padding:.42rem 0;line-height:1.45
 }
 .roster :is(.name,.dates){white-space:nowrap}
@@ -50,7 +51,7 @@ body .roster .project.course li{
 .roster .dates{text-align:right;font-variant-numeric:tabular-nums}
 .roster sup{font:400 .7rem var(--sans);vertical-align:super;line-height:0;margin-left:.15rem;color:var(--red)}
 .roster .roster-note{margin:.25rem 0 .5rem;font-size:.875rem}
-@media(max-width:57rem){
+@media(max-width:49rem){
   body .roster .project.course li{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .55rem;padding:.55rem 0}
   .roster .program{grid-column:1/-1;grid-row:2}
   .roster .dates{grid-column:2;grid-row:1}
