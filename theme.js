@@ -91,7 +91,7 @@
     measure();
   }
   const list = bar?.querySelector('nav ul');
-  if (!list) return;
+  if (!list || list.children.length < 2) return;
   const more = document.createElement('li');
   more.className = 'menu more';
   more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
