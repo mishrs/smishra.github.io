@@ -95,13 +95,23 @@
   }
   const bar = scope.querySelector('.top');
   const logo = bar?.querySelector('.house');
-  if (logo) {
-    const home = document.createElement('a');
+  function homeLink(size) {
+    const home=document.createElement('a');
     home.href='/';
-    home.textContent='Home';
-    home.style.cssText='margin-right:auto;color:var(--muted);text-decoration:none;padding:.65em 0';
+    home.title='Home';
+    home.setAttribute('aria-label','Home');
+    const mark=document.createElement('img');
+    mark.src='/brand/Groove-C.svg';
+    mark.alt='';
+    mark.width=mark.height=size;
+    home.append(mark);
+    return home;
+  }
+  if (logo) {
+    const home=homeLink(40);
+    home.className='house';
     const narrow=matchMedia('(max-width:650px)');
-    const fit=()=>{home.style.display=narrow.matches?'none':'block'};
+    const fit=()=>{home.style.display=narrow.matches?'none':'inline-flex'};
     fit();
     narrow.addEventListener('change',fit);
     bar.prepend(home);
@@ -127,7 +137,7 @@
   list.querySelectorAll('li:nth-child(n+3) a').forEach(link => {
     more.querySelector('.sub>div').append(link.cloneNode(true));
   });
-  more.querySelector('.sub>div').insertAdjacentHTML('afterbegin','<a href="/">Home</a>');
+  more.querySelector('.sub>div').prepend(homeLink(32));
   if (more.querySelector('[aria-current]')) more.firstChild.setAttribute('aria-current','true');
   list.append(more);
   list.classList.add('enhanced');
