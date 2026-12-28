@@ -150,7 +150,8 @@ footer a:hover,footer a:focus-visible,footer .location{color:var(--saffron)}
  body:not(.inner) main{container-type:size;min-height:0}
  body:not(.inner) footer{padding-block:8px 12px}
  .hero{--frame:min(100%,calc((100cqh - 60px - 3svh) * 700 / 410));padding:1.5svh 0}
- #cycle,#picker{width:var(--frame)}
+ #cycle{width:var(--frame)}
+ #picker{width:min(100%,max(720px,var(--frame)));grid-template-columns:repeat(10,minmax(0,1fr))}
  #picker button{height:52px}
 
 }
@@ -194,6 +195,26 @@ footer a:hover,footer a:focus-visible,footer .location{color:var(--saffron)}
  #collective .copy{font-size:17px}
 }
 @media(max-width:355px){.players li,.players a{gap:4px;font-size:13px}#collective .players{--size:25px}}
+main .split{display:block;width:min(100%,910px);margin:auto}
+main .split article{width:100%}
+#collective .copy{font-size:clamp(16px,1.48vw,22px);line-height:1.5}
+#collective strong{font-size:clamp(28px,3.65vw,54px);margin-bottom:20px}
+#studio{max-width:800px}
+#projects{max-width:790px}
+@media(min-width:761px){
+ main #collective{width:100%;max-width:1200px}
+ #collective article{display:grid;grid-template-columns:38% 55%;gap:7%;align-items:center}
+ #collective .players{margin:0}
+ #collective .players li{min-height:clamp(46px,9svh,95px)}
+ #collective .players svg{--size:clamp(32px,4vw,62px)}
+ #collective .players li:nth-last-child(-n+2){border-bottom:var(--rule)}
+}
+@media(max-width:760px){
+ #picker{grid-template-columns:repeat(5,minmax(0,1fr));max-width:510px}
+ #picker button{height:52px}
+ main .split{max-width:560px}
+ main #collective{margin-block:0}
+}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style></head>
 <body>
@@ -201,7 +222,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <a id="brand" href="#home">Model Collapse</a>
 <nav aria-label="Main">
 <a href="#collective">Collective</a><a href="#projects">Projects</a><a href="#studio">Studio</a>
-<a href="sessions.html?v=ensemble">Imprints</a>
+<a href="sessions.html?v=ten">Imprints</a>
 </nav></header>
 <main>
 <section class="hero" id="home">
@@ -210,10 +231,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <div id="picker" role="group" aria-label="Choose artwork"></div>
 </section>
 <section class="split" id="collective" hidden>
-<div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="A saffron planet and five moons on intersecting porcelain orbits">
-<defs><clipPath id="planet"><circle cx="300" cy="300" r="155"/></clipPath></defs>
-<path fill="#09071A" d="M0 0H600V600H0z"/>
-<g stroke="#FAF9F6" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#E4A917"/><rect x="120" y="259" width="360" height="1.0" fill="#09071A"/><rect x="120" y="270" width="360" height="1.55" fill="#09071A"/><rect x="120" y="281" width="360" height="2.1" fill="#09071A"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#09071A"/><rect x="120" y="303" width="360" height="3.2" fill="#09071A"/><rect x="120" y="314" width="360" height="3.75" fill="#09071A"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#09071A"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#09071A"/><rect x="120" y="347" width="360" height="5.4" fill="#09071A"/><rect x="120" y="358" width="360" height="5.95" fill="#09071A"/><rect x="120" y="369" width="360" height="6.5" fill="#09071A"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#09071A"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#09071A"/><rect x="120" y="402" width="360" height="8.15" fill="#09071A"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#09071A"/><rect x="120" y="424" width="360" height="9.25" fill="#09071A"/><rect x="120" y="435" width="360" height="9.8" fill="#09071A"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#09071A"/></g></g><g class="orb" fill="#FAF9F6"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#FAF9F6" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#09071A" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#09071A" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#09071A" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#09071A" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#09071A" stroke-width="4"/></g><path fill="#E4A917" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/></svg></div>
+
 <article><h1 class="sr-only">Collective</h1>
 <p class="copy"><strong>I like to play music with people in corporeal life.</strong> I play drums. Other people play instruments with notes (I call them note wielders). The Collective is the full group of social allies I play music with.</p>
 <ul class="players" aria-label="The Collective">
@@ -233,7 +251,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <li><svg viewBox="0 0 64 64" role="img" aria-label="bass" fill="none" stroke="var(--paper)" stroke-width="1.7"><clipPath id="cut13"><circle cx="32" cy="32" r="29"/></clipPath><g clip-path="url(#cut13)"><g transform="rotate(38 32 32)"><path d="M20.00 1v62" stroke-width="1.45"/><path d="M28.00 1v62" stroke-width="1.45"/><path d="M36.00 1v62" stroke-width="1.45"/><path d="M44.00 1v62" stroke-width="1.45"/><path d="M16 9h32" stroke-width="1.3"/><path d="M16 19h32" stroke-width="1.3"/><path d="M16 32h32" stroke-width="1.3"/><path d="M16 48h32" stroke-width="1.3"/><circle cx="32" cy="40" r="2.6" stroke="var(--saffron)" fill="var(--saffron)"/></g></g></svg><span>Tim <span>Kramer</span></span></li>
 </ul></article></section>
 <section class="split" id="projects" hidden>
-<div class="print"><svg viewBox="0 0 600 600" aria-label="Interlocking bands" role="img"></svg></div>
+
 <article><h1 class="sr-only">Projects</h1>
 <div class="project"><svg class="record-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="32" r="23" fill="none" stroke="var(--saffron)" stroke-width="4.5"/><circle cx="50" cy="32" r="13" fill="none" stroke="var(--saffron)" stroke-width="4.5"/><circle cx="32" cy="64" r="23" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="32" cy="64" r="13" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="68" cy="64" r="23" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="68" cy="64" r="13" fill="none" stroke="var(--paper)" stroke-width="4.5"/></svg><div><h2>unnamed postrock-ish trio?</h2><small>Ian, Tim and I make stuff that sounds like jazz. Or post-rock. Or funk?</small></div></div>
 <div class="project"><svg class="record-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="50" r="16" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="35" cy="50" r="23" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="35" cy="50" r="30" fill="none" stroke="var(--paper)" stroke-width="4.5"/><circle cx="65" cy="50" r="16" fill="none" stroke="var(--saffron)" stroke-width="4.5"/><circle cx="65" cy="50" r="23" fill="none" stroke="var(--saffron)" stroke-width="4.5"/><circle cx="65" cy="50" r="30" fill="none" stroke="var(--saffron)" stroke-width="4.5"/></svg><div><h2>Like Seeks Like</h2><small>we make beats, and then jam on them like they're jazz structures.</small></div></div>
@@ -242,32 +260,19 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <section class="split" id="studio" hidden>
 <article><h1 class="sr-only">Studio</h1>
 <p class="copy">We record in a treated basement studio in Guelph, Ontario. We record live, dry, and with a lot of DI.</p>
-</article><div class="print"><svg viewBox="0 0 600 600" role="img" aria-label="An eclipsed sun framed by stepped porcelain arches above a saffron horizon">
-<rect width="600" height="600" fill="#09071A"/><g stroke="#FAF9F6" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#E4A917"/><circle cx="300" cy="270" r="80" fill="#09071A"/>
-<path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#FAF9F6"/>
-<path d="M0 398H600" stroke="#E4A917" stroke-width="4"/><g fill="none" stroke-width="1.6"><path d="M10 405.0h580" stroke="#E4A917"/><path d="M27 405.95h546" stroke="#E4A917"/><path d="M44 408.8h512" stroke="#E4A917"/><path d="M61 413.55h478" stroke="#E4A917"/><path d="M78 420.2h444" stroke="#E4A917"/><path d="M95 428.75h410" stroke="#E4A917"/><path d="M112 439.2h376" stroke="#E4A917"/><path d="M129 451.55h342" stroke="#E4A917"/><path d="M146 465.8h308" stroke="#E4A917"/><path d="M163 481.95h274" stroke="#E4A917"/><path d="M180 500.0h240" stroke="#E4A917"/><path d="M197 519.95h206" stroke="#E4A917"/><path d="M214 541.8h172" stroke="#E4A917"/><path d="M231 565.55h138" stroke="#E4A917"/><path d="M45 417l-130 180M555 417l130 180" stroke="#FAF9F6"/><path d="M56 417l-130 180M544 417l130 180" stroke="#FAF9F6"/><path d="M67 417l-130 180M533 417l130 180" stroke="#FAF9F6"/><path d="M78 417l-130 180M522 417l130 180" stroke="#FAF9F6"/><path d="M89 417l-130 180M511 417l130 180" stroke="#FAF9F6"/><path d="M100 417l-130 180M500 417l130 180" stroke="#FAF9F6"/><path d="M111 417l-130 180M489 417l130 180" stroke="#FAF9F6"/><path d="M122 417l-130 180M478 417l130 180" stroke="#FAF9F6"/><path d="M133 417l-130 180M467 417l130 180" stroke="#FAF9F6"/><path d="M144 417l-130 180M456 417l130 180" stroke="#FAF9F6"/></g></svg></div>
+</article>
 </section>
 </main>
 <footer><a href="#home" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
-function frameDrawing(svg,group,i){
- const bounds={
-  Home:[[381,205,700,410],...Array(4).fill([370,205,700,410])],
-  Projects:Array(5).fill([300,300,528,486]),
-  Collective:[[300,300,544,500],[300,300,502,423],[300,300,540,524],[300,300,514,452],[300,300,526,526]],
-  Studio:[[300,319,600,560],[300,296,540,522],[300,318,600,560],[300,291,512,476],[300,300,550,575]],
-  Archive:[[80,40,142,64],[80,41,68,68],[80,42,152,68],[80,40,148,69],[80,40,145,68]],
-  Entrance:[[157,56,306,110],[160,56,288,84],[160,56,312,112],[160,56,304,61],[160,56,288,94]]
- }
- const [x,y,w,h]=bounds[group][i]
- // Home includes clearance for the moving rings in its fixed frame.
- const width=group==="Home"?w:w/.88,height=group==="Home"?h:h/.81
- svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
+function frameDrawing(svg,i){
+ const box=['31 0 700 410','20 0 700 410','20 0 700 410','20 0 700 410','20 0 700 410',
+  '0 0 600 600','-16 23 632 592','-20 10 640 560','0 0 160 84','0 0 160 80']
+ svg.setAttribute('viewBox',box[i])
  svg.setAttribute('preserveAspectRatio','xMidYMid meet')
  svg.style.overflow='hidden'
- svg.style.clipPath=group==='Studio'&&(i===0||i===2)?'inset(9.5% 6%)':''
  svg.dataset.proportion='1'
 }
 function figureLabel(button,name,i){
@@ -287,9 +292,10 @@ function route(){
  all('nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.title='Model Collapse'+(page==='home'?'':' · '+page[0].toUpperCase()+page.slice(1))
  window.scrollTo(0,0)
+ document.dispatchEvent(new Event("pagechange"))
 }
 window.addEventListener('hashchange',route);route()
-const names=['Collapse','Binary','Ripple','Helix','Transit']
+const names=['Collapse','Binary','Ripple','Helix','Transit','Orbit','Eclipse','Prism','Tide','Field']
 let homeMode=0,drawHome,homeTime=0
 const choices=names.map((name,i)=>{
  const b=document.createElement('button')
@@ -298,12 +304,12 @@ const choices=names.map((name,i)=>{
  $('#picker').append(b);return b
 })
 function chooseHome(m){
- frameDrawing($("#figure"),"Home",m)
+ frameDrawing($("#figure"),m)
  homeMode=m
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
  $('#cycle').setAttribute('aria-label',choices[m].getAttribute('aria-label')+'. Show next figure')
  $('#figure').setAttribute('aria-label',choices[m].getAttribute('aria-label'))
- drawHome=makeHome([0,3,4,5,7][m]);drawHome(homeTime)
+ drawHome=m<5?makeHome([0,3,4,5,7][m]):study($("#figure"),m);drawHome(homeTime)
  try{localStorage.setItem('mc-five-Home',m)}catch{}
 }
 // The same rings split into two streams once per orbit.
@@ -377,74 +383,12 @@ function makeHome(m){
   dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',12+1.3*sin(t));dot.setAttribute('transform','translate('+x+' 0) scale('+svg.dataset.proportion+' 1) translate('+(-x)+' 0)')
  }
 }
-try{homeMode=Number(localStorage.getItem('mc-five-Home'))}catch{}
-chooseHome(names[homeMode]?homeMode:0)
-$('#cycle').onclick=()=>chooseHome((homeMode+1)%names.length)
-;// A single clock advances only the artwork in view.
-(()=>{
-const pref=matchMedia('(prefers-reduced-motion: reduce)')
-const sin=Math.sin
-let running=!pref.matches,frame=0,last=0,t=0,hover=0,impulse=0,delta=0
-const sequence=s=>Array.from(document.querySelectorAll(s))
-const set=(el,x)=>el.setAttribute('transform',x)
-const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
-const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
-function init(){
- const rings=sequence('#collective .print svg>g:first-of-type ellipse'),moons=document.querySelector('.orb')
- const stars=document.querySelector('#collective .print svg>path:last-child')
- const shade=document.querySelector('#studio .print svg>circle:last-of-type'),spark=document.querySelector('#studio .print svg>path:first-of-type')
- const lines=sequence('#studio .print svg>g:last-child path[stroke="#E4A917"]')
- const loop=document.querySelector('#orbit'),logo=document.querySelector('#logo')
- const cards=sequence('main>section[id]')
- const inView=new Set()
- const watch=new IntersectionObserver(items=>{for(const item of items)item.isIntersecting?inView.add(item.target):inView.delete(item.target);schedule()})
- for(const el of sequence('#figure, .print, #orbit, #art, #logo, #indexOrbit')){
-  watch.observe(el)
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=1})
-  el.addEventListener('pointerleave',()=>hover=0)
-  el.addEventListener('pointerdown',()=>{impulse=1})
- }
- const gallery={}
- function figures(id,targets,after,names,draw){
-  const bar=document.createElement('div')
-  bar.className='choices'
-  bar.setAttribute('role','group')
-  bar.setAttribute('aria-label',id+' artwork')
-  after.after(bar)
-
-  const original=targets.map(svg=>[...svg.childNodes])
-  const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
-  const choices=names.split(' ').map((name,i)=>{
-   const button=document.createElement('button')
-   button.type='button';figureLabel(button,name,i+({Collective:5,Projects:30,Studio:10,Archive:15,Entrance:20})[id])
-   button.onclick=()=>choose(i)
-   bar.append(button);return button
-  })
-  let selected=-1,frames=[]
-  function choose(i){
-   if(i===selected)return
-   selected=i
-   choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-   frames=targets.map((svg,k)=>{
-    frameDrawing(svg,id,i)
-    if(!i&&id!=="Projects"){
-     svg.replaceChildren(...original[k])
-     if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
-     return
-    }
-    svg.replaceChildren()
-    if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+id+' abstract study')
-    return draw(svg,i,k)
-   })
-   if(i||id==="Projects")frames.forEach(fn=>fn(t))
-   try{localStorage.setItem('mc-fig-'+id,i)}catch{}
-  }
-  let initial=0
-  try{initial=Number(localStorage.getItem('mc-fig-'+id))}catch{}
-  choose(choices[initial]?initial:0)
-  gallery[id]=()=>{if(!selected&&id!=="Projects")return false;frames.forEach(fn=>fn(t));return true}
- }
- const rose='#E4A917',paper='#FAF9F6',black='#09071A',cos=Math.cos
+function study(svg,m){
+ const {sin,cos}=Math,rose='#E4A917',paper='#FAF9F6'
+ const set=(el,x)=>el.setAttribute('transform',x)
+ const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
+ const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
+ svg.replaceChildren()
  function make(parent,name,attrs){
   const el=document.createElementNS('http://www.w3.org/2000/svg',name)
   for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
@@ -454,127 +398,87 @@ function init(){
  const dot=(p,cx,cy,r,fill=rose)=>make(p,'ellipse',{cx,cy,rx:r*(p.ownerSVGElement||p).dataset.proportion,ry:r,fill})
  const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
- const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
- function cluster(svg,i){
-  if(i===3){
-   const coil=make(svg,'g',{})
-   const rings=series(29,()=>oval(coil,0,0,55,147,paper,1.6))
-   const core=dot(coil,300,300,37)
-   return t=>{
-    turn(coil,-32+6*sin(.35*t),300,300)
-    rings.forEach((ring,j)=>{
-     const u=j/14-1,a=2.9*u-.65*t
-     ring.setAttribute('rx',52+17*cos(a))
-     ring.setAttribute('ry',138+24*cos(a))
-     shift(ring,300+193*u,300+37*sin(a))
-    })
-    shift(core,78*sin(.45*t),-37*sin(.65*t))
-   }
-  }
-  if(i===4){
-   const petals=series(20,j=>oval(svg,300,175,48,138,j%4?paper:rose,2))
-   dot(svg,300,300,32)
-   return t=>petals.forEach((el,j)=>{el.setAttribute('rx',44+24*sin(t+j*.63));turn(el,j*18+6*t,300,300)})
-  }
-  if(i===1){
-   const pair=make(svg,'g',{})
-   const halves=[-1,1].map(d=>{
-    const group=make(pair,'g',{})
-    series(22,(j,f)=>oval(group,0,0,50+f*106,50+f*106,d<0?paper:rose,1.6))
-    dot(group,0,0,41,d<0?rose:paper)
-    return group
-   })
-   return s=>{turn(pair,-28+10*sin(.36*s),300,300);halves.forEach((g,j)=>shift(g,300+(2*j-1)*(100+18*sin(s*.65)),300))}
-  }
-  const loops=series(18,(j,f)=>oval(svg,300,300,270-j*4,33+j*3))
-  const sats=series(7,j=>dot(svg,0,0,7+j*2,j%2?paper:rose))
-  dot(svg,300,300,79,black);dot(svg,300,300,62)
-  return s=>{
-   loops.forEach((el,j)=>turn(el,10*j+s*4+8*sin(s*.4+j*.36),300,300))
-   sats.forEach((el,j)=>{const a=s*.19+j*6.283/7,r=205+47*sin(.6*s+j);shift(el,300+r*cos(a),300+r*sin(a))})
-  }
- }
- function room(svg,i){
-  if(i===3){
-   const planes=series(25,(j,f)=>{const r=265-242*f;return ink(svg,'M300 '+(335-r)+'l'+(.92*r)+' '+(1.6*r)+'h'+(-1.84*r)+'Z',j%6?paper:rose,2)})
-   return t=>planes.forEach((el,j)=>set(el,'translate('+(159*sin(.21*sin(.52*t+j*.16)))+' 0) rotate('+(12*sin(.52*t+j*.16))+' 300 335)'))
-  }
-  if(i===4){
-   const bands=series(35,j=>ink(svg,'',j===17?rose:paper,j===17?6:1.6))
-   return t=>bands.forEach((el,j)=>{const y=60+14*j,a=160*sin(.65*t+j*.18);el.setAttribute('d','M25 '+y+' Q162 '+(y-a)+' 300 '+y+' T575 '+y)})
-  }
-  if(i===1){
-   const doors=series(23,(j,f)=>{
-    const r=265-198*f
-    return ink(svg,'M'+(300-r)+' 556V300a'+r+' '+r+' 0 0 1 '+2*r+' 0V556',j%6===0?rose:paper,2)
-   })
-   const sun=dot(svg,300,330,44)
-   return s=>{doors.forEach((g,j)=>shift(g,(5+j*1.9)*sin(.64*s+j*.13),0));shift(sun,44*sin(.64*s+2.86),55*sin(.7*s))}
-  }
-  const sun=dot(svg,300,225,163)
-  const moon=dot(svg,300,225,139,black)
-  const rays=series(31,(j,f)=>ink(svg,'M'+(125+350*f)+' 390L'+(-450+1500*f)+' 610'))
-  make(svg,'rect',{x:0,y:390,width:600,height:210,fill:black})
-  rays.forEach(el=>svg.append(el))
-  ink(svg,'M0 390H600',rose,4)
-  const floor=series(15,()=>ink(svg,'M0 0H600',rose,1.5))
-  return s=>{shift(moon,106*sin(.42*s),-35);shift(sun,0,14*sin(.7*s));floor.forEach((el,j)=>shift(el,0,390+220*(((j+s*.58)%15)/15)**2))}
- }
- function bands(svg,i){
-  const n=[3,2,4,5,6][i]
-  const groups=series(n,j=>{
-   const g=make(svg,'g',{})
-   series(10,k=>oval(g,0,0,145-k*6,145-k*6,j?paper:rose,1.8))
-   return g
-  })
-  return t=>groups.forEach((g,j)=>{
-   const a=j*2*Math.PI/n-Math.PI/2+.28*sin(t*.4)+i*.58
-   const r=99+19*sin(.63*t+j*2*Math.PI/n)
-   shift(g,300+r*cos(a),300+r*sin(a))
-  })
- }
-  for(const [id,names,draw] of [['Projects','Trio Phase Quad Array Field',bands],['Collective' ,'Orbit Binary Swarm Coil Bloom',cluster],['Studio','Eclipse Tunnel Dusk Prism Echo',room]]){
-   const box=document.querySelector('#'+id.toLowerCase()+' .print')
-   figures(id,[box.querySelector('svg')],box.querySelector('svg'),names,draw)
-  }
- 
- function paint(){
-  const page=cards.find(x=>!x.hidden)?.id
-  if(page==='home'){
-   homeTime=t;drawHome(t)
-  }else if(page==='collective'){
-   if(gallery.Collective())return
+
+ if(m===5){
+  svg.innerHTML=`
+<defs><clipPath id="planet"><circle cx="300" cy="300" r="155"/></clipPath></defs>
+<path fill="#09071A" d="M0 0H600V600H0z"/>
+<g stroke="#FAF9F6" stroke-width="1.4" fill="none"><ellipse cx="300" cy="300" rx="275" ry="60" transform="rotate(-64 300 300)"/><ellipse cx="300" cy="300" rx="272" ry="66" transform="rotate(-55 300 300)"/><ellipse cx="300" cy="300" rx="269" ry="72" transform="rotate(-46 300 300)"/><ellipse cx="300" cy="300" rx="266" ry="78" transform="rotate(-37 300 300)"/><ellipse cx="300" cy="300" rx="263" ry="84" transform="rotate(-28 300 300)"/><ellipse cx="300" cy="300" rx="260" ry="90" transform="rotate(-19 300 300)"/><ellipse cx="300" cy="300" rx="257" ry="96" transform="rotate(-10 300 300)"/><ellipse cx="300" cy="300" rx="254" ry="102" transform="rotate(-1 300 300)"/><ellipse cx="300" cy="300" rx="251" ry="108" transform="rotate(8 300 300)"/><ellipse cx="300" cy="300" rx="248" ry="114" transform="rotate(17 300 300)"/><ellipse cx="300" cy="300" rx="245" ry="120" transform="rotate(26 300 300)"/><ellipse cx="300" cy="300" rx="242" ry="126" transform="rotate(35 300 300)"/></g><g><g clip-path="url(#planet)" transform="rotate(-24 300 300)"><circle cx="300" cy="300" r="155" fill="#E4A917"/><rect x="120" y="259" width="360" height="1.0" fill="#09071A"/><rect x="120" y="270" width="360" height="1.55" fill="#09071A"/><rect x="120" y="281" width="360" height="2.1" fill="#09071A"/><rect x="120" y="292" width="360" height="2.6500000000000004" fill="#09071A"/><rect x="120" y="303" width="360" height="3.2" fill="#09071A"/><rect x="120" y="314" width="360" height="3.75" fill="#09071A"/><rect x="120" y="325" width="360" height="4.300000000000001" fill="#09071A"/><rect x="120" y="336" width="360" height="4.8500000000000005" fill="#09071A"/><rect x="120" y="347" width="360" height="5.4" fill="#09071A"/><rect x="120" y="358" width="360" height="5.95" fill="#09071A"/><rect x="120" y="369" width="360" height="6.5" fill="#09071A"/><rect x="120" y="380" width="360" height="7.050000000000001" fill="#09071A"/><rect x="120" y="391" width="360" height="7.6000000000000005" fill="#09071A"/><rect x="120" y="402" width="360" height="8.15" fill="#09071A"/><rect x="120" y="413" width="360" height="8.700000000000001" fill="#09071A"/><rect x="120" y="424" width="360" height="9.25" fill="#09071A"/><rect x="120" y="435" width="360" height="9.8" fill="#09071A"/><rect x="120" y="446" width="360" height="10.350000000000001" fill="#09071A"/></g></g><g class="orb" fill="#FAF9F6"><ellipse cx="300" cy="300" rx="293" ry="63" transform="rotate(-24 300 300)" fill="none" stroke="#FAF9F6" stroke-width="2"/><circle cx="93" cy="412" r="13" stroke="#09071A" stroke-width="4"/><circle cx="455" cy="132" r="8" stroke="#09071A" stroke-width="4"/><circle cx="502" cy="396" r="16" stroke="#09071A" stroke-width="4"/><circle cx="255" cy="79" r="5" stroke="#09071A" stroke-width="4"/><circle cx="282" cy="515" r="11" stroke="#09071A" stroke-width="4"/></g><path fill="#E4A917" d="M91 68 Q93 99 117 100 Q93 101 91 132 Q89 101 65 100 Q89 99 91 68 M513 465 Q515 500 544 502 Q515 504 513 539 Q511 504 482 502 Q511 500 513 465"/>`
+  const rings=svg.querySelectorAll('g:first-of-type > ellipse'),moons=svg.querySelector('.orb'),stars=svg.lastElementChild
+  return t=>{
    rings.forEach((el,j)=>turn(el,-64+j*9+5*sin(t*.32+j*.27),300,300))
    turn(moons,11*sin(t*.38),300,300)
    stars.setAttribute('opacity',.8+.2*Math.cos(t*.95))
-  }else if(page==='projects'){gallery.Projects()
-  }else if(page==='studio'){
-   if(gallery.Studio())return
+  }
+ }
+ if(m===6){
+  svg.innerHTML=`<defs><clipPath id="horizon"><rect width="600" height="600"/></clipPath></defs><g clip-path="url(#horizon)">
+<rect width="600" height="600" fill="#09071A"/><g stroke="#FAF9F6" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#E4A917"/><circle cx="300" cy="270" r="80" fill="#09071A"/>
+<path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#FAF9F6"/>
+<path d="M0 398H600" stroke="#E4A917" stroke-width="4"/><g fill="none" stroke-width="1.6"><path d="M10 405.0h580" stroke="#E4A917"/><path d="M27 405.95h546" stroke="#E4A917"/><path d="M44 408.8h512" stroke="#E4A917"/><path d="M61 413.55h478" stroke="#E4A917"/><path d="M78 420.2h444" stroke="#E4A917"/><path d="M95 428.75h410" stroke="#E4A917"/><path d="M112 439.2h376" stroke="#E4A917"/><path d="M129 451.55h342" stroke="#E4A917"/><path d="M146 465.8h308" stroke="#E4A917"/><path d="M163 481.95h274" stroke="#E4A917"/><path d="M180 500.0h240" stroke="#E4A917"/><path d="M197 519.95h206" stroke="#E4A917"/><path d="M214 541.8h172" stroke="#E4A917"/><path d="M231 565.55h138" stroke="#E4A917"/><path d="M45 417l-130 180M555 417l130 180" stroke="#FAF9F6"/><path d="M56 417l-130 180M544 417l130 180" stroke="#FAF9F6"/><path d="M67 417l-130 180M533 417l130 180" stroke="#FAF9F6"/><path d="M78 417l-130 180M522 417l130 180" stroke="#FAF9F6"/><path d="M89 417l-130 180M511 417l130 180" stroke="#FAF9F6"/><path d="M100 417l-130 180M500 417l130 180" stroke="#FAF9F6"/><path d="M111 417l-130 180M489 417l130 180" stroke="#FAF9F6"/><path d="M122 417l-130 180M478 417l130 180" stroke="#FAF9F6"/><path d="M133 417l-130 180M467 417l130 180" stroke="#FAF9F6"/><path d="M144 417l-130 180M456 417l130 180" stroke="#FAF9F6"/></g></g>`
+  const scene=svg.lastElementChild
+  const shade=scene.querySelector(':scope > circle:last-of-type'),spark=scene.querySelector(':scope > path:first-of-type')
+  const lines=scene.querySelectorAll('g:last-child path[stroke="#E4A917"]')
+  return t=>{
    shade.setAttribute('cy',270+19*sin(t*.46))
    pulse(spark,300,266,.94+.13*sin(t*.92))
    lines.forEach((el,j)=>set(el,'translate('+(7*sin(.94*t-j*.53))+' '+(1.8*sin(.82*t-j*.34))+')'))
   }
  }
+
+ if(m===7){
+   const planes=series(25,(j,f)=>{const r=265-242*f;return ink(svg,'M300 '+(335-r)+'l'+(.92*r)+' '+(1.6*r)+'h'+(-1.84*r)+'Z',j%6?paper:rose,2)})
+   return t=>planes.forEach((el,j)=>set(el,'translate('+(159*sin(.21*sin(.52*t+j*.16)))+' 0) rotate('+(12*sin(.52*t+j*.16))+' 300 335)'))
+  }
+
+ if(m===8){
+   dot(svg,80,26,18)
+   const sea=series(13,()=>ink(svg,'',paper,.8))
+   return s=>sea.forEach((el,j)=>{
+    const y=44+j*2.45,b=18*sin(s+j*.25)
+    el.setAttribute('d','M4 '+y+' C57 '+(y+b)+' 103 '+(y-b)+' 156 '+y)
+   })
+ }
+ const w=160,h=80
+   const lines=series(24,(j,f)=>oval(svg,w*(.1+.8*f),h/2,w*.065,h*.25,j%6?paper:rose,w/240))
+   return t=>lines.forEach((el,j)=>{el.setAttribute('cy',h*(.5+.18*sin(t+j*.33)));turn(el,(w>200?35:12)*cos(t+j*.2),w*(.1+.8*j/23),h/2)})
+  }
+
+try{homeMode=Number(localStorage.getItem('mc-five-Home'))}catch{}
+chooseHome(names[homeMode]?homeMode:0)
+$('#cycle').onclick=()=>chooseHome((homeMode+1)%names.length)
+;// A single clock advances only the artwork in view.
+(()=>{
+const pref=matchMedia('(prefers-reduced-motion: reduce)')
+const sin=Math.sin
+let running=!pref.matches,frame=0,last=0,t=0,hover=0,impulse=0,delta=0
+const figure=$('#figure')
+let visible=false
+const watch=new IntersectionObserver(([item])=>{visible=item.isIntersecting;schedule()})
+watch.observe(figure)
+figure.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=1})
+figure.addEventListener('pointerleave',()=>hover=0)
+figure.addEventListener('pointerdown',()=>{impulse=1})
+document.addEventListener('pagechange',schedule)
+function active(){return running&&visible&&!document.hidden&&!$('#home').hidden}
  function tick(now){
   frame=0
-  if(!running||document.hidden||!inView.size)return
-  if(now-last>=1000/(loop?24:30)-1){
+  if(!active())return
+  if(now-last>=1000/30-1){
    const dt=last?Math.min((now-last)/1000,.1):0;last=now
    impulse=Math.max(0,impulse-dt*.55)
    delta+=(hover+impulse*2-delta)*Math.min(1,dt*4)
    t+=dt*(1+delta*1.9)
-   paint()
+   homeTime=t;drawHome(t)
   }
   frame=requestAnimationFrame(tick)
  }
  function schedule(){
-  if(!running||document.hidden||!inView.size){cancelAnimationFrame(frame);frame=0;last=0}
+  if(!active()){cancelAnimationFrame(frame);frame=0;last=0}
   else if(!frame)frame=requestAnimationFrame(tick)
  }
  pref.addEventListener('change',event=>{running=!event.matches;schedule()})
  document.addEventListener('visibilitychange',schedule)
  schedule()
-}
-init()
 })()
 </script></body></html>

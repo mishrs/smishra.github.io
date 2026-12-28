@@ -306,18 +306,21 @@ footer{margin-top:auto}
  #list > .row small{font-size:11px}
  #library .choices button{font-size:10px}
 }
+#library{display:block;width:min(100%,910px);margin:clamp(24px,5svh,68px) auto}
+#gate{width:min(100%,560px);margin:auto;padding:36px 0}
+#modes button:before{content:none}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
-<nav aria-label="Main"><a href="./?v=ensemble#collective">Collective</a><a href="./?v=ensemble#projects">Projects</a><a href="./?v=ensemble#studio">Studio</a><a href="sessions.html?v=ensemble" aria-current="page">Imprints</a></nav>
+<nav aria-label="Main"><a href="./?v=ten#collective">Collective</a><a href="./?v=ten#projects">Projects</a><a href="./?v=ten#studio">Studio</a><a href="sessions.html?v=ten" aria-current="page">Imprints</a></nav>
 </header>
 <section id=gate>
-<svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
+
 <h1 class="sr-only">Imprints</h1>
 <form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#FAF9F6" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#E4A917"/></svg></div><div class="catalog"><h1 class="sr-only">Imprints</h1><small class="window-label" id=count></small><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></div></section>
+<section hidden id=library><div class="catalog"><h1 class="sr-only">Imprints</h1><small class="window-label" id=count></small><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button><button>Groove</button></nav></section>
 <section id=details><div class=bar><button id=back>Collapse ↑</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -325,32 +328,10 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
-<footer><a href="./?v=ensemble" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
+<footer><a href="./?v=ten" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
-function frameDrawing(svg,group,i){
- const bounds={
-  Home:[[381,205,680,400],[370,205,666,354],[370,205,658,356],[370,205,660,354],[370,205,650,380]],
-  Collective:[[300,300,544,500],[300,300,502,423],[300,300,540,524],[300,300,514,452],[300,300,526,526]],
-  Studio:[[300,319,600,560],[300,296,540,522],[300,318,600,560],[300,291,512,476],[300,300,550,575]],
-  Archive:[[80,40,142,64],[80,41,68,68],[80,42,152,68],[80,40,148,69],[80,40,145,68]],
-  Entrance:[[157,56,306,110],[160,56,288,84],[160,56,312,112],[160,56,304,61],[160,56,288,94]]
- }
- const [x,y,w,h]=bounds[group][i]
- const width=w/.88,height=h/.81
- svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
- svg.setAttribute('preserveAspectRatio','xMidYMid meet')
- svg.style.overflow='hidden'
- svg.style.clipPath=group==='Studio'&&(i===0||i===2)?'inset(9.5% 6%)':''
- svg.dataset.proportion='1'
-}
-function figureLabel(button,name,i){
- const number='FIG. '+String(i+1).padStart(2,'0')
- button.dataset.number=number
- button.textContent=name
- button.setAttribute('aria-label',number+' · '+name)
-}
 const $=s=>document.querySelector(s),art=$('#art'),pi=Math.PI,lib=$('#library'),main=$('main'),gate=$('#gate'),player=$('#audioFrame')
 let current,groups=[],active,i=0,mode=0
 function clock(d){return (d>=3600?Math.floor(d/3600)+':':'')+String(Math.floor(d/60)%60).padStart(d>=3600?2:1,'0')+':'+String(d%60).padStart(2,'0')}
@@ -377,10 +358,10 @@ function projectMark(g){
 function duration(g){return g.locked?g.seconds:g.t.reduce((sum,t)=>sum+t.d,0)}
 function lengthOf(g){return clock(duration(g))}
 
-let grain,coverClock=0
-function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover(coverClock)}
-function paintCover(seconds){
- coverClock=seconds
+let grain
+function draw(){[...$('#modes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));$('#save').disabled=!current.w;paintCover()}
+function paintCover(){
+ const seconds=0
  let c=art.getContext('2d'),{w,z}=current;
  c.fillStyle=['#09071A','#09071A','#09071A','#09071A','#09071A'][mode];c.fillRect(0,0,1200,1200);c.strokeStyle=c.fillStyle='#FAF9F6';c.lineWidth=2;
  if(!w){c.font='bold 74px Helvetica';c.fillText(takeName(current,i),90,600,900);return}
@@ -403,7 +384,7 @@ function download(data,name){let l=document.createElement('a');l.href=data;l.dow
 $('#save').onclick=()=>download(art.toDataURL(),'MC-'+active.date+'-'+(i+1)+'-'+mode+'.png')
 window.saveLogo=()=>download('/model-collapse/mc-02.svg?v=saffron-1','Model-Collapse.svg')
 
-;[...$('#modes').children].forEach((b,j)=>{figureLabel(b,b.textContent,j+25);b.onclick=()=>{mode=j;draw()}})
+;[...$('#modes').children].forEach((b,j)=>{b.onclick=()=>{mode=j;draw()}})
 const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 async function openArchive(password,db){
  if(db.v!==3)throw Error('version')
@@ -559,174 +540,5 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 window.onhashchange=()=>history.replaceState(null,'',location.pathname+location.search)
 window.addEventListener('pagehide',()=>{if(!gate.hidden)return;stopSong();document.body.replaceChildren()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-$('#orbit').innerHTML=Array.from({length:23},(_,i)=>{let f=(23-i)/23;return '<ellipse cx="'+(304-213*f)+'" cy="56" rx="'+(88*f)+'" ry="'+(52*f)+'" stroke="currentColor" stroke-width=".95" fill="none"/>'}).join('')+'<circle cx="304" cy="56" r="5" fill="#E4A917"/>'
 $('#details').after($('#modes'))
-
-
-;// A single clock advances only the artwork in view.
-(()=>{
-const pref=matchMedia('(prefers-reduced-motion: reduce)')
-const sin=Math.sin
-let running=!pref.matches,frame=0,last=0,t=0,hover=0,impulse=0,delta=0
-const sequence=s=>Array.from(document.querySelectorAll(s))
-const set=(el,x)=>el.setAttribute('transform',x)
-const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
-const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
-function init(){
- const discs=sequence('#sleeves svg')
- const rings=sequence('#collective .print svg>g:first-of-type ellipse'),moons=document.querySelector('.orb')
- const stars=document.querySelector('#collective .print svg>path:last-child')
- const shade=document.querySelector('#studios .print svg>circle:last-of-type'),spark=document.querySelector('#studios .print svg>path:first-of-type')
- const lines=sequence('#studios .print svg>g:last-child path[stroke="#E4A917"]')
- const loop=document.querySelector('#orbit'),logo=document.querySelector('#logo')
- const cards=sequence('main>section[id]')
- const inView=new Set()
- const watch=new IntersectionObserver(items=>{for(const item of items)item.isIntersecting?inView.add(item.target):inView.delete(item.target);schedule()})
- for(const el of sequence('#figure, .print, #sleeves, #orbit, #art, #logo, #indexOrbit')){
-  watch.observe(el)
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=1})
-  el.addEventListener('pointerleave',()=>hover=0)
-  el.addEventListener('pointerdown',()=>{impulse=1})
- }
- const gallery={}
- function figures(id,targets,after,names,draw){
-  const bar=document.createElement('div')
-  bar.className='choices'
-  bar.setAttribute('role','group')
-  bar.setAttribute('aria-label',id+' artwork')
-  after.after(bar)
-
-  const original=targets.map(svg=>[...svg.childNodes])
-  const descriptions=targets.map(svg=>svg.getAttribute('aria-label'))
-  const choices=names.split(' ').map((name,i)=>{
-   const button=document.createElement('button')
-   button.type='button';figureLabel(button,name,i+({Collective:5,Studio:10,Archive:15,Entrance:20})[id])
-   button.onclick=()=>choose(i)
-   bar.append(button);return button
-  })
-  let selected=-1,frames=[]
-  function choose(i){
-   if(i===selected)return
-   selected=i
-   choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-   frames=targets.map((svg,k)=>{
-    frameDrawing(svg,id,i)
-    if(!i){
-     svg.replaceChildren(...original[k])
-     const pin=svg.querySelector('circle');if(pin){const x=pin.getAttribute('cx');pin.setAttribute('transform','translate('+x+' 0) scale('+svg.dataset.proportion+' 1) translate('+(-x)+' 0)')}
-     if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+descriptions[k])
-     return
-    }
-    svg.replaceChildren()
-    if(descriptions[k])svg.setAttribute('aria-label',choices[i].getAttribute('aria-label')+' · '+id+' abstract study')
-    return draw(svg,i,k)
-   })
-   if(i)frames.forEach(fn=>fn(t))
-   try{localStorage.setItem('mc-fig-'+id,i)}catch{}
-  }
-  let initial=0
-  try{initial=Number(localStorage.getItem('mc-fig-'+id))}catch{}
-  choose(choices[initial]?initial:0)
-  gallery[id]=()=>{if(!selected)return false;frames.forEach(fn=>fn(t));return true}
- }
- const rose='#E4A917',paper='#FAF9F6',black='#09071A',cos=Math.cos
- function make(parent,name,attrs){
-  const el=document.createElementNS('http://www.w3.org/2000/svg',name)
-  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
-  parent.append(el);return el
- }
- const series=(n,fn)=>Array.from({length:n},(_,j)=>fn(j,j/(n-1)))
- const dot=(p,cx,cy,r,fill=rose)=>make(p,'ellipse',{cx,cy,rx:r*p.dataset.proportion,ry:r,fill})
- const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
- const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
- const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
- function signal(svg,i){
-  const [w,h]=svg.id==='indexOrbit'?[160,80]:[320,112]
-  if(svg.id==='orbit'&&i===3){
-   const threads=series(22,j=>ink(svg,'',j%5?paper:rose,1.2))
-   return t=>threads.forEach((el,j)=>{const a=105*sin(t+j*.29);el.setAttribute('d','M8 56 C85 '+(56+a)+' 235 '+(56-a)+' 312 56')})
-  }
-  if(svg.id==='indexOrbit'&&i===4){
-   const ribbons=series(20,j=>ink(svg,'',j===10?rose:paper))
-   return t=>ribbons.forEach((el,j)=>{
-    const u=j/19-.5,phase=.53*t+1.8*u
-    const cx=80+3*sin(phase),cy=40+2*cos(.73*t-2*u)
-    let path=''
-    for(let k=0;k<144;k++){
-     const a=k*Math.PI/72
-     const x=cx+(59+9*u)*cos(a)+4*sin(3*a+phase)
-     const y=cy+(21+5*u)*sin(2*a+phase)+8*cos(a-.47*t+u)
-     path+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)
-    }
-    el.setAttribute('d',path+'Z')
-   })
-  }
-  if(i===3){
-   const lines=series(24,(j,f)=>oval(svg,w*(.1+.8*f),h/2,w*.065,h*.25,j%6?paper:rose,w/240))
-   return t=>lines.forEach((el,j)=>{el.setAttribute('cy',h*(.5+.18*sin(t+j*.33)));turn(el,(w>200?35:12)*cos(t+j*.2),w*(.1+.8*j/23),h/2)})
-  }
-  if(i===4){
-   const bars=series(39,(j,f)=>ink(svg,'',j%8?paper:rose,w/130))
-   return t=>bars.forEach((el,j)=>{const x=w*(.05+.9*j/38),a=h*(.04+.39*Math.abs(sin(.9*t+j*.16)*cos(.4*t-j*.25)));el.setAttribute('d','M'+x+' '+(h/2-a)+'v'+2*a)})
-  }
-  if(svg.id==='indexOrbit'){
-   if(i===1){
-    const fan=series(21,(j,f)=>oval(svg,80,41,11+f*5,33-2*f,paper,.75))
-    dot(svg,80,41,5)
-    return s=>fan.forEach((el,j)=>turn(el,9*j+18*sin(s*.51+j*.23),80,41))
-   }
-   dot(svg,80,26,18)
-   const sea=series(13,()=>ink(svg,'',paper,.8))
-   return s=>sea.forEach((el,j)=>{
-    const y=44+j*2.45,b=18*sin(s+j*.25)
-    el.setAttribute('d','M4 '+y+' C57 '+(y+b)+' 103 '+(y-b)+' 156 '+y)
-   })
-  }
-  const rings=series(24,(j,f)=>i===1?oval(svg,w/2,h/2,w*(.45-.31*f),h*(.08+.26*f),paper,w/320):ink(svg,'',paper,w/320))
-  dot(svg,w/2,h/2,w*.018)
-  return s=>rings.forEach((el,j)=>{
-   if(i===1)turn(el,(h/w)*44*sin(s*.63+j*.18),w/2,h/2)
-   else{
-    const y=h*(.08+.84*j/23),b=h*.48*sin(s*.8+j*.14)
-    el.setAttribute('d','M4 '+y+' C'+w*.36+' '+(y+b)+' '+w*.64+' '+(y-b)+' '+(w-4)+' '+y)
-   }
-  })
- }
- if(loop){
-  const index=document.querySelector('#indexOrbit')
-  figures('Entrance',[loop],loop,'Pulse Halo Wave Braid Beats',signal)
-  figures('Archive',[index],index,'Orbit Fan Tide Field Flux',signal)
- }
-
- function paint(){
-  if(loop){
-   if(inView.has(loop)&&!gallery.Entrance())sequence('#orbit ellipse').forEach((el,j)=>turn(el,(2+2*j/23)*sin(.6*t-j*.15),304,56))
-   const index=document.querySelector('#indexOrbit')
-   if(index&&inView.has(index)&&!gallery.Archive())sequence('#indexOrbit ellipse').forEach((el,j)=>turn(el,12*sin(.46*t+j*.22),80,40))
-   if(inView.has(art)&&!main.hidden&&current)paintCover(t)
-   return
-  }
- }
- function tick(now){
-  frame=0
-  if(!running||document.hidden||!inView.size)return
-  if(now-last>=1000/(loop?24:30)-1){
-   const dt=last?Math.min((now-last)/1000,.1):0;last=now
-   impulse=Math.max(0,impulse-dt*.55)
-   delta+=(hover+impulse*2-delta)*Math.min(1,dt*4)
-   t+=dt*(1+delta*1.9)
-   paint()
-  }
-  frame=requestAnimationFrame(tick)
- }
- function schedule(){
-  if(!running||document.hidden||!inView.size){cancelAnimationFrame(frame);frame=0;last=0}
-  else if(!frame)frame=requestAnimationFrame(tick)
- }
- pref.addEventListener('change',event=>{running=!event.matches;schedule()})
- document.addEventListener('visibilitychange',schedule)
- schedule()
-}
-init()
-})()
 </script></html>
