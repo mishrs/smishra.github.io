@@ -495,11 +495,13 @@ body .fold-list .foldable+details{margin-top:1rem}
   header.top>a.house {padding-inline:.85em;margin-right:auto}
   header.top nav li.teaching-menu>a {padding-right:.24em}
   header.top nav li.teaching-menu>button {width:34px;padding:0;flex:none}
-  header.top nav li.teaching-menu>button::after {
-    content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
-    transform:translateY(-2px) rotate(45deg)
+  header.top nav li.teaching-menu>button:focus-visible {outline-offset:-3px}
+  header.top nav li.more>button {gap:6px}
+  header.top nav button[aria-expanded]::after {
+    content:"";flex:none;width:0;height:0;
+    border-inline:5px solid transparent;border-top:6px solid currentColor
   }
-  header.top nav li.teaching-menu>button[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+  header.top nav button[aria-expanded=true]::after {transform:rotate(180deg)}
   header.top nav li.teaching-menu {border-radius:var(--control-radius)}
   header.top nav li.teaching-menu>:is(a,button) {background:none!important;color:inherit!important}
   header.top nav li.teaching-menu {color:var(--ink)}
