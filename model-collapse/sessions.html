@@ -265,18 +265,59 @@ footer #logo{display:block;width:44px;height:44px;flex:none}
 footer #logo > rect:first-child{fill:transparent}
 footer #logo circle,footer #logo g circle{fill:var(--saffron)}
 footer a:hover,footer a:focus-visible,footer .location{color:var(--saffron)}
+
+@media(min-width:761px){
+ body header{display:flex;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--paper);padding:14px 0}
+ body header a:is(#brand,#home):first-child{font:700 clamp(34px,3.8vw,56px)/.94 "Space Grotesk","Avenir Next",sans-serif;letter-spacing:-.082em;padding:0 0 .06em;margin-left:-.04em}
+ body header nav{border:0}
+ body footer{padding:8px 0 12px;margin-top:auto;line-height:1.45}
+}
+
+body{display:flex;flex-direction:column;min-height:100svh}
+header,footer{flex:none}
+@media(max-width:760px){#library .shelf{margin-bottom:0}#library .catalog{width:100%}#library #count{margin:0 0 12px}#library #indexOrbit{height:var(--art-width)}}
+#library{width:100%}
+footer{margin-top:auto}
+@media(min-width:761px){
+ #library{display:grid;grid-template-columns:40% 54%;gap:6%;max-width:none;margin-block:2svh;align-items:start}
+ #library .shelf{position:sticky;top:2svh;width:100%;margin:0;min-height:calc(96svh - 120px - clamp(22.4px,2.38vw,33.6px));justify-content:center}
+
+ #library .shelf .choices{max-width:480px;width:100%;margin:8px auto 0}
+ #library #indexOrbit{width:min(36vw,510px,calc(95svh - 215px));height:min(36vw,510px,calc(95svh - 215px));aspect-ratio:1}
+ #library .catalog{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+ #library .catalog :is(#count,#list,h1){grid-column:1/-1}
+ #library #find{width:100%;min-width:0;margin:0}
+ #library #filters{margin:0}
+ #library #list{margin-top:18px;min-width:0}
+ #list #sleeve{width:100%;min-width:0;position:static}
+ #list #art{margin:auto;height:auto;aspect-ratio:1}
+ #list #modes{grid-area:modes}
+ #library #count{margin:12px 0}
+ #list > .row button{grid-template-columns:38px 108px minmax(0,1fr) auto;gap:10px;padding:12px 0}
+ #list .projectMark{width:36px}
+ #list > .row b,#list > .row span{font-size:16px}
+ #list main:not(.idle){grid-template-columns:minmax(0,1fr);grid-template-areas:"sleeve" "modes" "details" "deck" "tracks"}
+ #list #art,#list #modes{max-width:100%}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #list > .row button{grid-template-columns:36px 1fr auto;gap:4px 8px}
+ #list > .row span{grid-column:2/-1;grid-row:2}
+ #list > .row .projectMark{grid-row:1/3}
+ #list > .row small{font-size:11px}
+ #library .choices button{font-size:10px}
+}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
-<nav aria-label="Main"><a href="./?v=collective-saffron#collective">Collective</a><a href="./?v=collective-saffron#projects">Projects</a><a href="./?v=collective-saffron#studio">Studio</a><a href="sessions.html?v=collective-saffron" aria-current="page">Imprints</a></nav>
+<nav aria-label="Main"><a href="./?v=ensemble#collective">Collective</a><a href="./?v=ensemble#projects">Projects</a><a href="./?v=ensemble#studio">Studio</a><a href="sessions.html?v=ensemble" aria-current="page">Imprints</a></nav>
 </header>
 <section id=gate>
 <svg viewBox="0 0 320 112" aria-hidden="true" id=orbit></svg>
 <h1 class="sr-only">Imprints</h1>
 <form id=unlock hidden><label for=pass>Password for sessions with Tim</label><div class=entry><input type=password id=pass autocomplete="current-password" required autocapitalize=none spellcheck=false maxlength=180><button type=submit id=enter>Enter →</button></div></form>
 <p id=info role=status aria-live=polite></p></section>
-<section hidden id=library><div class=shelf><div><h1 class="sr-only">Imprints</h1><small class="window-label" id=count></small></div><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#FAF9F6" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#E4A917"/></svg></div><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></section>
+<section hidden id=library><div class=shelf><svg id=indexOrbit aria-hidden=true viewBox="0 0 160 80"><ellipse cx="80" cy="40" rx="70" ry="8.0" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="68" ry="9.65" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="66" ry="11.3" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="64" ry="12.95" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="62" ry="14.6" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="60" ry="16.25" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="58" ry="17.9" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="56" ry="19.549999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="54" ry="21.2" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="52" ry="22.85" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="50" ry="24.5" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="48" ry="26.15" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="46" ry="27.799999999999997" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="44" ry="29.45" stroke="#FAF9F6" fill="none" stroke-width=".85"/><ellipse cx="80" cy="40" rx="42" ry="31.099999999999998" stroke="#FAF9F6" fill="none" stroke-width=".85"/><circle cx="80" cy="40" r="6" fill="#E4A917"/></svg></div><div class="catalog"><h1 class="sr-only">Imprints</h1><small class="window-label" id=count></small><input id=find type=search placeholder="Search projects, musicians or dates" aria-label="Filter sessions"><div id=filters><button id=room class=pill hidden aria-label="Lock Tim’s sessions">Lock ×</button><button id=clear class=pill>Reset</button></div><div id=list></div></div></section>
 <main hidden><section id=sleeve><canvas id=art width=1200 height=1200 aria-label="Artwork generated from this recording"></canvas><nav id=modes><button>Collapse</button><button>Space</button><button>Psych</button><button>Dark ’60s</button><button>Groove</button></nav></section>
 <section id=details><div class=bar><button id=back>Collapse ↑</button><small id=total></small></div>
 <h1 id=date></h1><h2 id=who></h2><div id=review-note hidden>Players unconfirmed</div></section><div id=tracks></div>
@@ -284,7 +325,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
-<footer><a href="./?v=collective-saffron" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
+<footer><a href="./?v=ensemble" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
@@ -519,9 +560,7 @@ window.onhashchange=()=>history.replaceState(null,'',location.pathname+location.
 window.addEventListener('pagehide',()=>{if(!gate.hidden)return;stopSong();document.body.replaceChildren()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 $('#orbit').innerHTML=Array.from({length:23},(_,i)=>{let f=(23-i)/23;return '<ellipse cx="'+(304-213*f)+'" cy="56" rx="'+(88*f)+'" ry="'+(52*f)+'" stroke="currentColor" stroke-width=".95" fill="none"/>'}).join('')+'<circle cx="304" cy="56" r="5" fill="#E4A917"/>'
-const compact=matchMedia('(max-width:900px)')
-function arrange(){if(compact.matches)$('#details').after($('#modes'));else $('#sleeve').append($('#modes'))}
-compact.addEventListener('change',arrange);arrange()
+$('#details').after($('#modes'))
 
 
 ;// A single clock advances only the artwork in view.
