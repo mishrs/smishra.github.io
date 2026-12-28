@@ -49,7 +49,6 @@ body .roster .project.course li{
 .roster .name{font-size:1rem}
 .roster .program,.roster .dates,.roster .roster-note{color:var(--muted);font-size:.94rem}
 .roster .dates{text-align:right;font-variant-numeric:tabular-nums}
-.roster sup{font:400 .7rem var(--sans);vertical-align:super;line-height:0;margin-left:.15rem;color:var(--red)}
 .roster .roster-note{margin:.25rem 0 .5rem;font-size:.875rem}
 @media(max-width:49rem){
   body .roster .project.course li{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .55rem;padding:.55rem 0}
