@@ -15,7 +15,8 @@ branch, so a push publishes. See the Decision Principles notes in [library/READM
 | `consulting/` | Adaptive Ventures Consulting |
 | `lab/` | current and former students |
 | `models/state-dependent-risk-taking/` | interactive version of the 2018 model |
-| `personal/`, `music/` | outside work |
+| `personal/` | outside work, including links to Model Collapse and Tasty Shapes |
+| `music/`, `model-collapse/`, `model-collapse/sessions.html` | Legacy links to https://modelcollapse.ca/ and its Imprints player |
 | `personal/projects/kitchen/` | household recipe applet; [Kitchen handoff and maintenance guide](personal/projects/kitchen/README.md) |
 | `personal/projects/songbook/` | Songbook, the Tasty Shapes rehearsal app. The previous personal Bandstand URL forwards query and fragment links here. |
 
@@ -37,7 +38,7 @@ Songbook uses the shared theme and the existing sheet. Bump the shell version in
   updates itself.
 - **Course:** in `teaching/index.html`, update each course section, term, the CourseLink home URL, local schedules and study topic lists and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from Decision Principles. CourseLink is the only resource link behind sign-in. Keep worksheets, full lecture decks, tests and keys private. Preserve the old /teaching/labs/ course fragments as shortcuts to the corresponding class lists. If the course lineup changes, update the Teaching overview. Check touch, keyboard and pointer navigation.
 - **Student:** in `lab/index.html`, add an `<li>` to the right section; wrap the name in a link if they have a page.
-- **Music project:** `music/index.html` has a commented template.
+- **Music project** lives in `mishrs/tastyshapes` under `modelcollapse/public/` on a separate Cloudflare Worker. Update `rooms.json` there. Keep Tasty Shapes rehearsals in the band’s `public/room/` only.
 
 ## Preview
 
