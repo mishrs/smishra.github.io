@@ -55,9 +55,9 @@ LIB.sims['error-management'] = () => {
       dots.forEach((d, i) => { const g = E.dots[i], c = g.firstChild, zz = z(d, s.lever), acc = zz > s.x;
         moveTo(g, xp(zz), d.y); g.style.visibility = s.show ? 'visible' : 'hidden';
         const wrong = s.line && (acc !== d.taken);
-        c.setAttribute('fill', s.reveal ? (d.taken ? COL.PINK : COL.CYAN) : COL.LIGHT);
+        c.setAttribute('fill', s.reveal ? (d.taken ? COL.PINK : COL.CYAN) : COL.MID);
         c.setAttribute('stroke', COL.DARK); c.setAttribute('stroke-width', wrong ? 2.5 : 0);
-        g.style.opacity = s.line && !wrong ? 0.32 : 1; });
+        g.style.opacity = s.line && !wrong ? 0.74 : 1; });
       moveTo(E.line, xp(s.x), 0); E.line.style.opacity = s.line ? 1 : 0;
       E.shade.setAttribute('x', xp(s.x)); E.shade.setAttribute('width', Math.max(0, xp(3.9) - xp(s.x))); E.shade.style.opacity = s.line ? 1 : 0;
       moveTo(E.bench, xp(best(s.lever)), 0); E.bench.style.opacity = s.bench ? 1 : 0;

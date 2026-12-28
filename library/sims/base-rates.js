@@ -47,8 +47,8 @@ LIB.sims['base-rates'] = () => {
     render(s) {
       dots.forEach((d, i) => { const f = fraud(i, s), zz = z(i, s), a = zz > s.x, wrong = s.line && s.reveal && a !== f;
         LIB.moveTo(E.dots[i], xp(zz), f && s.reveal ? 274 + d.j * 40 : 118 + d.j * 130);
-        K.paint(E.dots[i], {fill: s.reveal ? (f ? COL.PINK : COL.CYAN) : COL.LIGHT, ring: wrong ? 2 : 0,
-          op: s.line && s.reveal && !wrong ? 0.35 : 1, vis: s.show}); });
+        K.paint(E.dots[i], {fill: s.reveal ? (f ? COL.PINK : COL.CYAN) : COL.MID, ring: wrong ? 3 : 0,
+          op: s.line && s.reveal && !wrong ? 0.74 : 1, vis: s.show}); });
       K.show([E.rowA, E.rowB], s.reveal); K.show(E.axis, s.show);
       LIB.moveTo(E.line, xp(s.x), 0); K.show(E.line, s.line);
       E.shade.setAttribute('x', xp(s.x)); E.shade.setAttribute('width', Math.max(0, xp(5.2) - xp(s.x))); K.show(E.shade, s.line);

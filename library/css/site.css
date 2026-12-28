@@ -167,9 +167,9 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 [data-theme="dark"] .stagebox input {accent-color:var(--saffron)}
 [data-theme="dark"] .stagebox .counter {border-left-color:color-mix(in srgb,var(--pigment) 60%,white)!important}
 @media(max-width:760px){
-.stagebox .diagram:not(.large) svg text {visibility:hidden}
+.stagebox .diagram.large svg.stage {touch-action:pan-x pan-y pinch-zoom}
 .stagebox .reading {color:var(--ink);font-size:15px}
-.stagebox .controls {position:sticky;top:0;background:var(--paper);z-index:3}
+.stagebox .controls {position:sticky;top:var(--bar-height,60px);background:var(--paper);z-index:3}
 }
 
 /* Two decisions before opening the population model. */
@@ -214,3 +214,54 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 }
 
 .onpage .subline{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+
+/* Classroom display. Use the same pigment for a mark in both themes. In dark
+   mode give it a porcelain tint, with a Midnight ground and light outlines. */
+.stagebox .diagram{background:var(--paper);border-radius:10px}
+.stagebox svg.stage{background:var(--paper)}
+.stagebox svg.stage text{stroke:var(--paper);stroke-width:3px}
+.stagebox svg.stage [fill="#CDC9C2" i]:not(text){fill:color-mix(in srgb,var(--midnight) 62%,var(--porcelain))}
+.stagebox svg.stage [stroke="#CDC9C2" i]{stroke:color-mix(in srgb,var(--midnight) 60%,var(--porcelain))}
+.stagebox svg.stage text:is([fill="#CDC9C2" i],[fill="#E4A917" i]){fill:var(--ink)}
+[data-theme=dark] .stagebox .diagram,[data-theme=dark] .stagebox svg.stage{background:var(--card)}
+[data-theme=dark] .stagebox svg.stage text{stroke:var(--card);fill:var(--porcelain)}
+[data-theme=dark] svg.stage :is([fill="#09071A" i],[fill="#504C56" i]){fill:var(--porcelain)}
+[data-theme=dark] svg.stage :is([stroke="#09071A" i],[stroke="#504C56" i]){stroke:var(--porcelain)}
+[data-theme=dark] .stagebox svg.stage [fill="#CDC9C2" i]:not(text){fill:var(--muted)}
+[data-theme=dark] .stagebox svg.stage [stroke="#CDC9C2" i]{stroke:color-mix(in srgb,var(--porcelain) 64%,var(--midnight))}
+[data-theme=dark] svg.stage :is([fill="#FFFFFF" i],[fill="#fff" i],rect[fill^="#F" i],rect[fill^="#EE" i],rect[fill="#DDE7F8" i]){fill:color-mix(in srgb,var(--porcelain) 10%,var(--card))}
+[data-theme=dark] svg.stage [fill="#810A3B" i]:not(text){fill:color-mix(in srgb,var(--wine) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#810A3B" i]:not(text){stroke:color-mix(in srgb,var(--wine) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#AC411B" i]:not(text){fill:color-mix(in srgb,var(--rust) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#AC411B" i]:not(text){stroke:color-mix(in srgb,var(--rust) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#606326" i]:not(text){fill:color-mix(in srgb,var(--olive) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#606326" i]:not(text){stroke:color-mix(in srgb,var(--olive) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#266344" i]:not(text){fill:color-mix(in srgb,var(--malachite) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#266344" i]:not(text){stroke:color-mix(in srgb,var(--malachite) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#105D66" i]:not(text){fill:color-mix(in srgb,var(--petrol) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#105D66" i]:not(text){stroke:color-mix(in srgb,var(--petrol) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#304B80" i]:not(text){fill:color-mix(in srgb,var(--ultramarine) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#304B80" i]:not(text){stroke:color-mix(in srgb,var(--ultramarine) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [fill="#493B78" i]:not(text){fill:color-mix(in srgb,var(--indigo) 48%,var(--porcelain))}
+[data-theme=dark] svg.stage [stroke="#493B78" i]:not(text){stroke:color-mix(in srgb,var(--indigo) 48%,var(--porcelain))}
+.stagebox .caption{font-size:clamp(18px,1.5vw,21px)}
+.stagebox .charttools,.stagebox .reading,.stagebox .counter .csub{font-size:16px;color:var(--ink)}
+.stagebox button:not(.pip){font-size:16px}
+.stagebox button.answer:hover{color:var(--sel-ink)}
+.stagebox button:disabled{opacity:1;color:var(--muted);background:none;border-style:dashed}
+.stagebox .charttools{gap:8px 16px;flex-wrap:wrap}
+.stagebox .charttools details[open]{flex:1 1 18rem;min-width:0}
+.stagebox .keytext{font-size:16px;line-height:1.45;overflow-wrap:anywhere;padding:.4rem 0}
+.stagebox .charttools :is(.zoom,summary){font-weight:600;color:var(--link)}
+.stagebox .diagram.large:focus-visible{outline:3px solid var(--focus)}
+.stagebox .diagram.large svg.stage{min-width:1120px}
+@media(max-width:760px){
+  .stagebox .charttools details[open]{flex-basis:100%}
+  .stagebox .controls button:not(.pip){font-size:15px;padding-inline:9px}
+  .stagebox .diagram.large{overscroll-behavior-inline:contain}
+}
+@media(min-width:960px){
+  .teaching-space.onpage:has(.modelstage .stagebox) .wrap{max-width:1120px}
+}
+
+.stagehost,.stagebox{scroll-margin-top:calc(var(--bar-height,60px) + 12px)}

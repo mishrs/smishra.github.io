@@ -181,3 +181,25 @@ body.teaching-space .top nav .sub a:hover {background:var(--rule);color:var(--in
  .portfolio .labgrid .description h3{font-size:1.2rem}
 }
 @media print{.portfolio .lab-heading .jump{display:none}}
+
+/* The course identity belongs to the heading. Give the controls one ink. */
+.teaching-space .portfolio .resources,
+.teaching-space .portfolio .jump,
+.teaching-space .portfolio .lesson-index{
+  --soft:color-mix(in srgb,var(--ink) 4%,var(--paper));
+  --edge:color-mix(in srgb,var(--ink) 48%,var(--paper))
+}
+body.teaching-space .portfolio :is(.resources,.jump) button.fold-button[aria-expanded=true],
+body.teaching-space .portfolio .lesson-index details[open]>summary{
+  background:var(--ultramarine);color:var(--porcelain);border-color:var(--focus)
+}
+body.teaching-space .portfolio .resources>a:first-child{
+  background:var(--card);color:var(--link);border:1px solid currentColor
+}
+body.teaching-space .portfolio .activity a:last-child{
+  background:var(--malachite);color:var(--porcelain);border-color:var(--link)
+}
+.teaching-space .portfolio .fold-panel .criteria :is(article,header,footer){font-size:1.08rem;line-height:1.45}
+.teaching-space .portfolio .fold-panel .criteria small{font-size:1rem}
+
+:root:not([data-theme=dark]) .teaching-space .home-courses .lab-link{color:var(--malachite);background:var(--card);border-color:currentColor}

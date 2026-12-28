@@ -147,3 +147,14 @@ body:has(#editor[open]){overflow:hidden}
 #edit-fields .wide{grid-column:1/-1}
 #edit-fields :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box;font:400 1rem/1.45 var(--sans);padding:.65rem;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--card);resize:vertical}
 @media(max-width:480px){#edit-fields{grid-template-columns:1fr}.edit-actions{display:grid}.kitchen .cookbar button{padding:.5rem .65rem}.cooking .app-actions button,.cooking .app-actions a.cart-link{padding:.45rem .5rem;font-size:.86rem}}
+
+/* Reserve solid emphasis for the current collection and primary cooking action. */
+.kitchen .filter-area button[aria-pressed=true]{
+  background:color-mix(in srgb,var(--link) 9%,var(--card));color:var(--ink);
+  border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)
+}
+.kitchen .filters [aria-pressed=true]::before{content:'✓ ';font-weight:600}
+.kitchen .tabs button[aria-pressed=true]{background:var(--ultramarine);color:var(--porcelain);border-color:var(--ultramarine)}
+.kitchen .source-buttons #connect,.kitchen .appbar a.cart-link:not([aria-current=page]){
+  background:var(--card);border:1px solid var(--link);color:var(--link)
+}

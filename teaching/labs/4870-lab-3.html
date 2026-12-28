@@ -700,7 +700,7 @@ body.slides{height:100dvh!important}
 .lbar #lamp svg{width:15px;stroke-width:1.6}
 #lamp[aria-pressed=true] .glass{fill:#FBE87D;stroke:var(--ink)}
 #full[aria-pressed=true] path{d:path("M9 3v6H3 M15 3v6h6 M3 15h6v6 M21 15h-6v6")}
-.lbar{gap:5px}.lbar #count,.lbar #progress{color:var(--muted);white-space:nowrap}
+.lbar{gap:5px}.lbar #count,.lbar #progress{color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
 .lbar #jump{max-width:36vw;text-overflow:ellipsis}
 .lbar button:focus-visible,.balance button:focus-visible{outline:3px solid #0097BC;outline-offset:1px}
 :root[data-theme=dark]{color-scheme:dark;--paper:#1F1C1A;--ink:#F4F2EF;--muted:#B8B0A9;--line:#514B46;--rule:#393431;--card:#262220;--desk:#121110;--cover:#F4F2EF;--grey:#C0BAB4;--d1:#FF92B9;--d2:#FF9A78;--d3:#FFDC66;--d4:#62DDF5}
@@ -1230,9 +1230,9 @@ function theme(dark){
  pageRoot.dataset.theme=dark?'dark':'light';
  $('lamp').setAttribute('aria-pressed',String(!dark));
  label('lamp',dark?'Switch to light mode (D)':'Switch to dark mode (D)');
- try{localStorage.setItem('mcs-lecture-theme',pageRoot.dataset.theme)}catch{}
+ try{localStorage.setItem('mcs-lecture-theme',pageRoot.dataset.theme);localStorage.setItem('theme',pageRoot.dataset.theme)}catch{}
 }
-let darkStart=false;try{darkStart=localStorage.getItem('mcs-lecture-theme')==='dark'}catch{}
+let darkStart=false;try{darkStart=(localStorage.getItem('theme')||localStorage.getItem('mcs-lecture-theme'))==='dark'}catch{}
 theme(darkStart);$('lamp').onclick=()=>theme(pageRoot.dataset.theme!=='dark');
 // Windowed controls have their own row. Only the fullscreen overlay auto-hides.
 const presenting=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);

@@ -60,17 +60,38 @@
   </header></div>`;
     const toggle = document.querySelector('button[data-do="mode"]');
     const bulb = scope.querySelector('.theme');
+    // Only the online classroom shell supplies these screen colours.
+    const root=document.documentElement;
+    root.dataset.classView=toggle?'market':document.getElementById('page')?'measure':'rubric';
+    const sheet=document.createElement('link');
+    sheet.rel='stylesheet';sheet.href='/teaching/classroom.css?v=1';document.head.append(sheet);
+    let preferred;
+    try{preferred=localStorage.getItem('theme')}catch{}
     if (toggle) {
+      if(preferred && (preferred==='dark')!==root.classList.contains('dark'))toggle.click();
       toggle.hidden = true;
       const sync = () => {
         const dark = document.documentElement.classList.contains('dark');
-        host.dataset.theme = dark?'dark':'light';
+        root.dataset.theme=host.dataset.theme=dark?'dark':'light';
         bulb.setAttribute('aria-pressed',String(!dark));
       };
       sync();
       new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
       bulb.onclick = () => toggle.click();
-    } else bulb.remove();
+      bulb.addEventListener('click',()=>{
+        try{localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light')}catch{}
+      });
+    } else {
+      const switchTo=dark=>{
+        root.dataset.theme=host.dataset.theme=dark?'dark':'light';
+        bulb.setAttribute('aria-pressed',String(!dark));
+      };
+      switchTo(preferred?preferred==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+      bulb.onclick=()=>{
+        switchTo(root.dataset.theme!=='dark');
+        try{localStorage.setItem('theme',root.dataset.theme)}catch{}
+      };
+    }
   }
   const bar = scope.querySelector('.top');
   const logo = bar?.querySelector('.house');

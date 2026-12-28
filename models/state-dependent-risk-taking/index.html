@@ -32,8 +32,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--link-ul);text-decoration-thickness:1.5px;text-underline-offset:3px}
-button,select{font:14px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
-button:hover{border-color:var(--mid)}button:disabled{opacity:.4;cursor:default}
+button,select{font:16px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:20px;padding:6px 13px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--mid)}button:disabled{opacity:1;color:var(--mid);border-style:dashed;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -49,7 +49,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 .authors{font:400 18px/1.4 'IBM Plex Serif',serif;margin:18px 0 6px}
 .authors sup,.affil sup{font-size:.62em;margin-left:1px}
 .affil{font-size:14px;line-height:1.55;color:var(--mid)}
-.cite{font-size:13px;color:var(--mid);margin-top:14px;padding-top:10px;border-top:1px solid var(--light);display:inline-block;min-width:min(520px,100%)}
+.cite{font-size:15px;color:var(--mid);margin-top:14px;padding-top:10px;border-top:1px solid var(--light);display:inline-block;min-width:min(520px,100%)}
 </style>
 <div class="sitehead">
   <header class="top">
@@ -93,14 +93,14 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #chartbox{position:relative;transition:opacity .4s}
 #chart{width:100%;aspect-ratio:1/.9;display:block;touch-action:none}
 #chart.drag{cursor:ew-resize}
-.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mid);margin-top:6px;min-height:20px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--mid);margin-top:6px;min-height:20px}
 .key i{display:inline-block;width:18px;height:0;margin-right:5px;vertical-align:4px;border-top-width:3px;border-top-style:solid}
 .key i.sw{width:11px;height:11px;border:1px solid #0001;border-radius:2px;vertical-align:-1px}
 #who{font-size:15px;margin:8px 0 0;min-height:24px}
 #who b{font-weight:600}
-.dim{opacity:.12}
-#side{font-size:13px;transition:opacity .4s}
-#side h3{font-size:13px;font-weight:600;margin:0 0 6px}
+.dim{opacity:1;color:var(--mid)}
+#side{font-size:15px;transition:opacity .4s}
+#side h3{font-size:15px;font-weight:600;margin:0 0 6px}
 .read{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-variant-numeric:tabular-nums;margin-bottom:14px}
 .read span:nth-child(odd){color:var(--mid)}
 .read .act{grid-column:1/-1;font-weight:600;margin-top:4px}
@@ -111,7 +111,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .route .bar i{position:absolute;top:0;height:9px;border-radius:2px;transition:left .3s,width .3s}
 .route.tot .nm,.route.tot .vl{color:var(--dark);font-weight:600}
 #cap{font-size:18px;line-height:1.45;min-height:110px;margin:14px 0 10px}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mid)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--mid)}
 .pips{display:flex;flex-wrap:wrap;gap:5px;margin:0 4px}
 .pip{width:11px;height:11px;min-height:0;border-radius:50%;background:var(--light);border:0;padding:0}
 .pip.on{background:var(--dark)}
@@ -136,10 +136,12 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #math h2{font-size:15px;margin:0 0 8px;font-weight:600}
 .blk{border-left:4px solid var(--light);padding:6px 0 8px 12px;margin:0 0 10px;transition:border-color .4s,opacity .4s}
 .blk.now{border-color:var(--pink)}
-.blk.later{opacity:.38}
-.blk h3{font-size:13px;color:var(--mid);font-weight:400;margin:0 0 2px}
+.blk.later{border-color:var(--line)}
+.blk.now{background:color-mix(in srgb,var(--bar) 12%,var(--card));border-color:var(--focus)}
+.blk.now h3{color:var(--ink);font-weight:600}
+.blk h3{font-size:15px;color:var(--mid);font-weight:400;margin:0 0 2px}
 .blk .eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.blk .note{font-size:13px;color:var(--mid);margin:2px 0 0}
+.blk .note{font-size:15px;color:var(--mid);margin:2px 0 0}
 .katex{font-size:1.04em}
 </style>
 <aside class="card" id="math" aria-label="the model's equations">
@@ -161,14 +163,18 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #knobs .kn:focus-within {outline:2px solid var(--saffron);outline-offset:4px}
 #knobs{max-width:1240px;margin:18px auto 0;padding:0 24px}
 #knobs .card{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 22px;transition:opacity .4s}
-#knobs.locked .card{opacity:.55}
+#knobs.locked .card{border-style:dashed}
+#knobs.locked :disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);cursor:not-allowed}
+#knobs.locked #lockmsg{font-weight:600;color:var(--ink)}
+#side,.blk h3,.blk .note,#knobs h2 small{font-size:15px;line-height:1.4}
+.blk .eq{font-size:16px;overflow-wrap:anywhere}
 #knobs h2{grid-column:1/-1;font-size:15px;margin:0;font-weight:600}
-#knobs h2 small{font-weight:400;color:var(--mid);font-size:13px;margin-left:8px}
+#knobs h2 small{font-weight:400;color:var(--mid);font-size:15px;margin-left:8px}
 .kn label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mid)}
 .kn label b{color:var(--dark);font-weight:600;font-variant-numeric:tabular-nums}
 .kn input{width:100%;accent-color:var(--dark);height:28px}
 .kn select{width:100%}
-footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:15px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mid)}
 </style>
 <div id="knobs" class="locked"><div class="card" id="kcard"><h2>Controls<small id="lockmsg">live in explore mode, at the end of the walkthrough</small></h2></div></div>
@@ -319,11 +325,11 @@ function drawChart() {
   ctx.restore();
   // axes
   ctx.strokeStyle = COL.MID; ctx.lineWidth = 1; ctx.strokeRect(ml, mt, pw, ph);
-  ctx.fillStyle = COL.MID; ctx.font = '12px IBM Plex Sans'; ctx.textAlign = 'center';
+  ctx.fillStyle = COL.MID; ctx.font = '500 14px IBM Plex Sans'; ctx.textAlign = 'center';
   for (const v of [0, .2, .4, .6, .8, 1]) ctx.fillText(v, X(v), mt + ph + 15);
   ctx.textAlign = 'right'; const stepY = y1 - y0 > 8 ? 2 : 1;
   for (let v = y0; v <= y1; v += stepY) ctx.fillText(v, ml - 6, Y(v) + 4);
-  ctx.textAlign = 'center'; ctx.font = '13px IBM Plex Sans'; ctx.fillStyle = COL.DARK;
+  ctx.textAlign = 'center'; ctx.font = '500 15px IBM Plex Sans'; ctx.fillStyle = COL.DARK;
   ctx.fillText('state, x (0 = worst, 1 = best)', ml + pw / 2, H - 8);
   ctx.save(); ctx.translate(13, mt + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('payoff (arbitrary units)', 0, 0); ctx.restore();
   // key

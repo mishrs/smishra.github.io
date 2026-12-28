@@ -41,7 +41,7 @@
   function model(p) {
     if (LIB.sims[p.id]) return Promise.resolve();
     const file=p.id==='streaks-hot-hand-and-gamblers-fallacy'?'streaks':p.id;
-    if (!pending.has(file)) pending.set(file,script('/library/sims/'+file+'.js?v=play-2').then(()=>{
+    if (!pending.has(file)) pending.set(file,script('/library/sims/'+file+'.js?v=projector1').then(()=>{
       if (!LIB.sims[p.id]) throw Error();
     }).finally(()=>pending.delete(file)));
     return pending.get(file);

@@ -5,7 +5,7 @@ header{height:60px;box-sizing:border-box;padding:0 3vw;border-bottom:1px solid v
 header a{margin-right:10px}header strong{color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button,label{font:inherit;color:var(--link);cursor:pointer;font-weight:500}
 button{background:transparent;border:0;padding:8px 14px;border-radius:9px}
-button:hover{background:#304B8012}button:disabled{opacity:.55;cursor:wait}
+button:not([aria-pressed=true]):hover{background:#304B8012}button:disabled{opacity:1;cursor:wait}#connect:disabled{background:var(--card);color:var(--ink);outline:1px dashed var(--muted)}
 #connect,[aria-pressed=true]{background:var(--malachite);color:var(--porcelain)}
 #connect{padding:12px 22px;margin:1rem 0 0}#end{margin-left:auto;color:var(--title)}
 header button{white-space:nowrap}header div{gap:0}

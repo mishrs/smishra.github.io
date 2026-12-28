@@ -58,7 +58,7 @@ LIB.sims['inspection-game'] = () => {
       let checked = 0, paid = 0;
       dots.forEach((d, i) => { const padded = d.u < s.q, chk = s.ctl && d.v < s.x, c = E.dots[i].firstChild; E.dots[i].style.visibility = s.show ? 'visible' : 'hidden';
         if (chk) checked++; if (padded && !chk) paid++;
-        c.setAttribute('fill', s.reveal ? (padded ? COL.PINK : COL.CYAN) : COL.LIGHT);
+        c.setAttribute('fill', s.reveal ? (padded ? COL.PINK : COL.CYAN) : COL.MID);
         c.setAttribute('stroke', COL.DARK); c.setAttribute('stroke-width', chk ? 3 : 0); });
       E.key.textContent = s.reveal ? `${Math.round(s.q * 100)}% of claims padded` : '';
       let dpath = ''; for (let p = 0; p <= 1.0001; p += 0.01) dpath += (p ? 'L' : 'M') + cxp(p).toFixed(1) + ' ' + cyp(cost(p, s.lever)).toFixed(1);

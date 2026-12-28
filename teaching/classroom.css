@@ -1,0 +1,51 @@
+/* Shared classroom screen styling. Printed handouts retain their paper layout. */
+@media screen {
+  :root[data-class-view]{
+    --paper:#FAF9F6;--ink:#09071A;--muted:#504C56;--card:white;--edge:#706B74;
+    --blue:#304B80;--green:#266344;--gold:#E4A917;--focus:var(--blue);
+    --title:var(--blue);--wash:color-mix(in srgb,var(--pig,var(--blue)) 9%,var(--card));
+    color-scheme:light
+  }
+  :root[data-class-view][data-theme=dark]{
+    --paper:#09071A;--ink:#FAF9F6;--muted:#E4E0D9;--card:#17142C;--edge:#9995AC;
+    --title:var(--gold);--focus:var(--gold);--wash:color-mix(in srgb,var(--pig,var(--blue)) 22%,var(--card));
+    color-scheme:dark
+  }
+  html[data-class-view] body{background:var(--paper);color:var(--ink)}
+  html[data-class-view] :focus-visible:not(main):not(legend){outline:3px solid var(--focus);outline-offset:3px}
+  html[data-class-view] button:disabled{opacity:1;cursor:not-allowed}
+  html[data-class-view] small{font-size:max(1rem, .92em)}
+  html[data-class-view=market]{--bg:var(--paper);--page:var(--card);--line:var(--edge);--sea:var(--green);--mist:var(--wash);--dim:var(--muted)}
+  html[data-class-view=market] h1{color:var(--title)}
+  html[data-class-view=market] :is(button.go,button.chosen){background:var(--blue);color:#FAF9F6;box-shadow:0 2px 0 var(--ink)}
+  html[data-class-view=market] button.chosen{background:var(--green)}
+  html[data-class-view=market] button:disabled{background:var(--card);color:var(--muted);border:1px dashed var(--edge);box-shadow:none}
+  html[data-class-view=market] .strip b{background:var(--wash);color:var(--ink);border:1px solid var(--edge)}
+  html[data-class-view=market] :is(small,legend,.meter,footer){font-size:1rem}
+  html[data-class-view=market] .tile{border-color:var(--accent)}
+  html[data-class-view=market] .note{border-color:var(--gold)}
+  html[data-class-view=market] progress{accent-color:var(--focus)}
+  html[data-class-view=market] button.chosen:before{color:#FAF9F6}
+  html[data-class-view=rubric] :is(header,footer){background:var(--card);color:var(--ink);border-left:5px solid var(--gold)}
+  html[data-class-view=rubric] :is(h1,article b){color:var(--title)}
+  html[data-class-view=rubric] :is(article,footer,header){font-size:18px;line-height:1.45}
+  html[data-class-view=rubric] :is(nav,small,aside){font-size:16px;line-height:1.45}
+  html[data-class-view=rubric] aside{background:color-mix(in srgb,var(--tone) 20%,var(--card));color:var(--ink);border-inline-start:5px solid var(--tone)}
+  html[data-class-view=measure] #page article{background:var(--card);color:var(--ink);font-size:18px}
+  html[data-class-view=measure] #page :is(.labline small,#hint,.measure-end,.source-info,#sample,#receipt,small){color:var(--muted);font-size:16px}
+  html[data-class-view=measure] #page :is(button,select,input,textarea){background:var(--card);color:var(--ink);border-color:var(--edge);outline-color:var(--focus)}
+  html[data-class-view=measure] #page :is(button.primary,button[aria-pressed=true],.scale-options button[aria-pressed=true]){background:var(--blue);color:#FAF9F6;border-color:var(--focus);box-shadow:inset 0 0 0 1px var(--focus)}
+  html[data-class-view=measure] #page .scale-options .option-num{color:var(--ink);background:var(--wash)}
+  html[data-class-view=measure] #page .scale-options button[aria-pressed=true] .option-num{background:#FAF9F6;color:#09071A}
+  html[data-class-view=measure] #page button:not([aria-pressed=true]):not(.primary):hover{box-shadow:inset 0 0 0 2px var(--focus)}
+  html[data-class-view=measure] #page .steps-meter{height:8px}
+  html[data-class-view=measure] #page .steps-meter i{background:color-mix(in srgb,var(--ink) 15%,var(--card))}
+  html[data-class-view=measure] #page .steps-meter .completed{background:var(--ink)}
+  html[data-class-view=measure] #page .steps-meter .here{background:var(--gold);outline:1px solid var(--ink)}
+  html[data-class-view=measure] #page :is(.ref,.note,.equal>div,.worksheet-step){background:var(--wash);color:var(--ink)}
+  html[data-class-view=measure] #page :is(h1,.cue,.score,.result summary,#step,#problem,#connection){color:var(--title)}
+  html[data-class-view=measure] #page .ref strong{color:var(--ink)}
+  html[data-class-view=measure] #page #add:disabled{background:var(--green);color:#FAF9F6}
+  html[data-class-view=measure] #page :is(a,legend,label,.statement,.meaning){color:var(--ink)}
+  html[data-class-view=measure] #page .measure{border-color:var(--edge);border-top-color:var(--pig)}
+}

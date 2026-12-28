@@ -203,6 +203,10 @@ function makeFrame(html,title){
   frame.title=title;
   frame.onload=()=>frame.focus();
   const policy="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
+  const display=document.documentElement.dataset.theme==='dark';
+  // Keep Drive originals untouched. Set the initial theme inside the sandbox.
+  html=html.replace('let darkStart=false;', 'let darkStart='+display+';')
+    .replace('</head>', '<style>@media screen{body.slides .lbar #count{color:var(--ink);font-weight:600;font-size:15px}}</style></head>');
   frame.srcdoc=html.replace(/href="lab-\d+\.html" target="_blank" rel="noopener" onclick="event.stopPropagation\(\)"/g,
     `href="#" onclick="event.preventDefault();event.stopPropagation();parent.postMessage('practice-measure', '*')"`).replace(/<head[^>]*>/i,m=>m+'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
   return frame;

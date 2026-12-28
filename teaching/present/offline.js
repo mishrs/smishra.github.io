@@ -1,6 +1,6 @@
 // Only cache the public viewer here. Course files are explicitly saved and opened by the page.
-const shell='w27-viewer-2';
-const assets=['./','present.js?v=split1','present.css?v=deep8','jszip.min.js','/style.css?v=deep8','/brand/Groove-C.svg','/brand/favicon-32.png',
+const shell='w27-viewer-3';
+const assets=['./','present.js?v=projector1','present.css?v=projector1','jszip.min.js','/style.css?v=deep8','/brand/Groove-C.svg','/brand/favicon-32.png',
   ...['sans','serif'].flatMap(f=>[400,600].map(w=>'/fonts/ibm-plex-'+f+'-latin-'+w+'-normal.woff2'))]
   .map(p=>new URL(p,self.location).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));

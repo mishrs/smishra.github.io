@@ -66,6 +66,7 @@ LIB.mountStage = (host, sim, id) => {
   q('.zoom').onclick = () => {
     const large = q('.diagram').classList.toggle('large');
     q('.zoom').textContent = large ? 'Fit chart' : 'Enlarge chart';
+    if(compact.matches) q('.charttools details').open=!large;
     q('.zoom').setAttribute('aria-pressed',large);
     q('.diagram').tabIndex = large ? 0 : -1;
   };
@@ -115,6 +116,10 @@ LIB.mountStage = (host, sim, id) => {
     const summary='Saved · '+saved.summary+'\nChange · '+saved.counts.map(line).join(' · ');
     if(q('.compare p').textContent!==summary)q('.compare p').textContent=summary;
   }
+  const compact=matchMedia('(max-width:760px)');
+  const setLabelView=()=>{q('.charttools details').open=compact.matches&&!q('.diagram').classList.contains('large')};
+  setLabelView();
+  compact.addEventListener('change',setLabelView);
   function chartLabels() {
     const labels = [...svg.querySelectorAll('text')].filter(t => !t.closest('[visibility="hidden"]') &&
       !t.closest('[style*="opacity: 0;"],[style*="visibility: hidden"]') && t.textContent.trim()).map(t=>t.textContent.trim());
@@ -242,5 +247,5 @@ LIB.mountStage = (host, sim, id) => {
     if (sim.tick && sim.tick(st, dt)) draw(); requestAnimationFrame(loop); }
   const problems = checkSteps(); if (problems.length) console.error('one-change rule:', problems);
   go(0); requestAnimationFrame(loop);
-  return {destroy() { alive = false; stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); }};
+  return {destroy() { alive = false; compact.removeEventListener('change',setLabelView); stop(); clearTimeout(revealTimer); document.removeEventListener('keydown', onKey); }};
 };
