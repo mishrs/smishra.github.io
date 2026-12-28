@@ -173,3 +173,17 @@
 .teaching.portfolio.single-course .term{padding-top:1.6rem}
 .teaching.portfolio.single-course #library{display:none}
 .teaching.portfolio.single-course .course-info:target{box-shadow:none;padding-left:0;scroll-margin-top:100vh}
+
+/* Align the study lists when a topic wraps onto a second line. */
+@supports (grid-template-rows:subgrid) {
+  @media screen and (width > 45rem), print {
+    .document .topic-columns {row-gap:0}
+    .document .topic-columns > section {display:grid;grid-row:span 20;grid-template-rows:subgrid}
+    .document .topic-columns > section > ul {display:grid;grid-row:span 18;grid-template-rows:subgrid}
+  }
+  @media screen and (width > 40rem) {
+    .portfolio .fold-content .topic-columns {row-gap:0}
+    .fold-content .topic-columns > section {display:grid;grid-row:span 20;grid-template-rows:subgrid}
+    .fold-content .topic-columns > section > ul {display:grid;grid-row:span 18;grid-template-rows:subgrid}
+  }
+}
