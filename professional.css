@@ -12,13 +12,7 @@
  --surface:var(--paper);--surface-hover:var(--rule);--card:var(--paper);--highlight:var(--rule);
  --star:var(--red);--star-bg:transparent;--ul-w:1px
 }
-body .wrap{max-width:70rem}
-body header.top{padding-block:1.15rem;border-bottom:1px solid var(--ink);}
-body .wrap>header.top{box-shadow:none}
-body .top nav ul>li>:is(a,button),body .top nav .sub a{color:var(--ink);background:none!important}
-body .top nav ul>li>:is(a,button):is([aria-current],:hover,[aria-expanded=true]),body.homepage .top .house,body a:not(.cta,.lab-link,.activity a,.resources a):hover,body .top nav .sub a:hover{color:var(--red)!important}
-body .top nav .sub>div{border-radius:0;box-shadow:none}
-.theme:before{content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+body main a:not(.cta,.lab-link,.activity a,.resources a):hover,body footer a:hover{color:var(--red)!important}
 body .wrap>footer:before{display:none}
 body main :is(h1,h2),body .libintro h1{border:0}
 body main :is(.chip,.cta,.card,.mcard,.fmt,.sector,.tog,.entry,.yr,.tg,article){border-radius:0!important}
@@ -34,9 +28,7 @@ body .profile #name{grid-column:1/-1;margin:0 0 2.1rem;padding:0}
  body .profile #name{margin-bottom:1.6rem}
  .credentials{border-bottom:1px solid var(--line);margin-bottom:1.4rem;padding-bottom:1.4rem}
  .credentials p{margin-bottom:.75rem}
- body header.top{padding-block:.6rem}
 }
-body .top .theme svg{display:none}
 .homepage main #about{max-width:none}
 .homepage main #about>div{padding:0}
 
@@ -65,7 +57,6 @@ body.teaching-space .portfolio .resources button.fold-button{border-color:var(--
 body main .verdict{border-radius:0;--verdict-bg:#191919;--verdict-ink:white}
 :root{--chart-a:#b52016;--chart-b:#181818}
 :root[data-theme=dark]{--chart-a:#ff897d;--chart-b:#eee}
-body .top nav ul>li>[aria-current],body .house[aria-current]{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
 @media print{
  body .wrap>header.top{display:none}
  body main .yr,body main details[open].foldable>summary{background:white!important;color:black!important}

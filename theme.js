@@ -31,8 +31,10 @@
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
     scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=professional-1">
-    <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
-    header.top{padding-block:8px}.top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
+    <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
+    header.top{padding-block:8px}
+    @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
+    .top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
     <div class="wrap"><header class="top" data-course="${course}">
     <a class="house" href="/" aria-label="Home" title="Home">
@@ -93,14 +95,22 @@
     measure();
   }
   const list = scope.querySelector('.top nav ul');
-  if (!list || bar.hasAttribute('data-direct')) return;
+  if (!list) return;
+  // The six direct links remain available if scripts are disabled.
+  if (bar.hasAttribute('data-direct')) {
+    const home = list.querySelector('a.house');
+    const item = home.parentElement;
+    bar.prepend(home);
+    item.remove();
+    bar.removeAttribute('data-direct');
+  }
   const more = document.createElement('li');
   more.className = 'menu more';
   more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
   list.querySelectorAll('li:first-child a,li:nth-child(n+3) a').forEach(link => {
     more.querySelector('.sub>div').append(link.cloneNode(true));
   });
-  const smallest=matchMedia('(max-width:340px)');
+  const smallest=matchMedia('(max-width:410px)');
   function updateMore(){
     const active=more.querySelector('a[aria-current]');
     if(active&&(smallest.matches||active.pathname!=='/research/'))more.firstChild.setAttribute('aria-current','true');
@@ -110,8 +120,28 @@
   updateMore();
   list.append(more);
   list.classList.add('enhanced');
-  {
-    const menu = more;
+  // Keep the overview link, with a separate disclosure for touch and keyboard.
+  const teaching = list.querySelector('.teaching-menu');
+  if (teaching) {
+    teaching.insertAdjacentHTML('beforeend', `
+      <button type="button" aria-label="Teaching links"></button>
+      <div class="sub" id="teaching-links"><div>
+        <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
+        <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
+        <a href="/library/">Decision Principles</a>
+      </div></div>`);
+    const mark = () => {
+      for (const link of teaching.querySelectorAll('.sub a')) {
+        if (link.pathname === location.pathname && (!link.hash || link.hash === location.hash))
+          link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    mark();
+    new MutationObserver(mark).observe(bar,{attributes:true,attributeFilter:['data-course']});
+  }
+  const menus = [more,teaching].filter(Boolean);
+  for (const menu of menus) {
     const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);
     trigger.setAttribute('aria-expanded','false');
@@ -122,6 +152,7 @@
       panel.style.marginLeft = Math.max(12-r.left, Math.min(0,document.documentElement.clientWidth-r.right-12))+'px';
     }
     function show() {
+      for (const other of menus) if (other !== menu) other.dispatchEvent(new Event('dismiss'));
       trigger.setAttribute('aria-expanded','true');
       place();
     }
@@ -129,6 +160,7 @@
       pinned = false;
       trigger.setAttribute('aria-expanded','false');
     }
+    menu.addEventListener('dismiss',close);
     trigger.addEventListener('click', () => {
       if (pinned) return close();
       pinned = true;
@@ -156,7 +188,12 @@
     function outside(e) { if (!e.composedPath().includes(menu)) close(); }
     document.addEventListener('pointerdown',outside);
     document.addEventListener('focusin',outside);
-    panel.addEventListener('click',close);
+    menu.addEventListener('click', e => {
+      if (e.target.closest('a')) {
+        if (panel.contains(scope.activeElement)) trigger.focus({preventScroll:true});
+        close();
+      }
+    });
     window.addEventListener('resize',close);
     window.addEventListener('pagehide',close);
   }

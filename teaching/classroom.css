@@ -1,5 +1,7 @@
 /* Shared classroom screen styling. Printed handouts retain their paper layout. */
 @media screen {
+  html[data-class-view=rubric] #class-menu{margin-inline:calc(50% - 50vw);margin-top:-24px;margin-bottom:24px}
+  @media(max-width:620px){html[data-class-view=rubric] #class-menu{margin-top:-18px;margin-bottom:18px}}
   :root[data-class-view]{
     --paper:#FAF9F6;--ink:#09071A;--muted:#504C56;--card:white;--edge:#706B74;
     --blue:#304B80;--green:#266344;--gold:#E4A917;--focus:var(--blue);

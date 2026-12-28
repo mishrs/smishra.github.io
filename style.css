@@ -376,10 +376,10 @@ body .fold-list .foldable+details{margin-top:1rem}
  .top nav ul>li>:is(a,button){padding-inline:.33em}
  .top .house img{width:34px;height:34px}
 }
-@media(max-width:340px){
+@media(max-width:410px){
  .top nav ul.enhanced>li:first-child{display:none}
 }
-@media(min-width:341px){
+@media(min-width:411px){
  .top nav .more .sub a[href="/research/"]{display:none}
 }
 
@@ -454,11 +454,13 @@ body .fold-list .foldable+details{margin-top:1rem}
 .top a.house{width:auto;color:var(--ink);font:inherit;text-decoration:none}
 .top a.house:hover{text-decoration:underline}
 
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
+
 /* The shared menu stays Swiss even when the lesson or model uses colour. */
 @media screen {
   header.top,body .sitehead {
     --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;
-    --focus:var(--red);--control-radius:0;
+    --focus:var(--red);--control-radius:11px;
   }
   [data-theme=dark] header.top,[data-theme=dark] body .sitehead,:host([data-theme=dark]) header.top {
     --paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;
@@ -466,16 +468,63 @@ body .fold-list .foldable+details{margin-top:1rem}
   body .wrap>header.top,body .sitehead,.wrap>header.top {
     background:var(--paper);box-shadow:none
   }
-  header.top {border-bottom:1px solid var(--ink)}
+  /* One set of gutters across the professional, course and model views. */
+  .wrap:has(>header.top),body .sitehead:has(header.top) {
+    max-width:70rem;padding-inline:var(--gutter);box-sizing:border-box
+  }
+  body.teaching-space .wrap>.libintro,body.teaching-space main.portfolio>.intro:first-child {
+    padding-top:clamp(2.5rem,6vw,4rem)
+  }
+  body.teaching-space main.portfolio.document>.intro>h1:first-child {margin-top:0}
+  body.teaching-space main.portfolio.timetable {max-width:none}
+  body.teaching-space main.portfolio.series>.lab-heading {padding-top:clamp(2.5rem,6vw,4rem)}
+  body .model-intro {padding-top:clamp(2.5rem,6vw,4rem)}
+  @media(max-width:710px) {
+    body .model-intro,body .sitehead~:is(main,footer) {padding-inline:var(--gutter)}
+  }
+  header.top :is(a,button):focus-visible {outline:2px solid var(--red);outline-offset:1px}
+  header.top nav .sub {padding-top:9px}
+  header.top {
+    margin-inline:0;border-bottom:1px solid var(--ink);
+    --menu-hover:color-mix(in srgb,var(--ink) 7%,var(--paper))
+  }
   header.top nav ul>li>:is(a,button),header.top nav .sub a,header.top a.house {
-    color:var(--ink)!important;background:none!important;box-shadow:none!important
+    color:var(--ink);background:none;box-shadow:none!important;
+    border-radius:var(--control-radius);text-decoration:none
   }
-  header.top nav ul>li>:is(a,button):is([aria-current],:hover,[aria-expanded=true]),
-  header.top nav .sub a:is([aria-current],:hover),header.top a.house:is(:hover,[aria-current]),body.homepage header.top .house {
-    color:var(--red)!important
+  header.top>a.house {padding-inline:.85em;margin-right:auto}
+  header.top nav li.teaching-menu>a {padding-right:.24em}
+  header.top nav li.teaching-menu>button {width:34px;padding:0;flex:none}
+  header.top nav li.teaching-menu>button::after {
+    content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg)
   }
-  header.top nav [aria-current] {text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
-  header.top nav .sub>div {background:var(--paper);border:1px solid var(--ink);border-radius:0;box-shadow:none}
+  header.top nav li.teaching-menu>button[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+  header.top nav li.teaching-menu {border-radius:var(--control-radius)}
+  header.top nav li.teaching-menu>:is(a,button) {background:none!important;color:inherit!important}
+  header.top nav li.teaching-menu {color:var(--ink)}
+  header.top nav .sub>div {
+    background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));
+    border-radius:15px;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
+  }
+  header.top :is(a.house,nav ul>li:not(.teaching-menu)>:is(a,button),nav .sub a,li.teaching-menu):is(:hover,[aria-expanded=true],:has(>button[aria-expanded=true])) {
+    background:var(--menu-hover)!important;color:var(--red)!important
+  }
+  header.top :is(a.house,nav ul>li:not(.teaching-menu)>:is(a,button),nav .sub a,li.teaching-menu):is([aria-current],:has(>a[aria-current])) {
+    background:var(--ink)!important;color:var(--paper)!important
+  }
   header.top .theme svg {display:none}
   header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+  @media(max-width:940px) {
+    header.top {gap:.25rem}
+    header.top nav ul {gap:.2rem}
+    header.top nav ul>li>:is(a,button),header.top>a.house {padding-inline:.58em}
+  }
+  @media(max-width:710px) {
+    header.top {gap:0}
+    header.top nav ul.enhanced {gap:2px;flex-wrap:nowrap}
+    header.top nav ul.enhanced>li>:is(a,button),header.top>a.house {padding-inline:.45em}
+    header.top nav ul.enhanced>li.teaching-menu>a {padding-right:0}
+    header.top nav ul.enhanced>li.teaching-menu>button {padding:0}
+  }
 }
