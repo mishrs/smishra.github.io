@@ -135,7 +135,7 @@ body.teaching-space .top nav .sub a:hover {background:var(--rule);color:var(--in
  .teaching-space .teaching .home-samples span{font-size:.93rem}
 }
 
-/* One illustrated link to each activity, plus a separate mini-lecture button. */
+/* One illustrated link to each student activity. */
 .portfolio.series .lab-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.7rem 0 .7rem}
 .portfolio.series .lab-heading h1{font:600 clamp(1.85rem,4.1vw,2.12rem)/1.16 var(--serif);letter-spacing:-.018em;color:var(--title);border:0;margin:.3rem 0 0;padding:0}
 .portfolio.series .lab-heading .eyeline{margin:0}
@@ -155,7 +155,6 @@ body.teaching-space .top nav .sub a:hover {background:var(--rule);color:var(--in
 .portfolio .labgrid .activity a{margin:0}
 .portfolio .labgrid .start::after{content:"";position:absolute;inset:0;border-radius:15px}
 .portfolio .labgrid .start:focus-visible::after{outline:2px solid var(--focus);outline-offset:3px}
-.portfolio .labgrid .mini{position:relative;z-index:1}
 .portfolio .as-labs .fold-content .labgrid{margin-bottom:1rem}
 @media(max-width:860px){
  .portfolio .labgrid .entry{grid-template-columns:34% minmax(0,1fr)}
