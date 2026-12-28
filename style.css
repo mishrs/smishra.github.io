@@ -48,11 +48,11 @@ body #main :is(.chip,.rel,button):not([aria-pressed],.pip,[role=switch],[role=ra
 body .kitchen a.cart-link{border-radius:var(--control-radius)}
 body .portfolio button[aria-pressed]{border-radius:999px}
 .top{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding-top:1.5rem;font:400 .95rem/1.3 var(--sans)}
-.top nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem clamp(.25rem,2vw,1.4rem);list-style:none;margin:0;padding:0}
+.top nav ul{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem clamp(1rem,2.5vw,1.8rem);list-style:none;margin:0;padding:0}
 .top nav ul>li{display:flex;align-items:center;position:relative;min-height:44px;margin:0;padding:0}
 .top nav ul>li>:is(a,button),.top nav .sub a{
-  display:flex;align-items:center;justify-content:center;min-height:40px;
-  padding:.4rem .7em;margin:0;cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.58rem .95em;margin:0;cursor:pointer;text-decoration:none;
   color:var(--muted);background:none;border:0;border-radius:var(--control-radius);
   font:inherit;letter-spacing:normal;white-space:nowrap
 }
@@ -61,13 +61,13 @@ body .portfolio button[aria-pressed]{border-radius:999px}
   color:var(--sel-ink);background:var(--sel-bg)
 }
 .top nav .sub{position:absolute;z-index:50;left:50%;top:100%;transform:translateX(-50%);padding-top:5px;width:max-content;max-width:calc(100vw - 24px);display:none}
-.top nav .sub>div{display:grid;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:.3rem;box-shadow:0 8px 24px #00000018}
+.top nav .sub>div{display:grid;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:.55rem;gap:.45rem;box-shadow:0 8px 24px #00000018}
 .top nav .sub a{justify-content:start;min-height:44px;white-space:normal}
-.top nav .sub a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--sel-bg) 23%,var(--card));font-weight:600}
+.top nav .sub a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--sel-bg) 23%,var(--card));font-weight:400}
 .top nav button[aria-expanded=true]+.sub,.top nav .menu:is(:hover,:focus-within)>a+.sub{display:block}
-.top nav .teaching-menu>a{padding-right:.32em}
-.top nav .teaching-menu>button{min-width:30px;padding:0;height:44px}
-.top nav .teaching-menu>button[aria-expanded=true] svg{transform:rotate(180deg)}
+
+
+
 .top nav ul>li.more{display:none}
 .top .house,.top .theme{width:44px;height:44px;padding:0;flex:none;align-self:center}
 .top .theme svg{display:block}
@@ -75,23 +75,23 @@ body .portfolio button[aria-pressed]{border-radius:999px}
  .top nav .sub>div{animation:open-list .16s ease-out}
  @keyframes open-list{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 }
-@media(max-width:760px){
+@media(max-width:840px){
  .top{gap:.2rem}
- .top nav ul{gap:0 .14rem}
- .top nav ul>li>:is(a,button){padding-inline:.54em}
+ .top nav ul{gap:.5rem .55rem}
+ .top nav ul>li>:is(a,button){padding-inline:.58em}
 }
-@media(max-width:650px){
+@media(max-width:710px){
  .top{padding-top:1rem;gap:0;justify-content:space-between}
  .top .house{margin-right:0}
  .top nav ul.enhanced>li:nth-child(n+3){display:none}
  .top nav ul.enhanced>li.more{display:flex}
- .top nav ul{justify-content:center;gap:0 clamp(0px,1vw,8px)}
+ .top nav ul{justify-content:center;gap:.5rem clamp(8px,2.7vw,18px)}
 }
 @media(max-width:400px){
  .top{margin-inline:-.5rem;font-size:.875rem}
- .top nav .teaching-menu>button{min-width:26px}
- .top nav ul>li>:is(a,button){padding-inline:.36em}
- .top nav ul{gap:0 clamp(0px,calc(10vw - 32px),8px)}
+
+ .top nav ul>li>:is(a,button){padding-inline:.44em}
+ .top nav ul{gap:.5rem clamp(5px,calc(12vw - 34px),11px)}
 }
 @media print{body .top{display:none}}
 .house{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-right:auto;flex:none;color:var(--muted);border-radius:999px}
@@ -144,11 +144,11 @@ cite{font-style:italic}
 /* research filter */
 .pubfilter{display:grid;gap:.55rem;padding:clamp(2rem,5vw,3rem) 0 0;font-family:var(--sans)}
 .pubfilter .chiprow{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.4rem 1.5rem;align-items:baseline}
-.pubfilter .chipset{display:flex;flex-wrap:wrap;gap:.4rem}
+.pubfilter .chipset{display:flex;flex-wrap:wrap;gap:.8rem}
 .pubfilter .rowname{font-size:.85rem;color:var(--muted)}
-.pubfilter .chip{font:inherit;font-size:.85rem;color:var(--ink);padding:.2rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.pubfilter .chip{font:inherit;font-size:.85rem;color:var(--ink);padding:.47rem 1rem;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
 .pubfilter .chip:hover{border-color:var(--muted)}
-.pubfilter .chip.on{color:var(--sel-ink);background:var(--sel-bg);border-color:var(--sel-bg);font-weight:600}
+.pubfilter .chip.on{color:var(--sel-ink);background:var(--sel-bg);border-color:var(--sel-bg);font-weight:400}
 .pubfilter .chip:focus-visible,.pubfilter .clear:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .pubfilter .filterline{margin:.2rem 0 0;font-size:.9rem;color:var(--muted);min-height:1.6rem}
 .pubfilter .clear{font:inherit;font-size:.9rem;color:var(--link);background:none;border:0;padding:0;margin-left:.6rem;text-decoration:underline;cursor:pointer}
@@ -197,7 +197,7 @@ body :is(details.foldable,details.fold,.portfolio details,#more)>summary,
 body .portfolio button.fold-button {
   display:inline-flex;align-items:center;justify-content:space-between;gap:.75rem;
   list-style:none;cursor:pointer;min-height:42px;max-width:100%;width:fit-content;
-  padding:.52rem .86rem;border:1px solid var(--line);border-radius:var(--control-radius);
+  padding:.72rem 1.1rem;border:1px solid var(--line);border-radius:var(--control-radius);
   font:600 .94rem/1.3 var(--sans);text-align:left;text-decoration:none;
   color:var(--ink);background:color-mix(in srgb,var(--link) 5%,var(--paper));
 }
@@ -220,13 +220,13 @@ body .foldable summary h2,body .foldable summary h3{font:inherit;color:inherit;b
 .fold-list .project.course ul{margin-top:.25rem}
 .fold-list .project.course:last-child{margin-bottom:2.4rem}
 .fold-list .project.course:not(:first-of-type) .project-head{margin:0}
-.project details.project-group{border-top:1px solid var(--line);padding:.8rem 0}
+.project details.project-group{border-top:1px solid var(--line);padding:1.1rem 0}
 .project details.project-group>div{padding:.5rem 0}
 .project details.project-group .music-previews{margin:0}
-body .sectors:has(details){gap:.8rem;align-items:start}
+body .sectors:has(details){gap:1.1rem;align-items:start}
 body .sectors .foldable ul{padding:.3rem .55rem}
 body .pubfilter details{margin-bottom:.7rem}
-body .pubfilter details .chiprow{padding:.25rem 0}
+body .pubfilter details .chiprow{padding:.6rem 0}
 body .pubfilter details .chiprow+.chiprow{margin-top:.25rem}
 body .pubfilter .filterline{margin:0}
 body #main .foldable{color:var(--ink);max-width:100%}
@@ -302,9 +302,6 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   }
   .pubs .yr{color:var(--porcelain)}
   :root[data-theme=dark] .pubs .yr{color:var(--support-text)}
-  .top .house[aria-label="Present lectures"] svg circle:first-of-type{
-    fill:var(--highlight,var(--saffron));stroke:var(--secondary,var(--petrol))
-  }
   .top nav .more .sub a[aria-current]{box-shadow:inset 3px 0 var(--section)}
   .teaching-space .libintro #principle-title a{color:var(--title)}
   .top nav ul>li:not(.more)>:is(a,button):is(:hover,[aria-expanded=true]):not([aria-current]){
@@ -365,4 +362,23 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   .portfolio .entry:nth-of-type(8n+6){--lab-tone:var(--petrol)}
   .portfolio .entry:nth-of-type(8n+7){--lab-tone:var(--ultramarine)}
   .portfolio .entry:nth-of-type(8n){--lab-tone:var(--indigo)}
+}
+
+.top nav ul>li>:is(a,button){font-weight:400}
+.top .house img{display:block}
+body .picker :is(.chips,.togs){gap:.85rem}
+body .picker :is(.chip,.tog){min-height:44px;padding:.66rem 1rem;font-weight:400}
+body .picker .chip[aria-pressed]{font-weight:400}
+body .picker .togrow{gap:.9rem;margin-block:1rem}
+body .fold-list .foldable+details{margin-top:1rem}
+@media(max-width:365px){
+ .top{font-size:.84rem;margin-inline:-.55rem}
+ .top nav ul>li>:is(a,button){padding-inline:.33em}
+ .top .house img{width:34px;height:34px}
+}
+@media(max-width:340px){
+ .top nav ul.enhanced>li:first-child{display:none}
+}
+@media(min-width:341px){
+ .top nav .more .sub a[href="/research/"]{display:none}
 }

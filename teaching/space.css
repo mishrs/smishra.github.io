@@ -2,10 +2,8 @@
 body.teaching-space {
   --soft:color-mix(in srgb,var(--link) 6%,var(--paper));
   --edge:color-mix(in srgb,var(--link) 20%,var(--paper));
-  -webkit-font-smoothing:auto;
   overflow-anchor:none;
 }
-body.teaching-space .top nav ul>li>[aria-current]{font-weight:600}
 body.teaching-space .top nav .sub a {font-size:.94rem}
 body.teaching-space .top nav .sub a[aria-current] {background:var(--soft);color:var(--link)}
 body.teaching-space .top nav .sub a:hover {background:var(--rule);color:var(--ink)}
@@ -203,3 +201,41 @@ body.teaching-space .portfolio .activity a:last-child{
 .teaching-space .portfolio .fold-panel .criteria small{font-size:1rem}
 
 :root:not([data-theme=dark]) .teaching-space .home-courses .lab-link{color:var(--section);background:var(--card);border-color:currentColor}
+
+/* Give adjoining controls space without changing the width of the reading column. */
+.teaching-space .teaching .resources,.portfolio.series .lab-heading .jump,
+.teaching-space .portfolio .activity{gap:.95rem}
+.teaching-space .teaching .resources{margin-block:1.8rem 1.25rem}
+.teaching-space .portfolio .activity{flex-wrap:wrap}
+.teaching-space .portfolio .activity a,.teaching-space .portfolio .resources>a:first-child,
+.teaching-space .home-courses .lab-link,.teaching-space .portfolio button.close-fold{
+ padding:.72rem 1.1rem;min-height:46px
+}
+.teaching-space .portfolio .labgrid{gap:1.2rem;margin-block:1.4rem 2rem}
+.teaching-space .portfolio .labgrid .entry{padding:1.15rem;column-gap:1.35rem}
+.teaching-space .portfolio .labgrid .description{column-gap:1.3rem}
+.teaching-space .portfolio .labgrid .activity{margin-block:.45rem}
+.teaching-space .portfolio .student{margin-block:1.1rem 1.4rem}
+.teaching-space .portfolio .fold-panel{margin-block:1.25rem}
+.teaching-space .home-courses article{gap:.85rem;padding:1.45rem}
+.teaching-space #main .chiprow,.teaching-space #main .jumprow{gap:.85rem}
+.teaching-space #main .filter-options{gap:1rem;padding-top:1rem}
+.teaching-space #main .filter-options .chip{padding:.55rem .95rem;min-height:44px;font-weight:400}
+.teaching-space #main .jumprow :is(.jump,.show-filters){min-height:44px}
+@media(max-width:640px){
+ .teaching-space .teaching .resources,.teaching-space .portfolio .activity,.portfolio.series .lab-heading .jump{gap:.8rem}
+ .teaching-space .portfolio .labgrid .entry{padding:.95rem}
+ .teaching-space .portfolio .activity a,.teaching-space .portfolio .resources>a:first-child,
+ .teaching-space .teaching .resources button.fold-button{padding:.68rem .78rem;min-height:46px}
+ .teaching-space .portfolio .labgrid .activity{margin:.9rem 0 0}
+ .teaching-space #main .chiprow,.teaching-space #main .jumprow{gap:.65rem}
+}
+@media(max-width:370px){
+ .teaching-space .teaching .resources{grid-template-columns:1fr}
+ .teaching-space .portfolio .activity a{padding-inline:.54rem}
+}
+
+@media(min-width:641px){
+ .teaching-space .teaching .resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+ .teaching-space .teaching .resources :is(a,button.fold-button){width:100%;justify-content:space-between;align-self:stretch;padding:.76rem 1.18rem;min-height:48px}
+}

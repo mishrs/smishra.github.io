@@ -25,9 +25,9 @@ Songbook uses the shared theme and the existing sheet. Bump the shell version in
 
 - `style.css`: colours (as role variables, light and dark), fonts and common layout. Pages link it as
   `/style.css?v=fold-1`; raise the number in every page when a change must bypass browser caches.
-- `theme.js`: the light-bulb toggle and the Teaching disclosure. Each page's `<head>` sets the saved theme first, so colours never flash.
+- `theme.js`: the light-bulb toggle and the compact More menu. Each page's `<head>` sets the saved theme first, so colours never flash.
 - `fonts/`: IBM Plex, self-hosted.
-- **The header is copied into every page.** A change to the navigation or the Teaching menu goes into all of them;
+- **The header is copied into every page.** A change to the navigation goes into all of them;
   `aria-current="page"` marks the page you are on.
 
 ## Common changes
@@ -35,7 +35,7 @@ Songbook uses the shared theme and the existing sheet. Bump the shell version in
 - **Publication:** in `research/index.html`, add an `<li>` under its year. `data-t` (topics) and `data-a`
   (applications) drive the filter chips; a `*` marks a student or postdoctoral collaborator. The entry count
   updates itself.
-- **Course:** in `teaching/index.html`, update each course section, term, the CourseLink home URL, local schedules and study topic lists and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from Decision Principles. CourseLink is the only resource link behind sign-in. Keep worksheets, full lecture decks, tests and keys private. Preserve the old /teaching/labs/ course fragments as shortcuts to the corresponding class lists. If the course lineup changes, update the Teaching menu in every shared header. Check touch, keyboard and pointer navigation.
+- **Course:** in `teaching/index.html`, update each course section, term, the CourseLink home URL, local schedules and study topic lists and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from Decision Principles. CourseLink is the only resource link behind sign-in. Keep worksheets, full lecture decks, tests and keys private. Preserve the old /teaching/labs/ course fragments as shortcuts to the corresponding class lists. If the course lineup changes, update the Teaching overview. Check touch, keyboard and pointer navigation.
 - **Student:** in `lab/index.html`, add an `<li>` to the right section; wrap the name in a link if they have a page.
 - **Music project:** `music/index.html` has a commented template.
 
@@ -52,7 +52,7 @@ Use a rounded control with a chevron when details open in place. Keep the parent
 Decision Principles is the public name at /library/. A principle is the idea, a model is how a visitor explores it, and a lab is a class activity. Preserve existing model IDs and hash links.
 
 ### Navigation and controls
-Teaching itself opens the list. The old arrow split one action into two small targets. Keep Teaching home first in the persistent Teaching menu, followed by both courses and Decision Principles. Removing the old course list had also hidden the only menu route to the overview. Preserve the original link when the label becomes a menu button. Omit secondary navigation rows and breadcrumbs. The Teaching home at /teaching/ introduces the instructor, both courses and three interactive examples. The schedules, rubrics and handouts belong inside each class. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
+Teaching links directly to the overview. Keep course links there. Give all navigation labels the same weight and distinguish the current page with colour. The record opens Home. Lectures run from downloaded files. Omit secondary navigation rows and breadcrumbs. The Teaching home at /teaching/ introduces the instructor, both courses and three interactive examples. The schedules, rubrics and handouts belong inside each class. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
 
 Use soft rectangles for navigation, actions and expandable sections. Reserve pills for selectors that toggle a state, including Decision Principles filters. Keep the header words plain until active or hovered. Keep the homepage instructor shortcut and the home link on inner pages.
 

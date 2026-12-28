@@ -30,7 +30,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=tabs-1">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=direct-2">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
     header.top{padding-block:8px}.top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
@@ -41,14 +41,7 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="menu teaching-menu">
-          <a href="/teaching/" aria-current="page">Teaching</a>
-          <div class="sub" id="teaching-links"><div>
-            <a href="/teaching/#mcs4870" data-course="4870">MCS*4870 · AI</a>
-            <a href="/teaching/#mcs4880" data-course="4880">MCS*4880 · Negotiation</a>
-            <a href="/library/">Decision Principles</a>
-          </div></div>
-        </li>
+        <li class="teaching-menu"><a href="/teaching/" aria-current="page">Teaching</a></li>
         <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Sales performance</a></div></div></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
@@ -94,41 +87,6 @@
     }
   }
   const bar = scope.querySelector('.top');
-  const logo = bar?.querySelector('.house');
-  function homeLink(size) {
-    const home=document.createElement('a');
-    home.href='/';
-    home.title='Home';
-    home.setAttribute('aria-label','Home');
-    const mark=document.createElement('img');
-    mark.src='/brand/Groove-C.svg';
-    mark.alt='';
-    mark.width=mark.height=size;
-    home.append(mark);
-    return home;
-  }
-  if (logo) {
-    const home=homeLink(40);
-    home.className='house';
-    const narrow=matchMedia('(max-width:650px)');
-    const fit=()=>{home.style.display=narrow.matches?'none':'inline-flex'};
-    fit();
-    narrow.addEventListener('change',fit);
-    bar.prepend(home);
-    logo.href='/teaching/present/';
-    logo.title='Present lectures';
-    logo.setAttribute('aria-label',logo.title);
-    logo.removeAttribute('target');
-    logo.innerHTML=`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"
-      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="6.5" width="24" height="15" rx="3"/>
-      <circle cx="18.5" cy="14" r="4.5" fill="var(--saffron)" stroke="var(--petrol)"/>
-      <path d="M5.8 12.5h4.5m-4.5 3h4.5M7 21.5v2m14-2v2"/>
-      <circle cx="17.4" cy="12.9" r="1.3" stroke="none" fill="var(--porcelain)"/>
-    </svg>`;
-    logo.style.marginRight='0';
-    bar.append(logo);
-  }
   if (bar && window.ResizeObserver) {
     const measure = () => document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
     new ResizeObserver(measure).observe(bar);
@@ -136,26 +94,24 @@
   }
   const list = scope.querySelector('.top nav ul');
   if (!list) return;
-  const teaching = list.querySelector('.teaching-menu');
-  if (!teaching) return;
   const more = document.createElement('li');
   more.className = 'menu more';
   more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
-  list.querySelectorAll('li:nth-child(n+3) a').forEach(link => {
+  list.querySelectorAll('li:first-child a,li:nth-child(n+3) a').forEach(link => {
     more.querySelector('.sub>div').append(link.cloneNode(true));
   });
-  more.querySelector('.sub>div').prepend(homeLink(32));
-  if (more.querySelector('[aria-current]')) more.firstChild.setAttribute('aria-current','true');
+  const smallest=matchMedia('(max-width:340px)');
+  function updateMore(){
+    const active=more.querySelector('a[aria-current]');
+    if(active&&(smallest.matches||active.pathname!=='/research/'))more.firstChild.setAttribute('aria-current','true');
+    else more.firstChild.removeAttribute('aria-current');
+  }
+  smallest.addEventListener('change',updateMore);
+  updateMore();
   list.append(more);
   list.classList.add('enhanced');
-  const link = teaching.firstElementChild;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.setAttribute('aria-label','Teaching menu');
-  button.innerHTML='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 5 7 9.5 11.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  if (teaching.querySelector('.sub [aria-current]')) link.setAttribute('aria-current','true');
-  link.after(button);
-  for (const menu of [teaching,more]) {
+  {
+    const menu = more;
     const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);
     trigger.setAttribute('aria-expanded','false');
@@ -173,7 +129,6 @@
       pinned = false;
       trigger.setAttribute('aria-expanded','false');
     }
-    if (menu===teaching) link.addEventListener('click',close);
     trigger.addEventListener('click', () => {
       if (pinned) return close();
       pinned = true;
@@ -190,7 +145,7 @@
       e.preventDefault();
       pinned = true;
       show();
-      panel.querySelector('a').focus();
+      Array.from(panel.querySelectorAll('a')).find(a=>a.getClientRects().length)?.focus();
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
@@ -206,38 +161,4 @@
     window.addEventListener('pagehide',close);
   }
 
-  const courses = scope.querySelector('.top[data-course]');
-  if (!courses || document.body.hasAttribute('data-teaching-app')) return;
-  const overview = document.querySelector('main.teaching.portfolio');
-  function update() {
-    const active = overview ? (location.hash.match(/^#mcs(4870|4880)$/) || [])[1] || 'all' : courses.dataset.course;
-    for (const a of scope.querySelectorAll('#teaching-links [data-course]')) {
-      if (a.dataset.course === active) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    }
-    if (!overview) return;
-    overview.querySelector('.intro').hidden = active !== 'all';
-    overview.querySelectorAll('.course-info').forEach(section => {
-      section.hidden = active !== 'all' && section.id !== 'mcs'+active;
-    });
-    overview.classList.toggle('single-course',active !== 'all');
-    document.title = active === 'all' ? 'Teaching | Sandeep Mishra' : 'MCS*'+active+' | Sandeep Mishra';
-  }
-  update();
-  if (!overview) return;
-  // A class fragment selects a view. Native anchor navigation scrolls to the old
-  // position of that class before the other content has been hidden.
-  function selectClass(e) {
-    const a = e.target.closest('a[data-course]');
-    if (!a || !['4870','4880'].includes(a.dataset.course) || e.defaultPrevented ||
-        e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    if (location.hash !== a.hash) history.pushState(null,'',a.href);
-    update();
-    button.focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:'instant'});
-  }
-  document.getElementById('teaching-links').addEventListener('click',selectClass);
-  window.addEventListener('popstate',update);
-  window.addEventListener('hashchange',update);
 })();

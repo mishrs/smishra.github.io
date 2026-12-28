@@ -2,7 +2,7 @@
 // Each public address is still an entry point. Load only the model the visitor opens.
 (() => {
   'use strict';
-  const top = document.querySelector('.top'), trigger=top.querySelector('.teaching-menu button');
+  const top = document.querySelector('.top'), trigger=top.querySelector('.teaching-menu > a');
   const root = document.querySelector('#main'), intro = document.querySelector('.libintro');
   const bow = document.querySelector('#bowtie'), styles=document.querySelector('#principle-styles');
   // Every published principle has a model. Load it on selection.
@@ -25,7 +25,7 @@
       main.hidden=true;
       intro.before(main);
       try {
-        await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=home-1')]);
+        await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=regulars-1')]);
         courses=main;
       } catch (e) {main.remove();throw e;}
     }).catch(e=>{courseRequest=null;throw e;});
@@ -99,10 +99,6 @@
   function setView(active) {
     const library=active==='principles';
     top.dataset.course=active;
-    top.querySelectorAll('#teaching-links a').forEach(a=>{
-      if (a.dataset.course===active) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    });
     if (courses) courses.hidden=library;
     intro.hidden=root.hidden=!library;
     styles.media=library?'all':'not all';
@@ -194,11 +190,8 @@
     if(url.pathname==='/teaching/' && url.hash && !/^#mcs48[78]0$/.test(url.hash))return;
     if(!['/library/','/teaching/'].includes(url.pathname))return;
     e.preventDefault();
-    // A course menu reopens the last selection. The library title returns to the index.
-    const fromMenu=!!a.closest('#teaching-links');
-    const restore=(fromMenu && url.pathname==='/library/' && location.pathname==='/teaching/') ||
-      (a.closest('.libintro') && currentModel);
-    visit(restore?lastMap:url.href,fromMenu);
+    const restore=a.closest('.libintro') && currentModel;
+    visit(restore?lastMap:url.href);
     if(a.closest('.home-courses, #library')) trigger.focus({preventScroll:true});
   });
   window.addEventListener('popstate',()=>render());
