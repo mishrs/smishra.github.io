@@ -105,17 +105,20 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .pip.on{background:var(--dark)}
 #mode{margin-left:auto}
 </style>
+<section id="tide" tabindex="-1" aria-label="Fishing with two nets"></section>
 <main>
-<section class="card" id="stage">
-  <div class="viz">
-    <div id="chartbox"><canvas id="chart" role="img" aria-label="payoffs against state"></canvas><div class="key" id="key"></div><p id="who" aria-live="polite"></p></div>
-    <div id="side"></div>
-  </div>
-  <p id="cap" aria-live="polite"></p>
+<section class="card" id="stage" tabindex="-1" aria-label="Interactive model">
   <div class="ctl">
     <button id="back">◀ back</button><button id="play">▶ play</button><button id="next">next ▶</button><button id="explore">Explore</button>
     <div class="pips" id="pips"></div><span id="mode"></span>
   </div>
+
+  <p id="cap" aria-live="polite"></p>
+  <div class="viz">
+    <div id="chartbox"><canvas id="chart" role="img" aria-label="payoffs against state"></canvas><div class="key" id="key"></div><p id="who" aria-live="polite"></p></div>
+    <div id="side"></div>
+  </div>
+  <div class="model-links"><a href="#tide">Back to the fishing case</a><a href="#knobs">Model controls</a></div>
 </section>
 
 <style>
@@ -161,7 +164,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #knobs h2 small{font-weight:400;color:var(--mid);font-size:15px;margin-left:8px}
 .kn label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mid)}
 .kn label b{color:var(--dark);font-weight:600;font-variant-numeric:tabular-nums}
-.kn input{width:100%;accent-color:var(--dark);height:28px}
+.kn input{width:100%;margin-inline:0;accent-color:var(--dark);height:28px}
 #k-preset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 #k-preset p{width:100%;margin:0}
 #k-preset button{border:1px solid var(--line);background:var(--paper);font-size:.92rem;padding:4px 10px;min-height:40px}
@@ -170,8 +173,72 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:15px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mid)}
 </style>
-<div id="knobs" class="locked" role="region" aria-label="Model controls"><div class="card" id="kcard"><h2>Controls<small id="lockmsg">live in explore mode, at the end of the walkthrough</small></h2></div></div>
+<div id="knobs" tabindex="-1" class="locked" role="region" aria-label="Model controls"><div class="card" id="kcard"><h2>Controls<small id="lockmsg">select Explore to adjust the model</small><a href="#stage">Back to chart</a></h2></div></div>
 
+<style>
+/* Illustrated case. The original model remains accessible without playing it. */
+#tide{max-width:64rem;margin:0 auto;padding:0 var(--gutter,24px) 12px}
+#tide:empty{display:none}
+#tide .card{padding:clamp(14px,3vw,26px)}
+#tide h2{font:500 clamp(1.08rem,2vw,1.36rem)/1.4 var(--serif);margin:.7em 0 .4em}
+#tide p{margin:.45rem 0 .85rem;line-height:1.5}
+#tide .case-prompt{max-width:74ch}
+#tide .bar,#tide .actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+#tide .bar{justify-content:space-between}
+#tide .bar strong{color:var(--rust);font-size:.94rem}
+#tide button,#stage .ctl button:not(.pip),#k-preset button{min-height:44px;border-radius:8px}
+#tide .primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#tide .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+#tide .choice{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;font:inherit}
+#tide .choice:is(:hover,:focus-visible){border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+#tide .choice span{display:block;padding:.75rem 1rem}
+#tide .choice b{display:block;margin-bottom:.15rem}
+#tide .choice small{display:block;color:var(--mid);font-size:.96rem}
+#tide svg{display:block;width:100%;height:auto;aspect-ratio:400/168;background:#faf9f6}
+#tide .receipt svg{border-radius:7px;margin:.6rem 0}
+#tide .receipt{font-variant-numeric:tabular-nums}
+#tide .receipt h3{font-size:1rem;margin:.75rem 0 .25rem}
+#tide .receipt p{font-size:.97rem}
+
+#tide .compare{border-top:1px solid var(--line);margin:.5rem 0 1rem;padding-top:.55rem}
+
+#tide .single .receipt{max-width:32rem;margin-inline:auto}
+#tide .single .actions{justify-content:center}
+#tide:focus,#stage:focus,#knobs:focus{outline:0}
+#stage .ctl{margin-top:0;margin-bottom:.8rem}
+#stage .pips{display:flex;gap:0;margin:0}
+#stage .pip{width:24px;height:26px;background:transparent;display:grid;place-items:center}
+#stage .pip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+#stage .pip.on::before{background:var(--ink)}
+#stage .pip:hover::before{background:var(--rust)}
+#chart{touch-action:pan-y}
+#chart.drag{touch-action:none}
+#cap{min-height:0}
+#stage .model-links{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.8rem}
+.model-links a,#kcard a{font-size:.94rem;text-underline-offset:3px}
+#kcard h2 a{display:inline-block;margin-left:.65rem;font-weight:400}
+@media(max-width:710px){
+  #knobs{padding-inline:var(--gutter)}
+  #stage,#math,#kcard{padding:14px}
+  #stage .ctl{gap:6px}
+  #stage .ctl button:not(.pip){flex:1 1 auto;font-size:.94rem;padding:6px 8px}
+  #stage .pips{display:none}
+  #mode{flex-basis:100%;margin:0}
+  #cap{font-size:1rem}
+  #tide .pair{grid-template-columns:100%;gap:.65rem}
+  #tide .choice{display:grid;grid-template-columns:42% 1fr;align-items:center}
+  #tide .choice span{padding:.6rem;font-size:.95rem}
+  #tide .choice small{font-size:.88rem}
+  #tide .choice svg{width:100%}
+  #tide .actions button{flex:auto}
+  #tide .receipt+.receipt{border-top:1px solid var(--line)}
+}
+@media(max-width:400px){
+  #tide .choice{display:flex}
+  #tide .choice svg{max-height:134px}
+  #tide .bar button{padding:6px 8px;font-size:.9rem}
+}
+</style>
 <footer>
   <span>Formalizes the verbal relative state model of Mishra, Barclay &amp; Sparks (2017, <i>Personality and Social Psychology Review</i>). The Figure 1 presets use the parameters printed in the paper.</span>
 </footer>
@@ -191,11 +258,17 @@ const SR = (() => {
   const r = (P, x) => wr(P, x) - En(P, x);                 // (1.3)
   const clamped = P => [0, 1].some(x => P.p0 + P.p1 * x < -1e-12 || P.p0 + P.p1 * x > 1 + 1e-12);
   // the four routes of (1.4) at state x; dp/dx is 0 wherever p is held at 0 or 1
-  const routes = (P, x) => { const raw = P.p0 + P.p1 * x, dp = raw < 0 || raw > 1 || (x===0 && raw===0 && P.p1<0) || (x===1 && raw===1 && P.p1<0) || (x===1 && raw===0 && P.p1>0) ? 0 : P.p1, pv = p(P, x);
+  const routes = (P, x) => {
+    const raw = P.p0 + P.p1 * x, pv = p(P, x);
+    // At the endpoints use the slope from inside the domain.
+    const direction = x === 1 ? -P.p1 : P.p1;
+    const atEnd = (x===0 || x===1) && ((pv<1e-12 && direction<0) || (pv>1-1e-12 && direction>0));
+    const dp = raw < -1e-12 || raw > 1+1e-12 || atEnd ? 0 : P.p1;
     const prob = (Es(P, x) - Ef(P, x)) * dp, gain = pv * P.s1, buffer = (1 - pv) * P.f1, traj = -P.n1;
     const total = prob + gain + buffer + traj, flat = gain + buffer + traj;
+    // Since p0 starts in [0,1], an interior limit is approached from the linear region.
     const corner = x>0 && x<1 && Math.abs(prob)>1e-10 && (Math.abs(raw)<1e-10 || Math.abs(raw-1)<1e-10);
-    return {prob, gain, buffer, traj, total, corner, left: P.p1>0 ? total : flat, right: P.p1>0 ? flat : total}; };
+    return {prob, gain, buffer, traj, total, corner, left: total, right: flat}; };
   // (1.6): r = a x^2 + b x + c
   const quad = P => ({a: P.p1 * (P.s1 - P.f1),
     b: P.p0 * (P.s1 - P.f1) + P.p1 * (P.s0 - P.f0) - (P.n1 - P.f1),
@@ -226,12 +299,12 @@ const BEATS = [
   {set: {layer: 1}, cap: 'Everyone faces the same choice: take a risk or sit it out. State, x, runs from 0 (the worst condition one can be in and still be alive) to 1 (the best). A risk that succeeds pays s = 3, one that fails pays f = 0, at every state.'},
   {set: {layer: 2}, cap: 'The risk succeeds with probability p = 0.5, so on average it pays p·s + (1 − p)·f = 1.5 (the solid line).'},
   {set: {layer: 3}, cap: 'Sitting the risk out pays n = 2 (the upper solid line). The expected payoff from taking the risk would have to rise above it for the risk to pay. Here it never does, so no one takes the risk.'},
-  {set: {layer: 4}, cap: 'Equation 1.4 splits how the benefit of risk-taking changes with state into four routes, shown on the right for the marked state. Nothing here depends on state yet, so all four routes are zero and everyone makes the same choice.'},
+  {set: {layer: 4}, cap: 'Equation 1.4 splits how the benefit of risk-taking changes with state into four routes, shown for the marked state. Nothing here depends on state yet, so all four routes are zero and everyone makes the same choice.'},
   {set: {s1: 2}, cap: 'Let state raise the payoff for success: s = 3 + 2x. The gain-on-success route is now worth p·s₁ = 1. The risk pays 1.5 + x, which beats 2 above x = 0.50: only those in good state take it, because they gain more when they succeed (Figure 1b).'},
   {set: {s1: 0}, cap: 'Flatten the payoff for success again. No one takes the risk.'},
   {set: {f1: 2}, cap: 'Let state raise the payoff for failure instead: f = 2x, a buffer against a failed risk. With p = 0.5 the buffer route, (1 − p)·f₁ = 1, is worth exactly what the success route was, so only those above x = 0.50 take the risk again (Figure 1c).'},
   {set: {n1: 2.8}, cap: 'Give those in good state a better trajectory without the risk: n = 2 + 2.8x. The safe-trajectory route, −n₁ = −2.8, outweighs the buffer, and no one takes the risk.'},
-  {set: {n0: .2}, cap: 'Lower the safe option at the bottom to n₀ = 0.2. Those in poor state now have little to lose, and everyone below x = 0.72 takes the risk: the pattern of Figure 1d.'},
+  {set: {n0: .2}, cap: 'Lower the safe option at the bottom to n₀ = 0.2. Those in poor state now have little to lose, and everyone below x = 0.72 takes the risk: the same pattern as Figure 1d.'},
   {set: {layer: 5}, cap: 'In the linear model the benefit of risk-taking is a quadratic in state (equation 1.6). Its curvature, a = p₁(s₁ − f₁), is zero while state leaves the chance of success alone (p₁ = 0). So far r has been a straight line, which allows only poor-state-only or good-state-only risk-taking.'},
   {set: {p0: 0}, cap: 'Remove the baseline chance of success: p₀ = 0. Those in the worst state can no longer win, and no one takes the risk.'},
   {set: {p1: .8}, cap: 'Let state raise the chance of success: p = 0.8x. The curvature is now a = 0.8 × (0 − 2) = −1.6, so r bends downward and only intermediates take the risk (0.15 < x < 0.85). Those in poor state have something to lose, little chance of success and little buffer; those in good state gain too little over their safe trajectory (Figure 1e).'},
@@ -323,8 +396,8 @@ function drawChart() {
   ctx.textAlign = 'right'; const stepY = y1 - y0 > 8 ? 2 : 1;
   for (let v = y0; v <= y1; v += stepY) ctx.fillText(v, ml - 6, Y(v) + 4);
   ctx.textAlign = 'center'; ctx.font = '500 15px IBM Plex Sans'; ctx.fillStyle = COL.DARK;
-  ctx.fillText('state, x (0 = worst, 1 = best)', ml + pw / 2, H - 8);
-  ctx.save(); ctx.translate(13, mt + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('payoff (arbitrary units)', 0, 0); ctx.restore();
+  ctx.fillText(W<310?'state, x':'state, x (0 = worst, 1 = best)', ml + pw / 2, H - 8, pw);
+  ctx.save(); ctx.translate(13, mt + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(ph<162?'payoff':'payoff (arbitrary units)', 0, 0, ph); ctx.restore();
   // key
   const k = [];
   if (st.layer >= 1) k.push(['s', 'payoff if the risk succeeds'], ['f', 'payoff if it fails']);
@@ -341,7 +414,7 @@ const toX = e => { const r = cv.getBoundingClientRect(); return Math.max(0, Math
 let dragging = false;
 cv.addEventListener('pointerdown', e => { if (!explore || !geo) return; dragging = true; cv.setPointerCapture(e.pointerId); onKnob('x', +toX(e).toFixed(3)); });
 cv.addEventListener('pointermove', e => { if (dragging) onKnob('x', +toX(e).toFixed(3)); });
-cv.addEventListener('pointerup', () => { dragging = false; });
+cv.addEventListener('lostpointercapture', () => { dragging = false; });
 
 // ---- who takes the risk
 function drawWho() {
@@ -438,7 +511,7 @@ function drawKnobs() {
   KNOBS.forEach(([k]) => { const el = $('#k-' + k); el.value = st[k]; el.disabled = !explore; $('#v-' + k).textContent = f2(st[k]); });
   $('#k-preset').querySelectorAll('button').forEach(b=>{ b.disabled=!explore; b.setAttribute('aria-pressed',String(b.value===preset)); });
   $('#knobs').classList.toggle('locked', !explore);
-  $('#lockmsg').textContent = explore ? 'every control is live' : 'live in explore mode, at the end of the walkthrough';
+  $('#lockmsg').textContent = explore ? 'every control is live' : 'select Explore to adjust the model';
   cv.classList.toggle('drag', explore);
 }
 
@@ -450,10 +523,15 @@ function draw() {
   $('#side').classList.toggle('dim', !explore && st.layer < 4);
   drawChart(); drawWho(); drawSide(); drawMath(); drawKnobs();
   $('#cap').textContent = problems.length ? 'This walkthrough breaks the one-change rule: ' + problems.join('; ') : BEATS[beat].cap;
-  document.querySelectorAll('.pip').forEach((p, i) => p.classList.toggle('on', i === beat));
+  document.querySelectorAll('.pip').forEach((p, i) => {
+    p.classList.toggle('on', i === beat);
+    p.setAttribute('aria-current', i === beat ? 'step' : 'false');
+  });
   $('#back').disabled = beat === 0; $('#next').disabled = beat === BEATS.length - 1;
   $('#explore').textContent=explore?'Resume walkthrough':'Explore';
-  if(explore) $('#cap').textContent='Try Figure 1e. Who gains from risk in the middle? Raise the baseline chance of success and watch the shaded region move.';
+  if(explore && preset==='f') $('#cap').textContent='The fishing case uses Figure 1f. Drag the marker from the worn net (x = 0) through the repaired net (0.50) to the new net (1). Where does the inlet pay more?';
+  else if(explore && preset) $('#cap').textContent='Drag the marker to compare the two payoffs at different states, or adjust a control below.';
+  else if(explore) $('#cap').textContent='Try Figure 1e. Who gains from risk in the middle? Raise the baseline chance of success and watch the shaded region move.';
   $('#mode').textContent = explore ? 'explore' : `${beat + 1} / ${BEATS.length}`;
 }
 function go(i) { beat = Math.max(0, Math.min(BEATS.length - 1, i)); st = stateAt(beat); explore = !!BEATS[beat].explore; if (explore) st.layer = 5; preset = ''; draw(); }
@@ -467,14 +545,21 @@ $('#next').onclick = () => { stop(); go(beat + 1); };
 let resumeAt=0;
 $('#explore').onclick=()=>{stop();if(explore) go(resumeAt);else{resumeAt=beat;go(BEATS.length-1)}};
 $('#play').onclick = play;
-document.addEventListener('keydown', e => { if (e.target.closest("input, select, #math, .top")) return;
+document.addEventListener('keydown', e => { if (e.target.closest("input, select, #math, .top, #tide, a") || e.metaKey || e.altKey || e.ctrlKey) return;
   if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });
 if (document.fonts) document.fonts.ready.then(() => drawChart());
-window.__sr = {go, get st() { return st; }, problems};
+function figure() {
+  stop();
+  if (!explore) resumeAt = beat;
+  go(BEATS.length - 1);
+  $('#k-preset button[value="f"]').click();
+}
+window.__sr = {go, figure, get st() { return st; }, problems};
 document.addEventListener('themechange', () => { readCol(); draw(); });
 go(0);
 }
 </script>
+<script src="./tide.js?v=2"></script>
 <script src="/theme.js?v=nav-7"></script>
 </body>
 </html>
