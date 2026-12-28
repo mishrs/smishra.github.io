@@ -30,13 +30,13 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=direct-2">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=professional-1">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
     header.top{padding-block:8px}.top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
     <div class="wrap"><header class="top" data-course="${course}">
     <a class="house" href="/" aria-label="Home" title="Home">
-      <img src="/brand/Groove-C.svg" width="40" height="40" alt="">
+      Home
     </a>
     <nav aria-label="Main">
       <ul>

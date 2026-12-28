@@ -23,6 +23,8 @@
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const main=doc.querySelector('main.teaching');
       main.hidden=true;
+      const winter=doc.querySelector('#winter-course-header');
+      if (winter && !document.querySelector('#winter-course-header')) document.head.append(winter);
       intro.before(main);
       try {
         await Promise.all([script('/teaching/courses.js?v=1'),script('/teaching/panels.js?v=regulars-1')]);
@@ -102,6 +104,9 @@
     if (courses) courses.hidden=library;
     intro.hidden=root.hidden=!library;
     styles.media=library?'all':'not all';
+    const profile=document.querySelector('link[href^="/professional.css"]');
+    if(profile) profile.media=library?'not all':'all';
+    trigger.setAttribute('aria-current', active==='all'?'page':'true');
     const canonical=document.querySelector('link[rel=canonical]');
     if (canonical) canonical.href=location.origin+location.pathname;
   }
@@ -137,7 +142,11 @@
         }
       }
       courses.querySelector('.intro').hidden=active!=='all';
-      courses.querySelectorAll('.course-info').forEach(s=>s.hidden=active!=='all'&&s.id!=='mcs'+active);
+      courses.querySelectorAll('.course-info').forEach(section=>{
+        section.hidden=active!=='all'&&section.id!=='mcs'+active;
+        const heading=section.querySelector('h2');
+        if (heading) heading.setAttribute('aria-level',active==='all'?'2':'1');
+      });
       courses.classList.toggle('single-course',active!=='all');
       document.title=(active==='all'?'Teaching':'MCS*'+active)+' | Sandeep Mishra';
       if (force || active!=='all') window.scrollTo({top:0,behavior:'instant'});

@@ -450,3 +450,6 @@ body .fold-list .foldable+details{margin-top:1rem}
     :is(.pubs .year,.fold-list .course) li,main :is(.card,.mcard,.fmt,.entry,.sector,.course-pair article){outline:1px solid CanvasText}
   }
 }
+
+.top a.house{width:auto;color:var(--ink);font:inherit;text-decoration:none}
+.top a.house:hover{text-decoration:underline}

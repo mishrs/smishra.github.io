@@ -1,0 +1,83 @@
+:root, :root[data-theme=light] {
+ --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;--line:#bbb;--rule:#eee;
+ --control-radius:0;--card-radius:0
+}
+:root[data-theme=dark]{--paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;--line:#595959;--rule:#292929}
+:root:is([data-theme],html) body:is(.homepage,:has(.top nav [aria-current])):has(.top){
+ --primary:var(--ink);--secondary:var(--ink);--section:var(--ink);--detail:var(--red);
+ --title:var(--ink);--label:var(--ink);--bar:var(--line);--accent-text:var(--ink);--support-text:var(--ink);
+ --link:var(--ink);--link-ul:var(--red);--link-hover:var(--red);--focus:var(--red);--bulb:var(--ink);
+ --sel-bg:var(--ink);--sel-ink:var(--paper);--cta-bg:var(--ink);--cta-ink:var(--paper);
+ --line:color-mix(in srgb,var(--ink) 25%,var(--paper));--rule:color-mix(in srgb,var(--ink) 7%,var(--paper));
+ --surface:var(--paper);--surface-hover:var(--rule);--card:var(--paper);--highlight:var(--rule);
+ --star:var(--red);--star-bg:transparent;--ul-w:1px
+}
+body .wrap{max-width:70rem}
+body header.top{padding-block:1.15rem;border-bottom:1px solid var(--ink);}
+body .wrap>header.top{box-shadow:none}
+body .top nav ul>li>:is(a,button),body .top nav .sub a{color:var(--ink);background:none!important}
+body .top nav ul>li>:is(a,button):is([aria-current],:hover,[aria-expanded=true]),body.homepage .top .house,body a:not(.cta,.lab-link,.activity a,.resources a):hover,body .top nav .sub a:hover{color:var(--red)!important}
+body .top nav .sub>div{border-radius:0;box-shadow:none}
+.theme:before{content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+body .wrap>footer:before{display:none}
+body main :is(h1,h2),body .libintro h1{border:0}
+body main :is(.chip,.cta,.card,.mcard,.fmt,.sector,.tog,.entry,.yr,.tg,article){border-radius:0!important}
+body .pubs .year li{padding:1rem 0;border-top:1px solid var(--line)}
+body .pubs .year ol{gap:0}
+body main :is(.card,.mcard,.sector,.fmt,.entry,.stats>div,.home-courses article){border-top:1px solid var(--line)!important}
+body main .profile{display:grid;grid-template-columns:34% 1fr;column-gap:5%;padding:clamp(2.5rem,6vw,4rem) 0}
+body .profile #name{grid-column:1/-1;margin:0 0 2.1rem;padding:0}
+.profile p{margin:0 0 1.25rem}
+.credentials span{display:inline;color:var(--red)}
+@media(max-width:710px){
+ body main .profile{display:flex;flex-direction:column;padding-bottom:2.4rem}
+ body .profile #name{margin-bottom:1.6rem}
+ .credentials{border-bottom:1px solid var(--line);margin-bottom:1.4rem;padding-bottom:1.4rem}
+ .credentials p{margin-bottom:.75rem}
+ body header.top{padding-block:.6rem}
+}
+body .top .theme svg{display:none}
+.homepage main #about{max-width:none}
+.homepage main #about>div{padding:0}
+
+body main details[open].foldable>summary,body main .yr{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+body main details.foldable>summary:hover{border-color:var(--ink)!important}
+body .pubfilter .chiprow .rowname,body .pubfilter .chip.on{--section:var(--ink)}
+body .pubfilter .chip.on{background:var(--ink);color:var(--paper)}
+@media(max-width:710px){.homepage main #about .credentials{padding-bottom:1.4rem}}
+
+/* The six landing pages use the shared .intro heading scale. */
+body .wrap main > .intro{padding-top:clamp(2.5rem,6vw,4rem)}
+body .wrap main > .intro h1:not(#name){margin:0 0 .6rem}
+body .portfolio > .intro{line-height:1.65;max-width:var(--measure)}
+body .portfolio > .intro p+p{margin-top:1rem}
+body #projects-heading,body .teaching #term-home,
+body.teaching-space .teaching #library h2,body.teaching-space .home-courses h3{
+ font:600 1.4rem/1.2 var(--serif);letter-spacing:-.01em
+}
+
+/* Inverted controls must retain contrasting labels on hover and in dark mode. */
+body a.cta:hover{color:var(--paper);background:var(--ink);text-decoration:underline;text-underline-offset:.25em}
+body.teaching-space .portfolio .resources button.fold-button[aria-expanded=true],
+body.teaching-space .portfolio .activity a:last-child{background:var(--ink);color:var(--paper)}
+body .pubfilter .chip,body .picker :is(.chip,.tg),body main summary,
+body.teaching-space .portfolio .resources button.fold-button{border-color:var(--muted)}
+body main .verdict{border-radius:0;--verdict-bg:#191919;--verdict-ink:white}
+:root{--chart-a:#b52016;--chart-b:#181818}
+:root[data-theme=dark]{--chart-a:#ff897d;--chart-b:#eee}
+body .top nav ul>li>[aria-current],body .house[aria-current]{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+@media print{
+ body .wrap>header.top{display:none}
+ body main .yr,body main details[open].foldable>summary{background:white!important;color:black!important}
+ body .pubs li,body main .credentials{break-inside:avoid}
+}
+
+.profile-links,.interactive-models ul{list-style:none;margin:0;padding:0}
+.profile-links a,.interactive-models a{display:inline-block;padding-block:.22rem}
+.interactive-models{margin-block:1.65rem .75rem}
+.interactive-models h2{margin:0 0 .3rem}
+@media(max-width:710px){
+ .profile-links{display:flex;flex-wrap:wrap;column-gap:1.2rem}
+ .profile-links li:first-child{width:100%}
+ .profile-links a,.interactive-models a{padding-block:.45rem}
+}
