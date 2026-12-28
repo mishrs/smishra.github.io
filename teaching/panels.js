@@ -99,7 +99,7 @@
       const bar = document.createElement('div');
       bar.className = 'panel-head';
       const heading = document.createElement('strong');
-      heading.textContent = kind === 'labs' ? (id.endsWith('4870') ? 'Market Day' : 'Discovery Labs') :
+      heading.textContent = kind === 'labs' ? (id.endsWith('4870') ? 'The Regulars' : 'Discovery Labs') :
         kind === 'principles' ? 'Decision Principles' : toggle.textContent;
       bar.append(heading);
       if (!source) {

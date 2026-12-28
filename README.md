@@ -10,7 +10,7 @@ branch, so a push publishes. See the Decision Principles notes in [library/READM
 | `/` (`index.html`) | home |
 | `research/` | publications, filterable by topic and application |
 | `teaching/` | [MCS*4870](https://sandeepmishra.ca/teaching/#mcs4870) and [MCS*4880](https://sandeepmishra.ca/teaching/#mcs4880), course links and optional simulations by topic |
-| `teaching/market-day/` and `teaching/discovery/` | classroom examples and the two lab directories |
+| `teaching/regulars/` and `teaching/discovery/` | classroom examples and the two lab directories |
 | `library/` | Decision Principles |
 | `consulting/` | Adaptive Ventures Consulting |
 | `lab/` | current and former students |
@@ -62,4 +62,4 @@ Students should be able to open a principle from a class, explore it, and return
 Use the same IBM Plex hierarchy, ink, tinted controls and spacing throughout. Keep pills for stateful filters. Keep slideshow controls visible in their own row except when presenting in fullscreen.
 
 ### Lab directories
-Show the same eight dated panels on the lab page and inside each course's Labs panel. The whole rectangle opens the activity. Keep the adjacent Mini-lecture link independent. Use illustrated scenes for Market Day and a different visual for each Discovery measure. Keep the chat samples out of the panels. Remove the detour through a sample exercise. Keep submission instructions, the schedule and the rubric within reach.
+Show the same eight dated panels on the lab page and inside each course's Labs panel. The whole rectangle opens the activity. Keep the adjacent Mini-lecture link independent. Keep the mini-lecture illustrations for The Regulars and a different visual for each Discovery measure. Each 4870 lab has four private decisions, four short comparisons and one individual AI chat. Matching choices can hide different reasons. Keep the worksheets and chat samples private. Preserve the old /teaching/market-day/ bookmarks. Remove the detour through a sample exercise. Keep submission instructions, the schedule and the rubric within reach.

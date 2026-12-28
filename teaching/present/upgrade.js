@@ -65,6 +65,58 @@ const PresenterUpgrade = (() => {
       .replace(/(href="lab-\d+\.html" target="_blank" rel="noopener" )onclick="event.stopPropagation\(\)"/g,
         `$1onclick="event.stopPropagation();const mode=document.documentElement.dataset.theme;if(document.documentElement.dataset.presenterTheme){event.preventDefault();parent.postMessage({kind:'practice-measure',theme:mode},'*')}else{this.search='?theme='+mode}"`);
   }
+  // Keep the lecture and examples from the instructor's archive. Update the
+  // handoff and embedded exercise in the browser copy only. The activity is the same page students use.
+  const regulars = [
+    ["The Analyst", "Sixth out of eight"],
+    ["The Judge", "The five-star shift"],
+    ["The Forecaster", "A thousand people are interested"],
+    ["The Critic", "Send me the deck"],
+    ["The Strategist", "Just this Saturday"],
+    ["The Generator", "The eight-minute gap"],
+    ["The Integrator", "The empty front row"],
+    ["The Director", "The midnight refund"]
+  ];
+  function regularsMini(deck,number,player){
+    const [lecture,name]=regulars[number-1];
+    const encoded=btoa(Array.from(new TextEncoder().encode(player),n=>String.fromCharCode(n)).join(''));
+    return deck
+      .replace('<html ', '<html data-regulars-v1 ')
+      .replace(/atob\("[A-Za-z0-9+/=]+"\)/,()=>`atob("${encoded}")`)
+      .replace(/<title>.*?<\/title>/,`<title>MCS*4870 · The Regulars · Lab ${number} · ${name}</title>`)
+      .replace(/<p class="lec">.*?<\/h1>/,`<p class="lec">The Regulars · Lab ${number}</p><h1 class="ttl">${lecture}</h1>`)
+      .replace(/<a hidden id="openrisk".*?<\/a>/,`<a hidden id="openrisk" href="#play" onclick="event.preventDefault();event.stopPropagation();parent.postMessage({kind:'market',theme:document.documentElement.dataset.theme},'*')">Open Lab ${number} ↗</a>`)
+      .replace(/<p class="bridge" hidden>.*?<\/p>/,`<p class="bridge" hidden>${name}</p>`)
+      .replace(/<p class="handoff" hidden>.*?<\/p>/,'<p class="handoff" hidden>Choose privately · Compare after each decision · AI after all four</p>');
+  }
+
+  // Store the current student page in the same offline slot the viewer already reads.
+  // No information from the uploaded lecture archive leaves the browser.
+  async function updateRegulars(zip){
+    if(typeof window==='undefined')return false;
+    const jobs=Object.values(zip.files).map(async item=>{
+      const match=item.name.match(/^Teaching decks\/4870\/Mini-lectures\/4870-.*lab-([1-8])\.html$/i);
+      if(!match)return false;
+      const number=Number(match[1]),html=await item.async('string');
+      if(html.includes('data-regulars-v1')||!html.includes('id="openrisk"'))return false;
+      const path='/teaching/labs/4870-lab-'+number+'-task.html?v=regulars1';
+      let mini;
+      try{
+        const response=await fetch(path,{signal:AbortSignal.timeout(8000)});
+        if(!response.ok)throw Error('Cannot load lab '+number);
+        const player=await response.text();
+        if(!player.includes('<title>'+regulars[number-1][1]+' · The Regulars'))throw Error('Unexpected lab page');
+        mini=regularsMini(html,number,player);
+      }catch{
+        // A network interruption must never block the lecture. Retry on next open.
+        const note='<html lang="en"><head><title>Lab · The Regulars · MCS*4870</title></head><body><h1>Lab '+number+'</h1><p>Open your downloaded weekly lab, or reconnect and reopen your slides.</p></body></html>';
+        mini=regularsMini(html,number,note).replace('data-regulars-v1 ','');
+      }
+      zip.file(item.name,mini,{date:item.date,createFolders:false});
+      return true;
+    });
+    return (await Promise.all(jobs)).some(Boolean);
+  }
   async function upgrade(zip,loadCSS){
     let css,changed=false;
     for(const item of Object.values(zip.files)){
@@ -78,8 +130,16 @@ const PresenterUpgrade = (() => {
         changed=true;
       }
     }
-    return changed;
+    return await updateRegulars(zip)||changed;
   }
   return {upgrade,patch,market,styleMarket};
 })();
 if(typeof module!=='undefined')module.exports=PresenterUpgrade;
+
+// Give the sandboxed activity its current accessible name.
+if(typeof document!=='undefined'){
+  const stage=document.getElementById('stage');
+  if(stage)stage.addEventListener('load',e=>{
+    if(e.target.tagName==='IFRAME'&&e.target.srcdoc.includes(' · The Regulars · MCS*4870</title>'))e.target.title='The Regulars';
+  },true);
+}
