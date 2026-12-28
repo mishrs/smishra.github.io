@@ -174,22 +174,34 @@ main .split article{width:100%}
 #studio{max-width:800px}
 #projects{max-width:790px}
 
-main #collective{max-width:780px}
-#collective .copy{max-width:none;font-size:clamp(22px,min(2.3vw,3.9svh),34px);line-height:1.27;letter-spacing:-.035em;text-wrap:balance}
-.players{list-style:none;padding:0;margin:clamp(24px,5svh,60px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:5%}
-.players li,.players a{display:flex;align-items:center;width:fit-content;max-width:100%;position:relative}
-.players li{font-size:clamp(17px,1.45vw,22px);min-height:clamp(34px,5svh,54px);line-height:1.25;color:var(--paper)}
-.players a{min-height:inherit;color:var(--paper);text-decoration:underline;text-decoration-color:#69667e;text-decoration-thickness:1px;text-underline-offset:.23em}
-.players a:is(:focus-visible,:hover){color:var(--saffron);text-decoration-color:currentColor}
-.players svg{position:absolute;right:calc(100% + 10px);width:1.55em;height:1.55em;opacity:0;pointer-events:none}
-@media(hover:hover) and (min-width:901px){
- .players li:is(:hover,:focus-within) svg{opacity:1}
+
+main #collective{width:min(100%,1040px)}
+#collective article{display:grid;grid-template-columns:38% 55%;gap:7%;align-items:center}
+#collective .copy{font-size:clamp(17px,1.4vw,22px);line-height:1.48;max-width:none}
+#collective .copy strong{display:block;margin-bottom:.48em;font-size:clamp(32px,min(3.4vw,5.7svh),52px);line-height:1.08;letter-spacing:-.046em;font-weight:500;text-wrap:balance}
+.players{--space:clamp(7px,1svh,12px);--radius:13px;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:var(--space) 12px}
+.players li{background:#17142c;border-radius:var(--radius);display:flex;align-items:stretch;min-height:clamp(45px,7.35svh,78px);font-size:clamp(15px,1.31vw,20px);line-height:1.15}
+.players li:not(:has(a)),.players a{display:flex;align-items:center;gap:clamp(10px,1.1vw,18px);padding:4px clamp(12px,1.3vw,22px)}
+.players a{width:100%;border-radius:inherit}
+.players a>span{text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#706a82;text-decoration-thickness:1px}
+.players a:is(:hover,:focus-visible){color:var(--saffron);background:#211d39}
+.players a:is(:hover,:focus-visible)>span{text-decoration-color:currentColor}
+.players svg{flex:none;width:clamp(28px,min(3vw,5svh),48px);height:auto;aspect-ratio:1}
+@media(max-width:960px){
+ #collective article{grid-template-columns:34% 62%;gap:4%}
+ .players li:not(:has(a)),.players a{padding-inline:10px;gap:8px}
+ .players li{font-size:14px}
 }
 @media(max-width:760px){
- #collective .copy{font-size:clamp(19px,5.5vw,25px);line-height:1.32}
- .players li{font-size:clamp(13px,3.85vw,18px);min-height:44px}
- .players{margin-top:24px;column-gap:3%}
+ #collective article{display:block}
+ #collective .copy{font-size:17px}
+ #collective .copy strong{font-size:clamp(25px,6.9vw,34px)}
+ .players{margin-top:24px;gap:7px;--radius:11px}
+ .players li{min-height:56px;font-size:clamp(13px,3.65vw,16px)}
+ .players svg{width:clamp(24px,7.4vw,34px)}
 }
+@media(max-width:480px){.players span span{display:block}}
+@media(max-width:355px){.players li:not(:has(a)),.players a{padding-inline:6px;gap:6px}}
 @media(max-width:760px){
  #picker{grid-template-columns:repeat(5,minmax(0,1fr));max-width:510px}
  #picker button{height:52px}
@@ -197,6 +209,12 @@ main #collective{max-width:780px}
  main #collective{margin-block:0}
 }
 #figure[data-study="Flux"] path,#figure[data-study="Tide"] path{vector-effect:non-scaling-stroke;stroke-width:1.35}
+#collective .players{row-gap:0}
+.players li{border-radius:0;min-height:clamp(48px,8svh,84px)}
+.players li:nth-child(7n+1){border-radius:var(--radius) var(--radius) 0 0;padding-top:var(--space)}
+.players li:nth-child(7n){border-radius:0 0 var(--radius) var(--radius);padding-bottom:var(--space)}
+.players a{border-radius:8px}
+@media(max-width:760px){.players li{min-height:56px}}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style></head>
 <body>
@@ -215,7 +233,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <section class="split" id="collective" hidden>
 
 <article><h1 class="sr-only">Collective</h1>
-<p class="copy">I like to play music with people in corporeal life. I play drums. Other people play instruments with notes (I call them note wielders). The Collective is the full group of social allies I play music with.</p>
+<p class="copy"><strong>I like to play music with people in corporeal life.</strong> I play drums. Other people play instruments with notes (I call them note wielders). The Collective is the full group of social allies I play music with.</p>
 <ul class="players" aria-label="The Collective">
 <li><svg viewBox="0 0 64 64" role="img" aria-label="sampler" fill="none" stroke="var(--paper)" stroke-width="1.7"><clipPath id="cut0"><circle cx="32" cy="32" r="29"/></clipPath><g clip-path="url(#cut0)"><path d="M9 9h9v9h-9Z" stroke-width="1.5"/><path d="M21 9h9v9h-9Z" stroke-width="1.5"/><path d="M33 9h9v9h-9Z" stroke-width="1.5"/><path d="M45 9h9v9h-9Z" stroke-width="1.5" stroke="var(--saffron)"/><path d="M9 21h9v9h-9Z" stroke-width="1.5"/><path d="M21 21h9v9h-9Z" stroke-width="1.5"/><path d="M33 21h9v9h-9Z" stroke-width="1.5" stroke="var(--saffron)"/><path d="M45 21h9v9h-9Z" stroke-width="1.5"/><path d="M9 33h9v9h-9Z" stroke-width="1.5"/><path d="M21 33h9v9h-9Z" stroke-width="1.5" stroke="var(--saffron)"/><path d="M33 33h9v9h-9Z" stroke-width="1.5"/><path d="M45 33h9v9h-9Z" stroke-width="1.5"/><path d="M9 45h9v9h-9Z" stroke-width="1.5" stroke="var(--saffron)"/><path d="M21 45h9v9h-9Z" stroke-width="1.5"/><path d="M33 45h9v9h-9Z" stroke-width="1.5"/><path d="M45 45h9v9h-9Z" stroke-width="1.5"/></g></svg><span>Aaron <span>Barth</span></span></li>
 <li><a href="https://adammaxwellsparks.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 64 64" role="img" aria-label="trumpet" fill="none" stroke="var(--paper)" stroke-width="1.7"><clipPath id="cut1"><circle cx="32" cy="32" r="29"/></clipPath><g clip-path="url(#cut1)"><path d="M11 12h10m-5 0v10m-5 0h10v29h-10z" stroke-width="1.8"/><path d="M11 27h10" stroke-width="2"/><path d="M27 12h10m-5 0v10m-5 0h10v29h-10z" stroke-width="1.8"/><path d="M27 27h10" stroke-width="2" stroke="var(--saffron)"/><path d="M43 12h10m-5 0v10m-5 0h10v29h-10z" stroke-width="1.8"/><path d="M43 27h10" stroke-width="2"/><path d="M4 39h56M4 44h56" stroke-width="1.2" stroke="var(--saffron)"/></g></svg><span>Adam <span>Sparks</span></span></a></li>
