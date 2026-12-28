@@ -73,6 +73,24 @@
     } else bulb.remove();
   }
   const bar = scope.querySelector('.top');
+  const logo = bar?.querySelector('.house');
+  if (logo) {
+    const home = document.createElement('a');
+    home.href='/';
+    home.textContent='Home';
+    home.style.cssText='margin-right:auto;color:var(--muted);text-decoration:none;padding:.65em 0';
+    const narrow=matchMedia('(max-width:650px)');
+    const fit=()=>{home.style.display=narrow.matches?'none':'block'};
+    fit();
+    narrow.addEventListener('change',fit);
+    bar.prepend(home);
+    logo.href='/teaching/present/';
+    logo.title='Present lectures';
+    logo.setAttribute('aria-label',logo.title);
+    logo.removeAttribute('target');
+    logo.style.marginRight='0';
+    bar.append(logo);
+  }
   if (bar && window.ResizeObserver) {
     const measure = () => document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
     new ResizeObserver(measure).observe(bar);
@@ -88,6 +106,7 @@
   list.querySelectorAll('li:nth-child(n+3) a').forEach(link => {
     more.querySelector('.sub>div').append(link.cloneNode(true));
   });
+  more.querySelector('.sub>div').insertAdjacentHTML('afterbegin','<a href="/">Home</a>');
   if (more.querySelector('[aria-current]')) more.firstChild.setAttribute('aria-current','true');
   list.append(more);
   list.classList.add('enhanced');

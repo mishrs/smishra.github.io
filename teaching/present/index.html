@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Present lectures · Sandeep Mishra</title>
+<link rel="icon" href="/brand/favicon-32.png">
+<link rel="stylesheet" href="/style.css?v=appbar-3">
+<link rel="stylesheet" href="present.css">
+<body>
+<header><a href="/"><img width="36" height="36" src="/brand/Groove-C.svg" alt="Home"></a>
+<button id="back" hidden>All lectures</button>
+<div id="tabs" hidden><button aria-pressed="true">4870</button><button aria-pressed="false">4880</button></div>
+<strong id="title">Winter 2027</strong><button id="end" hidden>End session</button></header>
+<main>
+<section id="login">
+<h1>Present lectures</h1>
+<p>Open your Winter 2027 lectures and mini-lectures for MCS*4870 and MCS*4880.</p>
+<button id="connect" disabled>Sign in with Google</button>
+<p id="status" role="status">Connecting to Google…</p>
+<p class="hint">The first time, select <b>Teaching-decks.zip</b> in Google Drive. Your slides stay in this tab. On a shared computer, use a private window and close it after class. End session clears the slides but leaves Google signed in.</p>
+<label for="local">Open a downloaded copy</label><input id="local" type="file" accept=".zip">
+</section>
+<section id="library" hidden><h1 id="course"></h1><div id="list"></div></section>
+</main>
+<div id="stage" hidden></div>
+<script src="jszip.min.js"></script>
+<script src="present.js"></script>
+</body></html>

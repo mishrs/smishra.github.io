@@ -1,0 +1,23 @@
+[hidden]{display:none!important}
+body{margin:0;font:1rem/1.48 var(--sans);background:var(--paper);color:var(--ink)}
+header,header div,header a{display:flex;align-items:center;gap:8px}
+header{height:60px;box-sizing:border-box;padding:0 3vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+header a{margin-right:10px}header strong{color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,label{font:inherit;color:var(--petrol);cursor:pointer;font-weight:500}
+button{background:transparent;border:0;padding:8px 14px;border-radius:9px}
+button:hover{background:#105d6610}button:disabled{opacity:.55;cursor:wait}
+#connect,[aria-pressed=true]{background:var(--petrol);color:white}
+#connect{padding:12px 22px;margin:1rem 0 0}#end{margin-left:auto;color:var(--wine)}
+header button{white-space:nowrap}header div{gap:0}
+main{max-width:850px;margin:0 auto;padding:0 5vw 3rem;box-sizing:content-box}
+#login{max-width:520px;margin:12vh auto 0}
+h1{font:600 clamp(2rem,5vw,3rem)/1.12 var(--serif);color:var(--wine);margin:5vh 0 1.4rem}
+p{font:1.12rem/1.5 var(--sans)}.hint,#status,label{font-size:.95rem}#status{color:var(--petrol)}.hint{border-top:1px solid var(--line);padding-top:20px;color:var(--muted)}
+label{text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}
+input{width:1px;opacity:0;position:absolute}label:has(+ input:focus-visible){outline:2px solid}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-top:1px solid var(--line);padding:4px 0}
+.row button{display:flex;text-align:left;gap:14px;align-items:baseline;padding:10px;font-size:1.13rem}
+.row span{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.row button+button{color:var(--wine)}
+#stage{position:fixed;inset:60px 0 0}iframe{width:100%;height:100%;border:0}body:has(#stage:not([hidden])) main{display:none}
+@media(max-width:620px){.row{grid-template-columns:1fr;gap:0}.row button{padding:6px}header strong{display:none}header{gap:4px}header button{padding:8px}header a{margin:0}#login{margin-top:7vh}}
