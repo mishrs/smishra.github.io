@@ -251,3 +251,82 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  @media(min-width:961px){body #math {max-height:calc(100dvh - var(--bar-height,60px) - 24px)}}
  body .top nav .sub>div {max-height:calc(100dvh - var(--bar-height,60px) - 8px);overflow:auto}
 }
+
+/* Deep Warm. The same pigment follows each section through the menu and footer. */
+@media screen {
+  .top nav li:has(>a[href="/research/"]),body:has(#pubfilter){--section:var(--indigo)}
+  .top nav .teaching-menu,body.teaching-space{--section:var(--ultramarine)}
+  .top nav li:has(>a[href="/consulting/"]),body:has(#consulting-h){--section:var(--rust)}
+  .top nav li:has(>a[href="/lab/"]),body:has(#lab-h){--section:var(--malachite)}
+  .top nav li:has(>a[href="/personal/"]),body:has(#personal-h){--section:var(--wine)}
+  body:has(.top[data-course="principles"]){--section:var(--olive)}
+  .top nav ul>li:not(.more)>:is(a,button):is(:hover,[aria-expanded=true]):not([aria-current]){
+    background:color-mix(in srgb,var(--section,var(--ultramarine)) 12%,var(--paper))
+  }
+  .top nav ul>li:not(.more)>[aria-current]{--sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)}
+  :root[data-theme="dark"] .top nav ul>li:not(.more)>:is(a,button):is(:hover,[aria-expanded=true]):not([aria-current]){
+    background:color-mix(in srgb,var(--section,var(--ultramarine)) 55%,var(--paper))
+  }
+  .top nav .sub a[data-course="4870"],#mcs4870,body:has(.top[data-course="4870"]),.home-courses article:first-child{--section:var(--rust)}
+  .top nav .sub a[data-course="4880"],#mcs4880,body:has(.top[data-course="4880"]),.home-courses article:nth-child(2){--section:var(--petrol)}
+  .top nav .sub a[data-course="principles"]{--section:var(--olive)}
+  .top nav .sub a[data-course]{box-shadow:inset 3px 0 var(--section);padding-left:.9rem}
+  .top nav .sub a[data-course]+a[data-course]{margin-top:3px}
+  .wrap>footer{
+    --arch:var(--section,var(--ultramarine));
+    --small-arch:var(--malachite);
+    --ring:var(--rust);
+    position:relative;margin-top:64px;
+  }
+  body:has(#lab-h) .wrap>footer,body:has(#mcs4870) .wrap>footer{--small-arch:var(--indigo)}
+  body:has(.top[data-course="4870"],#consulting-h) .wrap>footer{--ring:var(--indigo)}
+  body:has(#personal-h,.top[data-course="4880"]) .wrap>footer{--small-arch:var(--olive)}
+  .wrap>footer::before{
+    content:"";position:absolute;pointer-events:none;right:0;bottom:100%;width:148px;height:48px;
+    background:
+      radial-gradient(circle at 111px 9px,var(--saffron) 5px,transparent 5.7px),
+      radial-gradient(circle at 75px 48px,var(--ring) 18px,var(--paper) 18.6px 21px,var(--arch) 21.6px 37px,transparent 37.7px),
+      radial-gradient(circle at 126px 48px,var(--small-arch) 21px,transparent 21.7px),
+      radial-gradient(circle at 26px 48px,var(--saffron) 11px,var(--paper) 11.6px 14px,var(--small-arch) 14.6px 25px,transparent 25.7px)
+  }
+  body.teaching-space .wrap>footer.sitefoot{margin-top:64px}
+  :is(.pubs,.fold-list,.picker,.method,.clients,.expert,#projects) h2{border-bottom-color:var(--section)}
+  .pubfilter [data-row="t"],.picker .chips{--sel-bg:var(--indigo);--sel-ink:var(--porcelain)}
+  .pubfilter [data-row="a"]{--sel-bg:var(--petrol);--sel-ink:var(--porcelain)}
+  .pubfilter [data-row="t"]{--section:var(--indigo)}
+  .pubfilter [data-row="a"]{--section:var(--petrol)}
+  .pubfilter .chiprow .rowname{font-weight:600}
+  .pubfilter .chiprow .chip:not(.on):hover,.picker .chip[aria-pressed=false]:hover{
+    background:color-mix(in srgb,var(--section) 10%,var(--card));border-color:var(--section)
+  }
+  #projects .project-group:nth-of-type(1),.fold-list [aria-labelledby="phd-h"]{--section:var(--indigo)}
+  #projects .project-group:nth-of-type(2),.fold-list [aria-labelledby="masters-h"]{--section:var(--olive)}
+  #projects .project-group:nth-of-type(3),.fold-list [aria-labelledby="honours-h"]{--section:var(--rust)}
+  :is(.project-group,.fold-list .project,.pubfilter,.clients,.course-info) .foldable,
+  details.project-group,.portfolio .course-info details,.portfolio .course-info button.fold-button{
+    --sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)
+  }
+  :is(#projects,.fold-list,.clients,.pubfilter,.portfolio) details:not([open])>summary{
+    background:color-mix(in srgb,var(--section,var(--ultramarine)) 7%,var(--paper))
+  }
+  :root:not([data-theme=dark]) :is(.pubfilter .chiprow .rowname,.portfolio .course-info h2 span,.portfolio .eyeline,.home-courses .course-link){color:var(--section)}
+  .fold-list [aria-labelledby="trainee-h"]{--section:var(--petrol)}
+  .fold-list [aria-labelledby="ug-h"]{--section:var(--ultramarine)}
+  .home-courses article,.portfolio .course-info .resources{
+    --soft:color-mix(in srgb,var(--section) 6%,var(--paper));
+    --edge:color-mix(in srgb,var(--section) 22%,var(--paper))
+  }
+  :root:not([data-theme=dark]) .home-courses .lab-link{color:var(--section)}
+  .top nav .more>button[aria-current]{--sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)}
+  body:has(.teaching.single-course #mcs4870:not([hidden])) .sitefoot{--section:var(--rust);--ring:var(--ultramarine)}
+  body:has(.teaching.single-course #mcs4880:not([hidden])) .sitefoot{--section:var(--petrol)}
+  .portfolio .entry .description small{display:inline-block;padding-inline-start:.6rem;border-inline-start:4px solid var(--lab-tone)}
+  .portfolio .entry:nth-of-type(8n+1){--lab-tone:var(--saffron)}
+  .portfolio .entry:nth-of-type(8n+2){--lab-tone:var(--wine)}
+  .portfolio .entry:nth-of-type(8n+3){--lab-tone:var(--rust)}
+  .portfolio .entry:nth-of-type(8n+4){--lab-tone:var(--olive)}
+  .portfolio .entry:nth-of-type(8n+5){--lab-tone:var(--malachite)}
+  .portfolio .entry:nth-of-type(8n+6){--lab-tone:var(--petrol)}
+  .portfolio .entry:nth-of-type(8n+7){--lab-tone:var(--ultramarine)}
+  .portfolio .entry:nth-of-type(8n){--lab-tone:var(--indigo)}
+}
