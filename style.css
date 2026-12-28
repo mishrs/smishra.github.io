@@ -450,7 +450,10 @@ body .fold-list .foldable+details{margin-top:1rem}
 }
 
 .top a.house{width:auto;color:var(--ink);font:inherit;text-decoration:none}
-.top a.house:hover{text-decoration:underline}
+header.top a.house,header.top a.house:hover{
+  width:44px;padding:0!important;text-decoration:none
+}
+header.top a.house svg{display:block;width:18px;height:18px;flex:none}
 
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0}
 
@@ -490,7 +493,7 @@ body .fold-list .foldable+details{margin-top:1rem}
     color:var(--ink);background:none;box-shadow:none!important;
     border-radius:var(--control-radius);text-decoration:none
   }
-  header.top>a.house {padding-inline:.85em;margin-right:auto}
+  header.top>a.house {margin-right:auto}
   header.top nav .sub>div {
     background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));
     border-radius:15px;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
@@ -506,11 +509,11 @@ body .fold-list .foldable+details{margin-top:1rem}
   @media(max-width:940px) {
     header.top {gap:.25rem}
     header.top nav ul {gap:.2rem}
-    header.top nav ul>li>:is(a,button),header.top>a.house {padding-inline:.58em}
+    header.top nav ul>li>:is(a,button) {padding-inline:.58em}
   }
   @media(max-width:710px) {
     header.top {gap:0}
     header.top nav ul.enhanced {gap:2px;flex-wrap:nowrap}
-    header.top nav ul.enhanced>li>:is(a,button),header.top>a.house {padding-inline:.45em}
+    header.top nav ul.enhanced>li>:is(a,button) {padding-inline:.45em}
   }
 }

@@ -30,16 +30,14 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-5">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-6">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
     .top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
     <div class="wrap"><header class="top" data-course="${course}">
-    <a class="house" href="/" aria-label="Home" title="Home">
-      Home
-    </a>
+    <a class="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 8 9 2l7 6v8h-5v-5H7v5H2Z"/></svg></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
