@@ -1,6 +1,6 @@
 # sandeepmishra.ca
 
-Static site: plain HTML, one stylesheet, one small script. No build step. GitHub Pages serves the `master`
+Static site: plain HTML with shared styles and navigation. No build step. GitHub Pages serves the `master`
 branch, so a push publishes. See the Decision Principles notes in [library/README.md](library/README.md).
 
 ## Pages
@@ -24,10 +24,10 @@ Songbook uses the shared theme and the existing sheet. Bump the shell version in
 ## Shared parts
 
 - `style.css`: colours (as role variables, light and dark), fonts and common layout. Pages link it as
-  `/style.css?v=fold-1`; raise the number in every page when a change must bypass browser caches.
-- `theme.js`: the light-bulb toggle and the compact More menu. Each page's `<head>` sets the saved theme first, so colours never flash.
+  `/style.css?v=nav-7`; raise the number in every page when a change must bypass browser caches.
+- `theme.js`: the round theme switch and the compact More menu. Each page's `<head>` sets the saved theme first, so colours never flash.
 - `fonts/`: IBM Plex, self-hosted.
-- **The header is copied into every page.** A change to the navigation goes into all of them;
+- **Shared header.** Keep the same HTML in the public pages and classroom header in `theme.js`. Run `python3 tools/check_navigation.py` after edits. On each main page,
   `aria-current="page"` marks the page you are on.
 
 ## Common changes
@@ -47,14 +47,14 @@ opening files directly will not load the styles).
 
 ## In-page resources
 
-Use a rounded control with a chevron when details open in place. Keep the parent visible and mark the active control in saffron. Use an ordinary link for a different page. Use native details for static sections. The teaching panels reuse the live schedule, topic list, lab directory and rubric. Keep those URLs and their plain links for printing, sharing and script-free access.
+Use rounded controls without dropdown arrows when details open in place. Keep the parent visible. Use an ordinary link for a different page. Use native details for static sections. The teaching panels reuse the live schedule, topic list, lab directory and rubric. Keep those URLs and their plain links for printing, sharing and script-free access.
 
 Decision Principles is the public name at /library/. A principle is the idea, a model is how a visitor explores it, and a lab is a class activity. Preserve existing model IDs and hash links.
 
 ### Navigation and controls
-Teaching links directly to the overview. Keep course links there. Give all navigation labels the same weight and distinguish the current page with colour. The record opens Home. Lectures run from downloaded files. Omit secondary navigation rows and breadcrumbs. The Teaching home at /teaching/ introduces the instructor, both courses and three interactive examples. The schedules, rubrics and handouts belong inside each class. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the logo, links and bulb on one centre line, including the compact More menu on phones.
+Teaching links directly to the overview. Keep course links there. Give all navigation labels the same weight and distinguish the current page with colour. The shared stylesheet draws the Home icon. Keep the accessible name on the link and omit the tooltip. Lectures run from downloaded files. Omit secondary navigation rows and breadcrumbs. The Teaching home at /teaching/ introduces the instructor, both courses and three interactive examples. The schedules, rubrics and handouts belong inside each class. Pair the Mini-lecture button with Play or Measure in each lab and its inline preview. Keep #mcs4870 and #mcs4880 working. Check the house, links and theme switch on one centre line, including the compact More menu on phones.
 
-Use soft rectangles for navigation, actions and expandable sections. Reserve pills for selectors that toggle a state, including Decision Principles filters. Keep the header words plain until active or hovered. Keep the homepage instructor shortcut and the home link on inner pages.
+Use soft rectangles for navigation, actions and expandable sections. Keep the active navigation item red and the filters compact. Keep the header words plain until active or hovered. Use the same header on every page, including the homepage.
 
 ### Teaching and Decision Principles
 Students should be able to open a principle from a class, explore it, and return to the same open resource. Both URLs use the same header and navigation code. Keep /library/ and its existing #/p/ links shareable. Load individual models on demand. Check each catalog ID against the simulation filename before publishing. The streaks model has a shorter filename. Verify Back, reload, theme, filters and ordinary clicks from both entry points.

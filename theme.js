@@ -1,4 +1,4 @@
-// Light/dark toggle: the bulb in the header. Lit bulb (aria-pressed="true") = light theme.
+// Light/dark toggle: the circular control. Pressed (aria-pressed="true") = light theme.
 // The theme is first set by the inline script in each page's <head> (saved choice, else light),
 // so the page never flashes the wrong colours. Printing always uses the light theme.
 (function () {
@@ -30,29 +30,27 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-6">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=nav-7">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
     .top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
     <div class="wrap"><header class="top" data-course="${course}">
-    <a class="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 8 9 2l7 6v8h-5v-5H7v5H2Z"/></svg></a>
+    <a class="house" href="/" aria-label="Home"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/research/">Research</a></li>
-        <li class="teaching-menu"><a href="/teaching/" aria-current="page">Teaching</a></li>
+        <li class="teaching-menu"><a href="/teaching/" aria-current="true">Teaching</a></li>
         <li><a href="/consulting/">Consulting</a></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
-        </ul>
+      </ul>
     </nav>
-    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
-      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
-    </button>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme"></button>
   </header></div>`;
     const toggle = document.querySelector('button[data-do="mode"]');
-    const bulb = scope.querySelector('.theme');
+    const themeButton = scope.querySelector('.theme');
     // Only the online classroom shell supplies these screen colours.
     const root=document.documentElement;
     root.dataset.classView=toggle?'market':document.getElementById('page')?'measure':'rubric';
@@ -66,21 +64,21 @@
       const sync = () => {
         const dark = document.documentElement.classList.contains('dark');
         root.dataset.theme=host.dataset.theme=dark?'dark':'light';
-        bulb.setAttribute('aria-pressed',String(!dark));
+        themeButton.setAttribute('aria-pressed',String(!dark));
       };
       sync();
       new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-      bulb.onclick = () => toggle.click();
-      bulb.addEventListener('click',()=>{
+      themeButton.onclick = () => toggle.click();
+      themeButton.addEventListener('click',()=>{
         try{localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light')}catch{}
       });
     } else {
       const switchTo=dark=>{
         root.dataset.theme=host.dataset.theme=dark?'dark':'light';
-        bulb.setAttribute('aria-pressed',String(!dark));
+        themeButton.setAttribute('aria-pressed',String(!dark));
       };
       switchTo(preferred?preferred==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
-      bulb.onclick=()=>{
+      themeButton.onclick=()=>{
         switchTo(root.dataset.theme!=='dark');
         try{localStorage.setItem('theme',root.dataset.theme)}catch{}
       };
@@ -92,16 +90,8 @@
     new ResizeObserver(measure).observe(bar);
     measure();
   }
-  const list = scope.querySelector('.top nav ul');
+  const list = bar?.querySelector('nav ul');
   if (!list) return;
-  // The six direct links remain available if scripts are disabled.
-  if (bar.hasAttribute('data-direct')) {
-    const home = list.querySelector('a.house');
-    const item = home.parentElement;
-    bar.prepend(home);
-    item.remove();
-    bar.removeAttribute('data-direct');
-  }
   const more = document.createElement('li');
   more.className = 'menu more';
   more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
@@ -139,7 +129,7 @@
   }
   const menus = [more,teaching].filter(Boolean);
   for (const menu of menus) {
-    const trigger = menu.firstElementChild, panel = menu.querySelector('.sub');
+    const trigger = menu.querySelector(':scope > :is(a,button)'), panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);
     trigger.setAttribute('aria-expanded','false');
     let pinned = false;

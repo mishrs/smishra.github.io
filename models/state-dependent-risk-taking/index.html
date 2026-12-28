@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <meta name="description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=menu-6">
+<link rel="stylesheet" href="/style.css?v=nav-7">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
@@ -34,7 +34,7 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:1;color:var(--mid);
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>:root[data-theme="dark"]{--wine:#EEA1BF;--rust:#FFA584;--olive:#D3D589;--malachite:#99D4AB;--petrol:#86D3D9;--ultramarine:#AEC5F2;--indigo:#C5B6EF}</style>
-<link rel="stylesheet" href="/direct.css?v=2">
+<link rel="stylesheet" href="/direct.css?v=nav-7">
 </head>
 <body>
 <style>
@@ -50,10 +50,10 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
 .cite{font-size:15px;color:var(--mid);margin-top:14px;padding-top:10px;border-top:1px solid var(--light);display:inline-block;min-width:min(520px,100%)}
 </style>
 <div class="sitehead">
-  <header class="top" data-direct>
+  <header class="top">
+    <a class="house" href="/" aria-label="Home"></a>
     <nav aria-label="Main">
       <ul>
-        <li><a class="house" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 8 9 2l7 6v8h-5v-5H7v5H2Z"/></svg></a></li>
         <li><a href="/research/" aria-current="true">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/">Teaching</a></li>
         <li><a href="/consulting/">Consulting</a></li>
@@ -61,9 +61,7 @@ h1 span{display:block;font:italic 19px/1.35 'IBM Plex Serif',serif;color:var(--m
         <li><a href="/personal/">Personal</a></li>
       </ul>
     </nav>
-    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme" title="Lights on or off">
-      <svg viewBox="0 0 15 21" aria-hidden="true"><path class="glass" d="M7.5 1.2a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v1.3h4.4v-1.3c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 7.5 1.2Z"/><path d="M5.4 17.3h4.2M6 19.6h3"/></svg>
-    </button>
+    <button class="theme" type="button" aria-pressed="true" aria-label="Light theme"></button>
   </header>
 </div>
 <section class="model-intro" aria-labelledby="model-heading">
@@ -133,7 +131,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .blk .note{font-size:15px;color:var(--mid);margin:2px 0 0}
 .katex{font-size:1.04em}
 </style>
-<aside class="card" id="math" aria-label="the model's equations">
+<aside class="card" id="math" tabindex="0" aria-label="the model's equations">
   <h2>The model, with the current values</h2>
   <div class="blk" data-l="1"><h3>State x sets four quantities (linear effects, §1d)</h3><div class="eq" id="m-lin"></div><p class="note" id="m-clamp"></p></div>
   <div class="blk" data-l="2"><h3>Payoff for taking the risk (1.1) and for avoiding it (1.2)</h3><div class="eq" id="m-w"></div></div>
@@ -468,7 +466,7 @@ $('#next').onclick = () => { stop(); go(beat + 1); };
 let resumeAt=0;
 $('#explore').onclick=()=>{stop();if(explore) go(resumeAt);else{resumeAt=beat;go(BEATS.length-1)}};
 $('#play').onclick = play;
-document.addEventListener('keydown', e => { if (['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+document.addEventListener('keydown', e => { if (e.target.closest("input, select, #math, .top")) return;
   if (e.key === 'ArrowRight') { stop(); go(beat + 1); } else if (e.key === 'ArrowLeft') { stop(); go(beat - 1); } });
 if (document.fonts) document.fonts.ready.then(() => drawChart());
 window.__sr = {go, get st() { return st; }, problems};
@@ -476,6 +474,6 @@ document.addEventListener('themechange', () => { readCol(); draw(); });
 go(0);
 }
 </script>
-<script src="/theme.js?v=menu-6"></script>
+<script src="/theme.js?v=nav-7"></script>
 </body>
 </html>
