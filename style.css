@@ -65,6 +65,9 @@ body .portfolio button[aria-pressed]{border-radius:999px}
 .top nav .sub a{justify-content:start;min-height:44px;white-space:normal}
 .top nav .sub a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--sel-bg) 23%,var(--card));font-weight:600}
 .top nav button[aria-expanded=true]+.sub,.top nav .menu:is(:hover,:focus-within)>a+.sub{display:block}
+.top nav .teaching-menu>a{padding-right:.32em}
+.top nav .teaching-menu>button{min-width:30px;padding:0;height:44px}
+.top nav .teaching-menu>button[aria-expanded=true] svg{transform:rotate(180deg)}
 .top nav ul>li.more{display:none}
 .top .house,.top .theme{width:44px;height:44px;padding:0;flex:none;align-self:center}
 .top .theme svg{display:block}
@@ -86,6 +89,7 @@ body .portfolio button[aria-pressed]{border-radius:999px}
 }
 @media(max-width:400px){
  .top{margin-inline:-.5rem;font-size:.875rem}
+ .top nav .teaching-menu>button{min-width:26px}
  .top nav ul>li>:is(a,button){padding-inline:.36em}
  .top nav ul{gap:0 clamp(0px,calc(10vw - 32px),8px)}
 }
@@ -259,7 +263,22 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   .top nav li:has(>a[href="/consulting/"]),body:has(#consulting-h){--section:var(--rust)}
   .top nav li:has(>a[href="/lab/"]),body:has(#lab-h){--section:var(--malachite)}
   .top nav li:has(>a[href="/personal/"]),body:has(#personal-h){--section:var(--wine)}
-  body:has(.top[data-course="principles"]){--section:var(--olive)}
+  body:has(.top[data-course="principles"]),.top[data-course="principles"] .teaching-menu{--section:var(--olive)}
+  .top[data-course="4870"] .teaching-menu{--section:var(--rust)}
+  .top[data-course="4880"] .teaching-menu{--section:var(--petrol)}
+  /* Keep the full pigment on selected controls and lighten its text counterpart on dark paper. */
+  body:has(.top nav [aria-current]):not(.homepage){
+    --accent-text:var(--section,var(--ultramarine));
+    --title:var(--accent-text);--label:var(--accent-text);
+    --link:var(--accent-text);--link-ul:var(--accent-text);--link-hover:var(--ink);
+    --focus:var(--accent-text);--cta-bg:var(--accent-text);--cta-ink:var(--paper);
+    --sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)
+  }
+  :root[data-theme=dark] body:has(.top nav [aria-current]):not(.homepage){
+    --accent-text:color-mix(in srgb,var(--section,var(--ultramarine)) 34%,var(--porcelain))
+  }
+  .top nav .more .sub a[aria-current]{box-shadow:inset 3px 0 var(--section)}
+  .teaching-space .libintro #principle-title a{color:var(--title)}
   .top nav ul>li:not(.more)>:is(a,button):is(:hover,[aria-expanded=true]):not([aria-current]){
     background:color-mix(in srgb,var(--section,var(--ultramarine)) 12%,var(--paper))
   }
@@ -291,17 +310,13 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   }
   body.teaching-space .wrap>footer.sitefoot{margin-top:64px}
   :is(.pubs,.fold-list,.picker,.method,.clients,.expert,#projects) h2{border-bottom-color:var(--section)}
-  .pubfilter [data-row="t"],.picker .chips{--sel-bg:var(--indigo);--sel-ink:var(--porcelain)}
-  .pubfilter [data-row="a"]{--sel-bg:var(--petrol);--sel-ink:var(--porcelain)}
+  .pubfilter [data-row="t"],.picker .chips{--sel-bg:var(--section);--sel-ink:var(--porcelain)}
+
   .pubfilter [data-row="t"]{--section:var(--indigo)}
-  .pubfilter [data-row="a"]{--section:var(--petrol)}
   .pubfilter .chiprow .rowname{font-weight:600}
   .pubfilter .chiprow .chip:not(.on):hover,.picker .chip[aria-pressed=false]:hover{
     background:color-mix(in srgb,var(--section) 10%,var(--card));border-color:var(--section)
   }
-  #projects .project-group:nth-of-type(1),.fold-list [aria-labelledby="phd-h"]{--section:var(--indigo)}
-  #projects .project-group:nth-of-type(2),.fold-list [aria-labelledby="masters-h"]{--section:var(--olive)}
-  #projects .project-group:nth-of-type(3),.fold-list [aria-labelledby="honours-h"]{--section:var(--rust)}
   :is(.project-group,.fold-list .project,.pubfilter,.clients,.course-info) .foldable,
   details.project-group,.portfolio .course-info details,.portfolio .course-info button.fold-button{
     --sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)
@@ -310,8 +325,6 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
     background:color-mix(in srgb,var(--section,var(--ultramarine)) 7%,var(--paper))
   }
   :root:not([data-theme=dark]) :is(.pubfilter .chiprow .rowname,.portfolio .course-info h2 span,.portfolio .eyeline,.home-courses .course-link){color:var(--section)}
-  .fold-list [aria-labelledby="trainee-h"]{--section:var(--petrol)}
-  .fold-list [aria-labelledby="ug-h"]{--section:var(--ultramarine)}
   .home-courses article,.portfolio .course-info .resources{
     --soft:color-mix(in srgb,var(--section) 6%,var(--paper));
     --edge:color-mix(in srgb,var(--section) 22%,var(--paper))

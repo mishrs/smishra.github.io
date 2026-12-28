@@ -30,7 +30,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=appbar-3">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=tabs-1">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
     header.top{padding-block:8px}.top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
@@ -151,16 +151,10 @@
   const link = teaching.firstElementChild;
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = link.textContent;
-  if (link.hasAttribute('aria-current') || teaching.querySelector('.sub [aria-current]')) {
-    button.setAttribute('aria-current','true');
-  }
-  // Keep the original destination available after enhancing the label into a menu.
-  link.replaceWith(button);
-  link.textContent='Teaching home';
-  link.dataset.course='all';
-  link.removeAttribute('aria-current');
-  teaching.querySelector('#teaching-links>div').prepend(link);
+  button.setAttribute('aria-label','Teaching menu');
+  button.innerHTML='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 5 7 9.5 11.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (teaching.querySelector('.sub [aria-current]')) link.setAttribute('aria-current','true');
+  link.after(button);
   for (const menu of [teaching,more]) {
     const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);
@@ -179,6 +173,7 @@
       pinned = false;
       trigger.setAttribute('aria-expanded','false');
     }
+    if (menu===teaching) link.addEventListener('click',close);
     trigger.addEventListener('click', () => {
       if (pinned) return close();
       pinned = true;
@@ -188,7 +183,7 @@
       if (e.pointerType === 'mouse') show();
     });
     menu.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) close();
+      if (e.pointerType === 'mouse' && !panel.contains(scope.activeElement)) close();
     });
     trigger.addEventListener('keydown', e => {
       if (e.key !== 'ArrowDown') return;
