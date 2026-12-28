@@ -42,7 +42,7 @@
       <ul>
         <li><a href="/research/">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/" aria-current="page">Teaching</a></li>
-        <li class="menu"><a href="/consulting/">Consulting</a><div class="sub"><div><a href="/consulting/#simulations">Sales performance</a></div></div></li>
+        <li><a href="/consulting/">Consulting</a></li>
         <li><a href="/lab/">Lab</a></li>
         <li><a href="/personal/">Personal</a></li>
         </ul>
