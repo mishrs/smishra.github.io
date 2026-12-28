@@ -1,9 +1,9 @@
 // Only cache the public viewer here. Course files are explicitly saved and opened by the page.
-const shell='w27-viewer-3';
-const assets=['./','present.js?v=projector1','present.css?v=projector1','jszip.min.js','/style.css?v=deep8','/brand/Groove-C.svg','/brand/favicon-32.png',
+const shell='w27-viewer-4';
+const assets=['./','upgrade.js?v=sync1','present.js?v=sync1','/teaching/classroom.css?v=sync1','present.css?v=projector1','jszip.min.js','/style.css?v=deep8','/brand/Groove-C.svg','/brand/favicon-32.png',
   ...['sans','serif'].flatMap(f=>[400,600].map(w=>'/fonts/ibm-plex-'+f+'-latin-'+w+'-normal.woff2'))]
   .map(p=>new URL(p,self.location).href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(assets.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

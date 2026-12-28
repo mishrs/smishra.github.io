@@ -85,10 +85,21 @@ $('local').onchange=e=>{
   const file=e.target.files[0];e.target.value='';
   if(file)openBook(file);
 };
+const revision='projector-1';
+const storedResponse=file=>new Response(file,{headers:{'X-Deck-Revision':revision}});
+async function upgrade(zip){
+  return PresenterUpgrade.upgrade(zip,async()=>{
+    const r=await fetch('/teaching/classroom.css?v=sync1');
+    if(!r.ok)throw Error();
+    return r.text();
+  });
+}
+const packed=zip=>zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
 async function openBook(file){
   message('Preparing lectures…',true);
   try{
     const zip=await JSZip.loadAsync(file);
+    const changed=await upgrade(zip);
     const groups=[[],[]];
     for(const item of Object.values(zip.files)){
       const parts=item.name.match(/^Teaching decks\/(4870|4880)\/(Lectures|Mini-lectures)\/(.+)\.html$/);
@@ -99,14 +110,14 @@ async function openBook(file){
       const number=Number(match[1]),html=await item.async('string');
       const title=html.match(/<title>([^<]+)<\/title>/i)?.[1].replace(/ · offline practice$/i,'').split(' · ').pop();
       if(!title)throw Error();
-      const exercise=mini&&course==='4880'?await zip.file('Teaching decks/4880/Mini-lectures/lab-'+number+'.html').async('string'):null;
+      const exercise=mini&&course==='4880'?await zip.file('Teaching decks/4880/Mini-lectures/lab-'+number+'.html').async('string'):mini?PresenterUpgrade.market(html):null;
       groups[course==='4870'?0:1][mini?number+9:number]={html,number,mini,exercise,title:title[0].toUpperCase()+title.slice(1)};
     }
     const valid=groups.map(g=>g.length===18&&g.filter(Boolean).length===18);
     if(!valid[selected])throw Error();
     books[selected]=groups[selected];
     if(valid.every(Boolean)){books=groups;files=[]}
-    else files[selected]=file;
+    else files[selected]=changed?await packed(zip):file;
     message('');
 
     $('login').hidden=true;
@@ -141,7 +152,7 @@ $('save').onclick=async()=>{
     await navigator.serviceWorker.register('offline.js');
     await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,20000))]);
     const cache=await caches.open(cacheName);
-    await cache.put(key(selected),new Response(files[selected]));
+    await cache.put(key(selected),storedResponse(files[selected]));
     saved[selected]=true;storage();
     $('notice').textContent='Saved. Bookmark this page for offline access.';
   }catch{$('notice').textContent='Could not save. Check your connection and browser storage.'}
@@ -190,25 +201,24 @@ function present(deck,b){
   const frame=makeFrame(deck.html,deck.title);
   $('stage').replaceChildren(frame);
   window.onmessage=e=>{
-    if(e.source!==frame.contentWindow||e.data!=='practice-measure'||!deck.exercise||frame.hidden)return;
+    const market=selected===0;
+    if(e.source!==frame.contentWindow||e.data?.kind!==(market?'market':'practice-measure')||!deck.exercise||frame.hidden)return;
     frame.hidden=true;
-    $('stage').append(makeFrame(deck.exercise,'Practice measure'));
+    $('stage').append(makeFrame(deck.exercise,market?'Market Day':'Practice measure',e.data.theme,!market));
     $('back').textContent='Return to slides';
   };
 }
-function makeFrame(html,title){
+function makeFrame(html,title,theme=document.documentElement.dataset.theme,practice=false){
   const frame=document.createElement('iframe');
-  frame.setAttribute('sandbox','allow-scripts');
+  // Allow local submit handlers for scoring. CSP still blocks all form destinations.
+  frame.setAttribute('sandbox',practice?'allow-scripts allow-forms':'allow-scripts');
   frame.allowFullscreen=true;
   frame.title=title;
   frame.onload=()=>frame.focus();
   const policy="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
-  const display=document.documentElement.dataset.theme==='dark';
-  // Keep Drive originals untouched. Set the initial theme inside the sandbox.
-  html=html.replace('let darkStart=false;', 'let darkStart='+display+';')
-    .replace('</head>', '<style>@media screen{body.slides .lbar #count{color:var(--ink);font-weight:600;font-size:15px}}</style></head>');
-  frame.srcdoc=html.replace(/href="lab-\d+\.html" target="_blank" rel="noopener" onclick="event.stopPropagation\(\)"/g,
-    `href="#" onclick="event.preventDefault();event.stopPropagation();parent.postMessage('practice-measure', '*')"`).replace(/<head[^>]*>/i,m=>m+'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
+  const display=theme==='dark'?'dark':'light';
+  frame.srcdoc=html.replace(/<html\b/i,'<html data-presenter-theme="'+display+'"')
+    .replace(/<head\b[^>]*>/i,m=>m+'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
   return frame;
 }
 $('back').onclick=()=>{
@@ -230,9 +240,25 @@ $('end').onclick=()=>location.replace(location.pathname);
 window.addEventListener('pagehide',()=>{session=null;books=[];files=[];previous=null;$('stage').replaceChildren();$('list').replaceChildren()});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 chooseCourse(0);
-if(window.caches)Promise.all(names.map((_,i)=>caches.match(key(i),{cacheName}))).then(matches=>{
+async function refreshSaved(){
+  const matches=await Promise.all(names.map((_,i)=>caches.match(key(i),{cacheName})));
   saved=matches.map(Boolean);
+  const pending=matches.flatMap((r,i)=>r&&r.headers.get('X-Deck-Revision')!==revision?[i]:[]);
+  if(pending.length){
+    message('Updating saved lectures…',true);
+    try{
+      const cache=await caches.open(cacheName);
+      for(const i of pending){
+        const file=await matches[i].blob();
+        const zip=await JSZip.loadAsync(file,{checkCRC32:true});
+        const updated=await upgrade(zip)?await packed(zip):file;
+        if(await cache.match(key(i)))await cache.put(key(i),storedResponse(updated));
+      }
+      message('Saved lectures updated.');
+    }catch{message('Could not refresh saved lectures. Open from Drive to replace them.')}
+  }
   $('cached').hidden=$('forget').hidden=!saved[selected];
-}).catch(()=>{});
+}
+if(window.caches)refreshSaved().catch(()=>{});
 if(navigator.onLine)start();
 else window.addEventListener('online',start,{once:true});
