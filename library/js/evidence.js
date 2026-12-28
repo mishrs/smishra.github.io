@@ -1,15 +1,21 @@
 // Draw consequences after commitment. Each pair uses a common scale and a stated unit.
 // The rest of the cases use the player's action and the recorded response, not a score.
 'use strict';
-LIB.evidence = (id,entry,round,sim) => {
+LIB.evidence = (id,entry,round,sim,comparison) => {
   const {h}=LIB, i=entry.index, x=entry.value, r=round, panel=h('div','evidence');
-  function graph(title,rows,selected=i){
+  function graph(title,rows,selected=i,scale=1){
     panel.append(h('strong','',title));
-    const max=Math.max(...rows.map(row=>Math.abs(row[1])),1);
+    const max=Math.max(...rows.map(row=>Math.abs(row[1])),scale);
+    const bars=[];
+    // A graph may be shown alone first, then alongside its counterpart.
+    // Use a shared denominator only for like quantities in the final pair.
+    if(comparison)comparison.push({max,paint:limit=>{
+      for(const [bar,n] of bars)bar.style.width=Math.abs(n)/limit*100+'%';
+    }});
     for(const [k,[label,n]] of rows.entries()){
       const line=h('div','evidenceline'+(k===selected?' picked':''));
       const track=h('div','gauge'),bar=h('div','');
-      bar.style.width=Math.abs(n)/max*100+'%';track.append(bar);
+      bars.push([bar,n]);bar.style.width=Math.abs(n)/max*100+'%';track.append(bar);
       line.append(h('span','',label),track,h('b','',Number(n.toFixed(2)).toLocaleString('en-US')));
       panel.append(line);
     }
@@ -65,7 +71,7 @@ LIB.evidence = (id,entry,round,sim) => {
     case 'intertemporal-choice':return graph('Expected dollars before discounting',[['Now',20],['Wait',18]],r?-1:i);
     case 'law-of-small-numbers':return graph('Dinner equivalents spent',[['One visit',r?210:66],['Five visits',r?190:158]]);
     case 'logrolling':return graph('Effort points',r?[['You',i?8:4],['Jo',i?16:20]]:[['You',i?4:8],['Jo',i?4:8]],-1);
-    case 'marginal-value-theorem':return graph('Berries in ten minutes',[['Stay',20],['Move',r?16:32]]);
+    case 'marginal-value-theorem':return graph('Berries in ten minutes',[['Stay',20],['Move',r?16:32]],i,32);
     case 'multiple-comparisons':return graph('Chance of any fluke (%)',r?[['5% each',99.41],['0.05% each',4.88]]:[['One test',5],['20 tests',64.15]],r?i:-1);
     case 'noise-and-bias':return graph('Absolute error in grams',[['Subtract 40',r?20:30],['Subtract 70',r?50:0]]);
     case 'probability-weighting':if(!r)return graph('Ticket in dollars',[['Your ceiling',x],['Price',20],['Average payout',10]],0);break;

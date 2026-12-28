@@ -34,11 +34,14 @@
     return courseRequest;
   }
   let caseScripts;
+  let plates;
   function prepareCases(){
     if (!caseScripts) caseScripts=Promise.all(['cases','evidence','playcase'].map(name=>
-      script('/library/js/'+name+'.js?v=play-2')
+      script('/library/js/'+name+'.js?v=plates-3')
     )).catch(err=>{caseScripts=null;throw err});
-    return caseScripts;
+    // Keep decisions playable if artwork fails to load.
+    if(!plates)plates=script('/library/js/choice-art.js?v=plates-3').catch(()=>{plates=null});
+    return Promise.all([caseScripts,plates]);
   }
   function model(p) {
     if (LIB.sims[p.id]) return Promise.resolve();

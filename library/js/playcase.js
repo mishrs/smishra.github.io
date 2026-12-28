@@ -3,6 +3,7 @@
 LIB.playCase = (host,p) => {
   const {h}=LIB, sim=LIB.sims[p.id](), rows=LIB.cases(p.id,sim);
   const frame=h('section','caseplay'), model=h('div','modelbody');
+  const illustrate=LIB.choiceArt?.(p.id,sim);
   host.append(frame,model);
   let mounted, history=[], pending=null;
   const action=(title,kind,fn)=>{
@@ -16,16 +17,17 @@ LIB.playCase = (host,p) => {
     frame.hidden=true;model.hidden=false;
     const bar=h('div','casebar');
     bar.append(h('strong','','Full model'),action(history.length?'Your decisions':'Try the case','returncase',()=>{
-      mounted.destroy();mounted=null;model.replaceChildren();model.hidden=true;frame.hidden=false;render(true);
+      mounted.destroy();mounted=null;model.replaceChildren();model.hidden=true;frame.hidden=false;focus(frame);
     }));
     const stage=h('div','modelstage');model.append(bar,stage);
     mounted=LIB.mountStage(stage,sim,p.id);focus(bar);
   }
-  function receipt(entry,i,summary=false){
+  function receipt(entry,i,summary=false,comparison){
     const line=h('div','ledger');
     if(summary)line.append(h('small','','Decision '+(i+1)),h('p','caseprompt',entry.prompt));
+    if(illustrate)line.append(illustrate(i,entry.index,true,entry.value,entry.label));
     line.append(h('b','',entry.label),h('p','',entry.outcome));
-    const proof=LIB.evidence(p.id,entry,i,sim);
+    const proof=LIB.evidence(p.id,entry,i,sim,comparison);
     if(proof)line.append(proof);
     if(entry.options){
       const others=h('details','');
@@ -45,7 +47,7 @@ LIB.playCase = (host,p) => {
       action('Open model','openmodel',openModel));
     frame.append(top);
     const lead=h('div','situation');
-    const art=LIB.thumb(p);lead.append(art);
+    if(!illustrate)lead.append(LIB.thumb(p));
     if(complete) lead.append(h('h2','','What changed?'));
     else{
       const r=rows[n], row=typeof r==='function'?r(history[0]):r;
@@ -55,10 +57,21 @@ LIB.playCase = (host,p) => {
     }
     frame.append(lead);
     if(complete){
-      frame.append(receipt(history[1],1,true));
-      const past=h('details','prior');
-      past.append(h('summary','','First decision · '+history[0].label),receipt(history[0],0,true));
-      frame.append(past);
+      if(illustrate){
+        const pair=h('div','case-pair');
+        const graphs=[];
+        history.forEach((entry,i)=>pair.append(receipt(entry,i,true,graphs)));
+        if(graphs.length===2){
+          const scale=Math.max(...graphs.map(graph=>graph.max));
+          graphs.forEach(graph=>graph.paint(scale));
+        }
+        frame.append(pair);
+      } else {
+        frame.append(receipt(history[1],1,true));
+        const past=h('details','prior');
+        past.append(h('summary','','First decision · '+history[0].label),receipt(history[0],0,true));
+        frame.append(past);
+      }
       const f=h('div','caseactions');
       f.append(action('See how the model works →','primary',openModel),
         action('Try another path','retry',()=>{history=[];render(true)}));
@@ -76,8 +89,20 @@ LIB.playCase = (host,p) => {
       };
       if(pending.options){
         const o=pending.options;
-        for(let i=0;i<o.length;i+=2) form.append(action(o[i],'act',()=>commit({label:o[i],outcome:o[i+1],index:i/2})));
+        if(illustrate){
+          form.classList.add('case-plates');
+          if(o.length===6)form.classList.add('three');
+        }
+        for(let i=0;i<o.length;i+=2){
+          const button=action(o[i],'act',()=>commit({label:o[i],outcome:o[i+1],index:i/2}));
+          if(illustrate)button.prepend(illustrate(n,i/2,false,null,o[i]));
+          form.append(button);
+        }
       } else {
+        if(illustrate){
+          form.classList.add('case-quantity');
+          form.append(illustrate(n,0));
+        }
         const input=h('input','');Object.assign(input,{type:'number',required:true,min:pending.min,max:pending.max,step:pending.step,inputMode:pending.step<1?'decimal':'numeric'});
         const lab=h('label','',pending.label+' ('+pending.min+'–'+pending.max+(pending.step!==1?', steps of '+pending.step:'')+')');
         lab.append(input);
