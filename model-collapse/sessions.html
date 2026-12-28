@@ -245,9 +245,10 @@ header nav [aria-current=page]{color:var(--saffron)}
 }
 @media(max-width:355px){header nav{font-size:13px}}
 .window-label{display:block;color:var(--saffron);font:500 clamp(10px,min(3.4vw,1vw + 2px),13px)/1.4 var(--mono);letter-spacing:.055em;white-space:nowrap;margin-top:9px}
-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+footer a:last-child{justify-self:end}
 footer .location{color:var(--saffron);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
-@media(max-width:640px){footer{gap:4px;font-size:11px}footer svg{display:none}}
+@media(max-width:640px){footer{grid-template-columns:1fr 1fr;gap:4px;font-size:11px}footer .location{grid-column:1/-1;grid-row:2;justify-self:center}footer a:last-child{grid-column:2;grid-row:1}footer svg{display:none}}
 body:has(#library:not([hidden]) .choices button:first-child[aria-pressed=true]){background:#09071A;--ink:#09071A}
 #library,#gate{margin:var(--section-top) auto 32px}
 #gate{max-width:var(--column)}
@@ -342,7 +343,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
-<footer><a href="./?v=cards2" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small></footer>
+<footer><a href="./?v=cards2" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.

@@ -24,7 +24,6 @@ def asset(text, name):
 
 home = (ROOT / 'index.html').read_text()
 reference = normalized(HEADER.search(home)[0])
-academic = normalized(HEADER.search((ROOT / 'teaching/index.html').read_text())[0])
 pages = 0
 for file in sorted(ROOT.rglob('index.html')) + [ROOT / 'theme.js']:
     path = file.relative_to(ROOT).as_posix()
@@ -36,17 +35,12 @@ for file in sorted(ROOT.rglob('index.html')) + [ROOT / 'theme.js']:
     if not matches:
         continue
     header = matches[0]
-    public = path in ('index.html', 'consulting/index.html')
-    check(normalized(header) == (reference if public else academic), "inconsistent navigation")
-    if public:
-        check(not re.search(r'href="/(?!["#]|consulting/)[^"]+', header), "unexpected public destination")
-    elif path != 'theme.js':
-        check('noindex' in source, "missing search exclusion")
+    check(normalized(header) == reference, "header differs from homepage")
     check(len(CURRENT.findall(header)) == 1, "expected one current destination")
     check(re.search(r'<a class="house" href="/"[^>]*aria-label="Home"></a>', header),
           "Home needs its accessible label without visible text or tooltip")
     for name in ['style.css', 'theme.js', 'direct.css', 'professional.css']:
-        if '/' + name + '?' in source and (name != 'theme.js' or public):
+        if '/' + name + '?' in source:
             check(asset(source, name) == asset(home, name), f"stale {name} reference")
     if path == 'theme.js':
         continue

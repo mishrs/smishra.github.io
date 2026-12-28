@@ -15,8 +15,11 @@ branch, so a push publishes. See the Decision Principles notes in [library/READM
 | `consulting/` | Adaptive Ventures Consulting |
 | `lab/` | current and former students |
 | `models/state-dependent-risk-taking/` | interactive version of the 2018 model |
-| `personal/` | music projects |
+| `personal/`, `music/` | outside work |
+| `personal/projects/kitchen/` | household recipe applet; [Kitchen handoff and maintenance guide](personal/projects/kitchen/README.md) |
+| `personal/projects/songbook/` | Songbook, the Tasty Shapes rehearsal app. The previous personal Bandstand URL forwards query and fragment links here. |
 
+Songbook uses the shared theme and the existing sheet. Bump the shell version in songbook-sw.js when changing cached assets. Keep the song and show snapshot keys stable. The page is unlisted in search engines by request (noindex) and has no authentication.
 
 ## Shared parts
 
@@ -24,7 +27,7 @@ branch, so a push publishes. See the Decision Principles notes in [library/READM
   `/style.css?v=nav-7`; raise the number in every page when a change must bypass browser caches.
 - `theme.js`: the round theme switch and the compact More menu. Each page's `<head>` sets the saved theme first, so colours never flash.
 - `fonts/`: IBM Plex, self-hosted.
-- **Shared header.** Home and Consulting use the compact menu. Direct-access pages share the academic menu with the classroom header in `theme.js`. Keep personal links out of the consulting pages. Run `python3 tools/check_navigation.py` after edits. On each main page,
+- **Shared header.** Keep the same HTML in the public pages and classroom header in `theme.js`. Run `python3 tools/check_navigation.py` after edits. On each main page,
   `aria-current="page"` marks the page you are on.
 
 ## Common changes
@@ -34,7 +37,7 @@ branch, so a push publishes. See the Decision Principles notes in [library/READM
   updates itself.
 - **Course:** in `teaching/index.html`, update each course section, term, the CourseLink home URL, local schedules and study topic lists and lab anchors. Keep topic labels alphabetical within each coverage period. Match each link to a working Concept Library ID. The illustrations come from Decision Principles. CourseLink is the only resource link behind sign-in. Keep worksheets, full lecture decks, tests and keys private. Preserve the old /teaching/labs/ course fragments as shortcuts to the corresponding class lists. If the course lineup changes, update the Teaching overview. Check touch, keyboard and pointer navigation.
 - **Student:** in `lab/index.html`, add an `<li>` to the right section; wrap the name in a link if they have a page.
-- **Music project:** Keep project links in Personal only.
+- **Music project:** `music/index.html` has a commented template.
 
 ## Preview
 
