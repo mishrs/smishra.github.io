@@ -55,7 +55,12 @@ dl,.project{margin-top:32px;border-bottom:var(--rule)}
 dl div,.project{border-top:var(--rule);padding:16px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 dd{text-align:right}dd a,.project b{color:var(--pink)}
 .project b{font-size:30px}.project small{display:block;margin-top:10px}
-@media(min-width:761px){body.inner #brand{font-size:clamp(38px,4.5vw,72px);padding-bottom:22px}}
+@media(min-width:761px){
+ body.inner #brand{font-size:clamp(38px,4.5vw,72px);padding-bottom:22px}
+ body:not(.inner) header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--paper);padding:14px 0}
+ body:not(.inner) #brand{font-size:clamp(34px,3.8vw,56px);padding:0 0 .06em}
+ body:not(.inner) nav{border:0}
+}
 @media(max-width:760px){
 header{padding-top:22px}#brand{font-size:12.4vw;padding-bottom:.25em}
 nav{gap:0;justify-content:space-between;font-size:clamp(14px,3.45vw,19px)}nav a:last-child{margin-left:0;gap:4px}nav svg{width:13px}
@@ -109,8 +114,8 @@ button[data-number][aria-pressed=true]{color:var(--pink)}
 :root{--art-width:min(31.5vw,420px);--controls:min(91vw,420px);--column:min(91vw,560px);--section-top:clamp(24px,4vh,54px);--art-height:calc(var(--art-width)*.75)}
 @media(max-width:760px){:root{--art-width:min(68.25vw,345px)}}
 
-#cycle,.split .print,#picker{width:var(--art-width);max-width:none;justify-self:center}
-#cycle,#figure,.print svg{height:var(--art-height);max-height:none;aspect-ratio:auto}
+.split .print,#picker{width:var(--art-width);max-width:none;justify-self:center}
+.print svg{height:var(--art-height);max-height:none;aspect-ratio:auto}
 .print svg{background:var(--ink)}
 #picker,.print .choices{margin-top:8px}
 body.inner main{align-items:start}
@@ -119,7 +124,9 @@ main .split article{width:var(--column);max-width:none}
 main .split h1{margin:0 0 16px}
 main .split .print{order:-1;width:var(--controls)}
 .print svg{width:var(--art-width);margin:auto}
-#picker{width:var(--controls)}
+#cycle{width:100%;min-width:0;aspect-ratio:700/410}
+#figure{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+#picker{width:100%}
 footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 footer a:last-child{justify-self:end}
 footer .location{color:var(--pink);font:500 clamp(10px,1vw,13px)/1.4 "IBM Plex Mono",Menlo,monospace;letter-spacing:.16em;white-space:nowrap}
@@ -170,14 +177,15 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 // fixed during motion so changes in the shape never cause a zoom.
 function frameDrawing(svg,group,i){
  const bounds={
-  Home:[[381,205,680,400],[370,205,666,354],[370,205,658,356],[370,205,660,354],[370,205,650,380]],
+  Home:[[381,205,700,410],...Array(4).fill([370,205,700,410])],
   Collective:[[300,300,544,500],[300,300,502,423],[300,300,540,524],[300,300,514,452],[300,300,526,526]],
   Studio:[[300,319,600,560],[300,296,540,522],[300,318,600,560],[300,291,512,476],[300,300,550,575]],
   Archive:[[80,40,142,64],[80,41,68,68],[80,42,152,68],[80,40,148,69],[80,40,145,68]],
   Entrance:[[157,56,306,110],[160,56,288,84],[160,56,312,112],[160,56,304,61],[160,56,288,94]]
  }
  const [x,y,w,h]=bounds[group][i]
- const width=w/.88,height=h/.81
+ // Home includes clearance for the moving rings in its fixed frame.
+ const width=group==="Home"?w:w/.88,height=group==="Home"?h:h/.81
  svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '))
  svg.setAttribute('preserveAspectRatio','xMidYMid meet')
  svg.style.overflow='hidden'
