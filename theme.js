@@ -30,7 +30,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-2">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-3">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
@@ -120,19 +120,26 @@
   updateMore();
   list.append(more);
   list.classList.add('enhanced');
-  // Keep the overview link, with a separate disclosure for touch and keyboard.
+  // The whole label opens the menu. Without JavaScript it links to the overview.
   const teaching = list.querySelector('.teaching-menu');
   if (teaching) {
+    const overview = teaching.querySelector('a');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = overview.textContent;
+    if (overview.hasAttribute('aria-current')) button.setAttribute('aria-current','true');
+    overview.replaceWith(button);
     teaching.insertAdjacentHTML('beforeend', `
-      <button type="button" aria-label="Teaching links"></button>
       <div class="sub" id="teaching-links"><div>
         <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
         <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
         <a href="/library/">Decision Principles</a>
       </div></div>`);
+    overview.textContent = 'Teaching overview';
+    teaching.querySelector('.sub > div').prepend(overview);
     const mark = () => {
       for (const link of teaching.querySelectorAll('.sub a')) {
-        if (link.pathname === location.pathname && (!link.hash || link.hash === location.hash))
+        if (link.pathname === location.pathname && (link.pathname === '/library/' || link.hash === location.hash))
           link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }

@@ -2,7 +2,7 @@
 // Each public address is still an entry point. Load only the model the visitor opens.
 (() => {
   'use strict';
-  const top = document.querySelector('.top'), trigger=top.querySelector('.teaching-menu > a');
+  const top = document.querySelector('.top'), trigger=top.querySelector('.teaching-menu > :is(button,a)');
   const root = document.querySelector('#main'), intro = document.querySelector('.libintro');
   const bow = document.querySelector('#bowtie'), styles=document.querySelector('#principle-styles');
   // Every published principle has a model. Load it on selection.

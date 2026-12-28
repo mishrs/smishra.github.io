@@ -192,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 .funding .stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
 .funding .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
 
-/* In-place controls have a chevron. A normal link still takes the reader elsewhere. */
+/* Labels and selected backgrounds identify disclosure controls. */
 body :is(details.foldable,details.fold,.portfolio details,#more)>summary,
 body .portfolio button.fold-button {
   display:inline-flex;align-items:center;justify-content:space-between;gap:.75rem;
@@ -202,13 +202,8 @@ body .portfolio button.fold-button {
   color:var(--ink);background:color-mix(in srgb,var(--link) 5%,var(--paper));
 }
 body :is(details.foldable,details.fold,.portfolio details,#more)>summary::-webkit-details-marker{display:none}
-body :is(details.foldable,details.fold,.portfolio details,#more)>summary::after,
-body .portfolio button.fold-button::after{
-  content:"";display:block;width:.42rem;height:.42rem;flex:none;transform:translateY(-2px) rotate(45deg);
-  border:solid currentColor;border-width:0 1.7px 1.7px 0;opacity:.8
-}
-body :is(details.foldable,details.fold,.portfolio details,#more)[open]>summary::after,
-body .portfolio button.fold-button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+body .stagebox summary,body .caseplay summary{list-style:none;text-decoration:underline;text-underline-offset:.2em}
+body .stagebox summary::-webkit-details-marker,body .caseplay summary::-webkit-details-marker{display:none}
 body :is(details.foldable,details.fold,.portfolio details,#more)[open]>summary,
 body .portfolio button.fold-button[aria-expanded=true]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink)}
 body :is(details.foldable,details.fold,.portfolio details,#more)>summary:hover,
@@ -493,27 +488,15 @@ body .fold-list .foldable+details{margin-top:1rem}
     border-radius:var(--control-radius);text-decoration:none
   }
   header.top>a.house {padding-inline:.85em;margin-right:auto}
-  header.top nav li.teaching-menu>a {padding-right:.24em}
-  header.top nav li.teaching-menu>button {width:34px;padding:0;flex:none}
-  header.top nav li.teaching-menu>button:focus-visible {outline-offset:-3px}
-  header.top nav li.more>button {gap:6px}
-  header.top nav button[aria-expanded]::after {
-    content:"";flex:none;width:0;height:0;
-    border-inline:5px solid transparent;border-top:6px solid currentColor
-  }
-  header.top nav button[aria-expanded=true]::after {transform:rotate(180deg)}
-  header.top nav li.teaching-menu {border-radius:var(--control-radius)}
-  header.top nav li.teaching-menu>:is(a,button) {background:none!important;color:inherit!important}
-  header.top nav li.teaching-menu {color:var(--ink)}
   header.top nav .sub>div {
     background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));
     border-radius:15px;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
   }
-  header.top :is(a.house,nav ul>li:not(.teaching-menu)>:is(a,button),nav .sub a,li.teaching-menu):is(:hover,[aria-expanded=true],:has(>button[aria-expanded=true])) {
+  header.top :is(a.house,nav ul>li>:is(a,button),nav .sub a):hover {
     background:var(--menu-hover)!important;color:var(--red)!important
   }
-  header.top :is(a.house,nav ul>li:not(.teaching-menu)>:is(a,button),nav .sub a,li.teaching-menu):is([aria-current],:has(>a[aria-current])) {
-    background:var(--ink)!important;color:var(--paper)!important
+  header.top :is(a.house,nav ul>li>:is(a,button),nav .sub a):is([aria-current],[aria-expanded=true]) {
+    background:var(--red)!important;color:var(--paper)!important
   }
   header.top .theme svg {display:none}
   header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
@@ -526,7 +509,5 @@ body .fold-list .foldable+details{margin-top:1rem}
     header.top {gap:0}
     header.top nav ul.enhanced {gap:2px;flex-wrap:nowrap}
     header.top nav ul.enhanced>li>:is(a,button),header.top>a.house {padding-inline:.45em}
-    header.top nav ul.enhanced>li.teaching-menu>a {padding-right:0}
-    header.top nav ul.enhanced>li.teaching-menu>button {padding:0}
   }
 }

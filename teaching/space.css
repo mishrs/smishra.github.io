@@ -83,9 +83,7 @@ body.teaching-space .top nav .sub a:hover {background:var(--rule);color:var(--in
   border:1px solid var(--edge);border-radius:var(--control-radius);color:var(--ink);
   padding:.42rem .85rem;min-height:38px;font:600 .93rem/1.25 var(--sans);margin-left:auto
 }
-.teaching-space #main .show-filters::after{content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
 .teaching-space #main .show-filters[aria-expanded=true]{color:var(--sel-ink);background:var(--sel-bg);border-color:var(--sel-bg)}
-.teaching-space #main .show-filters[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 .teaching-space #main .jumprow #bowtie{margin:0;min-height:38px}
 .teaching-space #main .filter-options{display:grid;gap:.62rem;border-top:1px solid var(--edge);margin:.8rem .08rem 0;padding-top:.8rem}
 .teaching-space #main .filter-options .chip:not(.on){font-weight:400}
