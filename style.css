@@ -382,3 +382,71 @@ body .fold-list .foldable+details{margin-top:1rem}
 @media(min-width:341px){
  .top nav .more .sub a[href="/research/"]{display:none}
 }
+
+/* Individual cards shared with Model Collapse. Keep controls and artwork independent. */
+@media screen {
+  :root{
+    --card-radius:13px;
+    --card-gap:clamp(7px,1svh,12px);
+    --card-inset:clamp(.85rem,2vw,1.25rem);
+  }
+  @media(max-width:760px){
+    :root{--card-radius:11px;--card-gap:7px}
+  }
+  body{
+    --surface:color-mix(in srgb,var(--primary,var(--ultramarine)) 6%,var(--card));
+    --surface-hover:color-mix(in srgb,var(--primary,var(--ultramarine)) 12%,var(--card));
+  }
+  :root[data-theme=dark] body{--surface:#17142c;--surface-hover:#211d39}
+
+  .homepage #about>div,
+  .pubs .year li,
+  .fold-list .project.course li,
+  #projects .music-previews>div,
+  #projects .project-group>div:has(>.project-preview),
+  main :is(.picker>.card,.method .mcard,.formats-row>.fmt,.expert .stats>div,.sectors>.sector),
+  body.teaching-space .portfolio :is(.home-courses article,.labgrid .entry,.course-info>.feature),
+  body.teaching-space #main .cards .card{
+    background:var(--surface);
+    border:0;
+    border-radius:var(--card-radius);
+    overflow-wrap:anywhere;
+  }
+  .homepage #about{max-width:calc(var(--measure) + 2 * var(--card-inset))}
+  .homepage #about>div{padding:var(--card-inset)}
+  .homepage #about .links{margin-bottom:0}
+  .pubs .year ol,.fold-list .project.course ul{
+    display:grid;gap:var(--card-gap);padding:0;list-style:none;
+  }
+  .pubs .year li,.fold-list .project.course li{
+    margin:0;padding:.8rem var(--card-inset);text-indent:0;
+  }
+  .fold-list .project.course ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+  #projects .music-previews,main :is(.mgrid,.formats-row,.stats,.sectors:has(details)),
+  body.teaching-space .portfolio :is(.course-pair,.labgrid){
+    gap:var(--card-gap) 12px;
+  }
+  #projects .music-previews>div,
+  #projects .project-group>div:has(>.project-preview),
+  main :is(.formats-row>.fmt,.expert .stats>div,.sectors>.sector),
+  body.teaching-space .portfolio .course-info>.feature{padding:var(--card-inset)}
+  #projects :is(.music-previews>div,.project-group>div:has(>.project-preview)){
+    --mark:clamp(3rem,12vw,4.5rem);
+    position:relative;
+    min-height:calc(var(--mark) + 2 * var(--card-inset));
+    padding-left:calc(var(--card-inset) + var(--mark) + .85rem);
+  }
+  #projects :is(.project-preview,.music-previews a) svg{
+    position:absolute;top:var(--card-inset);left:var(--card-inset);width:var(--mark);margin:0;
+  }
+  main .formats-row{display:flex;flex-wrap:wrap}
+  main .formats-row>.fmt{flex:1 1 9.5rem;padding:1rem .85rem}
+  #projects :is(.music-previews>div,.project-group>div):has(>a:is(:hover,:focus-visible)),
+  body.teaching-space .portfolio :is(.home-courses article,.labgrid .entry):is(:hover,:focus-within),
+  body.teaching-space #main .cards .card:is(:hover,:focus-within){
+    background:var(--surface-hover);box-shadow:none;
+  }
+  @media(forced-colors:active){
+    :is(.pubs .year,.fold-list .course) li,main :is(.card,.mcard,.fmt,.entry,.sector,.course-pair article){outline:1px solid CanvasText}
+  }
+}
