@@ -309,11 +309,26 @@ footer{margin-top:auto}
 #library{display:block;width:min(100%,910px);margin:clamp(24px,5svh,68px) auto}
 #gate{width:min(100%,560px);margin:auto;padding:36px 0}
 #modes button:before{content:none}
+
+:root{--card:#17142c;--card-hover:#211d39;--radius:13px;--card-gap:clamp(7px,1svh,12px)}
+@media(max-width:760px){:root{--radius:11px;--card-gap:7px}}
+
+#list > .row{background:var(--card);border:0;border-radius:var(--radius);padding-inline:clamp(12px,2vw,24px)}
+#list > .row + .row,#list main + .row{margin-top:var(--card-gap)}
+#list > .row:has(button:enabled):hover,#list > .row:focus-within{background:var(--card-hover)}
+#list > .row:has([aria-expanded=true]){border-radius:var(--radius) var(--radius) 0 0;background:var(--card-hover);box-shadow:none}
+#list > .row:has([aria-expanded=true]) b{color:var(--saffron)}
+#list main,#list main.idle,#list main:not(.idle){padding-inline:clamp(12px,2vw,24px);border-radius:0 0 var(--radius) var(--radius);background:#120f26}
+#tracks .row.active{background:var(--card-hover);border-radius:7px}
+#deck{border:0;background:var(--card);border-radius:var(--radius)}
+#gate:has(#unlock:not([hidden])){padding:clamp(18px,3vw,36px);background:var(--card);border-radius:var(--radius)}
+#gate input{min-width:0}
+@media(max-width:760px){#list > .row .projectMark{align-self:center}}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style>
 <header>
 <a id=home href="./">Model Collapse</a>
-<nav aria-label="Main"><a href="./?v=ten#collective">Collective</a><a href="./?v=ten#projects">Projects</a><a href="./?v=ten#studio">Studio</a><a href="sessions.html?v=ten" aria-current="page">Imprints</a></nav>
+<nav aria-label="Main"><a href="./?v=cards2#collective">Collective</a><a href="./?v=cards2#projects">Projects</a><a href="./?v=cards2#studio">Studio</a><a href="sessions.html?v=cards2" aria-current="page">Imprints</a></nav>
 </header>
 <section id=gate>
 
@@ -328,7 +343,7 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 <div id=audioFrame></div><label class=auto><input type=checkbox checked id=continuous> Auto-next</label>
 </section></main>
 <div id=tools class=bar hidden><button id=save>Save sleeve ↓</button><a id=direct target=_blank rel=noreferrer class=mono>Open in Drive ↗</a><button id=lock>Lock Tim’s sessions ×</button></div>
-<footer><a href="./?v=ten" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
+<footer><a href="./?v=cards2" aria-label="Model Collapse home"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></svg>Model Collapse</a><small class="location">GUELPH, ONTARIO</small><a href="https://sandeepmishra.ca/" target="_blank" rel="noopener noreferrer">Control condition ↗</a></footer>
 <script>
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
