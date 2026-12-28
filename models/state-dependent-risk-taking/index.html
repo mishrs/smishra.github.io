@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <meta name="description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=menu-3">
+<link rel="stylesheet" href="/style.css?v=menu-4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
@@ -34,7 +34,7 @@ button:hover{border-color:var(--mid)}button:disabled{opacity:1;color:var(--mid);
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>:root[data-theme="dark"]{--wine:#EEA1BF;--rust:#FFA584;--olive:#D3D589;--malachite:#99D4AB;--petrol:#86D3D9;--ultramarine:#AEC5F2;--indigo:#C5B6EF}</style>
-<link rel="stylesheet" href="/direct.css?v=1">
+<link rel="stylesheet" href="/direct.css?v=2">
 </head>
 <body>
 <style>
@@ -165,9 +165,9 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .kn input{width:100%;accent-color:var(--dark);height:28px}
 #k-preset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 #k-preset p{width:100%;margin:0}
-#k-preset button{border:0;background:none;border-radius:0;font-size:.92rem;padding:4px 0;min-height:40px}
-#k-preset button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
-#k-preset button[aria-pressed=true]{color:var(--focus)}
+#k-preset button{border:1px solid var(--line);background:var(--paper);font-size:.92rem;padding:4px 10px;min-height:40px}
+#k-preset button:hover{border-color:var(--focus)}
+#k-preset button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:15px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mid)}
 </style>
@@ -476,6 +476,6 @@ document.addEventListener('themechange', () => { readCol(); draw(); });
 go(0);
 }
 </script>
-<script src="/theme.js?v=menu-3"></script>
+<script src="/theme.js?v=menu-4"></script>
 </body>
 </html>

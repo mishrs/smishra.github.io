@@ -1,6 +1,6 @@
 :root, :root[data-theme=light] {
  --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;--line:#bbb;--rule:#eee;
- --control-radius:0;--card-radius:0
+ --control-radius:9px;--card-radius:0
 }
 :root[data-theme=dark]{--paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;--line:#595959;--rule:#292929}
 :root:is([data-theme],html) body:is(.homepage,:has(.top nav [aria-current])):has(.top){
@@ -15,7 +15,7 @@
 body main a:not(.cta,.lab-link,.activity a,.resources a):hover,body footer a:hover{color:var(--red)!important}
 body .wrap>footer:before{display:none}
 body main :is(h1,h2),body .libintro h1{border:0}
-body main :is(.chip,.cta,.card,.mcard,.fmt,.sector,.tog,.entry,.yr,.tg,article){border-radius:0!important}
+body main :is(.cta,.card,.mcard,.fmt,.sector,.entry,.yr,article){border-radius:0!important}
 body .pubs .year li{padding:1rem 0;border-top:1px solid var(--line)}
 body .pubs .year ol{gap:0}
 body main :is(.card,.mcard,.sector,.fmt,.entry,.stats>div,.home-courses article){border-top:1px solid var(--line)!important}
@@ -35,7 +35,10 @@ body .profile #name{grid-column:1/-1;margin:0 0 2.1rem;padding:0}
 body main details[open].foldable>summary,body main .yr{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
 body main details.foldable>summary:hover{border-color:var(--ink)!important}
 body .pubfilter .chiprow .rowname,body .pubfilter .chip.on{--section:var(--ink)}
-body .pubfilter .chip.on{background:var(--ink);color:var(--paper)}
+body #pubfilter .chip.on,body .picker button[aria-pressed=true] {
+  background:var(--red);color:var(--paper);border-color:var(--red)
+}
+body .picker .tg[aria-pressed=true]::before{color:inherit}
 @media(max-width:710px){.homepage main #about .credentials{padding-bottom:1.4rem}}
 
 /* The six landing pages use the shared .intro heading scale. */

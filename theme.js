@@ -30,7 +30,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-3">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-4">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
@@ -120,23 +120,15 @@
   updateMore();
   list.append(more);
   list.classList.add('enhanced');
-  // The whole label opens the menu. Without JavaScript it links to the overview.
+  // Teaching stays a direct link. Hover or ArrowDown reveals the shortcuts.
   const teaching = list.querySelector('.teaching-menu');
   if (teaching) {
-    const overview = teaching.querySelector('a');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = overview.textContent;
-    if (overview.hasAttribute('aria-current')) button.setAttribute('aria-current','true');
-    overview.replaceWith(button);
     teaching.insertAdjacentHTML('beforeend', `
       <div class="sub" id="teaching-links"><div>
         <a href="/teaching/#mcs4870">MCS*4870 · AI</a>
         <a href="/teaching/#mcs4880">MCS*4880 · Negotiation</a>
         <a href="/library/">Decision Principles</a>
       </div></div>`);
-    overview.textContent = 'Teaching overview';
-    teaching.querySelector('.sub > div').prepend(overview);
     const mark = () => {
       for (const link of teaching.querySelectorAll('.sub a')) {
         if (link.pathname === location.pathname && (link.pathname === '/library/' || link.hash === location.hash))
@@ -149,7 +141,7 @@
   }
   const menus = [more,teaching].filter(Boolean);
   for (const menu of menus) {
-    const trigger = menu.querySelector('button'), panel = menu.querySelector('.sub');
+    const trigger = menu.firstElementChild, panel = menu.querySelector('.sub');
     trigger.setAttribute('aria-controls',panel.id);
     trigger.setAttribute('aria-expanded','false');
     let pinned = false;
@@ -168,7 +160,7 @@
       trigger.setAttribute('aria-expanded','false');
     }
     menu.addEventListener('dismiss',close);
-    trigger.addEventListener('click', () => {
+    if (menu === more) trigger.addEventListener('click', () => {
       if (pinned) return close();
       pinned = true;
       show();
