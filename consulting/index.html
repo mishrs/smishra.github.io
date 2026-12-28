@@ -78,24 +78,23 @@
 .clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
 .clients h2{color:var(--title);margin-bottom:1rem}
 .sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.6rem 2.2rem}
-.sector h3{margin:0 0 .55rem;padding-bottom:.45rem;border-bottom:1px solid var(--line);font:600 .78rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sector h3{margin:0 0 .6rem;font:400 1.18rem/1.25 var(--serif)}
 .sector ul{list-style:none;margin:0;padding:0}
-.sector li{font:400 1.12rem/1.35 var(--serif);color:var(--ink);margin:0 0 .55rem}
+.sector li{font:400 1rem/1.45 var(--sans);color:var(--ink);margin:0 0 .55rem}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
 .contact .cta{margin-top:0}
 @media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
 </style>
 
 <link rel="stylesheet" href="/professional.css?v=1">
+<link rel="stylesheet" href="/direct.css?v=1">
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="house" href="/" aria-label="Home" title="Home">
-      Home
-    </a>
+  <header class="top" data-direct>
     <nav aria-label="Main">
       <ul>
+        <li><a class="house" href="/" aria-label="Home" title="Home">Home</a></li>
         <li><a href="/research/">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/">Teaching</a></li>
         <li><a href="/consulting/" aria-current="page">Consulting</a></li>
@@ -167,11 +166,11 @@
     <section class="clients" aria-labelledby="clients-h">
       <h2 id="clients-h">Clients and partners</h2>
       <div class="sectors">
-        <details class="sector foldable"><summary><h3>Public sector and justice</h3></summary><ul><li>Crown Attorneys of Ontario</li><li>Crown Investments Corporation of Saskatchewan</li></ul></details>
-        <details class="sector foldable"><summary><h3>Labour and enterprise</h3></summary><ul><li>International Brotherhood of Electrical Workers</li><li>Boundless Accelerator</li></ul></details>
-        <details class="sector foldable"><summary><h3>Health and community</h3></summary><ul><li>Regina Community Health Clinic</li><li>YMCA Regina</li></ul></details>
-        <details class="sector foldable"><summary><h3>Gambling research and policy</h3></summary><ul><li>Responsible Gambling Council</li><li>Alberta Gambling Research Institute</li><li>Ontario Problem Gambling Research Centre</li></ul></details>
-        <details class="sector foldable"><summary><h3>Higher education</h3></summary><ul><li>University of Regina</li><li>University of Guelph</li></ul></details>
+        <section class="sector"><h3>Public sector and justice</h3><ul><li>Crown Attorneys of Ontario</li><li>Crown Investments Corporation of Saskatchewan</li></ul></section>
+        <section class="sector"><h3>Labour and enterprise</h3><ul><li>International Brotherhood of Electrical Workers</li><li>Boundless Accelerator</li></ul></section>
+        <section class="sector"><h3>Health and community</h3><ul><li>Regina Community Health Clinic</li><li>YMCA Regina</li></ul></section>
+        <section class="sector"><h3>Gambling research and policy</h3><ul><li>Responsible Gambling Council</li><li>Alberta Gambling Research Institute</li><li>Ontario Problem Gambling Research Centre</li></ul></section>
+        <section class="sector"><h3>Higher education</h3><ul><li>University of Regina</li><li>University of Guelph</li></ul></section>
       </div>
     </section>
 
@@ -306,6 +305,6 @@ document.addEventListener('themechange', () => { last = null; draw(); });
 svg.addEventListener('pointerup', () => { drag = false; });
 pick(0);
 </script>
-<script src="/theme.js?v=direct-3"></script>
+<script src="/theme.js?v=direct-4"></script>
 </body>
 </html>

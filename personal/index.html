@@ -38,15 +38,14 @@
 }
 </style>
 <link rel="stylesheet" href="/professional.css?v=1">
+<link rel="stylesheet" href="/direct.css?v=1">
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="house" href="/" aria-label="Home" title="Home">
-      Home
-    </a>
+  <header class="top" data-direct>
     <nav aria-label="Main">
       <ul>
+        <li><a class="house" href="/" aria-label="Home" title="Home">Home</a></li>
         <li><a href="/research/">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/">Teaching</a></li>
         <li><a href="/consulting/">Consulting</a></li>
@@ -70,7 +69,7 @@
         <h2 id="projects-heading">Projects</h2>
         <p>I play and record music in Guelph. I also build tools for rehearsals, cooking and teaching.</p>
       </div>
-      <details class="foldable project-group" open><summary><h3 id="music">Music</h3></summary>
+      <section class="project-group"><h3 id="music">Music</h3>
         <div>
           <div class="music-previews">
             <div>
@@ -91,8 +90,8 @@
             </div>
           </div>
         </div>
-      </details>
-      <details class="foldable project-group" open><summary><h3>Cooking</h3></summary>
+      </section>
+      <section class="project-group"><h3>Cooking</h3>
         <div>
           <a class="project-preview" href="/personal/projects/kitchen/"><strong>Kitchen</strong>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="80" height="80" aria-hidden="true">
@@ -104,7 +103,7 @@
 </svg></a>
           <p style="margin:.35rem 0 0;max-width:var(--measure)">Our recipe book, with tried and untried meals, checkable ingredients, and a large-text cooking mode.</p>
         </div>
-      </details>
+      </section>
     </section>
   </main>
 
@@ -112,11 +111,6 @@
     <span>Sandeep Mishra, University of Guelph</span>
   </footer>
 </div>
-<script src="/theme.js?v=direct-3"></script>
-<script>
-function showProject(){
-  if (location.hash === '#music') document.querySelector('#music').closest('details').open=true;
-}
-window.addEventListener('hashchange',showProject);showProject();
-</script></body>
+<script src="/theme.js?v=direct-4"></script>
+</body>
 </html>

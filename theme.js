@@ -93,7 +93,7 @@
     measure();
   }
   const list = scope.querySelector('.top nav ul');
-  if (!list) return;
+  if (!list || bar.hasAttribute('data-direct')) return;
   const more = document.createElement('li');
   more.className = 'menu more';
   more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';

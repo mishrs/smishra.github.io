@@ -21,15 +21,14 @@
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=professional-1">
 <link rel="stylesheet" href="/professional.css?v=1">
+<link rel="stylesheet" href="/direct.css?v=1">
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="house" href="/" aria-label="Home" title="Home">
-      Home
-    </a>
+  <header class="top" data-direct>
     <nav aria-label="Main">
       <ul>
+        <li><a class="house" href="/" aria-label="Home" title="Home">Home</a></li>
         <li><a href="/research/">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/">Teaching</a></li>
         <li><a href="/consulting/">Consulting</a></li>
@@ -55,13 +54,13 @@
       </ul>
     </section>
     <section class="project course" aria-labelledby="phd-h">
-      <details class="foldable"><summary><h2 id="phd-h">Doctoral alumni</h2></summary>
+      <div class="project-head"><h2 id="phd-h">Doctoral alumni</h2></div>
       <ul>
         <li><strong><a href="https://www.nabhanrefaie.com/home">Nabhan Refaie</a></strong>, PhD Management, Guelph, 2020–2025. Now Assistant Professor, Triffo School of Business, MacEwan University</li>
-      </ul></details>
+      </ul>
     </section>
     <section class="project course" aria-labelledby="masters-h">
-      <details class="foldable"><summary><h2 id="masters-h">Master’s alumni</h2></summary>
+      <div class="project-head"><h2 id="masters-h">Master’s alumni</h2></div>
       <ul>
         <li><strong>Colleen Davies</strong>, MSc Psychology, Guelph, 2022–2025</li>
         <li><strong>Alexandra Curran</strong>, MA Management, Guelph, 2021–2023</li>
@@ -70,10 +69,10 @@
         <li><strong>Jeff Deminchuk</strong>, MA Psychology, Regina, 2019–2021</li>
         <li><strong><a href="https://www.researchgate.net/profile/Amanda-Wuth">Amanda Wuth</a></strong>, MA Psychology, Regina, 2017–2019</li>
         <li><strong><a href="https://dallasnova.rbind.io/">Dallas Novakowski</a></strong>, MA Psychology, Regina, 2015–2017</li>
-      </ul></details>
+      </ul>
     </section>
     <section class="project course" aria-labelledby="honours-h">
-      <details class="foldable"><summary><h2 id="honours-h">Honours thesis alumni</h2></summary>
+      <div class="project-head"><h2 id="honours-h">Honours thesis alumni</h2></div>
       <ul>
         <li><strong>David Poloni</strong>, Guelph, 2021–2022</li>
         <li><strong>Darimee Azmal</strong>, Guelph, 2021–2022</li>
@@ -83,19 +82,19 @@
         <li><strong>Andrew Templeton</strong>, Regina, 2014–2015</li>
         <li><strong>Margaux Gregson</strong>, Lethbridge, 2008–2009</li>
         <li><strong><a href="https://tlconestoga.ca/author/skafashan/">Sara Kafashan</a></strong>, Lethbridge, 2008–2009</li>
-      </ul></details>
+      </ul>
     </section>
     <section class="project course" aria-labelledby="trainee-h">
-      <details class="foldable"><summary><h2 id="trainee-h">Practicum and research trainees</h2></summary>
+      <div class="project-head"><h2 id="trainee-h">Practicum and research trainees</h2></div>
       <ul>
         <li><strong>Angelica Nascimento de Oliveira</strong>, PhD Psychology, Guelph, 2020</li>
         <li><strong><a href="https://www.ithaca.edu/faculty/lwarwick">Lance Warwick</a></strong>, Mitacs trainee, Guelph, 2020</li>
         <li><strong><a href="https://researchportal.northumbria.ac.uk/en/persons/amanda-rotella/">Amanda Rotella</a></strong>, PhD Applied Social Psychology, Guelph, 2018</li>
         <li><strong><a href="https://www.uoguelph.ca/profile/adam-sparks">Adam Sparks</a></strong>, PhD Applied Social Psychology, Guelph, 2014</li>
-      </ul></details>
+      </ul>
     </section>
     <section class="project course" aria-labelledby="ug-h">
-      <details class="foldable"><summary><h2 id="ug-h">Undergraduate researchers</h2></summary>
+      <div class="project-head"><h2 id="ug-h">Undergraduate researchers</h2></div>
       <ul>
         <li><strong>Sofia Rizakos</strong>, Guelph, 2026</li>
         <li><strong>Nicole Hartnell</strong>, Guelph, 2026</li>
@@ -121,7 +120,7 @@
         <li><strong>David Brousseau</strong>, Lethbridge, 2007</li>
         <li><strong>Jennifer Green</strong>, Lethbridge, 2006</li>
         <li><strong>Jolene Kinley</strong>, Lethbridge, 2006</li>
-      </ul></details>
+      </ul>
     </section>
   </main>
 
@@ -129,6 +128,6 @@
     <span>Sandeep Mishra, University of Guelph</span>
   </footer>
 </div>
-<script src="/theme.js?v=direct-3"></script>
+<script src="/theme.js?v=direct-4"></script>
 </body>
 </html>

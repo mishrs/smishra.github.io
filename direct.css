@@ -1,0 +1,30 @@
+/* All main destinations remain available at every viewport width. */
+.top[data-direct] nav{flex:1;min-width:0}
+.top[data-direct] nav ul>li:first-child{margin-right:auto}
+.top[data-direct] nav ul>li>a.house{justify-content:start;padding-inline:0}
+@media(max-width:710px){
+  .top[data-direct]{margin-inline:0;gap:4px}
+  .top[data-direct] nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .top[data-direct] nav ul>li{min-width:0}
+  .top[data-direct] nav ul>li>a{padding:0;justify-content:start;width:100%}
+  .top[data-direct] nav ul>li:first-child{margin:0}
+}
+@media(max-width:365px){
+  .top[data-direct]{font-size:.8rem}
+}
+@media(max-height:480px) and (max-width:710px){
+  body .wrap>header.top[data-direct],body .sitehead:has(.top[data-direct]){position:static}
+}
+#pubfilter h2{margin-bottom:.85rem}
+#pubfilter .chiprow{margin:.85rem 0}
+body .fold-list .project.course{padding:1.2rem 0 0}
+body .fold-list .project.course .project-head{margin:0 0 .55rem;padding:0 0 .5rem}
+body .fold-list .project.course ul{margin:0;gap:.5rem 2rem}
+body .fold-list .project.course li{padding:.2rem 0}
+#projects .project-group{padding-top:1.65rem}
+#projects .project-group h3{font:400 1.2rem/1.3 var(--serif);margin:0 0 .6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+#projects .music-previews{margin:0}
+body main .sectors .sector{padding:1rem 0 0}
+#edit-fields .recipe-status{border:none;margin:0;padding:0;display:flex;gap:.5rem 1rem;flex-wrap:wrap;min-width:0}
+#edit-fields .recipe-status label{display:flex;align-items:center;font-weight:400;min-height:44px}
+#edit-fields .recipe-status input{width:1rem;min-height:1rem;padding:0}

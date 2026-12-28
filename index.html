@@ -22,15 +22,14 @@
 <script>if(/^#(articles|other)$/.test(location.hash))location.replace("/research/"+location.hash)</script>
 <link rel="stylesheet" href="/style.css?v=professional-1">
 <link rel="stylesheet" href="/professional.css?v=1">
+<link rel="stylesheet" href="/direct.css?v=1">
 </head>
 <body class="homepage">
 <div class="wrap">
-  <header class="top">
-    <a class="house" href="/" aria-current="page" aria-label="Home" title="Home">
-      Home
-    </a>
+  <header class="top" data-direct>
     <nav aria-label="Main">
       <ul>
+        <li><a class="house" href="/" aria-current="page" aria-label="Home" title="Home">Home</a></li>
         <li><a href="/research/">Research</a></li>
         <li class="teaching-menu"><a href="/teaching/">Teaching</a></li>
         <li><a href="/consulting/">Consulting</a></li>
@@ -63,6 +62,6 @@
     </section>
   </main>
 </div>
-<script src="/theme.js?v=direct-3"></script>
+<script src="/theme.js?v=direct-4"></script>
 </body>
 </html>

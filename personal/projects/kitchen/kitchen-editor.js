@@ -17,8 +17,8 @@ function openEditor(r){
   const list=["ingredients","flavor"].includes(k);
   const lines=list?Math.min(12,Math.max(4,items(r[k]).length)):({prep:3,cook:5,finish:3,method:6,notes:3})[k];
   const attrs='name="'+k+'" '+(["ingredients","title"].includes(k)?"required":"");
-  const field=k==="status"?'<select '+attrs+'>'+Object.entries(editStatuses).map(([v,t])=>'<option value="'+v+'" '+(v===r.status?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select>':
-    lines?'<textarea '+attrs+' rows="'+lines+'">'+esc(list?items(r[k]).join("\n"):r[k])+'</textarea>':
+  if(k==="status")return '<fieldset class="wide recipe-status"><legend>Status</legend>'+Object.entries(editStatuses).map(([v,t])=>'<label><input type="radio" name="status" value="'+v+'" '+(v===r.status?'checked':'')+'>'+esc(t)+'</label>').join('')+'</fieldset>';
+  const field=lines?'<textarea '+attrs+' rows="'+lines+'">'+esc(list?items(r[k]).join("\n"):r[k])+'</textarea>':
     '<input '+attrs+' value="'+esc(r[k])+'">';
   return '<label class="'+(lines||k==="title"?"wide":"")+'">'+label+(list?" · one per line":"")+field+'</label>';
  }).join("");
