@@ -453,3 +453,29 @@ body .fold-list .foldable+details{margin-top:1rem}
 
 .top a.house{width:auto;color:var(--ink);font:inherit;text-decoration:none}
 .top a.house:hover{text-decoration:underline}
+
+/* The shared menu stays Swiss even when the lesson or model uses colour. */
+@media screen {
+  header.top,body .sitehead {
+    --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;
+    --focus:var(--red);--control-radius:0;
+  }
+  [data-theme=dark] header.top,[data-theme=dark] body .sitehead,:host([data-theme=dark]) header.top {
+    --paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;
+  }
+  body .wrap>header.top,body .sitehead,.wrap>header.top {
+    background:var(--paper);box-shadow:none
+  }
+  header.top {border-bottom:1px solid var(--ink)}
+  header.top nav ul>li>:is(a,button),header.top nav .sub a,header.top a.house {
+    color:var(--ink)!important;background:none!important;box-shadow:none!important
+  }
+  header.top nav ul>li>:is(a,button):is([aria-current],:hover,[aria-expanded=true]),
+  header.top nav .sub a:is([aria-current],:hover),header.top a.house:is(:hover,[aria-current]),body.homepage header.top .house {
+    color:var(--red)!important
+  }
+  header.top nav [aria-current] {text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+  header.top nav .sub>div {background:var(--paper);border:1px solid var(--ink);border-radius:0;box-shadow:none}
+  header.top .theme svg {display:none}
+  header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+}
