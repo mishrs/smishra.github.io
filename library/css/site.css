@@ -265,3 +265,57 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 }
 
 .stagehost,.stagebox{scroll-margin-top:calc(var(--bar-height,60px) + 12px)}
+
+/* The professional stylesheet supplies the page palette on both entry routes. */
+body.teaching-space .libintro h1,body.teaching-space #main .ptitle{
+  font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)
+}
+body.teaching-space .libintro>p{max-width:var(--measure);font:inherit}
+body.teaching-space #main .ptitle{margin-top:clamp(2.5rem,6vw,4rem)}
+body.teaching-space.onpage #main{padding-top:0}
+body.teaching-space #main .chiprows{
+  padding:0;background:none;border-radius:0;--control-radius:8px;
+  --sel-bg:var(--red);--sel-ink:var(--paper)
+}
+body.teaching-space #main :is(.chiprow,.jumprow){gap:.35rem}
+body.teaching-space #main .chiprows :is(.jump,.show-filters,.chip,.clear,#bowtie),
+body.teaching-space #main .subline #bowtie{
+  color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 45%,var(--paper));
+  padding:.2rem .6rem;font:400 .85rem/1.25 var(--sans);min-height:30px
+}
+body.teaching-space #main .chiprows :is(button:hover,button:focus-visible){border-color:var(--red)}
+body.teaching-space #main :is(.chiprows,.subline) button:is([aria-expanded=true],[aria-pressed=true]){
+  color:var(--paper);background:var(--red);border-color:var(--red)
+}
+body.teaching-space #main #bowtie svg{stroke:currentColor}
+body.teaching-space #main #bowtie[aria-pressed=true] svg{fill:currentColor}
+body.teaching-space #main .filter-options{gap:.65rem;padding-top:.8rem;margin-inline:0}
+body.teaching-space #main .rowname{font-size:.85rem}
+body.teaching-space #main .family h2{
+  font:600 1.4rem/1.2 var(--serif);letter-spacing:-.01em;gap:.3rem .85rem;align-items:baseline;margin:2rem 0 .8rem
+}
+body.teaching-space #main .family h2 small{color:var(--muted);font-size:.95rem}
+body.teaching-space #main .cards .card{border:1px solid var(--line);background:var(--paper)}
+body.teaching-space #main .cards .card:hover{transform:none;box-shadow:none;border-color:var(--red)!important}
+body.teaching-space #main .cards .card.hit{box-shadow:0 0 0 1px var(--red)}
+body.teaching-space #main .cards .card.dim{opacity:1}
+body.teaching-space #main .cards .card.dim .cq{color:var(--muted);font-weight:400}
+body.teaching-space #main .caseplay{border:1px solid var(--line);border-radius:0}
+body.teaching-space #main button:focus-visible{outline-color:var(--focus)}
+body.teaching-space #main .casebar strong{color:var(--red)}
+@media(max-width:700px){
+  body.teaching-space #main .chiprows :is(.jump,.show-filters,.chip,.clear,#bowtie),
+  body.teaching-space #main .subline #bowtie{min-height:34px;padding-inline:.5rem}
+  body.teaching-space #main .chiprows .jumprow .jump{padding-inline:0}
+}
+/* Retain the simulation's drawing surface and data colours. */
+#main .stagebox .diagram{--paper:var(--porcelain);--ink:var(--midnight)}
+[data-theme=dark] #main .stagebox .diagram{
+  --card:color-mix(in srgb,var(--olive) 16%,#17142c);--ink:var(--porcelain);--muted:#C0BFD1
+}
+#main .caseplay .evidence{--chart-a:var(--ultramarine);--chart-b:var(--malachite)}
+[data-theme=dark] #main .caseplay .evidence{--chart-a:#FFA584;--chart-b:#86D3D9}
+body.teaching-space #main :is(.ptitle,.psub,.cq,.cn)::first-letter{text-transform:uppercase}
+body.teaching-space #main .cards .card{display:flex;flex-direction:column}
+body.teaching-space #main .cards .cn{margin-top:auto;padding-top:.3rem}
+body.teaching-space #main .cards .thumb{flex:none}

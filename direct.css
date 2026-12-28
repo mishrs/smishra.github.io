@@ -37,3 +37,27 @@ body main .sectors .sector{padding:1rem 0 0}
 #edit-fields .recipe-status{border:none;margin:0;padding:0;display:flex;gap:.5rem 1rem;flex-wrap:wrap;min-width:0}
 #edit-fields .recipe-status label{display:flex;align-items:center;font-weight:400;min-height:44px}
 #edit-fields .recipe-status input{width:1rem;min-height:1rem;padding:0}
+
+/* Keep one person per row. The two notes sit outside the column grid. */
+body .roster .project.course ul{grid-template-columns:1fr;gap:0}
+body .roster .project.course li{
+  display:grid;grid-template-columns:32% minmax(0,1fr) 6rem;
+  align-items:baseline;gap:1rem;padding:.42rem 0;line-height:1.45
+}
+.roster :is(.name,.dates){white-space:nowrap}
+.roster .name{font-size:1rem}
+.roster .program,.roster .dates,.roster .roster-note{color:var(--muted);font-size:.94rem}
+.roster .dates{text-align:right;font-variant-numeric:tabular-nums}
+.roster sup{font:400 .7rem var(--sans);vertical-align:super;line-height:0;margin-left:.15rem;color:var(--red)}
+.roster .roster-note{margin:.25rem 0 .5rem;font-size:.875rem}
+@media(max-width:57rem){
+  body .roster .project.course li{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .55rem;padding:.55rem 0}
+  .roster .program{grid-column:1/-1;grid-row:2}
+  .roster .dates{grid-column:2;grid-row:1}
+}
+@media(max-width:400px){
+  .roster .name{font-size:clamp(.84rem,4.15vw,1rem)}
+  .roster .dates,.roster .program{font-size:.825rem}
+}
+body .roster .intro{padding-bottom:.5rem}
+body .roster #lab-h{text-wrap:balance}

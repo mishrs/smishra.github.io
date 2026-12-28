@@ -1,6 +1,6 @@
 // map: the home page. Every live principle as a card with its own cover drawing, grouped by family,
 // with rows of chips that light up the principles they match (several rows combine).
-// Colour means family and nothing else: chips are neutral, a match is ringed in dark.
+// Keep family pigments inside the illustrations.
 'use strict';
 LIB.thumb = p => {
   const s = LIB.el('svg', {viewBox: '0 0 140 60', class: 'thumb', 'aria-hidden': 'true'});
@@ -12,9 +12,10 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   const {h} = LIB;
   root.innerHTML = '';
 
+  const title = text => text[0].toUpperCase()+text.slice(1);
   const chipbox = h('div', 'chiprows');
   for (const row of LIB.chipRows) {
-    const line = h('div', 'chiprow'); line.appendChild(h('span', 'rowname', row.id));
+    const line = h('div', 'chiprow'); line.appendChild(h('span', 'rowname', title(row.id)));
     for (const v of row.values) {
       const b = h('button', 'chip', v); const on = sel[row.id] === v;
       if (on) b.classList.add('on');
@@ -38,11 +39,11 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
   LIB.families.forEach(fam => {
     const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
     if (active.length && !items.some(matches)) return;                     // a family with no match folds away
-    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'chip jump', fam.id);
-    jump.type = 'button'; jump.style.background = fam.col + '40'; jump.style.borderColor = fam.col;
+    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'chip jump', title(fam.id));
+    jump.type = 'button';
     jump.onclick = () => sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     jumps.appendChild(jump);
-    t.innerHTML = `<i style="background:${fam.col}"></i>${fam.id}<small>${fam.q}</small>`; t.style.borderBottomColor = fam.col; sec.appendChild(t);
+    t.append(title(fam.id), h('small', '', title(fam.q))); sec.appendChild(t);
     const grid = h('div', 'cards');
     const live = p => !!LIB.sims[p.id] || !!LIB.hasModel?.(p.id);                                     // simulated principles first; an unbuilt simulation's sketch is greyed
     [...items.filter(live), ...items.filter(p => !live(p))].forEach((p, k) => {

@@ -502,7 +502,7 @@ body .fold-list .foldable+details{margin-top:1rem}
     background:var(--red)!important;color:var(--paper)!important
   }
   header.top .theme svg {display:none}
-  header.top .theme::before {content:"";width:19px;height:14px;border:1px solid currentColor;border-radius:4px;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+  header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
   @media(max-width:940px) {
     header.top {gap:.25rem}
     header.top nav ul {gap:.2rem}

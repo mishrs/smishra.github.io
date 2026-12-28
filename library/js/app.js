@@ -104,8 +104,6 @@
     if (courses) courses.hidden=library;
     intro.hidden=root.hidden=!library;
     styles.media=library?'all':'not all';
-    const profile=document.querySelector('link[href^="/professional.css"]');
-    if(profile) profile.media=library?'not all':'all';
     trigger.setAttribute('aria-current', active==='all'?'page':'true');
     const canonical=document.querySelector('link[rel=canonical]');
     if (canonical) canonical.href=location.origin+location.pathname;
