@@ -2,10 +2,7 @@
 .portfolio.timetable{--petrol:#105d66;--exam:#e4f0ee;max-width:58rem;margin:auto;font-family:"IBM Plex Sans",sans-serif}
 html[data-theme=dark] .timetable{--petrol:#8fd7d8;--exam:#162f39}
 .portfolio.timetable .intro{max-width:none;padding:2.45rem 0 1rem}
-.portfolio.timetable .intro .course-line{font-size:clamp(1.25rem,2.2vw,1.52rem);line-height:1.28;margin:0;column-gap:1rem}
-.timetable .course-line span+span{color:var(--petrol);white-space:nowrap}
-.timetable .details{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.2rem}
-.portfolio.timetable .details h1{font:600 1.42rem/1.2 "IBM Plex Sans",sans-serif;letter-spacing:0;margin:0}
+.timetable .details{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.6rem}
 .portfolio.timetable .details p{font:400 .96rem/1.45 "IBM Plex Sans",sans-serif;margin:0;color:var(--muted)}
 .timetable .details span{white-space:nowrap}
 .timetable table{border-top:3px solid var(--petrol);margin:0 0 2.6rem;font-variant-numeric:tabular-nums}
@@ -28,7 +25,6 @@ html[data-theme=dark] .timetable{--petrol:#8fd7d8;--exam:#162f39}
  .timetable .exam{background:var(--exam)}
  .timetable .pause{background:var(--rule)}
  .portfolio.timetable .intro{padding-top:1.6rem}
- .timetable .details{margin-top:1rem}
  .timetable .details p span{display:block}
  .timetable .details .divider{display:none}
 }
@@ -41,7 +37,8 @@ html[data-theme=dark] .timetable{--petrol:#8fd7d8;--exam:#162f39}
  .portfolio.timetable .intro .course-line{font-size:16pt;flex-wrap:nowrap;letter-spacing:0!important}
  .timetable .course-line span+span{font-size:15pt}
  .timetable .details{margin-top:12pt}
- .portfolio.timetable .details h1{font-size:15pt}
+ .portfolio.timetable .intro h1{font-size:15pt;margin:0 0 4pt;border:none}
+ .portfolio.timetable .intro .course-line{justify-content:space-between}
  .portfolio.timetable .details p{font-size:10pt}
  .timetable table{margin:0;font-size:11pt}
  .timetable table thead{position:static;clip:auto}

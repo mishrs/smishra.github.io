@@ -42,9 +42,13 @@ a:hover{text-decoration-color:var(--link-hover)}
 .wrap{max-width:60rem;margin:0 auto;padding:0 var(--gutter)}
 
 /* Shared site navigation */
-:root,:host{--control-radius:11px}
+:root,:host{
+  --control-radius:9px;
+  --section-space:clamp(1.85rem,3.5vw,2.5rem);
+  --page-title:600 clamp(2rem,4vw,2.6rem)/1.1 var(--serif);
+  --subheading:400 1.2rem/1.3 var(--serif)
+}
 body :is(button,select,.cta,.rel):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:var(--control-radius)}
-body #main :is(.chip,.rel,button):not([aria-pressed],.pip,[role=switch],[role=radio]){border-radius:7px}
 body .kitchen a.cart-link{border-radius:var(--control-radius)}
 /* Consistent corners for switches, filter chips and disclosures. */
 body :is(button[aria-pressed],button[aria-expanded],button.chip,button.tg,button.tog,[role=switch],[role=radio],details>summary):not(.pip) {
@@ -98,9 +102,9 @@ body .libintro>p{font-family:var(--sans)}
 .theme:hover{color:var(--ink)}
 /* intro */
 .intro{max-width:var(--measure);padding:clamp(2.5rem,6vw,4rem) 0 clamp(1rem,3vw,2rem)}
-.intro h1{color:var(--title);font:600 clamp(2rem,4vw,2.6rem)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 .6rem}
+.intro h1{color:var(--title);font:var(--page-title);letter-spacing:-.02em;margin:0 0 .6rem}
 .roles{font-family:var(--sans);font-size:.98rem;line-height:1.5;color:var(--muted);margin:0 0 1.5rem}
-.roles span{display:block}
+main :is(h1,h2,h3),.libintro h1,.model-intro h1{text-wrap:balance}
 .intro p{margin:0 0 1rem}
 strong,b{font-weight:600}
 .links{margin:1.25rem 0 0;font-family:var(--sans)}
@@ -238,7 +242,7 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
 
 .picker .chip{transition-property:border-color}
 
-/* Deep Warm. The same pigment follows each section through the menu and footer. */
+/* Deep Warm content accents */
 @media screen {
   .top nav li:has(>a[href="/research/"]),body:has(#pubfilter){--section:var(--indigo)}
   .top nav .teaching-menu,body.teaching-space{--section:var(--ultramarine)}
@@ -285,21 +289,10 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   .teaching-space .libintro #principle-title a{color:var(--title)}
   #mcs4870,body:has(.top[data-course="4870"]),.home-courses article:first-child{--section:var(--rust)}
   #mcs4880,body:has(.top[data-course="4880"]),.home-courses article:nth-child(2){--section:var(--petrol)}
-  .wrap>footer{
-    --arch:var(--section,var(--ultramarine));
-    --small-arch:var(--secondary,var(--malachite));
-    --ring:var(--detail,var(--rust));
-    position:relative;margin-top:64px;
+  .wrap>footer,body.teaching-space .wrap>footer.sitefoot{
+    margin-top:clamp(2.5rem,6vw,4rem);
+    font:400 .9rem/1.55 var(--sans)
   }
-  .wrap>footer::before{
-    content:"";position:absolute;pointer-events:none;right:0;bottom:100%;width:148px;height:48px;
-    background:
-      radial-gradient(circle at 111px 9px,var(--highlight,var(--saffron)) 5px,transparent 5.7px),
-      radial-gradient(circle at 75px 48px,var(--ring) 18px,var(--paper) 18.6px 21px,var(--arch) 21.6px 37px,transparent 37.7px),
-      radial-gradient(circle at 126px 48px,var(--small-arch) 21px,transparent 21.7px),
-      radial-gradient(circle at 26px 48px,var(--highlight,var(--saffron)) 11px,var(--paper) 11.6px 14px,var(--small-arch) 14.6px 25px,transparent 25.7px)
-  }
-  body.teaching-space .wrap>footer.sitefoot{margin-top:64px}
   :is(.pubs,.fold-list,.picker,.method,.clients,.expert,#projects) h2{border-bottom-color:var(--bar)}
   .pubfilter [data-row="a"]{--sel-bg:var(--secondary)}
 
@@ -360,7 +353,6 @@ body .fold-list .foldable+details{margin-top:1rem}
   }
   :root[data-theme=dark] body{--surface:#17142c;--surface-hover:#211d39}
 
-  .homepage #about>div,
   .pubs .year li,
   .fold-list .project.course li,
   #projects .music-previews>div,
@@ -373,9 +365,6 @@ body .fold-list .foldable+details{margin-top:1rem}
     border-radius:var(--card-radius);
     overflow-wrap:anywhere;
   }
-  .homepage #about{max-width:calc(var(--measure) + 2 * var(--card-inset))}
-  .homepage #about>div{padding:var(--card-inset)}
-  .homepage #about .links{margin-bottom:0}
   .pubs .year ol,.fold-list .project.course ul{
     display:grid;gap:var(--card-gap);padding:0;list-style:none;
   }

@@ -14,7 +14,7 @@ body .fold-list .project.course .project-head{margin:0 0 .55rem;padding:0 0 .5re
 body .fold-list .project.course ul{margin:0;gap:.5rem 2rem}
 body .fold-list .project.course li{padding:.2rem 0}
 #projects .project-group{padding-top:1.65rem}
-#projects .project-group h3{font:400 1.2rem/1.3 var(--serif);margin:0 0 .6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+#projects .project-group h3{font:var(--subheading);margin:0 0 .6rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
 #projects .music-previews{margin:0}
 body main .sectors .sector{padding:1rem 0 0}
 #edit-fields .recipe-status{border:none;margin:0;padding:0;display:flex;gap:.5rem 1rem;flex-wrap:wrap;min-width:0}
@@ -42,5 +42,5 @@ body .roster .project.course li{
   .roster .name{font-size:clamp(.84rem,4.15vw,1rem)}
   .roster .dates,.roster .program{font-size:.825rem}
 }
-body .roster .intro{padding-bottom:.5rem}
+body .roster .intro{padding-bottom:calc(var(--section-space) - 1.2rem)}
 body .roster #lab-h{text-wrap:balance}

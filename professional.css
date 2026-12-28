@@ -1,6 +1,6 @@
 :root, :root[data-theme=light] {
  --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;--line:#bbb;--rule:#eee;
- --control-radius:9px;--card-radius:0
+ --card-radius:0
 }
 :root[data-theme=dark]{--paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;--line:#595959;--rule:#292929}
 :root:is([data-theme],html) body:is(.homepage,:has(.top nav [aria-current])):has(.top){
@@ -13,24 +13,23 @@
  --star:var(--red);--star-bg:transparent;--ul-w:1px
 }
 body main a:not(.cta,.lab-link,.activity a,.resources a):hover,body footer a:hover{color:var(--red)!important}
-body .wrap>footer:before{display:none}
 body main :is(h1,h2),body .libintro h1{border:0}
-body main :is(.cta,.card,.mcard,.fmt,.sector,.entry,.yr,article){border-radius:0!important}
+body main :is(.card,.mcard,.fmt,.sector,.entry,.yr,article){border-radius:0!important}
 body .pubs .year li{padding:1rem 0;border-top:1px solid var(--line)}
 body .pubs .year ol{gap:0}
 body main :is(.card,.mcard,.sector,.fmt,.entry,.stats>div,.home-courses article){border-top:1px solid var(--line)!important}
-body main .profile{display:grid;grid-template-columns:34% 1fr;column-gap:5%;padding:clamp(2.5rem,6vw,4rem) 0}
+body main .profile{display:grid;grid-template-columns:minmax(18.5rem,34%) minmax(0,1fr);column-gap:5%;padding:clamp(2.5rem,6vw,4rem) 0}
 body .profile #name{grid-column:1/-1;margin:0 0 2.1rem;padding:0}
 .profile p{margin:0 0 1.25rem}
-.credentials span{display:inline;color:var(--red)}
+.credentials strong{color:var(--ink);font-weight:600}
+.credentials p a{color:inherit}
+.credentials p{text-wrap:balance}
 @media(max-width:710px){
  body main .profile{display:flex;flex-direction:column;padding-bottom:2.4rem}
  body .profile #name{margin-bottom:1.6rem}
- .credentials{border-bottom:1px solid var(--line);margin-bottom:1.4rem;padding-bottom:1.4rem}
- .credentials p{margin-bottom:.75rem}
+ .credentials{border-bottom:1px solid var(--line);margin-bottom:1.25rem;padding-bottom:.9rem}
 }
 .homepage main #about{max-width:none}
-.homepage main #about>div{padding:0}
 
 body main details[open].foldable>summary,body main .yr{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
 body main details.foldable>summary:hover{border-color:var(--ink)!important}
@@ -39,12 +38,21 @@ body #pubfilter .chip.on,body .picker button[aria-pressed=true] {
   background:var(--red);color:var(--paper);border-color:var(--red)
 }
 body .picker .tg[aria-pressed=true]::before{color:inherit}
-@media(max-width:710px){.homepage main #about .credentials{padding-bottom:1.4rem}}
 
 /* The six landing pages use the shared .intro heading scale. */
 body .wrap main > .intro{padding-top:clamp(2.5rem,6vw,4rem)}
 body .wrap main > .intro h1:not(#name){margin:0 0 .6rem}
-body .portfolio > .intro{line-height:1.65;max-width:var(--measure)}
+body .wrap main > .intro:not(.profile) p:last-child{margin-bottom:0}
+body .wrap main > .intro:has(+ #projects){padding-bottom:var(--section-space)}
+#projects.project{padding-block:0}
+body .wrap main > .intro:not(.profile) p,.profile .bio p,.project-head p,.pubs li{text-wrap:pretty}
+body .profile .credentials{font-size:1rem}
+body .profile .credentials p{margin-bottom:1rem}
+body .profile .credentials p:last-of-type{margin-bottom:.8rem}
+body.teaching-space .teaching.single-course .course-info>.feature{padding:0}
+body.teaching-space .teaching.single-course .term{padding-top:clamp(2.5rem,6vw,4rem)}
+body .portfolio > .intro{max-width:var(--measure);padding-bottom:var(--section-space)}
+body .portfolio > .intro p{line-height:1.65}
 body .portfolio > .intro p+p{margin-top:1rem}
 body #projects-heading,body .teaching #term-home,
 body.teaching-space .teaching #library h2,body.teaching-space .home-courses h3{
