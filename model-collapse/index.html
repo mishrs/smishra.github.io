@@ -215,6 +215,7 @@ main .split article{width:100%}
  main .split{max-width:560px}
  main #collective{margin-block:0}
 }
+#figure[data-study="Flux"] path,#figure[data-study="Tide"] path{vector-effect:non-scaling-stroke;stroke-width:1.35}
 h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 </style></head>
 <body>
@@ -268,8 +269,8 @@ h1.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inse
 // Center the drawing, not the empty margins of its source SVG. Keep the camera
 // fixed during motion so changes in the shape never cause a zoom.
 function frameDrawing(svg,i){
- const box=['31 0 700 410','20 0 700 410','20 0 700 410','20 0 700 410','20 0 700 410',
-  '0 0 600 600','-16 23 632 592','-20 10 640 560','0 0 160 84','0 0 160 80']
+ const box=['31 0 700 410','20 0 700 410','20 0 700 410','16 2 568 568','0 0 600 600',
+  '-20 10 640 560','0 -32 600 664','0 -4 600 600','0 0 160 84','0 -2 160 84']
  svg.setAttribute('viewBox',box[i])
  svg.setAttribute('preserveAspectRatio','xMidYMid meet')
  svg.style.overflow='hidden'
@@ -295,7 +296,7 @@ function route(){
  document.dispatchEvent(new Event("pagechange"))
 }
 window.addEventListener('hashchange',route);route()
-const names=['Collapse','Binary','Ripple','Helix','Transit','Orbit','Eclipse','Prism','Tide','Field']
+const names=['Collapse','Binary','Helix','Trio','Orbit','Prism','Echo','Tunnel','Tide','Flux']
 let homeMode=0,drawHome,homeTime=0
 const choices=names.map((name,i)=>{
  const b=document.createElement('button')
@@ -305,12 +306,13 @@ const choices=names.map((name,i)=>{
 })
 function chooseHome(m){
  frameDrawing($("#figure"),m)
+ $("#figure").dataset.study=names[m]
  homeMode=m
  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
  $('#cycle').setAttribute('aria-label',choices[m].getAttribute('aria-label')+'. Show next figure')
  $('#figure').setAttribute('aria-label',choices[m].getAttribute('aria-label'))
- drawHome=m<5?makeHome([0,3,4,5,7][m]):study($("#figure"),m);drawHome(homeTime)
- try{localStorage.setItem('mc-five-Home',m)}catch{}
+ drawHome=m<3?makeHome([0,3,5][m]):study($("#figure"),m);drawHome(homeTime)
+ try{localStorage.setItem('mc-home-study',names[m])}catch{}
 }
 // The same rings split into two streams once per orbit.
 function drift(j,t){
@@ -387,7 +389,6 @@ function study(svg,m){
  const {sin,cos}=Math,rose='#E4A917',paper='#FAF9F6'
  const set=(el,x)=>el.setAttribute('transform',x)
  const turn=(el,d,x,y)=>set(el,'rotate('+d+' '+x+' '+y+')')
- const pulse=(el,x,y,r)=>set(el,'translate('+x+' '+y+') scale('+r+') translate('+(-x)+' '+(-y)+')')
  svg.replaceChildren()
  function make(parent,name,attrs){
   const el=document.createElementNS('http://www.w3.org/2000/svg',name)
@@ -399,7 +400,23 @@ function study(svg,m){
  const oval=(p,cx,cy,rx,ry,stroke=paper,w=1.5)=>make(p,'ellipse',{cx,cy,rx,ry,stroke,fill:'none','stroke-width':w})
  const ink=(p,d,stroke=paper,w=1.6)=>make(p,'path',{d,stroke,fill:'none','stroke-width':w})
 
- if(m===5){
+
+ const shift=(p,x,y)=>set(p,'translate('+x+' '+y+')')
+ if(m===3){
+  const n=3
+  const groups=series(n,j=>{
+   const g=make(svg,'g',{})
+   series(10,k=>oval(g,0,0,145-k*6,145-k*6,j?paper:rose,1.8))
+   return g
+  })
+  return t=>groups.forEach((g,j)=>{
+   const a=j*2*Math.PI/n-Math.PI/2+.28*sin(t*.4)
+   const r=99+19*sin(.63*t+j*2*Math.PI/n)
+   shift(g,300+r*cos(a),300+r*sin(a))
+  })
+ }
+
+ if(m===4){
   svg.innerHTML=`
 <defs><clipPath id="planet"><circle cx="300" cy="300" r="155"/></clipPath></defs>
 <path fill="#09071A" d="M0 0H600V600H0z"/>
@@ -411,24 +428,24 @@ function study(svg,m){
    stars.setAttribute('opacity',.8+.2*Math.cos(t*.95))
   }
  }
- if(m===6){
-  svg.innerHTML=`<defs><clipPath id="horizon"><rect width="600" height="600"/></clipPath></defs><g clip-path="url(#horizon)">
-<rect width="600" height="600" fill="#09071A"/><g stroke="#FAF9F6" stroke-width="1.65" fill="none"><path d="M48 397V291a252 252 0 0 1 504 0V397"/><path d="M57 397V291a243 243 0 0 1 486 0V397"/><path d="M66 397V291a234 234 0 0 1 468 0V397"/><path d="M75 397V291a225 225 0 0 1 450 0V397"/><path d="M84 397V291a216 216 0 0 1 432 0V397"/><path d="M93 397V291a207 207 0 0 1 414 0V397"/><path d="M102 397V291a198 198 0 0 1 396 0V397"/><path d="M111 397V291a189 189 0 0 1 378 0V397"/><path d="M120 397V291a180 180 0 0 1 360 0V397"/><path d="M129 397V291a171 171 0 0 1 342 0V397"/><path d="M138 397V291a162 162 0 0 1 324 0V397"/><path d="M147 397V291a153 153 0 0 1 306 0V397"/><path d="M156 397V291a144 144 0 0 1 288 0V397"/><path d="M165 397V291a135 135 0 0 1 270 0V397"/><path d="M174 397V291a126 126 0 0 1 252 0V397"/><path d="M183 397V291a117 117 0 0 1 234 0V397"/></g><circle cx="300" cy="294" r="95" fill="#E4A917"/><circle cx="300" cy="270" r="80" fill="#09071A"/>
-<path d="M300 203Q302 263 348 266Q302 269 300 329Q298 269 252 266Q298 263 300 203" fill="#FAF9F6"/>
-<path d="M0 398H600" stroke="#E4A917" stroke-width="4"/><g fill="none" stroke-width="1.6"><path d="M10 405.0h580" stroke="#E4A917"/><path d="M27 405.95h546" stroke="#E4A917"/><path d="M44 408.8h512" stroke="#E4A917"/><path d="M61 413.55h478" stroke="#E4A917"/><path d="M78 420.2h444" stroke="#E4A917"/><path d="M95 428.75h410" stroke="#E4A917"/><path d="M112 439.2h376" stroke="#E4A917"/><path d="M129 451.55h342" stroke="#E4A917"/><path d="M146 465.8h308" stroke="#E4A917"/><path d="M163 481.95h274" stroke="#E4A917"/><path d="M180 500.0h240" stroke="#E4A917"/><path d="M197 519.95h206" stroke="#E4A917"/><path d="M214 541.8h172" stroke="#E4A917"/><path d="M231 565.55h138" stroke="#E4A917"/><path d="M45 417l-130 180M555 417l130 180" stroke="#FAF9F6"/><path d="M56 417l-130 180M544 417l130 180" stroke="#FAF9F6"/><path d="M67 417l-130 180M533 417l130 180" stroke="#FAF9F6"/><path d="M78 417l-130 180M522 417l130 180" stroke="#FAF9F6"/><path d="M89 417l-130 180M511 417l130 180" stroke="#FAF9F6"/><path d="M100 417l-130 180M500 417l130 180" stroke="#FAF9F6"/><path d="M111 417l-130 180M489 417l130 180" stroke="#FAF9F6"/><path d="M122 417l-130 180M478 417l130 180" stroke="#FAF9F6"/><path d="M133 417l-130 180M467 417l130 180" stroke="#FAF9F6"/><path d="M144 417l-130 180M456 417l130 180" stroke="#FAF9F6"/></g></g>`
-  const scene=svg.lastElementChild
-  const shade=scene.querySelector(':scope > circle:last-of-type'),spark=scene.querySelector(':scope > path:first-of-type')
-  const lines=scene.querySelectorAll('g:last-child path[stroke="#E4A917"]')
-  return t=>{
-   shade.setAttribute('cy',270+19*sin(t*.46))
-   pulse(spark,300,266,.94+.13*sin(t*.92))
-   lines.forEach((el,j)=>set(el,'translate('+(7*sin(.94*t-j*.53))+' '+(1.8*sin(.82*t-j*.34))+')'))
-  }
- }
 
- if(m===7){
+ if(m===5){
    const planes=series(25,(j,f)=>{const r=265-242*f;return ink(svg,'M300 '+(335-r)+'l'+(.92*r)+' '+(1.6*r)+'h'+(-1.84*r)+'Z',j%6?paper:rose,2)})
    return t=>planes.forEach((el,j)=>set(el,'translate('+(159*sin(.21*sin(.52*t+j*.16)))+' 0) rotate('+(12*sin(.52*t+j*.16))+' 300 335)'))
+  }
+
+ if(m===6){
+   const bands=series(35,j=>ink(svg,'',j===17?rose:paper,j===17?6:1.6))
+   return t=>bands.forEach((el,j)=>{const y=60+14*j,a=160*sin(.65*t+j*.18);el.setAttribute('d','M25 '+y+' Q162 '+(y-a)+' 300 '+y+' T575 '+y)})
+  }
+
+ if(m===7){
+   const doors=series(23,(j,f)=>{
+    const r=265-198*f
+    return ink(svg,'M'+(300-r)+' 556V300a'+r+' '+r+' 0 0 1 '+2*r+' 0V556',j%6===0?rose:paper,2)
+   })
+   const sun=dot(svg,300,330,44)
+   return s=>{doors.forEach((g,j)=>shift(g,(5+j*1.9)*sin(.64*s+j*.13),0));shift(sun,44*sin(.64*s+2.86),55*sin(.7*s))}
   }
 
  if(m===8){
@@ -439,12 +456,22 @@ function study(svg,m){
     el.setAttribute('d','M4 '+y+' C57 '+(y+b)+' 103 '+(y-b)+' 156 '+y)
    })
  }
- const w=160,h=80
-   const lines=series(24,(j,f)=>oval(svg,w*(.1+.8*f),h/2,w*.065,h*.25,j%6?paper:rose,w/240))
-   return t=>lines.forEach((el,j)=>{el.setAttribute('cy',h*(.5+.18*sin(t+j*.33)));turn(el,(w>200?35:12)*cos(t+j*.2),w*(.1+.8*j/23),h/2)})
+   const ribbons=series(20,j=>ink(svg,'',j===10?rose:paper,1.35))
+   return t=>ribbons.forEach((el,j)=>{
+    const u=j/19-.5,phase=.53*t+1.8*u
+    const cx=80+3*sin(phase),cy=40+2*cos(.73*t-2*u)
+    let path=''
+    for(let k=0;k<144;k++){
+     const a=k*Math.PI/72
+     const x=cx+(59+9*u)*cos(a)+4*sin(3*a+phase)
+     const y=cy+(21+5*u)*sin(2*a+phase)+8*cos(a-.47*t+u)
+     path+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)
+    }
+    el.setAttribute('d',path+'Z')
+   })
   }
 
-try{homeMode=Number(localStorage.getItem('mc-five-Home'))}catch{}
+try{homeMode=names.indexOf(localStorage.getItem('mc-home-study'))}catch{}
 chooseHome(names[homeMode]?homeMode:0)
 $('#cycle').onclick=()=>chooseHome((homeMode+1)%names.length)
 ;// A single clock advances only the artwork in view.
