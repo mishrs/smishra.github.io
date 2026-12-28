@@ -20,20 +20,19 @@
 <meta name="description" content="An interactive version of the linear model of state-dependent risk-taking in Barclay, Mishra & Sparks (2018), Proceedings of the Royal Society B.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=professional-1">
-<link rel="stylesheet" href="/professional.css?v=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 /* colours come from the site theme (/style.css, light and dark); these names are local aliases for its roles */
-:root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--risk-zone:#f7dcd8;--outcome:#646464;--grid:#d5d5d5}
+:root{--dark:var(--ink);--mid:var(--muted);--light:var(--line);--pink:var(--chart-a);--blue:var(--focus)}
 *{box-sizing:border-box;min-width:0}
 body .sitehead{box-shadow:none}body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--link-ul);text-decoration-thickness:1.5px;text-underline-offset:3px}
 button{font:16px 'IBM Plex Sans',sans-serif;color:var(--dark);background:var(--card);border:1px solid var(--light);border-radius:0;padding:6px 13px;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--mid)}button:disabled{opacity:1;color:var(--mid);border-style:dashed;cursor:default}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>:root[data-theme="dark"]{--risk-zone:#512521;--outcome:#bcbcbc;--grid:#444}</style>
+<style>:root[data-theme="dark"]{--wine:#EEA1BF;--rust:#FFA584;--olive:#D3D589;--malachite:#99D4AB;--petrol:#86D3D9;--ultramarine:#AEC5F2;--indigo:#C5B6EF}</style>
 <link rel="stylesheet" href="/direct.css?v=1">
 </head>
 <body>
@@ -126,7 +125,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 .blk{border-left:4px solid var(--light);padding:6px 0 8px 12px;margin:0 0 10px;transition:border-color .4s,opacity .4s}
 
 .blk.later{border-color:var(--line)}
-.blk.now{background:var(--rule);border-color:var(--red)}
+.blk.now{background:var(--rule);border-color:var(--focus)}
 .blk.now h3{color:var(--ink);font-weight:600}
 .blk h3{font-size:15px;color:var(--mid);font-weight:400;margin:0 0 2px}
 .blk .eq{overflow-x:auto;overflow-y:hidden;padding:2px 0}
@@ -147,9 +146,9 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 <style>
 #m-lin,#m-q,#m-qa,#m-qb,#m-dv{overflow-wrap:anywhere}
 #stage #explore{background:var(--cta-bg);color:var(--cta-ink)}
-#stage .pip.on{background:var(--red)}
-#knobs input[type=range]{accent-color:var(--red)}
-#knobs .kn:focus-within {outline:2px solid var(--red);outline-offset:4px}
+#stage .pip.on{background:var(--saffron)}
+#knobs input[type=range]{accent-color:var(--link)}
+#knobs .kn:focus-within {outline:2px solid var(--saffron);outline-offset:4px}
 #knobs{max-width:1240px;margin:18px auto 0;padding:0 24px}
 #knobs .card{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 22px;transition:opacity .4s}
 #knobs.locked .card{border-style:dashed}
@@ -166,7 +165,7 @@ main{max-width:1240px;margin:10px auto 0;padding:0 24px;display:grid;grid-templa
 #k-preset p{width:100%;margin:0}
 #k-preset button{border:0;background:none;border-radius:0;font-size:.92rem;padding:4px 0;min-height:40px}
 #k-preset button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
-#k-preset button[aria-pressed=true]{color:var(--red)}
+#k-preset button[aria-pressed=true]{color:var(--focus)}
 footer{border-top:0;max-width:1240px;margin:18px auto 30px;padding:12px 24px 0;font-size:15px;color:var(--mid);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mid)}
 </style>
@@ -224,8 +223,8 @@ if (typeof module !== 'undefined') module.exports = SR;
 const INIT = {layer: 0, p0: .5, p1: 0, s0: 3, s1: 0, f0: 0, f1: 0, n0: 2, n1: 0, x: .5};
 const BEATS = [
   {set: {layer: 1}, cap: 'Everyone faces the same choice: take a risk or sit it out. State, x, runs from 0 (the worst condition one can be in and still be alive) to 1 (the best). A risk that succeeds pays s = 3, one that fails pays f = 0, at every state.'},
-  {set: {layer: 2}, cap: 'The risk succeeds with probability p = 0.5, so on average it pays p·s + (1 − p)·f = 1.5 (red line).'},
-  {set: {layer: 3}, cap: 'Sitting the risk out pays n = 2 (the solid horizontal line). The red line would have to rise above it for the risk to pay. Here it never does, so no one takes the risk.'},
+  {set: {layer: 2}, cap: 'The risk succeeds with probability p = 0.5, so on average it pays p·s + (1 − p)·f = 1.5 (the solid line).'},
+  {set: {layer: 3}, cap: 'Sitting the risk out pays n = 2 (the upper solid line). The expected payoff from taking the risk would have to rise above it for the risk to pay. Here it never does, so no one takes the risk.'},
   {set: {layer: 4}, cap: 'Equation 1.4 splits how the benefit of risk-taking changes with state into four routes, shown on the right for the marked state. Nothing here depends on state yet, so all four routes are zero and everyone makes the same choice.'},
   {set: {s1: 2}, cap: 'Let state raise the payoff for success: s = 3 + 2x. The gain-on-success route is now worth p·s₁ = 1. The risk pays 1.5 + x, which beats 2 above x = 0.50: only those in good state take it, because they gain more when they succeed (Figure 1b).'},
   {set: {s1: 0}, cap: 'Flatten the payoff for success again. No one takes the risk.'},
@@ -259,10 +258,8 @@ if (typeof module !== 'undefined') Object.assign(module.exports, {INIT, BEATS, P
 // colours are read from the site theme and re-read when the light/dark toggle fires 'themechange'
 let COL, LN;
 function readCol() { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
-  COL = {A:g('--red'), B:g('--ink'), DARK:g('--ink'), MID:g('--muted'), OUTCOME:g('--outcome'),
-    GRID:g('--grid'), RULE:g('--rule'), CARD:g('--paper'), SEL:g('--risk-zone')};
-  LN = {s:[COL.OUTCOME,2,[2,4]], f:[COL.OUTCOME,2.5,[7,5]], wr:[COL.A,4,[]], n:[COL.B,4,[]]};
-}
+  COL = {SUCCESS:g('--malachite'),FAIL:g('--wine'),GAIN:g('--ultramarine'),BUFFER:g('--olive'),A: g('--chart-a'), B: g('--chart-b'), DARK: g('--ink'), MID: g('--muted'), LIGHT: g('--line'), RULE: g('--rule'), CARD: g('--card'), SEL: g('--pole-a'), SELA: document.documentElement.dataset.theme === 'dark' ? .2 : .5};
+  LN = {s: [document.documentElement.dataset.theme==='dark'?COL.DARK:COL.SUCCESS, 2, [2, 4]], f: [document.documentElement.dataset.theme==='dark'?COL.MID:COL.FAIL, 2.5, [7, 5]], wr: [COL.A, 4, []], n: [COL.B, 4, []]}; }
 readCol();
 const $ = s => document.querySelector(s);
 const f2 = v => (Math.abs(v) < 5e-3 ? 0 : +v).toFixed(2), sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
@@ -301,10 +298,10 @@ function drawChart() {
   // shading: where taking the risk pays, and where avoiding it pays
   if (st.layer >= 3) { const N = 400;
     for (let i = 0; i < N; i++) { const x = (i + .5) / N;
-      ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.SEL : COL.RULE;
+      ctx.globalAlpha = SR.r(st, x) > 1e-9 ? COL.SELA : 1; ctx.fillStyle = SR.r(st, x) > 1e-9 ? COL.SEL : COL.RULE;
       ctx.fillRect(X(i / N), mt, pw / N + .6, ph); } ctx.globalAlpha = 1; }
   // gridlines
-  ctx.strokeStyle = COL.GRID; ctx.lineWidth = 1;
+  ctx.strokeStyle = COL.RULE; ctx.lineWidth = 1;
   for (let v = y0; v <= y1; v++) { ctx.beginPath(); ctx.moveTo(ml, Y(v)); ctx.lineTo(ml + pw, Y(v)); ctx.stroke(); }
   const line = (fn, [c, w, dash]) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath();
     for (let i = 0; i <= 200; i++) { const x = i / 200; if (i) ctx.lineTo(X(x), Y(fn(st, x))); else ctx.moveTo(X(x), Y(fn(st, x))); }
@@ -334,7 +331,7 @@ function drawChart() {
   if (st.layer >= 3) k.push(['n', 'payoff for avoiding it']);
   $('#key').innerHTML = k.map(([id, l]) => { const [c, w, d] = LN[id];
       return `<span><i style="border-top-color:${c};border-top-style:${d.length ? (d[0] < 3 ? 'dotted' : 'dashed') : 'solid'};border-top-width:${Math.max(2, w - 1)}px"></i>${l}</span>`; }).join('')
-    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.SEL}"></i>taking the risk pays</span><span><i class="sw" style="background:${COL.RULE}"></i>avoiding it pays</span>` : '');
+    + (st.layer >= 3 ? `<span><i class="sw" style="background:${COL.SEL};opacity:${COL.SELA}"></i>taking the risk pays</span><span><i class="sw" style="background:${COL.RULE}"></i>avoiding it pays</span>` : '');
 }
 new ResizeObserver(() => drawChart()).observe(cv);
 
@@ -370,11 +367,11 @@ function drawSide() {
     <span>avoiding it, w<sub>n</sub></span><span>${f2(n)}</span><span>benefit of risk, r</span><span>${sg(rr)}</span>
     <span class="act">${rr > 1e-9 ? 'takes the risk' : rr < -1e-9 ? 'avoids the risk' : 'indifferent'}</span></div>
     ${R.corner ? '<h2>One-sided slopes</h2><p>'+slopes(R)+'</p>' : `<h2>Four routes (1.4)</h2>
-    ${row('probability of success', R.prob, COL.OUTCOME)}
-    ${row('gain on success', R.gain, COL.OUTCOME)}
-    ${row('buffer against failure', R.buffer, COL.OUTCOME)}
-    ${row('safe trajectory', R.traj, COL.OUTCOME)}
-    ${row('total, ∂r/∂x', R.total, COL.A, 'tot')}`}`;
+    ${row('probability of success', R.prob, COL.A)}
+    ${row('gain on success', R.gain, document.documentElement.dataset.theme==='dark'?COL.DARK:COL.GAIN)}
+    ${row('buffer against failure', R.buffer, document.documentElement.dataset.theme==='dark'?COL.MID:COL.BUFFER)}
+    ${row('safe trajectory', R.traj, COL.B)}
+    ${row('total, ∂r/∂x', R.total, COL.DARK, 'tot')}`}`;
 }
 
 // ---- the math, with live values
