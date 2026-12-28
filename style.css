@@ -155,7 +155,7 @@ cite{font-style:italic}
 .pubfilter + .pubs{padding-top:1.5rem}
 @media (max-width:40rem){.pubfilter .chiprow{grid-template-columns:1fr}}
 
-/* every page title and section heading carries the green bar */
+/* The title rule uses the supporting pigment. */
 main h1,main h2,.libintro h1{width:fit-content;max-width:100%;border-bottom:5px solid var(--bar);padding-bottom:3px}
 .libintro h1 a{text-decoration:none}
 
@@ -232,7 +232,7 @@ body .pubfilter .filterline{margin:0}
 body #main .foldable{color:var(--ink);max-width:100%}
 body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
- .fold-button,.foldable summary,.portfolio summary{transition:background-color .14s,border-color .14s}
+ .fold-button,.foldable summary,.portfolio summary{transition:border-color .14s}
  .fold-button::after,.foldable summary::after,.portfolio summary::after{transition:transform .16s}
  .portfolio .fold-panel:not([hidden]),details.foldable[open]>:not(summary),.portfolio details[open]>:not(summary){animation:unfold .16s ease-out}
  @keyframes unfold{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:none}}
@@ -256,6 +256,8 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  body .top nav .sub>div {max-height:calc(100dvh - var(--bar-height,60px) - 8px);overflow:auto}
 }
 
+.picker .chip{transition-property:border-color}
+
 /* Deep Warm. The same pigment follows each section through the menu and footer. */
 @media screen {
   .top nav li:has(>a[href="/research/"]),body:has(#pubfilter){--section:var(--indigo)}
@@ -266,16 +268,42 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   body:has(.top[data-course="principles"]),.top[data-course="principles"] .teaching-menu{--section:var(--olive)}
   .top[data-course="4870"] .teaching-menu{--section:var(--rust)}
   .top[data-course="4880"] .teaching-menu{--section:var(--petrol)}
-  /* Keep the full pigment on selected controls and lighten its text counterpart on dark paper. */
+  /* Each tab has a fixed pairing. Course views switch without a page reload. */
+  body:has(#pubfilter){--support:var(--petrol);--detail:var(--rust)}
+  body.teaching-space{--support:var(--malachite);--detail:var(--wine)}
+  body:has(#consulting-h){--support:var(--indigo);--detail:var(--olive)}
+  body:has(#lab-h){--support:var(--rust);--detail:var(--ultramarine)}
+  body:has(#personal-h){--support:var(--olive);--detail:var(--petrol)}
+  body:has(.top[data-course="4870"]){--support:var(--ultramarine);--detail:var(--malachite)}
+  body:has(.top[data-course="4880"]){--support:var(--wine);--detail:var(--rust)}
+  body:has(.top[data-course="principles"]){--support:var(--wine);--detail:var(--indigo)}
   body:has(.top nav [aria-current]):not(.homepage){
-    --accent-text:var(--section,var(--ultramarine));
-    --title:var(--accent-text);--label:var(--accent-text);
-    --link:var(--accent-text);--link-ul:var(--accent-text);--link-hover:var(--ink);
-    --focus:var(--accent-text);--cta-bg:var(--accent-text);--cta-ink:var(--paper);
-    --sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)
+    --primary:var(--section,var(--ultramarine));--secondary:var(--support,var(--malachite));
+    --accent-text:var(--primary);--support-text:var(--secondary);
+    --highlight:color-mix(in srgb,var(--secondary) 28%,var(--porcelain));
+    --title:var(--accent-text);--label:var(--support-text);
+    --link:var(--support-text);--link-ul:var(--support-text);--link-hover:var(--accent-text);
+    --bar:var(--support-text);--bulb:var(--highlight);
+    --focus:var(--support-text);--cta-bg:var(--secondary);--cta-ink:var(--porcelain);
+    --sel-bg:var(--primary);--sel-ink:var(--porcelain);
+    --star:var(--porcelain);--star-bg:var(--detail,var(--primary));
+    --line:color-mix(in srgb,var(--primary) 30%,var(--paper));
+    --rule:color-mix(in srgb,var(--secondary) 14%,var(--paper));
+    --card:color-mix(in srgb,var(--primary) 2%,white);
+    accent-color:var(--support-text)
   }
   :root[data-theme=dark] body:has(.top nav [aria-current]):not(.homepage){
-    --accent-text:color-mix(in srgb,var(--section,var(--ultramarine)) 34%,var(--porcelain))
+    --accent-text:color-mix(in srgb,var(--primary) 34%,var(--porcelain));
+    --support-text:color-mix(in srgb,var(--secondary) 46%,var(--porcelain));
+    --line:color-mix(in srgb,var(--accent-text) 44%,var(--paper));
+    --rule:color-mix(in srgb,var(--support-text) 22%,var(--paper));
+    --card:color-mix(in srgb,var(--primary) 16%,#17142C);
+    --star:color-mix(in srgb,var(--detail,var(--primary)) 40%,var(--porcelain));--star-bg:transparent
+  }
+  .pubs .yr{color:var(--porcelain)}
+  :root[data-theme=dark] .pubs .yr{color:var(--support-text)}
+  .top .house[aria-label="Present lectures"] svg circle:first-of-type{
+    fill:var(--highlight,var(--saffron));stroke:var(--secondary,var(--petrol))
   }
   .top nav .more .sub a[aria-current]{box-shadow:inset 3px 0 var(--section)}
   .teaching-space .libintro #principle-title a{color:var(--title)}
@@ -293,26 +321,22 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
   .top nav .sub a[data-course]+a[data-course]{margin-top:3px}
   .wrap>footer{
     --arch:var(--section,var(--ultramarine));
-    --small-arch:var(--malachite);
-    --ring:var(--rust);
+    --small-arch:var(--secondary,var(--malachite));
+    --ring:var(--detail,var(--rust));
     position:relative;margin-top:64px;
   }
-  body:has(#lab-h) .wrap>footer,body:has(#mcs4870) .wrap>footer{--small-arch:var(--indigo)}
-  body:has(.top[data-course="4870"],#consulting-h) .wrap>footer{--ring:var(--indigo)}
-  body:has(#personal-h,.top[data-course="4880"]) .wrap>footer{--small-arch:var(--olive)}
   .wrap>footer::before{
     content:"";position:absolute;pointer-events:none;right:0;bottom:100%;width:148px;height:48px;
     background:
-      radial-gradient(circle at 111px 9px,var(--saffron) 5px,transparent 5.7px),
+      radial-gradient(circle at 111px 9px,var(--highlight,var(--saffron)) 5px,transparent 5.7px),
       radial-gradient(circle at 75px 48px,var(--ring) 18px,var(--paper) 18.6px 21px,var(--arch) 21.6px 37px,transparent 37.7px),
       radial-gradient(circle at 126px 48px,var(--small-arch) 21px,transparent 21.7px),
-      radial-gradient(circle at 26px 48px,var(--saffron) 11px,var(--paper) 11.6px 14px,var(--small-arch) 14.6px 25px,transparent 25.7px)
+      radial-gradient(circle at 26px 48px,var(--highlight,var(--saffron)) 11px,var(--paper) 11.6px 14px,var(--small-arch) 14.6px 25px,transparent 25.7px)
   }
   body.teaching-space .wrap>footer.sitefoot{margin-top:64px}
-  :is(.pubs,.fold-list,.picker,.method,.clients,.expert,#projects) h2{border-bottom-color:var(--section)}
-  .pubfilter [data-row="t"],.picker .chips{--sel-bg:var(--section);--sel-ink:var(--porcelain)}
+  :is(.pubs,.fold-list,.picker,.method,.clients,.expert,#projects) h2{border-bottom-color:var(--bar)}
+  .pubfilter [data-row="a"]{--sel-bg:var(--secondary)}
 
-  .pubfilter [data-row="t"]{--section:var(--indigo)}
   .pubfilter .chiprow .rowname{font-weight:600}
   .pubfilter .chiprow .chip:not(.on):hover,.picker .chip[aria-pressed=false]:hover{
     background:color-mix(in srgb,var(--section) 10%,var(--card));border-color:var(--section)
@@ -330,9 +354,8 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
     --edge:color-mix(in srgb,var(--section) 22%,var(--paper))
   }
   :root:not([data-theme=dark]) .home-courses .lab-link{color:var(--section)}
+  .fold-list .project:nth-of-type(even),#projects .project-group:nth-of-type(even){--section:var(--secondary)}
   .top nav .more>button[aria-current]{--sel-bg:var(--section,var(--ultramarine));--sel-ink:var(--porcelain)}
-  body:has(.teaching.single-course #mcs4870:not([hidden])) .sitefoot{--section:var(--rust);--ring:var(--ultramarine)}
-  body:has(.teaching.single-course #mcs4880:not([hidden])) .sitefoot{--section:var(--petrol)}
   .portfolio .entry .description small{display:inline-block;padding-inline-start:.6rem;border-inline-start:4px solid var(--lab-tone)}
   .portfolio .entry:nth-of-type(8n+1){--lab-tone:var(--saffron)}
   .portfolio .entry:nth-of-type(8n+2){--lab-tone:var(--wine)}
