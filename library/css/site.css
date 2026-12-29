@@ -275,7 +275,7 @@ body.teaching-space #main .ptitle{margin-top:clamp(2.5rem,6vw,4rem)}
 body.teaching-space.onpage #main{padding-top:0}
 body.teaching-space #main .chiprows{
   padding:0;background:none;border-radius:0;--control-radius:8px;
-  --sel-bg:var(--red);--sel-ink:var(--paper)
+  --sel-bg:var(--ink);--sel-ink:var(--paper)
 }
 body.teaching-space #main :is(.chiprow,.jumprow){gap:.35rem}
 body.teaching-space #main .chiprows :is(.jump,.show-filters,.chip,.clear,#bowtie),
@@ -283,9 +283,9 @@ body.teaching-space #main .subline #bowtie{
   color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 45%,var(--paper));
   padding:.2rem .6rem;font:400 .85rem/1.25 var(--sans);min-height:30px
 }
-body.teaching-space #main .chiprows :is(button:hover,button:focus-visible){border-color:var(--red)}
+body.teaching-space #main .chiprows :is(button:hover,button:focus-visible){border-color:var(--ink)}
 body.teaching-space #main :is(.chiprows,.subline) button:is([aria-expanded=true],[aria-pressed=true]){
-  color:var(--paper);background:var(--red);border-color:var(--red)
+  color:var(--paper);background:var(--ink);border-color:var(--ink)
 }
 body.teaching-space #main #bowtie svg{stroke:currentColor}
 body.teaching-space #main #bowtie[aria-pressed=true] svg{fill:currentColor}
@@ -296,13 +296,13 @@ body.teaching-space #main .family h2{
 }
 body.teaching-space #main .family h2 small{color:var(--muted);font-size:.95rem}
 body.teaching-space #main .cards .card{border:1px solid var(--line);background:var(--paper)}
-body.teaching-space #main .cards .card:hover{transform:none;box-shadow:none;border-color:var(--red)!important}
-body.teaching-space #main .cards .card.hit{box-shadow:0 0 0 1px var(--red)}
+body.teaching-space #main .cards .card:hover{transform:none;box-shadow:none;border-color:var(--ink)!important}
+body.teaching-space #main .cards .card.hit{box-shadow:0 0 0 1px var(--ink)}
 body.teaching-space #main .cards .card.dim{opacity:1}
 body.teaching-space #main .cards .card.dim .cq{color:var(--muted);font-weight:400}
 body.teaching-space #main .caseplay{border:1px solid var(--line);border-radius:0}
 body.teaching-space #main button:focus-visible{outline-color:var(--focus)}
-body.teaching-space #main .casebar strong{color:var(--red)}
+body.teaching-space #main .casebar strong{color:var(--ink)}
 @media(max-width:700px){
   body.teaching-space #main .chiprows :is(.jump,.show-filters,.chip,.clear,#bowtie),
   body.teaching-space #main .subline #bowtie{min-height:34px;padding-inline:.5rem}
@@ -330,7 +330,7 @@ body.teaching-space #main .cards .thumb{flex:none}
   border:1px solid var(--line);color:var(--ink);background:var(--card);font-weight:500
 }
 #main .case-plates button.act:is(:hover,:focus-visible){
-  color:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)
+  color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)
 }
 #main .choice-print{display:block;width:100%;height:auto;aspect-ratio:400/184;pointer-events:none}
 #main .ledger>.choice-print{max-width:400px;margin:0 auto .8rem;border-radius:5px}

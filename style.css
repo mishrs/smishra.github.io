@@ -11,7 +11,7 @@
 :root,:host{
   --saffron:#E4A917;--wine:#810A3B;--rust:#AC411B;--olive:#606326;
   --malachite:#266344;--petrol:#105D66;--ultramarine:#304B80;--indigo:#493B78;
-  --porcelain:#FAF9F6;--midnight:#09071A;
+  --porcelain:#FAF9F6;--midnight:#09071A;--black-indigo:#191636;
   color-scheme:light;
   --paper:var(--porcelain);--ink:var(--midnight);--muted:#504C56;--line:#CDC9C2;--rule:#E4E0D9;--card:#fff;
   --title:var(--ultramarine);--bar:var(--saffron);--label:var(--ultramarine);--label-pad:0 .55em;--star:var(--ink);--star-bg:var(--saffron);
@@ -406,11 +406,11 @@ body .fold-list .foldable+details{margin-top:1rem}
 /* The shared menu stays Swiss even when the lesson or model uses colour. */
 @media screen {
   header.top,body .sitehead {
-    --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;
-    --focus:var(--red);--control-radius:11px;
+    --paper:#fff;--ink:var(--black-indigo);--muted:#504C62;
+    --focus:var(--ink);--control-radius:11px;
   }
   [data-theme=dark] header.top,[data-theme=dark] body .sitehead,:host([data-theme=dark]) header.top {
-    --paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;
+    --paper:var(--black-indigo);--ink:var(--porcelain);--muted:#C9C6D9;
   }
   body .wrap>header.top,body .sitehead,.wrap>header.top {
     background:var(--paper);box-shadow:none
@@ -429,7 +429,7 @@ body .fold-list .foldable+details{margin-top:1rem}
   @media(max-width:710px) {
     body .model-intro,body .sitehead~:is(main,footer) {padding-inline:var(--gutter)}
   }
-  header.top :is(a,button):focus-visible {outline:2px solid var(--red);outline-offset:1px}
+  header.top :is(a,button):focus-visible {outline:2px solid var(--ink);outline-offset:1px}
   header.top {
     margin-inline:0;border-bottom:1px solid var(--ink);
     --menu-hover:color-mix(in srgb,var(--ink) 7%,var(--paper))
@@ -443,16 +443,16 @@ body .fold-list .foldable+details{margin-top:1rem}
     border-radius:15px;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
   }
   header.top :is(a.house,nav ul>li>:is(a,button),nav .sub a):hover {
-    background:var(--menu-hover)!important;color:var(--red)!important
+    background:var(--menu-hover)!important;color:var(--ink)!important
   }
   /* Move the visual selection with the link in the same layout pass. */
   header.top :is(a.house,nav ul>li:not(.more)>:is(a,button),nav .sub a)[aria-current],
   header.top nav [aria-expanded=true],
   header.top .more:has(a[aria-current]:not([href="/research/"]))>button {
-    background:var(--red)!important;color:var(--paper)!important
+    background:var(--ink)!important;color:var(--paper)!important
   }
   @media(max-width:410px){
-    header.top .more:has(a[aria-current])>button {background:var(--red)!important;color:var(--paper)!important}
+    header.top .more:has(a[aria-current])>button {background:var(--ink)!important;color:var(--paper)!important}
   }
   header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
   @media(max-width:940px) {
@@ -466,3 +466,5 @@ body .fold-list .foldable+details{margin-top:1rem}
     header.top nav ul.enhanced>li>:is(a,button) {padding-inline:.45em}
   }
 }
+
+::selection { background:var(--ink); color:var(--paper) }

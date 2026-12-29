@@ -1,18 +1,18 @@
 :root, :root[data-theme=light] {
- --paper:#fff;--ink:#141414;--muted:#484848;--red:#bb2116;--line:#bbb;--rule:#eee;
+ --paper:#fff;--ink:var(--black-indigo);--muted:#504C62;--line:#bbb;--rule:#eee;
  --card-radius:0
 }
-:root[data-theme=dark]{--paper:#121212;--ink:#f5f5f5;--muted:#ccc;--red:#ff786a;--line:#595959;--rule:#292929}
+:root[data-theme=dark]{--paper:var(--black-indigo);--ink:var(--porcelain);--muted:#C9C6D9;--line:#595959;--rule:#292929}
 :root:is([data-theme],html) body:is(.homepage,:has(.top nav [aria-current])):has(.top){
- --primary:var(--ink);--secondary:var(--ink);--section:var(--ink);--detail:var(--red);
+ --primary:var(--ink);--secondary:var(--ink);--section:var(--ink);--detail:var(--ink);
  --title:var(--ink);--label:var(--ink);--bar:var(--line);--accent-text:var(--ink);--support-text:var(--ink);
- --link:var(--ink);--link-ul:var(--red);--link-hover:var(--red);--focus:var(--red);--bulb:var(--ink);
+ --link:var(--ink);--link-ul:var(--ink);--link-hover:var(--ink);--focus:var(--ink);--bulb:var(--ink);
  --sel-bg:var(--ink);--sel-ink:var(--paper);--cta-bg:var(--ink);--cta-ink:var(--paper);
  --line:color-mix(in srgb,var(--ink) 25%,var(--paper));--rule:color-mix(in srgb,var(--ink) 7%,var(--paper));
  --surface:var(--paper);--surface-hover:var(--rule);--card:var(--paper);--highlight:var(--rule);
- --star:var(--red);--star-bg:transparent;--ul-w:1px
+ --star:var(--ink);--star-bg:transparent;--ul-w:1px
 }
-body main a:not(.cta,.lab-link,.activity a,.resources a):hover,body footer a:hover{color:var(--red)!important}
+body main a:not(.cta,.lab-link,.activity a,.resources a):hover,body footer a:hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px}
 body main :is(h1,h2),body .libintro h1{border:0}
 body main :is(.card,.mcard,.fmt,.sector,.entry,.yr,article){border-radius:0!important}
 body .pubs .year li{padding:1rem 0;border-top:1px solid var(--line)}
@@ -35,7 +35,7 @@ body main details[open].foldable>summary,body main .yr{background:var(--ink)!imp
 body main details.foldable>summary:hover{border-color:var(--ink)!important}
 body .pubfilter .chiprow .rowname,body .pubfilter .chip.on{--section:var(--ink)}
 body #pubfilter .chip.on,body .picker button[aria-pressed=true] {
-  background:var(--red);color:var(--paper);border-color:var(--red)
+  background:var(--ink);color:var(--paper);border-color:var(--ink)
 }
 body .picker .tg[aria-pressed=true]::before{color:inherit}
 
@@ -65,9 +65,9 @@ body.teaching-space .portfolio .resources button.fold-button[aria-expanded=true]
 body.teaching-space .portfolio .activity a:last-child{background:var(--ink);color:var(--paper)}
 body .pubfilter .chip,body .picker :is(.chip,.tg),body main summary,
 body.teaching-space .portfolio .resources button.fold-button{border-color:var(--muted)}
-body main .verdict{border-radius:0;--verdict-bg:#191919;--verdict-ink:white}
-:root{--chart-a:#b52016;--chart-b:#181818}
-:root[data-theme=dark]{--chart-a:#ff897d;--chart-b:#eee}
+body main .verdict{border-radius:0;--verdict-bg:var(--ink);--verdict-ink:var(--paper)}
+:root{--chart-a:var(--black-indigo);--chart-b:#726A99}
+:root[data-theme=dark]{--chart-a:var(--porcelain);--chart-b:#A39CC7}
 @media print{
  body .wrap>header.top{display:none}
  body main .yr,body main details[open].foldable>summary{background:white!important;color:black!important}

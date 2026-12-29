@@ -4,7 +4,7 @@
 #pubfilter .chipset{gap:.35rem}
 #pubfilter .chip{min-height:30px;padding:.2rem .6rem;font-size:.85rem;line-height:1.25}
 #pubfilter .chip:not(.on){border-color:color-mix(in srgb,var(--ink) 45%,var(--paper))}
-#pubfilter .chip:not(.on):hover{border-color:var(--red);background:var(--rule)}
+#pubfilter .chip:not(.on):hover{border-color:var(--ink);background:var(--rule)}
 @media(max-width:40rem){
   #pubfilter .chiprow{grid-template-columns:1fr}
   #pubfilter .chip{min-height:34px;padding-inline:.5rem}
