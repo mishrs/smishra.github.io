@@ -25,7 +25,7 @@ Maintain the rehearsal app in `mishrs/tastyshapes` under `public/songbook/`. The
 ## Shared parts
 
 - `style.css`: colours (as role variables, light and dark), fonts and common layout. Pages link it as
-  `/style.css?v=nav-7`; raise the number in every page when a change must bypass browser caches.
+  `/style.css?v=square-3`; raise the number in every page when a change must bypass browser caches.
 - `theme.js`: the round theme switch and the compact More menu. Each page's `<head>` sets the saved theme first, so colours never flash.
 - `fonts/`: IBM Plex, self-hosted.
 - **Shared header.** Keep the same HTML in the public pages and classroom header in `theme.js`. Run `python3 tools/check_navigation.py` after edits. On each main page,
@@ -48,7 +48,7 @@ opening files directly will not load the styles).
 
 ## In-page resources
 
-Use rounded controls without dropdown arrows when details open in place. Keep the parent visible. Use an ordinary link for a different page. Use native details for static sections. The teaching panels reuse the live schedule, topic list, lab directory and rubric. Keep those URLs and their plain links for printing, sharing and script-free access.
+Use square corners for every rectangular element, including selected navigation items, project names, filters, cards and controls. Keep circular symbols and data markers round. Omit dropdown arrows when details open in place. Keep the parent visible. Use an ordinary link for a different page. Use native details for static sections. The teaching panels reuse the live schedule, topic list, lab directory and rubric. Keep those URLs and their plain links for printing, sharing and script-free access.
 
 Decision Principles is the public name at /library/. A principle is the idea, a model is how a visitor explores it, and a lab is a class activity. Preserve existing model IDs and hash links.
 

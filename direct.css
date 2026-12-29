@@ -1,4 +1,4 @@
-#pubfilter{--control-radius:8px;gap:.65rem;padding-top:1.65rem}
+#pubfilter{--control-radius:0;gap:.65rem;padding-top:1.65rem}
 #pubfilter h2{margin:0}
 #pubfilter .chiprow{margin:0;column-gap:.65rem;row-gap:.3rem;grid-template-columns:5.5rem minmax(0,1fr)}
 #pubfilter .chipset{gap:.35rem}

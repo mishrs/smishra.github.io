@@ -17,14 +17,14 @@
 .portfolio .work-art{text-decoration:none;display:block}
 .portfolio svg{display:block;max-width:100%;height:auto}
 .portfolio .feature svg,.portfolio .art svg,.portfolio .illustration svg{width:100%}
-.portfolio .work-art:hover{outline:2px solid var(--focus);outline-offset:4px;border-radius:12px}
+.portfolio .work-art:hover{outline:2px solid var(--focus);outline-offset:4px;border-radius:0}
 .portfolio .resources{margin-top:1.1rem}
 .portfolio .jump,.portfolio .choices,.portfolio .activity,.portfolio .listhead{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font-weight:600}
 .portfolio .jump{margin-top:1rem}
 .portfolio .jump a{padding:.45rem 0}
-.portfolio .dialogue{border-radius:12px;aspect-ratio:1.5;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.6em;background:var(--pigment);padding:6%;font:600 clamp(.8rem,1.45vw,1.02rem)/1.25 var(--sans);color:var(--midnight)}
-.portfolio .dialogue span{display:block;padding:.55em .75em;border-radius:.9em .9em .9em .12em;background:var(--porcelain);max-width:92%}
-.portfolio .dialogue span+span{align-self:flex-end;border-radius:.9em .9em .12em .9em;background:var(--saffron)}
+.portfolio .dialogue{border-radius:0;aspect-ratio:1.5;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:.6em;background:var(--pigment);padding:6%;font:600 clamp(.8rem,1.45vw,1.02rem)/1.25 var(--sans);color:var(--midnight)}
+.portfolio .dialogue span{display:block;padding:.55em .75em;border-radius:0;background:var(--porcelain);max-width:92%}
+.portfolio .dialogue span+span{align-self:flex-end;border-radius:0;background:var(--saffron)}
 .portfolio .dialogue.tone1 span+span{background:var(--midnight);color:var(--porcelain)}
 .portfolio .example{border-block:var(--fine);padding:1.6rem 0}
 .portfolio .example-grid{grid-template-columns:minmax(0,1fr) 32%;gap:2rem}
@@ -114,7 +114,7 @@
 .teaching.portfolio .resources{gap:.48rem;margin-top:1.16rem;display:flex;flex-wrap:wrap}
 .teaching.portfolio .resources>a:first-child{font-size:.94rem;min-height:42px;padding:.52rem .9rem;line-height:1.3;border-radius:var(--control-radius);margin:0}
 .teaching.portfolio .resources>a:first-child::after{content:"↗";margin-left:.35rem}
-.portfolio .fold-panel{margin:.9rem 0 .3rem;padding:1.12rem 1.2rem .8rem;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 62%,var(--paper));overflow-wrap:anywhere}
+.portfolio .fold-panel{margin:.9rem 0 .3rem;padding:1.12rem 1.2rem .8rem;border:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--card) 62%,var(--paper));overflow-wrap:anywhere}
 .portfolio .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
 .portfolio .panel-head strong{font:600 1.25rem/1.2 var(--serif);color:var(--title)}
 .portfolio .panel-head a{font-size:.93rem}

@@ -38,12 +38,12 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--link);text-decoration-color:var(--link-ul);text-decoration-thickness:var(--ul-w);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--link-hover)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:0}
 .wrap{max-width:60rem;margin:0 auto;padding:0 var(--gutter)}
 
 /* Shared site navigation */
 :root,:host{
-  --control-radius:9px;
+  --control-radius:0;
   --section-space:clamp(1.85rem,3.5vw,2.5rem);
   --page-title:600 clamp(2rem,4vw,2.6rem)/1.1 var(--serif);
   --subheading:400 1.2rem/1.3 var(--serif)
@@ -98,7 +98,7 @@ body .libintro>p{font-family:var(--sans)}
 .home-art svg{display:block;width:100%;height:max(8rem,17.5vw);opacity:.86}
 :root[data-theme="dark"] .home-art svg{opacity:.92}
 @media print{.home-art{display:none}.homepage{display:block;min-height:auto}}
-.theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:999px}
+.theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:0}
 .theme:hover{color:var(--ink)}
 /* intro */
 .intro{max-width:var(--measure);padding:clamp(2.5rem,6vw,4rem) 0 clamp(1rem,3vw,2rem)}
@@ -120,7 +120,7 @@ strong,b{font-weight:600}
 h2{color:var(--title);font:600 1.4rem/1.2 var(--serif);letter-spacing:-.01em;margin:0}
 .count{margin:0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
 .year{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.5rem;border-bottom:1px solid var(--rule);padding:1.1rem 0}
-.yr{margin:0;font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums;position:sticky;top:1rem;align-self:start;justify-self:start;width:fit-content;color:var(--midnight);background:var(--bar);padding:var(--label-pad);border-radius:999px}
+.yr{margin:0;font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums;position:sticky;top:1rem;align-self:start;justify-self:start;width:fit-content;color:var(--midnight);background:var(--bar);padding:var(--label-pad);border-radius:0}
 :root[data-theme="dark"] .yr{color:var(--bar);background:transparent}
 .year ol{list-style:none;margin:0;padding:0;max-width:46rem}
 .year li{padding-left:1.25rem;text-indent:-1.25rem;margin:0 0 .8rem;font-size:1rem;line-height:1.6}
@@ -135,7 +135,7 @@ cite{font-style:italic}
 .pubfilter .chiprow{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.4rem 1.5rem;align-items:baseline}
 .pubfilter .chipset{display:flex;flex-wrap:wrap;gap:.8rem}
 .pubfilter .rowname{font-size:.85rem;color:var(--muted)}
-.pubfilter .chip{font:inherit;font-size:.85rem;color:var(--ink);padding:.47rem 1rem;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.pubfilter .chip{font:inherit;font-size:.85rem;color:var(--ink);padding:.47rem 1rem;min-height:44px;border:1px solid var(--line);border-radius:0;background:var(--card);cursor:pointer}
 .pubfilter .chip:hover{border-color:var(--muted)}
 .pubfilter .chip.on{color:var(--sel-ink);background:var(--sel-bg);border-color:var(--sel-bg);font-weight:400}
 .pubfilter .chip:focus-visible,.pubfilter .clear:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -161,7 +161,7 @@ main h1,main h2,.libintro h1{width:fit-content;max-width:100%;border-bottom:5px 
 .project.course{padding:1.5rem 0 0}
 .covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .covers a{display:block;text-decoration:none}
-.covers img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:6px}
+.covers img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:0}
 .covers a:hover img{outline:2px solid var(--focus);outline-offset:2px}
 .covers span{display:block;margin-top:.45rem;font-family:var(--sans);font-size:.92rem}
 
@@ -340,12 +340,12 @@ body .fold-list .foldable+details{margin-top:1rem}
 /* Individual cards shared with Model Collapse. Keep controls and artwork independent. */
 @media screen {
   :root{
-    --card-radius:13px;
+    --card-radius:0;
     --card-gap:clamp(7px,1svh,12px);
     --card-inset:clamp(.85rem,2vw,1.25rem);
   }
   @media(max-width:760px){
-    :root{--card-radius:11px;--card-gap:7px}
+    :root{--card-radius:0;--card-gap:7px}
   }
   body{
     --surface:color-mix(in srgb,var(--primary,var(--ultramarine)) 6%,var(--card));
@@ -407,7 +407,7 @@ body .fold-list .foldable+details{margin-top:1rem}
 @media screen {
   header.top,body .sitehead {
     --paper:#fff;--ink:var(--black-indigo);--muted:#504C62;
-    --focus:var(--ink);--control-radius:11px;
+    --focus:var(--ink);--control-radius:0;
   }
   [data-theme=dark] header.top,[data-theme=dark] body .sitehead,:host([data-theme=dark]) header.top {
     --paper:var(--black-indigo);--ink:var(--porcelain);--muted:#C9C6D9;
@@ -440,7 +440,7 @@ body .fold-list .foldable+details{margin-top:1rem}
   }
   header.top nav .sub>div {
     background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));
-    border-radius:15px;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
+    border-radius:0;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
   }
   header.top :is(a.house,nav ul>li>:is(a,button),nav .sub a):hover {
     background:var(--menu-hover)!important;color:var(--ink)!important
@@ -474,7 +474,7 @@ body .fold-list .foldable+details{margin-top:1rem}
 @media screen {
   :root, :root[data-theme=light] {
     --paper:#fff; --ink:var(--black-indigo); --muted:#504C62;
-    --control-radius:0; --card-radius:0; --label-radius:11px;
+    --control-radius:0; --card-radius:0; --label-radius:0;
   }
   :root[data-theme=dark] {
     --paper:var(--black-indigo); --ink:var(--porcelain); --muted:#C9C6D9;

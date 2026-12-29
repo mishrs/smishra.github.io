@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
 <meta name="description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=navy-2">
+<link rel="stylesheet" href="/style.css?v=square-3">
 <style>
 /* Colours: use only the role variables from /style.css, never hex values: --title (headings), --label (eyebrows),
    --ink / --muted (text), --card / --line / --rule (surfaces), --sel-bg + --sel-ink (selected chips),
@@ -35,10 +35,10 @@
 .picker h2{color:var(--title);margin-bottom:.3rem}
 .hint{font-family:var(--sans);color:var(--muted);margin:0 0 1rem;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
+.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink);font-weight:600}
-.card{border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.6rem);background:var(--card)}
+.card{border:1px solid var(--line);border-radius:0;padding:clamp(1rem,3vw,1.6rem);background:var(--card)}
 .sit{font:400 .95rem/1.45 var(--sans);color:var(--muted);margin:0 0 .2rem}
 .unknown{font:600 clamp(1.3rem,2.6vw,1.6rem)/1.25 var(--sans);color:var(--ink);margin:0 0 .6rem;letter-spacing:-.01em}
 .unknown::before{content:"The unknown: ";color:var(--label);font-weight:600}
@@ -47,12 +47,12 @@
 .lever input{width:100%;accent-color:var(--ink)}
 .togrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:.1rem 0 .4rem;font:400 .9rem/1.3 var(--sans);color:var(--muted)}
 .togs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px dashed var(--muted);border-radius:999px;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
+.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px dashed var(--muted);border-radius:0;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
 .tg::before{content:"+ ";color:var(--muted)}
 .tg[aria-pressed="true"]{background:var(--cta-bg);border:1px solid var(--cta-bg);color:var(--cta-ink)}
 .tg[aria-pressed="true"]::before{content:"✓ ";color:var(--cta-ink)}
 .note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
-.verdict{border-radius:12px;padding:1.4rem 1.3rem 1.1rem;color:var(--verdict-ink);background:var(--verdict-bg);transition:box-shadow .35s}
+.verdict{border-radius:0;padding:1.4rem 1.3rem 1.1rem;color:var(--verdict-ink);background:var(--verdict-bg);transition:box-shadow .35s}
 .vh{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
 .move{font:400 1.08rem/1.5 var(--sans);margin:0;opacity:.95;transition:opacity .2s}
 .find{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid var(--verdict-rule);font:400 .98rem/1.45 var(--sans)}
@@ -64,7 +64,7 @@
 .method{padding:2.5rem 0 .5rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .method h2{color:var(--title);margin-bottom:.75rem}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.mcard{border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.25rem}
+.mcard{border:1px solid var(--line);border-radius:0;padding:1.1rem 1.25rem}
 .mcard b{font:600 1.1rem/1.3 var(--sans);color:var(--label)}
 .mcard p{margin:.4rem 0 0;font:400 .98rem/1.5 var(--sans)}
 .mcard .mlinks{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;font-weight:600}
@@ -86,8 +86,8 @@
 @media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
 </style>
 
-<link rel="stylesheet" href="/professional.css?v=navy-2">
-<link rel="stylesheet" href="/direct.css?v=indigo-1">
+<link rel="stylesheet" href="/professional.css?v=square-3">
+<link rel="stylesheet" href="/direct.css?v=square-3">
 </head>
 <body>
 <div class="wrap">
@@ -303,6 +303,6 @@ document.addEventListener('themechange', () => { last = null; draw(); });
 svg.addEventListener('pointerup', () => { drag = false; });
 pick(0);
 </script>
-<script src="/theme.js?v=navy-2"></script>
+<script src="/theme.js?v=square-3"></script>
 </body>
 </html>

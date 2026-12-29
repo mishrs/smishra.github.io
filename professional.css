@@ -84,7 +84,7 @@ body main .verdict{border-radius:0;--verdict-bg:var(--ink);--verdict-ink:var(--p
  .profile-links a,.interactive-models a{padding-block:.45rem}
 }
 
-/* Content controls share square corners. Navigation keeps its own shape. */
+/* Square controls share the navigation geometry. */
 body main, body main #pubfilter, body.teaching-space #main .chiprows { --control-radius:0 }
 body main :is(.cta,.rel,.lab-link,.course-art,.home-samples a,.fold-panel,.resources a,
   .activity a,.quick a,.illustration,.work-art,.caseplay,.caseactions input,.choice-print,
@@ -95,7 +95,7 @@ body main .course-link::after,body main .start::after { border-radius:0!importan
 .pubs sup.st { display:inline; margin:0; line-height:0; vertical-align:.3em; }
 .pubs .count sup.st { margin-right:.2em; }
 
-/* Rounded name labels distinguish linked projects from their square cards. */
+/* Project names use the same square corners as their cards. */
 #projects :is(.music-previews a,.project-preview) { text-decoration:none }
 #projects :is(.music-previews a,.project-preview)>strong {
   display:inline-block;padding:.3rem .75rem;border-radius:var(--label-radius);

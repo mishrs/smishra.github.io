@@ -11,11 +11,11 @@ footer.sitefoot { margin-top: 0; padding: 1.25rem 0 2.5rem; font-size: .9rem; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); font-family: 'IBM Plex Sans', system-ui, sans-serif; color: var(--dark); }
 /* simulations and sketches are drawn in the light palette, so in the dark theme they sit on a light panel */
-[data-theme="dark"] svg.stage, [data-theme="dark"] .thumb { background: var(--porcelain); border-radius: 8px; }
+[data-theme="dark"] svg.stage, [data-theme="dark"] .thumb { background: var(--porcelain); border-radius: 0; }
 .chip.on { color: var(--sel-ink) !important; background: var(--sel-bg) !important; border-color: var(--sel-bg) !important; }
 a { color: inherit; }
 #main a, #main a:hover { text-decoration: none; }
-button { font: 13px 'IBM Plex Sans', sans-serif; color: var(--dark); background: var(--card); border: 1px solid var(--light); border-radius: 20px; padding: 5px 12px; cursor: pointer; }
+button { font: 13px 'IBM Plex Sans', sans-serif; color: var(--dark); background: var(--card); border: 1px solid var(--light); border-radius: 0; padding: 5px 12px; cursor: pointer; }
 button:hover { border-color: var(--mid); } button:disabled { opacity: .4; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #648EE1; outline-offset: 2px; }
 
@@ -28,7 +28,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .chiprows { display: grid; gap: 8px; margin-bottom: 14px; }
 .chiprow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rowname { width: 92px; font-size: 12px; color: var(--mid); }
-.chip { font-size: 12.5px; padding: 3px 11px; border: 1px solid var(--light); border-radius: 14px; background: var(--card); text-decoration: none; }
+.chip { font-size: 12.5px; padding: 3px 11px; border: 1px solid var(--light); border-radius: 0; background: var(--card); text-decoration: none; }
 .chip.on { font-weight: 600; }
 .famchip { border-width: 1.5px; }
 .filterline { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--mid); margin: 4px 0 6px; min-height: 28px; }
@@ -38,7 +38,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .family h2 i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
 .family h2 small { font-weight: 400; font-size: 15px; color: var(--mid); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }
-.card { position: relative; display: block; text-decoration: none; border: 1px solid var(--rule); border-radius: 9px; padding: 10px 12px 12px;
+.card { position: relative; display: block; text-decoration: none; border: 1px solid var(--rule); border-radius: 0; padding: 10px 12px 12px;
   transition: opacity .3s, box-shadow .3s, transform .15s; background: var(--card); }
 .card:hover { transform: translateY(-1px); border-color: var(--light); }
 .card.dim { opacity: .18; }
@@ -52,7 +52,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .cq { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
 .cq.formal { font-family: 'IBM Plex Serif', serif; font-style: italic; font-weight: 400; }
 .cn { font-size: 12px; color: var(--mid); margin-top: 3px; line-height: 1.35; }
-.tag { position: absolute; top: 8px; right: 8px; font-size: 10.5px; color: var(--mid); background: var(--rule); border-radius: 8px; padding: 1px 7px; }
+.tag { position: absolute; top: 8px; right: 8px; font-size: 10.5px; color: var(--mid); background: var(--rule); border-radius: 0; padding: 1px 7px; }
 /* principle page */
 .back { font-size: 13px; color: var(--mid); text-decoration: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 12px; }
@@ -60,11 +60,11 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .ptitle { font-size: 30px; font-weight: 600; margin: 0; letter-spacing: -.2px; }
 .ptitle.formal { font-family: 'IBM Plex Serif', serif; font-style: italic; font-weight: 400; }
 .psub { font-size: 14px; color: var(--mid); margin-top: 3px; }
-.placeholder { display: flex; gap: 22px; align-items: center; background: var(--rule); border-radius: 10px; padding: 22px; margin: 18px 0; font-size: 15px; }
+.placeholder { display: flex; gap: 22px; align-items: center; background: var(--rule); border-radius: 0; padding: 22px; margin: 18px 0; font-size: 15px; }
 .placeholder .thumb { width: 240px; flex: none; margin: 0; }
 .placeholder .case { font-size: 18px; } .placeholder .soon { font-size: 13px; color: var(--mid); margin-top: 6px; }
 .related { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 4px; }
-.rel { font-size: 12.5px; padding: 3px 11px; border: 1.5px solid; border-radius: 14px; text-decoration: none; }
+.rel { font-size: 12.5px; padding: 3px 11px; border: 1.5px solid; border-radius: 0; text-decoration: none; }
 footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--mid); }
 footer a { color: var(--mid); } .mark { letter-spacing: .3px; }
 
@@ -151,7 +151,7 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 }
 
 .stagebox .reading {font-size:15px;line-height:1.35;color:var(--muted);padding-top:4px}
-.stagebox svg.stage {background:var(--porcelain);border-radius:8px}
+.stagebox svg.stage {background:var(--porcelain);border-radius:0}
 .stagebox .handle circle {stroke:var(--saffron);stroke-width:4px}
 .stagebox .decision input{accent-color:var(--indigo)}
 .stagebox .lever input{accent-color:var(--petrol)}
@@ -175,7 +175,7 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 /* Two decisions before opening the population model. */
 .stagehost {scroll-margin-top:12px}
 .caseplay,.modelbody {margin-top:18px}
-.caseplay {padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-top:4px solid var(--saffron);border-radius:12px;background:var(--card)}
+.caseplay {padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-top:4px solid var(--saffron);border-radius:0;background:var(--card)}
 .caseplay:focus,.ledger:focus,.casebar:focus{outline:none}
 .casebar,.caseactions,.situation {display:flex;align-items:center;gap:12px}
 .casebar {justify-content:space-between;color:var(--link);margin-bottom:12px}
@@ -184,7 +184,7 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 .situation p,.situation h2{font:500 clamp(1.08rem,2vw,1.36rem)/1.45 var(--serif);margin:.35em 0}
 .caseactions {flex-wrap:wrap;align-items:stretch;margin:1.15rem 0 .3rem}
 .caseactions label {display:grid;gap:5px;flex:1 1 14rem}
-.caseactions input {width:100%;padding:.6rem;font:600 1.1rem var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--muted);border-radius:7px}
+.caseactions input {width:100%;padding:.6rem;font:600 1.1rem var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--muted);border-radius:0}
 .caseactions button.act {flex:1 1 10rem;border:1px solid var(--link);color:var(--link);font-weight:600}
 .caseactions button.primary,.caseactions button.act:hover,.caseactions button.act:focus-visible {background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg)}
 .caseactions label+button{align-self:end}
@@ -199,11 +199,11 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 .evidenceline {display:grid;grid-template-columns:minmax(5rem,34%) 1fr auto;gap:8px;align-items:center;padding:3px 0}
 .evidenceline.picked {font-weight:600;color:var(--link)}
 .evidenceline.picked span:before{content:"✓ "}
-.gauge {background:var(--line);height:9px;border-radius:3px}
-.gauge>div{height:100%;background:var(--chart-a);border-radius:3px}
+.gauge {background:var(--line);height:9px;border-radius:0}
+.gauge>div{height:100%;background:var(--chart-a);border-radius:0}
 .picked .gauge>div {background:var(--chart-b)}
 .outcomes{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:230px;margin:8px 0}
-.outcomes i {height:9px;background:var(--line);border-radius:2px}
+.outcomes i {height:9px;background:var(--line);border-radius:0}
 .outcomes .on {background:var(--chart-b)}
 .ledger details,.ledger summary {font-size:.91rem;color:var(--link);cursor:pointer}
 .ledger summary{padding-block:.4rem}
@@ -217,7 +217,7 @@ svg.stage + .row, .stagebox .row { margin-top: 10px; }
 
 /* Classroom display. Use the same pigment for a mark in both themes. In dark
    mode give it a porcelain tint, with a Midnight ground and light outlines. */
-.stagebox .diagram{background:var(--paper);border-radius:10px}
+.stagebox .diagram{background:var(--paper);border-radius:0}
 .stagebox svg.stage{background:var(--paper)}
 .stagebox svg.stage text{stroke:var(--paper);stroke-width:3px}
 .stagebox svg.stage [fill="#CDC9C2" i]:not(text){fill:color-mix(in srgb,var(--midnight) 62%,var(--porcelain))}
@@ -274,7 +274,7 @@ body.teaching-space .libintro>p{max-width:var(--measure);font:inherit}
 body.teaching-space #main .ptitle{margin-top:clamp(2.5rem,6vw,4rem)}
 body.teaching-space.onpage #main{padding-top:0}
 body.teaching-space #main .chiprows{
-  padding:0;background:none;border-radius:0;--control-radius:8px;
+  padding:0;background:none;border-radius:0;--control-radius:0;
   --sel-bg:var(--ink);--sel-ink:var(--paper)
 }
 body.teaching-space #main :is(.chiprow,.jumprow){gap:.35rem}
@@ -326,14 +326,14 @@ body.teaching-space #main .cards .thumb{flex:none}
 }
 #main .case-plates button.act{
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  padding:0 0 .8rem;gap:.8rem;overflow:hidden;border-radius:9px;
+  padding:0 0 .8rem;gap:.8rem;overflow:hidden;border-radius:0;
   border:1px solid var(--line);color:var(--ink);background:var(--card);font-weight:500
 }
 #main .case-plates button.act:is(:hover,:focus-visible){
   color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)
 }
 #main .choice-print{display:block;width:100%;height:auto;aspect-ratio:400/184;pointer-events:none}
-#main .ledger>.choice-print{max-width:400px;margin:0 auto .8rem;border-radius:5px}
+#main .ledger>.choice-print{max-width:400px;margin:0 auto .8rem;border-radius:0}
 #main .case-pair .ledger{display:flex;flex-direction:column;min-width:0;padding:0;background:none;border:0}
 #main .case-pair .caseprompt{flex:1}
 #main .case-pair .choice-print{margin:.75rem 0;max-width:none}
@@ -346,7 +346,7 @@ body.teaching-space #main .cards .thumb{flex:none}
 
 #main .case-plates.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 #main .case-quantity{align-items:center}
-#main .case-quantity .choice-print{width:min(42%,375px);border-radius:7px}
+#main .case-quantity .choice-print{width:min(42%,375px);border-radius:0}
 #main .case-quantity label{min-width:0;flex:1 1 10rem}
 #main .case-quantity button{align-self:center}
 @media(max-width:760px){
