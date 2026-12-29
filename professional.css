@@ -94,3 +94,17 @@ body main .course-link::after,body main .start::after { border-radius:0!importan
 /* The plain collaborator mark takes only the width of the glyph. */
 .pubs sup.st { display:inline; margin:0; line-height:0; vertical-align:.3em; }
 .pubs .count sup.st { margin-right:.2em; }
+
+/* Rounded name labels distinguish linked projects from their square cards. */
+#projects :is(.music-previews a,.project-preview) { text-decoration:none }
+#projects :is(.music-previews a,.project-preview)>strong {
+  display:inline-block;padding:.3rem .75rem;border-radius:var(--label-radius);
+  background:var(--ink);color:var(--paper);line-height:1.45;
+}
+#projects :is(.music-previews a,.project-preview):is(:hover,:focus-visible)>strong {
+  text-decoration:underline;text-underline-offset:.18em
+}
+#projects :is(.music-previews>div,.project-group>div:has(>.project-preview)) {
+  border:1px solid var(--line);border-radius:0
+}
+#projects :is(.music-previews,.project-group) p {margin-top:.55rem}

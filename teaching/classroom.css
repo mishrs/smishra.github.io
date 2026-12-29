@@ -51,3 +51,15 @@
   html[data-class-view=measure] #page :is(a,legend,label,.statement,.meaning){color:var(--ink)}
   html[data-class-view=measure] #page .measure{border-color:var(--edge);border-top-color:var(--pig)}
 }
+@media screen {
+  :root[data-class-view] {
+    --paper:white;--ink:#191636;--title:var(--ink);--focus:var(--ink)
+  }
+  :root[data-class-view][data-theme=dark] {
+    --paper:#191636;--ink:#FAF9F6;--card:#211E41;--title:var(--ink);--focus:var(--ink)
+  }
+  html[data-class-view] :is(article,section,button,aside,fieldset,textarea,select,
+    input:not([type=radio],[type=range]),.tile,.note,.panel,.card,.strip b,.scale-options button) {
+    border-radius:0!important
+  }
+}

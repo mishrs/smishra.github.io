@@ -30,10 +30,10 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=indigo-1">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=navy-2">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
-    @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:#121212}}
+    @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:var(--black-indigo)}}
     .top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
     @media print{:host{display:none}}</style>
     <div class="wrap"><header class="top" data-course="${course}">
@@ -55,7 +55,7 @@
     const root=document.documentElement;
     root.dataset.classView=toggle?'market':document.getElementById('page')?'measure':'rubric';
     const sheet=document.createElement('link');
-    sheet.rel='stylesheet';sheet.href='/teaching/classroom.css?v=1';document.head.append(sheet);
+    sheet.rel='stylesheet';sheet.href='/teaching/classroom.css?v=navy-2';document.head.append(sheet);
     let preferred;
     try{preferred=localStorage.getItem('theme')}catch{}
     if (toggle) {
