@@ -35,7 +35,7 @@
   .lab-guide section, #current-h {scroll-margin-top:6rem}
   body .roster .intro.lab-guide {padding-bottom:0}
   @media(max-width:30rem){
-    .lab-guide .lab-links {gap:.3rem 1rem}
+    .lab-guide .lab-links {display:grid;grid-template-columns:auto 1fr;gap:0 1.5rem}
     .lab-guide .lab-links a {display:flex;align-items:center;min-height:44px}
   }
 </style>
@@ -63,6 +63,7 @@
       <nav class="lab-links" aria-label="On this page">
         <a href="#theory">Literatures</a>
         <a href="#methods">Methods</a>
+        <a href="#applications">Applications</a>
         <a href="#current-h">People</a>
       </nav>
 
@@ -71,8 +72,8 @@
         <ul>
           <li><strong>Tinbergen’s four questions</strong> How does a behaviour work? How does it develop? What function does it serve? How did it evolve?</li>
           <li><strong>Behavioural ecology and relative state</strong> How do need and ability shape risk-taking? Drawing on research on social comparison and relative deprivation, we study perceived disadvantage as the proximate experience of poor relative state.</li>
-          <li><strong>Judgment and decision-making</strong> How do people assess probabilities, value outcomes and respond to the framing of risky choices?</li>
-          <li><strong>Cognitive psychology</strong> What do people notice, remember and learn from experience? We draw on learning theory, especially B. F. Skinner’s work on operant conditioning.</li>
+          <li><strong>Judgment and decision-making</strong> How do people assess probabilities, value outcomes, and respond to the framing of risky choices?</li>
+          <li><strong>Cognitive psychology</strong> What do people notice, remember, and learn from experience? We draw on learning theory, especially B. F. Skinner’s work on operant conditioning.</li>
         </ul>
       </section>
 
@@ -84,6 +85,18 @@
           <li><strong>Simulation and model comparison</strong> We simulate choices to find where models disagree, then test those predictions with participants.</li>
           <li><strong>Archival analysis</strong> We reconstruct the options players faced in sports and poker to test our predictions outside the lab.</li>
           <li><strong>Survey research</strong> We use psychometrically validated measures such as the Perceived Disadvantage Index to study individual differences in sensitivity to unfavourable social comparisons.</li>
+        </ul>
+      </section>
+
+      <section id="applications" aria-labelledby="applications-h">
+        <h2 id="applications-h">Applications</h2>
+        <ul>
+          <li><strong>Gambling and poker</strong> With the same hand and pot odds, does a player call less often when losing would knock them out of the tournament?</li>
+          <li><strong>Sports and competition</strong> How does a team’s fourth-down decision change when a field goal would tie the game instead of leaving it behind?</li>
+          <li><strong>Consumer choice</strong> How do households change what they buy when a price increase puts their usual groceries just beyond their budget?</li>
+          <li><strong>Finance and economics</strong> Does a looming loan payment encourage speculation when savings fall just short of the amount due?</li>
+          <li><strong>Antisocial behaviour, crime, and conflict</strong> When people see no way to recover a loss, what makes them withdraw, take a risk, or harm someone else?</li>
+          <li><strong>Mental health</strong> Why do some people experience more distress than others when they feel they are falling behind their peers?</li>
         </ul>
       </section>
       <p id="prospective"><a href="/research/">Research and publications</a> · <a href="mailto:sandeep.mishra@uoguelph.ca">Email Sandeep Mishra</a></p>
