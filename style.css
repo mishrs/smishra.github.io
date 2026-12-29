@@ -502,3 +502,31 @@ body .fold-list .foldable+details{margin-top:1rem}
     color:var(--paper);background:var(--ink);border-color:var(--ink)
   }
 }
+
+/* Match Consulting only at boundaries between distinct content sections. */
+@media screen {
+  :root { --section-space:clamp(3rem,6vw,4.5rem) }
+
+  /* Research */
+  .research-intro #models {margin-block:var(--section-space) 0}
+  main:has(>.research-intro) > #pubfilter,
+  main > .pubs:is(#articles,#other),
+  main > .project.funding {padding-top:var(--section-space)}
+
+  /* Lab guide and roster groups */
+  main.roster .lab-guide section > h2 {margin-top:var(--section-space)}
+  main.roster .lab-guide > p:last-child {margin-bottom:0}
+  body main.roster.fold-list > section.project.course {padding-top:var(--section-space)}
+
+  main.roster .course > .roster-note:last-child {margin-bottom:0}
+
+  /* Teaching and Decision Principles */
+  main.teaching.portfolio > .home-courses .course-pair {margin-bottom:0}
+  body.teaching-space main.teaching.portfolio > #library {padding-top:var(--section-space)}
+  body.teaching-space main#main > section.family > h2 {margin-top:var(--section-space)}
+  body.teaching-space .wrap > main.portfolio.series > .lab-heading,
+  body.teaching-space .wrap > main.portfolio.document > .intro {padding-bottom:var(--section-space)}
+
+  /* Personal */
+  #projects > .project-group + .project-group {padding-top:var(--section-space)}
+}
