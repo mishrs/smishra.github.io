@@ -21,60 +21,28 @@
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=square-3">
 <style>
-.c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
+.c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 0}
 .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:1.4rem;font:600 .94rem/1.3 var(--sans);color:var(--cta-ink);background:var(--cta-bg);padding:.7rem 1.1rem;border-radius:var(--control-radius);text-decoration:none}
 .cta:hover{background:var(--ink)}
-main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.4rem 2rem;margin:1rem 0 2rem}
-.training>div,.audit{border-top:1px solid var(--line);padding-top:1.1rem}
-.training h3,.audit h3{font:600 1.08rem/1.35 var(--sans);margin:0 0 .45rem}
-.training p,.audit p{margin:0 0 .7rem;line-height:1.5}
-.method{margin-top:2.4rem;padding-top:2rem;border-top:1px solid var(--line)}
-.c-hero .cta{margin-top:.35rem}
-.trybrief{display:inline-block;margin:.8rem 0 0 1rem;font-size:.95rem}
-@media(max-width:550px){.trybrief{display:block;margin-left:0}}
-.audit select{appearance:none;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
-.audit :is(input,select,textarea,button){scroll-margin-top:6rem}
-.audit{padding-top:2rem;scroll-margin-top:5rem}
-.audit h2{margin:0 0 .6rem}
-.audit .brief{max-width:43rem}
-.audit .fine{font-size:.91rem;color:var(--muted)}
-.audit .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.4rem}
-.audit label{display:block;font-size:.97rem;font-weight:500;overflow-wrap:anywhere}
-.audit :is(input,select,textarea){box-sizing:border-box;display:block;width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:.6rem;margin:.25rem 0 .85rem;font:400 1rem/1.4 var(--sans);min-height:44px}
-.audit textarea{resize:vertical}
-.audit button{cursor:pointer;padding:.5rem .8rem;border:1px solid var(--ink);color:var(--ink);background:var(--paper);font:500 .95rem var(--sans);min-height:44px}
-.audit button.primary,.audit button:hover{background:var(--ink);color:var(--paper)}
-.audit :is(button,input,select,textarea):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.audit .actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.audit .finding{background:var(--rule);padding:1.2rem;margin:.4rem 0 1.2rem;overflow-wrap:anywhere}
-.audit .finding p:last-child{margin-bottom:0}
-.audit .block{padding-top:1.1rem;margin-top:1.2rem;border-top:1px solid var(--line)}
-.audit .check{display:flex;gap:.6rem;align-items:center;cursor:pointer;margin-bottom:.75rem}
-.audit .check input{width:1.15rem;height:1.15rem;min-height:0;margin:0;accent-color:var(--ink)}
-.audit [hidden],#print-brief{display:none!important}
-.audit .preview{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
-@media(max-width:680px){.audit .grid{grid-template-columns:1fr;gap:0}}
-@media print{
- body.printing .wrap{display:none!important}
- body.printing #print-brief{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.45 var(--sans);color:black}
- body.printing{background:white}
- #print-brief::first-line{font:600 20pt var(--serif)}
- #print-brief{break-inside:auto}
-}
-.expert{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
-.expert h2{color:var(--title);margin-bottom:.75rem}
-.lead2{max-width:46rem;margin:0 0 1.5rem;font-size:1.05rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 1.25rem}
+main{--space:clamp(2.75rem,6vw,4.75rem)}
+main>section+section{margin-top:var(--space)}
+main>section>h2{margin:0 0 1.5rem}
+main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:2rem clamp(1.5rem,3.5vw,3rem)}
+.training>div{border-top:1px solid var(--line);padding-top:1.3rem}
+.training h3{font:600 1.08rem/1.35 var(--sans);margin:0 0 .65rem}
+.training p{margin:0;line-height:1.6}
+.method .creds{margin-top:1.8rem}
+.c-hero .cta{margin-top:.65rem}
+.lead2{max-width:46rem;margin:0 0 2rem;font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:0 0 2rem}
 .stats b{display:block;font:600 clamp(1.7rem,3.5vw,2.2rem)/1.1 var(--sans);color:var(--title);letter-spacing:-.01em}
 .stats span{display:block;font:400 .9rem/1.35 var(--sans);color:var(--muted);margin-top:.2rem}
-.creds{font:400 .93rem/1.5 var(--sans);color:var(--muted);margin:.3rem 0;max-width:46rem}
-.clients{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2rem}
-.clients h2{color:var(--title);margin-bottom:1rem}
-.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.6rem 2.2rem}
+.creds{font:400 .93rem/1.5 var(--sans);color:var(--muted);margin:1rem 0 0;max-width:46rem}
+.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem 2.5rem}
 .sector h3{margin:0 0 .6rem;font:var(--subheading)}
 .sector ul{list-style:none;margin:0;padding:0}
 .sector li{font:400 1rem/1.45 var(--sans);color:var(--ink);margin:0 0 .55rem}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:0;font-family:var(--sans)}
 .contact .cta{margin-top:0}
 
 </style>
@@ -103,7 +71,7 @@ main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100
       <h1 id="consulting-h">Adaptive Ventures Consulting</h1>
       <p>How do you know whether your team is making better decisions?</p>
       <p>I design and deliver training in decision science, negotiation, and AI for organizations in the public and private sectors. My workshops and leadership programs give people a chance to practise difficult decisions before they face them at work.</p>
-      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Training%20and%20development">Discuss a training program</a> <a class="trybrief" href="#decision">Work through a decision</a>
+      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Training%20and%20development">Discuss a training program</a>
     </section>
 
     <section aria-labelledby="training-h">
@@ -115,53 +83,6 @@ main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100
       </div>
     </section>
 
-    <section class="audit" id="decision" aria-labelledby="picker-h">
-      <h2 id="picker-h">What would change your decision?</h2>
-      <p class="brief">Before you spend time or money getting an answer, see whether it would change what you do. Compare two options and take a short decision brief into your next conversation.</p>
-      <p class="fine">This tool runs in your browser and doesn’t send or store your entries. Download or print your brief before leaving.</p>
-      <noscript>Enable JavaScript to build a decision brief.</noscript>
-      <div id="builder" hidden>
-        <div class="grid">
-          <label>Option A<input id="a" placeholder="Renew our supplier contract" maxlength="120"></label>
-          <label>Option B<input id="b" placeholder="Switch suppliers" maxlength="120"></label>
-        </div>
-        <label>What’s one question you need answered?<input id="question" placeholder="Can the new supplier deliver by September?" maxlength="240"></label>
-        <p class="fine">Use a yes or no question. Hold everything else constant.</p>
-        <div class="grid">
-          <label>If yes, what would you do?<select id="yes"></select></label>
-          <label>If no, what would you do?<select id="no"></select></label>
-        </div>
-        <div id="result" class="finding" role="status" hidden><h3 id="title"></h3><p id="explain"></p></div>
-        <div id="more" hidden>
-          <div id="quant" hidden>
-            <label class="check"><input type="checkbox" id="numbers">Estimate when the choice changes (optional)</label>
-            <div id="math" hidden>
-              <p class="fine">Use net differences over the same period in the same units, such as dollars or hours saved. This calculation assumes each unit matters equally and both options are feasible.</p>
-              <div class="grid">
-                <label><span id="gainY"></span><input id="gy" type="number" min="0.01" max="1000000000000" step="0.01" placeholder="e.g. 12000"></label>
-                <label><span id="gainN"></span><input id="gn" type="number" min="0.01" max="1000000000000" step="0.01" placeholder="e.g. 8000"></label>
-                <label>Units<input id="units" maxlength="30" placeholder="Dollars, hours, or another unit"></label>
-                <label>Chance of a yes (%) · optional<input id="prob" type="number" min="0" max="100" step="0.01"></label>
-              </div>
-              <div class="finding" role="status"><h3 id="threshold"></h3><p id="value"></p></div>
-              <p class="fine">To find the break-even probability, divide the advantage in the “no” case by the sum of both advantages. The value of certainty assumes you can act on the answer before committing. Imperfect evidence can be worth less.</p>
-            </div>
-          </div>
-          <div class="block">
-            <label><span id="prompt"></span><textarea id="next" rows="2" maxlength="600"></textarea></label>
-            <label>What will you do if you have to decide today?<input id="fallback" maxlength="240"></label>
-            <label>Who will act, and by when?<input id="owner" maxlength="160"></label>
-          </div>
-          <div class="actions">
-            <button class="primary" id="download" type="button">Download brief (.txt)</button>
-            <button type="button" id="print">Print or save PDF</button>
-            <button type="button" id="preview" aria-expanded="false" aria-controls="copy">Preview brief</button>
-          </div>
-          <div class="preview" id="copy" hidden></div>
-        </div>
-        <div class="actions block"><button type="button" id="clear">Clear entries</button><span id="confirm" hidden>Clear this brief? <button type="button" id="erase">Yes, clear</button> <button type="button" id="cancel">Keep editing</button></span></div>
-      </div>
-    </section>
     <section class="method" aria-labelledby="method-h">
       <h2 id="method-h">Advice and custom decision models</h2>
       <div class="training">
@@ -174,7 +95,8 @@ main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100
 
     <section class="expert" aria-labelledby="expert-h">
       <h2 id="expert-h">About Sandeep Mishra</h2>
-      <p class="lead2">Sandeep Mishra is a decision scientist who studies how people weigh risks when the stakes are high. His work crosses evolutionary biology, psychology, economics, and management, and has appeared in <i>Proceedings of the Royal Society B</i>, <i>Behavioral and Brain Sciences</i>, <i>Personality and Social Psychology Review</i>, and the <i>Journal of Personality and Social Psychology</i>. He is an Associate Professor of Marketing and Consumer Studies at the University of Guelph’s Gordon S. Lang School of Business and Economics and directs the <a href="/lab/">Adaptive Ventures Lab</a>. He teaches negotiation, sales, and artificial intelligence.</p>
+      <p class="lead2">Sandeep Mishra is a decision scientist who studies how people weigh risks when the stakes are high. His work crosses evolutionary biology, psychology, economics, and management, and has appeared in <i>Proceedings of the Royal Society B</i>, <i>Behavioral and Brain Sciences</i>, <i>Personality and Social Psychology Review</i>, and the <i>Journal of Personality and Social Psychology</i>.</p>
+      <p class="lead2">He is an Associate Professor of Marketing and Consumer Studies at the University of Guelph’s Gordon S. Lang School of Business and Economics and directs the <a href="/lab/">Adaptive Ventures Lab</a>. He teaches negotiation, sales, and artificial intelligence.</p>
       <div class="stats">
         <div><b>4,200+</b><span>research citations</span></div>
         <div><b>46+</b><span>published journal articles</span></div>
@@ -207,119 +129,6 @@ main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100
     <span>Adaptive Ventures Consulting · Sandeep Mishra, University of Guelph</span>
   </footer>
 </div>
-<div id="print-brief"></div>
-<script>
-(() => {
-  const el = id => document.getElementById(id);
-  const read = id => el(id).value.trim();
-  const put = (id,text) => { el(id).textContent = text; };
-  const fmt = n => n.toLocaleString('en-CA',{maximumFractionDigits:2});
-  const percent = p => p>0 && p<.0001 ? 'less than 0.01%' : p<1 && p>.9999 ? 'over 99.99%' : fmt(100*p)+'%';
-  const choices = ['yes','no'];
-  for(const key of choices){
-    const field = el(key);
-    for(const [value,text] of [['','Choose an option'],['a','Option A'],['b','Option B'],['?','I’m unsure']]) field.add(new Option(text,value));
-  }
-  const name = key => read(key)||'Option '+key.toUpperCase();
-  function resetMath(){
-    for(const id of ['gy','gn','units','prob']) el(id).value='';
-    el('numbers').checked=false;
-  }
-  function calculate(y,n){
-    const gy=el('gy'), gn=el('gn'), prob=el('prob');
-    const unit=read('units')||'units';
-    put('gainY','If yes, how much better is “'+name(y)+'” than “'+name(n)+'”?');
-    put('gainN','If no, how much better is “'+name(n)+'” than “'+name(y)+'”?');
-    put('threshold','Enter two positive differences to find the break-even point.');
-    put('value','');
-    if(!gy.checkValidity()||!gn.checkValidity()){
-      put('threshold','Use positive differences from 0.01 to 1 trillion, with up to two decimal places.');return;
-    }
-    if(!gy.value||!gn.value)return;
-    const g=gy.valueAsNumber,l=gn.valueAsNumber,t=l/(g+l);
-    put('threshold','Break-even chance of yes ≈ '+percent(t));
-    let msg='Above that chance, '+name(y)+' has the higher expected value. Below it, '+name(n)+' does.';
-    if(!prob.checkValidity()) msg+=' Enter a probability from 0 to 100%.';
-    else if(prob.value){
-      const p=prob.valueAsNumber/100, diff=p*g-(1-p)*l, max=Math.min(p*g,(1-p)*l);
-      msg+=' At '+percent(p)+', '+(Math.abs(diff)<1e-8?'the options have equal expected value.':name(diff>0?y:n)+' leads by '+fmt(Math.abs(diff))+' '+unit+' in expected value.');
-      msg+=' Knowing the answer for certain before you choose would be worth up to '+fmt(max)+' '+unit+'.';
-    }
-    put('value',msg);
-  }
-  function update(){
-    const y=read('yes'), n=read('no');
-    for(const field of choices)for(const key of ['a','b']){
-      const option=el(field).querySelector('[value="'+key+'"]');
-      if(option.textContent!==name(key)) option.textContent=name(key);
-    }
-    const ready=y&&n;
-    const unsure=y==='?'||n==='?';
-    const different=y!==n&&!unsure;
-    const valid=read('a')&&read('b')&&read('question')&&read('a').toLowerCase()!==read('b').toLowerCase();
-    el('result').hidden=!ready;
-    el('more').hidden=!ready||!valid;
-    el('quant').hidden=!different;
-    el('math').hidden=!different||!el('numbers').checked;
-    if(!ready)return;
-    if(!valid){
-      put('title','Name two distinct options and enter your question.');put('explain','');return;
-    }
-    if(unsure){
-      put('title','What else would you need to know?');
-      put('explain','Even with an answer, you’re unsure which option you’d choose. Identify what still makes the trade-off difficult before pursuing more information.');
-      put('prompt','What constraint or competing priority remains unresolved?');
-    }else if(!different){
-      put('title','You chose the same option either way.');
-      put('explain','You would choose “'+name(y)+'” whether the answer is yes or no. This information may affect how you proceed, but it won’t change which option you choose under these assumptions.');
-      put('prompt','What could make the other option worth choosing?');
-    }else{
-      put('title','The answer could change your decision.');
-      put('explain','If yes, you would choose “'+name(y)+'”. If no, you would choose “'+name(n)+'”. How could you check before committing?');
-      put('prompt','What evidence would settle this, and where could you get it?');
-      if(el('numbers').checked) calculate(y,n);
-    }
-    const lines=['Decision brief','', 'A. '+name('a'),'B. '+name('b'),'',read('question'),'If yes — '+(y==='?'?'Unsure':name(y)),'If no — '+(n==='?'?'Unsure':name(n)),'',el('title').textContent,el('explain').textContent];
-    if(!el('math').hidden){
-      lines.push('','Expected value comparison', 'Units — '+(read('units')||'unspecified'));
-      for(const [label,id] of [['gainY','gy'],['gainN','gn']])lines.push(el(label).textContent+' '+(read(id)||'—'));
-      if(read('prob'))lines.push('Chance of yes — '+read('prob')+'%');
-      lines.push(el('threshold').textContent,el('value').textContent,'Assumes constant value per unit over the same period, two feasible options, and an answer available before the decision.');
-    }
-    lines.push('',el('prompt').textContent,read('next')||'—','','Decision if needed today',read('fallback')||'—','','Responsibility and timing',read('owner')||'—');
-    put('copy',lines.join('\n'));
-  }
-  el('builder').addEventListener('input',event=>{
-    if(choices.includes(event.target.id)) resetMath();
-    update();
-  });
-  el('preview').onclick=()=>{
-    el('copy').hidden=!el('copy').hidden;
-    el('preview').setAttribute('aria-expanded',String(!el('copy').hidden));
-    put('preview',el('copy').hidden?'Preview brief':'Hide brief');
-  };
-  el('download').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([el('copy').textContent],{type:'text/plain;charset=utf-8'}));
-    const link=document.createElement('a');link.href=url;link.download='decision-brief.txt';link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),30000);
-  };
-  el('print').onclick=()=>{
-    put('print-brief',el('copy').textContent);
-    document.body.classList.add('printing');window.print();
-  };
-  window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');put('print-brief','');});
-  el('clear').onclick=()=>{el('confirm').hidden=false;el('cancel').focus()};
-  el('cancel').onclick=()=>{el('confirm').hidden=true;el('clear').focus()};
-  el('erase').onclick=()=>{
-    for(const field of el('builder').querySelectorAll('input:not([type=checkbox]),select,textarea'))field.value='';
-    resetMath();el('confirm').hidden=true;if(!el('copy').hidden)el('preview').click();
-    for(const id of ['copy','print-brief','title','explain','gainY','gainN','threshold','value'])put(id,'');
-    update();el('a').focus();
-  };
-  el('builder').querySelectorAll('input,textarea').forEach(input=>{input.autocomplete='off';input.spellcheck=false;});
-  update();el('builder').hidden=false;
-})();
-</script>
 <script src="/theme.js?v=tab-circle-1"></script>
 </body>
 </html>
