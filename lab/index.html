@@ -12,16 +12,31 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sandeep Mishra">
 <meta property="og:title" content="Adaptive Ventures Lab | Sandeep Mishra">
-<meta property="og:description" content="Adaptive Ventures Lab: current and former students of Sandeep Mishra.">
+<meta property="og:description" content="How people learn which risks are worth taking. Explore the theory, computational models, cognitive experiments and people of the Adaptive Ventures Lab at Guelph.">
 <meta property="og:url" content="https://sandeepmishra.ca/lab/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Adaptive Ventures Lab | Sandeep Mishra">
-<meta name="twitter:description" content="Adaptive Ventures Lab: current and former students of Sandeep Mishra.">
-<meta name="description" content="Adaptive Ventures Lab: current and former students of Sandeep Mishra.">
+<meta name="twitter:description" content="How people learn which risks are worth taking. Explore the theory, computational models, cognitive experiments and people of the Adaptive Ventures Lab at Guelph.">
+<meta name="description" content="How people learn which risks are worth taking. Explore the theory, computational models, cognitive experiments and people of the Adaptive Ventures Lab at Guelph.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=square-3">
 <link rel="stylesheet" href="/professional.css?v=square-3">
 <link rel="stylesheet" href="/direct.css?v=square-3">
+<style>
+  .roster .lab-guide {max-width:var(--measure);line-height:1.6}
+  .lab-guide p {margin:0 0 1rem;text-wrap:pretty}
+  .lab-guide h2 {margin:1.8rem 0 .7rem}
+  .lab-guide h3 {font:var(--subheading);margin:1.4rem 0 .45rem}
+  .lab-guide .lab-links {display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.95rem;margin:1.25rem 0 0}
+  .lab-guide .lab-links a {padding:.25rem 0}
+  .lab-guide section, #current-h {scroll-margin-top:6rem}
+  body .roster .intro.lab-guide {padding-bottom:0}
+  .lab-guide section:last-child {padding-bottom:1rem}
+  @media(max-width:30rem){
+    .lab-guide .lab-links {display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.4rem}
+    .lab-guide .lab-links a {display:flex;align-items:center;min-height:44px}
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -40,10 +55,57 @@
   </header>
 
   <main class="fold-list roster">
-    <section class="intro" aria-labelledby="lab-h">
+    <div class="intro lab-guide">
       <h1 id="lab-h">Adaptive Ventures Lab</h1>
-      <p>The Adaptive Ventures Research Group studies state-dependent judgment and decision-making under risk and uncertainty.</p>
-    </section>
+      <p>The Adaptive Ventures Lab studies state-dependent judgment and decision-making under risk and uncertainty.</p>
+      <p>Two people take the same gamble. One has an edge. The other has run out of safer ways to get what they need. Can you tell which is which by watching them choose? What would you have to change to find out?</p>
+      <nav class="lab-links" aria-label="On this page">
+        <a href="#theory">Theory</a>
+        <a href="#methods">Methods</a>
+        <a href="#prospective">Prospective students</a>
+        <a href="#current-h">People</a>
+      </nav>
+
+      <section id="theory" aria-labelledby="theory-h">
+        <h2 id="theory-h">When is a risk worth taking?</h2>
+        <p>Imagine a basketball team down three points with time for one shot. A two-point shot would leave them behind even if it went in. A three-pointer could tie the game. Now put the same team down one. A two-point shot can win the game. Would you still want them to try for three? Would it matter who had the ball?</p>
+        <p>By <em>relative state</em> we mean how someone’s resources and abilities compare with the demands and opportunities they face. Our <a href="https://doi.org/10.1177/1088868316644094">model</a> distinguishes two reasons to take a risk. <strong>Need</strong> can make a risky option attractive when a safer one falls short. <strong>Ability</strong> can make it attractive because the person taking the risk has a better chance of succeeding. The score changes what a shot is worth. The shooter changes the odds of making it.</p>
+        <p>We draw on behavioural ecology and evolutionary theory to ask when a way of responding pays off across different environments. Cognitive psychology helps us ask how people learn to recognize those circumstances. What do they remember about past decisions? When do they keep using a rule that worked yesterday, even after the situation changes?</p>
+        <p>We also study how people judge one another. If you set a salesperson’s target and then see them pursue a long shot, how much can you infer about their appetite for risk? Lower the target so a reliable sale would suffice. Does the same person still pursue the long shot? Their response to that change can tell you more than the original choice alone.</p>
+      </section>
+
+      <section id="methods" aria-labelledby="methods-h">
+        <h2 id="methods-h">How we study decisions</h2>
+        <p>We start with a psychological question and build a mathematical model that predicts what someone will do. We’re especially interested in when the <em>same person</em> switches from one option to another. An average across people can hide the very change we want to explain.</p>
+
+        <h3>Computational modelling</h3>
+        <p>You can take 9 points for sure or gamble. The gamble pays 12 points 60% of the time and 2 points the rest of the time. You get a 10-point bonus for reaching your target. If your target is 10, the gamble earns 14 points on average, including the bonus. The sure option earns 9.</p>
+        <p>Give yourself a one-point head start. Now the sure option earns the bonus too. Counting the head start, you get 20 points for sure against an average of 15 for the gamble. A player trying to maximize expected points should switch to the sure option. Raise the target to 11 and that same head start no longer changes which option is better.</p>
+        <p>The calculation tells us which choice pays more on average. Whether people actually switch is a question for an experiment. We can vary the odds, the cost of failure or the opportunities left to act. With several turns left, we can work backwards from the last decision to see how today’s choice changes what will be possible tomorrow.</p>
+        <p>Try the <a href="/models/state-dependent-risk-taking/">interactive model of state-dependent risk-taking</a> from our <a href="https://doi.org/10.1098/rspb.2018.0180">2018 paper</a> to see how the value of taking a risk changes with a person’s circumstances.</p>
+
+        <h3>Cognitive experiments</h3>
+        <p>In our <a href="https://doi.org/10.1016/j.jesp.2009.12.009">earlier experiments on need</a>, people took more risks when the safer option fell short of a requirement. We now want to know how people learn what their options can deliver when nobody tells them the odds.</p>
+        <p>Consider a game we’re developing in which players learn how many apples different trees yield. Imagine you picked 11 apples from a tree when you needed 12. Did you learn that the tree failed you, or that it can give you 11 apples? Tomorrow you need 10. Those two memories could lead you to different trees.</p>
+        <p>By varying the target across repeated choices, we can see when each player switches trees. To test what they learned, we could change the goal and look at the first choice <em>before</em> the player gets fresh feedback. We could also ask players what they remember each tree producing and how likely they think each tree is to get them to the new goal. A player might remember the harvest perfectly and still fail to use it when the goal changes.</p>
+
+        <h3>Comparing explanations</h3>
+        <p>Imagine two computer programs that learn from the same sequence of harvests and goals. One tracks how often each tree met the old goal. The other remembers the yields and estimates how often each tree would meet the new goal.</p>
+        <p>Before collecting data, we can simulate players following each rule and check whether our analysis can tell them apart. If both rules predict the same choices, we need a better experiment. With human data, we can estimate how much weight players give recent outcomes and test how well each model predicts choices we held back. A model that predicts a switch can still be wrong about what the player remembered.</p>
+
+        <h3>Decisions outside the lab</h3>
+        <p>Archival data let us ask whether the same predictions hold in sport, poker and other settings where people make repeated decisions. Take the basketball example. A play-by-play record can tell us the score, the time remaining and who took the shot. It may tell us very little about who else was open.</p>
+        <p>That distinction matters. To study shot selection, we need to reconstruct the alternatives available <em>before</em> the shot. If the record leaves those out, we can describe how attempts vary with the score, but we have less evidence about why the shooter chose as they did.</p>
+      </section>
+
+      <section id="prospective" aria-labelledby="prospective-h">
+        <h2 id="prospective-h">Working in the lab</h2>
+        <p>Our projects bring together experimental psychology, behavioural ecology and quantitative methods. Depending on the question, your work might involve programming a short game, piloting it to find out how players interpret the instructions, simulating competing models, or piecing together a sequence of decisions from public records. You might start with a few lines of code to calculate when each option pays off, then plot how often each participant switches as the target changes.</p>
+        <p>The quantitative work depends on the question. In the points game, for example, we would compare each player’s choices with and without the head start at both targets. We would estimate how much the effect of the head start changes with the target and how uncertain that estimate is. Repeated choices let us see whether a particular player switches. Studying many players tells us how common that pattern is.</p>
+        <p>If you’re considering a project with us, start with a decision you find puzzling. What does the person need? What can they do? What would make them switch? Then give us a second explanation and one situation in which the two explanations predict different choices.</p>
+        <p>Explore our <a href="/research/">research and publications</a> or <a href="mailto:sandeep.mishra@uoguelph.ca">email Sandeep Mishra</a> about the question you’d like to study.</p>
+      </section>
+    </div>
     <section class="project course" aria-labelledby="current-h">
       <div class="project-head"><h2 id="current-h">Current students</h2></div>
       <ul>
