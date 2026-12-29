@@ -1,3 +1,19 @@
+// The tab belongs to the browser and can differ from the page theme.
+(() => {
+  const icons = [...document.querySelectorAll('link[rel="icon"][data-dark-icon]')];
+  if (!icons.length) return;
+  const light = icons.map(icon => icon.getAttribute('href'));
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function syncIcons() {
+    icons.forEach((icon, i) => {
+      const href = scheme.matches ? icon.dataset.darkIcon : light[i];
+      if (icon.getAttribute('href') !== href) icon.href = href;
+    });
+  }
+  syncIcons();
+  scheme.addEventListener('change', syncIcons);
+})();
+
 // Light/dark toggle: the circular control. Pressed (aria-pressed="true") = light theme.
 // The theme is first set by the inline script in each page's <head> (saved choice, else light),
 // so the page never flashes the wrong colours. Printing always uses the light theme.
