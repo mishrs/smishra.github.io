@@ -186,13 +186,13 @@
   LIB.cover = (s,id,col) => {
     const {el,COL}=LIB;
     const ink=col===COL.BLUE?COL.CORAL:col===COL.MINT?COL.APRICOT:col===COL.PINK?COL.OLIVE:COL.CYAN;
-    el('rect',{width:140,height:60,rx:6,fill:'#FCF4E7'},s);
+    el('rect',{width:140,height:60,fill:'#FCF4E7'},s);
     // An offset second impression. The actual data paths and family colours stay intact.
     el('circle',{cx:29,cy:31,r:21,fill:ink},s);
     let stipple='';
     for(let x=2;x<139;x+=3)for(let y=4;y<58;y+=3)if(y>49-x*.22 && y<64-x*.22)stipple+='M'+x+' '+(y+x%2)+'h.1';
     el('path',{d:stipple,stroke:ink,'stroke-width':1,'stroke-linecap':'round',opacity:.32},s);
-    el('rect',{width:140,height:60,rx:6,fill:col,opacity:.09},s);
+    el('rect',{width:140,height:60,fill:col,opacity:.09},s);
     el('circle',{cx:27,cy:30,r:21,fill:col},s);
     el('path',{d:scenes[id],transform:'translate(11 14)',stroke:'#FAF9F6','stroke-width':2.1,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},s);
     const graph=el('g',{transform:'translate(51 12) scale(.60)'},s);

@@ -55,17 +55,17 @@
   // three independent groups of switches, and does not reset the selection.
   let expanded=false;
   function prepareFilters() {
-    const rows=root.querySelector('.chiprows'), jumps=rows.querySelector('.jumprow');
-    const count=rows.querySelectorAll('.chip.on').length;
+    const rows=root.querySelector('.chiprows'), families=rows.querySelector('.jumprow');
+    const count=rows.querySelectorAll('.chip.on:not(.jump)').length;
     const button=LIB.h('button','show-filters',count?'Filters · '+count:'Filters');
     const panel=LIB.h('div','filter-options');
     panel.id='filter-options';
     button.type='button';
     button.setAttribute('aria-controls',panel.id);
-    panel.append(...Array.from(rows.children).filter(el=>el!==jumps));
+    panel.append(...Array.from(rows.children).filter(el=>el!==families));
     const clear=root.querySelector('.filterline');
     if (clear) panel.append(clear);
-    jumps.append(button);
+    families.append(button);
     rows.append(panel);
     function show(on) {
       expanded=on;
@@ -87,18 +87,18 @@
     (root.querySelector('.jumprow, .subline')||intro.querySelector('.kickrow')).append(bow);
     labelBow();
   }
-  function visit(href,focus=false) {
+  function visit(href,focus=false,keepScroll=false) {
     const url=new URL(href,location.href);
     if (url.href!==location.href) history.pushState(null,'',url);
     if (focus) trigger.focus({preventScroll:true});
-    render(true);
+    render(true,keepScroll);
   }
   function filter(selection) {
     const params=new URLSearchParams(selection).toString();
     const focused=document.activeElement;
     const label=focused?.textContent;
-    visit('/library/'+(params?'#/?'+params:''));
-    const buttons=Array.from(root.querySelectorAll('.filter-options button'));
+    visit('/library/'+(params?'#/?'+params:''),false,true);
+    const buttons=Array.from(root.querySelectorAll('.chiprows button'));
     (buttons.find(b=>b.textContent===label)||root.querySelector('.show-filters'))?.focus({preventScroll:true});
   }
   function setView(active) {
@@ -111,7 +111,7 @@
     const canonical=document.querySelector('link[rel=canonical]');
     if (canonical) canonical.href=location.origin+location.pathname;
   }
-  async function render(force=false) {
+  async function render(force=false,keepScroll=false) {
     if (!force && lastURL===location.href) return;
     lastURL=location.href;
     const seq=++revision, library=location.pathname==='/library/';
@@ -153,7 +153,7 @@
       if (force || active!=='all') window.scrollTo({top:0,behavior:'instant'});
       return;
     }
-    window.scrollTo({top:0,behavior:'instant'});
+    if (!keepScroll) window.scrollTo({top:0,behavior:'instant'});
     const id=/^#\/p\/([\w-]+)/.exec(location.hash)?.[1];
     const p=LIB.principles.find(item=>item.id===id);
     root.removeAttribute('aria-busy');
@@ -164,7 +164,7 @@
       prepareFilters();
       document.title='Decision Principles | Sandeep Mishra';
       positionBow();
-      if (force) requestAnimationFrame(()=>{if(seq===revision) window.scrollTo({top:0,behavior:'instant'});});
+      if (force && !keepScroll) requestAnimationFrame(()=>{if(seq===revision) window.scrollTo({top:0,behavior:'instant'});});
       return;
     }
     document.title=p.name+' | Decision Principles | Sandeep Mishra';

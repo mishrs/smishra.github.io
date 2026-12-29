@@ -83,3 +83,14 @@ body main .verdict{border-radius:0;--verdict-bg:#191919;--verdict-ink:white}
  .profile-links li:first-child{width:100%}
  .profile-links a,.interactive-models a{padding-block:.45rem}
 }
+
+/* Content controls share square corners. Navigation keeps its own shape. */
+body main, body main #pubfilter, body.teaching-space #main .chiprows { --control-radius:0 }
+body main :is(.cta,.rel,.lab-link,.course-art,.home-samples a,.fold-panel,.resources a,
+  .activity a,.quick a,.illustration,.work-art,.caseplay,.caseactions input,.choice-print,
+  .diagram,svg.stage,.thumb,.music-previews svg,.project-preview svg,.placeholder,.tag) { border-radius:0!important }
+body main .course-link::after,body main .start::after { border-radius:0!important }
+
+/* The plain collaborator mark takes only the width of the glyph. */
+.pubs sup.st { display:inline; margin:0; line-height:0; vertical-align:.3em; }
+.pubs .count sup.st { margin-right:.2em; }

@@ -1,5 +1,5 @@
 // map: the home page. Every live principle as a card with its own cover drawing, grouped by family,
-// with rows of chips that light up the principles they match (several rows combine).
+// with rows of chips that show only the principles they match (several rows combine).
 // Keep family pigments inside the illustrations.
 'use strict';
 LIB.thumb = p => {
@@ -14,43 +14,57 @@ LIB.renderMap = (root, sel, formal, onSelect) => {
 
   const title = text => text[0].toUpperCase()+text.slice(1);
   const chipbox = h('div', 'chiprows');
-  for (const row of LIB.chipRows) {
-    const line = h('div', 'chiprow'); line.appendChild(h('span', 'rowname', title(row.id)));
+  const family = {id:'family', values:LIB.families.map(f => f.id), of:p => [p.family]};
+  const filters = [family, ...LIB.chipRows];
+  const active = filters.filter(row => row.values.includes(sel[row.id]));
+  for (const row of filters) {
+    const first = row === family;
+    const line = h('div', first ? 'chiprow jumprow' : 'chiprow');
+    line.setAttribute('role', 'group');
+    line.setAttribute('aria-label', 'Filter by ' + row.id);
+    if (!first) line.appendChild(h('span', 'rowname', title(row.id)));
     for (const v of row.values) {
-      const b = h('button', 'chip', v); const on = sel[row.id] === v;
-      if (on) b.classList.add('on');
+      const b = h('button', first ? 'chip jump' : 'chip', first ? title(v) : v);
+      const on = sel[row.id] === v;
+      b.type = 'button';
+      b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on);
-      b.onclick = () => { const next = Object.assign({}, sel); if (on) delete next[row.id]; else next[row.id] = v; onSelect(next); };
+      b.onclick = () => {
+        const next = {...sel};
+        if (on) delete next[row.id]; else next[row.id] = v;
+        onSelect(next);
+      };
       line.appendChild(b);
     }
     chipbox.appendChild(line);
   }
-  const jumps = h('nav', 'chiprow jumprow'); jumps.setAttribute('aria-label', 'Jump to a family'); jumps.appendChild(h('span', 'rowname', 'jump to'));   // buttons, because the hash belongs to the router
-  chipbox.prepend(jumps);
   root.appendChild(chipbox);
 
-  const active = Object.entries(sel).filter(([row]) => LIB.chipRows.some(r => r.id === row));   // old links may name a row that is gone
-  const matches = p => active.every(([row, v]) => LIB.chipRows.find(r => r.id === row).of(p).includes(v));
+  const results = LIB.principles.filter(p => active.every(row => row.of(p).includes(sel[row.id])));
   if (active.length) {
-    const status = h('div', 'filterline'), c = h('button', 'clear', 'clear');
-    c.onclick = () => onSelect({}); status.appendChild(c); root.appendChild(status);
+    const status = h('div', 'filterline'), c = h('button', 'clear', 'Clear all');
+    c.onclick = () => onSelect({});
+    status.appendChild(c);
+    root.appendChild(status);
   }
-
+  if (!results.length) {
+    const empty = h('p', 'no-results', 'No principles match these filters. ');
+    empty.setAttribute('role', 'status');
+    const reset = h('button', 'clear', 'Show all principles');
+    reset.onclick = () => onSelect({});
+    empty.appendChild(reset);
+    root.appendChild(empty);
+  }
   LIB.families.forEach(fam => {
-    const items = LIB.principles.filter(p => p.family === fam.id); if (!items.length) return;
-    if (active.length && !items.some(matches)) return;                     // a family with no match folds away
-    const sec = h('section', 'family'), t = h('h2'), jump = h('button', 'chip jump', title(fam.id));
-    jump.type = 'button';
-    jump.onclick = () => sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    jumps.appendChild(jump);
+    const items = results.filter(p => p.family === fam.id);
+    if (!items.length) return;
+    const sec = h('section', 'family'), t = h('h2');
     t.append(title(fam.id), h('small', '', title(fam.q))); sec.appendChild(t);
     const grid = h('div', 'cards');
     const live = p => !!LIB.sims[p.id] || !!LIB.hasModel?.(p.id);                                     // simulated principles first; an unbuilt simulation's sketch is greyed
     [...items.filter(live), ...items.filter(p => !live(p))].forEach((p, k) => {
       const on = live(p), a = h('a', on ? 'card' : 'card soon'); a.href = '#/p/' + p.id;
       if (!LIB.mapSeen) { a.classList.add('enter'); a.style.setProperty('--i', k); }   // first visit only: cards arrive in reading order
-      const hit = matches(p);
-      if (active.length) { a.classList.toggle('dim', !hit); a.classList.toggle('hit', hit); }
       a.appendChild(LIB.thumb(p));
       a.appendChild(h('div', 'cq' + (formal ? ' formal' : ''), formal ? p.name : p.question));
       a.appendChild(h('div', 'cn', formal ? p.model : p.name));
