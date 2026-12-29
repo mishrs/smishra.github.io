@@ -12,62 +12,54 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sandeep Mishra">
 <meta property="og:title" content="Adaptive Ventures Consulting | Sandeep Mishra">
-<meta property="og:description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
+<meta property="og:description" content="Sandeep Mishra offers training and development in decision science, negotiation, and AI, along with negotiation coaching and custom decision models.">
 <meta property="og:url" content="https://sandeepmishra.ca/consulting/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Adaptive Ventures Consulting | Sandeep Mishra">
-<meta name="twitter:description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
-<meta name="description" content="Adaptive Ventures Consulting: negotiation and decision strategy for organizations working with AI. Keynotes, workshops, leadership programs, coaching and AI integration advisory.">
+<meta name="twitter:description" content="Sandeep Mishra offers training and development in decision science, negotiation, and AI, along with negotiation coaching and custom decision models.">
+<meta name="description" content="Sandeep Mishra offers training and development in decision science, negotiation, and AI, along with negotiation coaching and custom decision models.">
 <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/style.css?v=square-3">
 <style>
-/* Colours: use only the role variables from /style.css, never hex values: --title (headings), --label (eyebrows),
-   --ink / --muted (text), --card / --line / --rule (surfaces), --sel-bg + --sel-ink (selected chips),
-   --cta-bg + --cta-ink (buttons, pressed toggles), --verdict-* (verdict panel),
-   --chart-a / --chart-b (chart lines, read in readCol() and redrawn on 'themechange').
-   Every text pairing must stay >= 4.5:1 in both themes; pastels are fills, never text, in the light theme. */
 .c-hero{max-width:44rem;padding:clamp(2.5rem,6vw,4rem) 0 1.5rem}
-.c-hero .c-sub{font:400 1.15rem/1.45 var(--sans);color:var(--label);margin:0 0 1.25rem}
-.c-hero p.lead{margin:0}
 .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:1.4rem;font:600 .94rem/1.3 var(--sans);color:var(--cta-ink);background:var(--cta-bg);padding:.7rem 1.1rem;border-radius:var(--control-radius);text-decoration:none}
 .cta:hover{background:var(--ink)}
-.picker{padding:var(--section-space) 0 1rem;border-top:1px solid var(--line)}
-.picker h2{color:var(--title);margin-bottom:.3rem}
-.hint{font-family:var(--sans);color:var(--muted);margin:0 0 1rem;font-size:.95rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
-.chip{font:400 .95rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;padding:.55rem .95rem;cursor:pointer;transition:background .2s,border-color .2s}
-.chip:hover{border-color:var(--muted)}
-.chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink);font-weight:600}
-.card{border:1px solid var(--line);border-radius:0;padding:clamp(1rem,3vw,1.6rem);background:var(--card)}
-.sit{font:400 .95rem/1.45 var(--sans);color:var(--muted);margin:0 0 .2rem}
-.unknown{font:600 clamp(1.3rem,2.6vw,1.6rem)/1.25 var(--sans);color:var(--ink);margin:0 0 .6rem;letter-spacing:-.01em}
-.unknown::before{content:"The unknown: ";color:var(--label);font-weight:600}
-#chart{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize;user-select:none}
-.lever{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;font:400 .92rem/1.3 var(--sans);color:var(--muted);margin:.4rem 0 1rem}
-.lever input{width:100%;accent-color:var(--ink)}
-.togrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:.1rem 0 .4rem;font:400 .9rem/1.3 var(--sans);color:var(--muted)}
-.togs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tg{font:400 .86rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px dashed var(--muted);border-radius:0;padding:.38rem .75rem .38rem .6rem;cursor:pointer}
-.tg::before{content:"+ ";color:var(--muted)}
-.tg[aria-pressed="true"]{background:var(--cta-bg);border:1px solid var(--cta-bg);color:var(--cta-ink)}
-.tg[aria-pressed="true"]::before{content:"✓ ";color:var(--cta-ink)}
-.note{font:400 .8rem/1.3 var(--sans);color:var(--muted);margin:-.6rem 0 .9rem;text-align:right}
-.verdict{border-radius:0;padding:1.4rem 1.3rem 1.1rem;color:var(--verdict-ink);background:var(--verdict-bg);transition:box-shadow .35s}
-.vh{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--sans);margin:0 0 .35rem;letter-spacing:-.015em;transition:opacity .2s,transform .2s}
-.move{font:400 1.08rem/1.5 var(--sans);margin:0;opacity:.95;transition:opacity .2s}
-.find{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid var(--verdict-rule);font:400 .98rem/1.45 var(--sans)}
-.find span:first-child{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:.15rem}
-.fade .vh,.fade .move,.fade .find{opacity:0}.fade .vh{transform:translateY(6px)}
-.formats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
-.fmt b{display:block;font:600 1rem/1.3 var(--sans);color:var(--ink)}
-.fmt span{display:block;margin-top:.2rem;font:400 .93rem/1.4 var(--sans);color:var(--muted)}
-.method{padding:2.5rem 0 .5rem;border-top:1px solid var(--line);margin-top:2.5rem}
-.method h2{color:var(--title);margin-bottom:.75rem}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.mcard{border:1px solid var(--line);border-radius:0;padding:1.1rem 1.25rem}
-.mcard b{font:600 1.1rem/1.3 var(--sans);color:var(--label)}
-.mcard p{margin:.4rem 0 0;font:400 .98rem/1.5 var(--sans)}
-.mcard .mlinks{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.7rem;font-weight:600}
+main .training{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.4rem 2rem;margin:1rem 0 2rem}
+.training>div,.audit{border-top:1px solid var(--line);padding-top:1.1rem}
+.training h3,.audit h3{font:600 1.08rem/1.35 var(--sans);margin:0 0 .45rem}
+.training p,.audit p{margin:0 0 .7rem;line-height:1.5}
+.audit{padding-top:2rem}
+.method{margin-top:2.4rem;padding-top:2rem;border-top:1px solid var(--line)}
+.audit details summary{list-style:none;text-decoration:underline;text-underline-offset:.2em}
+.audit details summary::-webkit-details-marker{display:none}
+.audit .fields{align-items:end}
+.audit #compare{display:block;margin-bottom:.4rem}
+.audit #compare[hidden]{display:none}
+.audit #compare[aria-expanded="false"]{background:var(--ink);color:var(--paper);padding:.6rem .9rem;text-decoration:none}
+.audit #compare:hover{text-decoration:underline}
+.audit #interpretation{margin-top:.4rem}
+.c-hero .cta{margin-top:.35rem}
+.audit h2{margin:0 0 .45rem}
+.audit .brief{max-width:44rem}
+.audit .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.4rem}
+.split>div{min-width:0;border-top:1px solid var(--line);padding-top:1rem}
+.audit table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums;margin-bottom:.75rem}
+.audit th,.audit td{padding:.55rem .15rem;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+.audit th:first-child{text-align:left}
+.audit thead th{font-size:.86rem;color:var(--muted)}
+.audit td small{display:block;color:var(--muted);font-size:.8rem}
+.audit button{background:none;color:var(--ink);font:500 .93rem var(--sans);padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;border:0}
+.audit button:focus-visible,.audit input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.audit .fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem;margin:.9rem 0}
+.fields label{font-size:.89rem;color:var(--muted)}
+.fields input{display:block;box-sizing:border-box;width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:.45rem;font:500 1.02rem var(--sans);min-height:44px;margin-top:.2rem}
+.audit .finding{background:var(--rule);padding:1rem;margin:.5rem 0;overflow-wrap:anywhere}
+.audit .finding strong{display:block;font-size:1.1rem;margin-bottom:.3rem}
+.audit .fine{font-size:.88rem;color:var(--muted)}
+.audit details summary{cursor:pointer;font-weight:500;padding:.55rem 0}
+.audit .close{border-top:1px solid var(--line);padding-top:1rem;margin:1.4rem 0 0;max-width:46rem}
+@media(max-width:800px){.audit .split{grid-template-columns:1fr;gap:1rem}.audit table{font-size:.9rem}}
+@media(max-width:380px){.audit thead th{font-size:.78rem}.audit .fields{gap:.6rem}}
 .expert{padding:2.5rem 0 1rem;border-top:1px solid var(--line);margin-top:2.5rem}
 .expert h2{color:var(--title);margin-bottom:.75rem}
 .lead2{max-width:46rem;margin:0 0 1.5rem;font-size:1.05rem}
@@ -83,7 +75,7 @@
 .sector li{font:400 1rem/1.45 var(--sans);color:var(--ink);margin:0 0 .55rem}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.5rem 0 3rem;font-family:var(--sans)}
 .contact .cta{margin-top:0}
-@media (prefers-reduced-motion:reduce){.move,.vh,.verdict{transition:none}}
+
 </style>
 
 <link rel="stylesheet" href="/professional.css?v=square-3">
@@ -108,57 +100,78 @@
   <main>
     <section class="c-hero intro" aria-labelledby="consulting-h">
       <h1 id="consulting-h">Adaptive Ventures Consulting</h1>
-      <p class="c-sub">Negotiation and decision strategy for organizations working with AI.</p>
-      <p class="lead">Every negotiation turns on who you are, who you’re dealing with, the game that connects you, and the history between you. Each of them hides something you don’t know, and once AI is part of the work, so does every answer it gives you. Adaptive Ventures Consulting reduces that uncertainty, then helps you choose the move that pays given what remains.</p>
-      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Adaptive%20Ventures%20Consulting">Start a conversation</a>
+      <p>How do you know whether your team is making better decisions?</p>
+      <p>I design and deliver training in decision science, negotiation, and AI for organizations in the public and private sectors. My workshops and leadership programs give people a chance to practise difficult decisions before they face them at work.</p>
+      <a class="cta" href="mailto:sandeep.mishra@uoguelph.ca?subject=Training%20and%20development">Discuss a training program</a>
     </section>
 
-    <section class="picker" aria-labelledby="picker-h">
-      <h2 id="picker-h">What are you facing?</h2>
-      <p class="hint">Every hard call comes down to something you don’t know. Pick a situation, then slide what you know: the right move changes with it.</p>
-      <div class="chips" id="chips" role="group" aria-label="Situations"></div>
-      <div class="card">
-        <p class="sit" id="sit"></p>
-        <h3 class="unknown" id="q"></h3>
-        <div class="togrow"><span>What else is true?</span><div id="togs" class="togs"></div></div>
-        <svg id="chart" viewBox="0 0 720 300" role="img" aria-labelledby="q"></svg>
-        <div class="lever"><span id="lo"></span><input id="x" type="range" min="0" max="1" step="0.01"><span id="hi"></span></div>
-        <p class="note"><span id="ghost" hidden>Dashed lines: the picture before your changes. </span>Payoffs are illustrative.</p>
-        <div class="verdict" id="verdict" aria-live="polite"><p class="vh" id="vh"></p><p class="move" id="move"></p><p class="find"><span>Worth finding out</span><span id="find"></span></p></div>
+    <section aria-labelledby="training-h">
+      <h2 id="training-h">Training and development</h2>
+      <div class="training">
+        <div><h3>Keynotes</h3><p>I invite an audience to make a decision, then change one fact. The interesting part is why some people change their minds and others hold firm.</p></div>
+        <div><h3>Workshops</h3><p>Teams negotiate, compare their reasoning, and revisit the exchange with new information. Hearing why the other side turned down an offer can change what a team tries next.</p></div>
+        <div><h3>Leadership programs</h3><p>Across sessions, participants apply a principle to a decision at work, bring back what happened, and examine what they would do differently next time.</p></div>
       </div>
     </section>
 
+    <section class="audit" aria-labelledby="picker-h">
+      <h2 id="picker-h">Would you approve the discount?</h2>
+      <p class="brief">An AI assistant recommends offering every customer 10% off. Its evidence is that 45% of discounted quotes led to sales, compared with 30% at full price. What would you check before agreeing?</p>
+      <p class="fine">Sample workshop exercise with fictional data. Each quote covers one unit.</p>
+      <div class="split">
+        <div>
+          <h3>Did the discount win more business?</h3>
+          <table aria-label="Sales as a share of quotes">
+            <thead><tr><th scope="col">Customers</th><th scope="col">Full price</th><th scope="col">10% off</th></tr></thead>
+            <tbody><tr><th scope="row">All</th><td>30%<small>30 of 100</small></td><td>45%<small>45 of 100</small></td></tr></tbody>
+            <tbody id="breakdown">
+              <tr><th scope="row">New</th><td>25%<small>20 of 80</small></td><td>25%<small>5 of 20</small></td></tr>
+              <tr><th scope="row">Returning</th><td>50%<small>10 of 20</small></td><td>50%<small>40 of 80</small></td></tr>
+            </tbody>
+          </table>
+          <button type="button" id="compare" aria-controls="breakdown interpretation" aria-expanded="false" hidden>Compare by customer type</button>
+          <p id="interpretation">Returning customers bought twice as often as new customers at either price. They also received most of the discounts. The customer mix accounts for the entire gap, so these figures alone can’t tell us what the discount caused.</p>
+        </div>
+        <div>
+          <h3>How many extra sales would pay for it?</h3>
+          <p class="fine">Try your own figures. The table stays fixed. Calculations run in your browser.</p>
+          <form id="margin">
+            <div class="fields">
+              <label>Full price per unit ($)<input name="price" type="number" min="0.01" max="100000000" step="0.01" required value="1000"></label>
+              <label>Variable cost per unit ($)<input name="cost" type="number" min="0" max="100000000" step="0.01" required value="600"></label>
+              <label>Discount (%)<input name="discount" type="number" min="0" max="100" step="0.01" required value="10"></label>
+              <label>Sales per 100 at full price<input name="sales" type="number" min="0" max="100" step="1" required value="30"></label>
+            </div>
+            <div class="finding" role="status" aria-live="polite" aria-atomic="true"><strong id="result">10 extra sales per 100 quotes</strong><span id="why">At full price, 30 sales contribute $12,000. At $300 per discounted sale, it takes 40 sales to match that amount.</span></div>
+            <button type="reset">Restore example</button>
+          </form>
+          <details><summary>How the calculation works</summary><p class="fine">Multiply full-price sales by the difference between price and variable cost per unit. Divide by the contribution per discounted sale and round up to a whole sale. This assumes the same 100 opportunities, constant unit costs, unchanged fixed costs, and no repeat purchases.</p></details>
+        </div>
+      </div>
+      <p class="close"><strong>What would you ask the team to test?</strong> In the exercise, the team can randomly assign one of the two prices to each customer within each group. Compare the contribution per quote, including quotes that led to no sale.</p>
+    </section>
     <section class="method" aria-labelledby="method-h">
-      <h2 id="method-h">One method: in the lab, in the classroom, in the world</h2>
-      <p class="lead2">The consulting method is the method behind the science: build rigorous models of ambiguous environments, then pair them with expert diagnosis of the case at hand. Models show where the tipping points sit and which unknowns matter most. Judgment, built over two decades of research, teaching and practice, reads what no model captures.</p>
-      <div class="mgrid">
-        <div class="mcard"><b>Models</b><p>Formal models of risk, competition and cooperation, drawn from game theory, decision science and evolutionary biology.</p>
-          <p class="mlinks"><a href="/library/">Explore Decision Principles</a><a href="/models/state-dependent-risk-taking/">Try a published model</a></p></div>
-        <div class="mcard"><b>Judgment</b><p>Diagnosis of your situation: who is involved, what they know, what has happened before, and what remains uncertain.</p>
-          <p class="mlinks"><a href="/research/">Read the research</a></p></div>
+      <h2 id="method-h">Advice and custom decision models</h2>
+      <div class="training">
+        <div><h3>Negotiation coaching and advice</h3><p>I help individuals and teams prepare for negotiations, from salary discussions to contract renewals. Together we identify what each side values, rehearse offers, and decide when to walk away.</p></div>
+        <div><h3>Custom decision models</h3><p>I build custom decision models for individuals and organizations. You can compare your options, see which assumptions matter, and identify what’s worth finding out before you commit.</p></div>
+        <div><h3>AI integration</h3><p>I help organizations decide where AI can improve a decision, how to test its recommendations, and who should review the results.</p></div>
       </div>
-    </section>
-
-    <section class="formats-row" aria-label="Formats">
-      <div class="fmt"><b>Keynotes</b><span>Conferences and leadership events</span></div>
-      <div class="fmt"><b>Workshops</b><span>Live games, replayed with AI</span></div>
-      <div class="fmt"><b>Leadership programs</b><span>Multi-session, for teams</span></div>
-      <div class="fmt"><b>Executive coaching</b><span>Before a high-stakes negotiation</span></div>
-      <div class="fmt"><b>AI integration</b><span>What to delegate, and who owns it</span></div>
+      <p class="creds"><a href="/library/">Decision Principles</a> · <a href="/models/state-dependent-risk-taking/">State-dependent risk-taking model</a> · <a href="/research/">Research and publications</a></p>
     </section>
 
     <section class="expert" aria-labelledby="expert-h">
-      <h2 id="expert-h">An unusual vantage point on hard decisions</h2>
-      <p class="lead2">Sandeep Mishra is a decision scientist who studies how people weigh risks when the stakes are high. His work crosses evolutionary biology, psychology, economics and management, and has appeared in <i>Proceedings of the Royal Society B</i>, <i>Behavioral and Brain Sciences</i>, <i>Personality and Social Psychology Review</i> and the <i>Journal of Personality and Social Psychology</i>. He is an Associate Professor of Marketing and Consumer Studies at the University of Guelph’s Gordon S. Lang School of Business and Economics and directs the <a href="/lab/">Adaptive Ventures Lab</a>. He teaches negotiation, sales and artificial intelligence. Clients get the science of risk, competition and cooperation applied to the decision in front of them.</p>
+      <h2 id="expert-h">About Sandeep Mishra</h2>
+      <p class="lead2">Sandeep Mishra is a decision scientist who studies how people weigh risks when the stakes are high. His work crosses evolutionary biology, psychology, economics, and management, and has appeared in <i>Proceedings of the Royal Society B</i>, <i>Behavioral and Brain Sciences</i>, <i>Personality and Social Psychology Review</i>, and the <i>Journal of Personality and Social Psychology</i>. He is an Associate Professor of Marketing and Consumer Studies at the University of Guelph’s Gordon S. Lang School of Business and Economics and directs the <a href="/lab/">Adaptive Ventures Lab</a>. He teaches negotiation, sales, and artificial intelligence.</p>
       <div class="stats">
         <div><b>4,200+</b><span>research citations</span></div>
         <div><b>46+</b><span>published journal articles</span></div>
         <div><b>$1.33M+</b><span>research funding</span></div>
-        <div><b>70+</b><span>MBA, executive, PhD and university courses</span></div>
+        <div><b>70+</b><span>MBA, executive, PhD, and university courses</span></div>
       </div>
       <p class="creds">Governor General’s Academic Gold Medal · Fellow, Max Planck Institute Summer Institute in Bounded Rationality</p>
       <p class="creds">Selected invited professional engagements: Crown Attorneys of Ontario Summer School (2025, 2026), Lang Leadership Conference (2024, 2026), Boundless Accelerator Business Impact Program (2025), and University of Guelph Professional Staff (2025).</p>
-      <p class="creds">Off the clock: drummer, producer, strategy board gamer.</p>
+      <p class="creds">Off the clock, he plays drums, produces music, and plays strategy board games.</p>
     </section>
 
     <section class="clients" aria-labelledby="clients-h">
@@ -183,125 +196,41 @@
   </footer>
 </div>
 <script>
-// Each situation is a small expected-value model with illustrative numbers. x runs 0 to 1 along what the client knows or expects;
-// move a pays at low x, move b at high x; the tipping point is where their values cross.
-const S = [
-  {chip: 'The other side went quiet', sit: 'Your counterpart has stopped responding.', q: 'are they stalling, stuck, or gone?', x: 'what one honest question could tell you', lo: 'not much', hi: 'everything',
-   find: 'What has changed on their side: a new decision-maker, a budget cycle, a competing offer?',
-   t: [{label: 'A deadline is close', a: x => -0.25}, {label: 'You have a strong alternative', b: x => 0.15}, {label: 'Little history with them', a: x => -0.12}],
-   a: {n: 'watch', f: x => 0.2, l: 'Their behaviour is probably more informative than anything they would say right now; a direct question risks a polite non-answer and signals urgency.'},
-   b: {n: 'ask', f: x => x - 0.25, l: 'A well-chosen question could separate the explanations quickly, and the cost of asking is small relative to what you would learn.'}},
-  {chip: 'We keep conceding', sit: 'Every round, your side gives a little more.', q: 'will they ever give anything back?', x: 'how often they’ve matched your moves', lo: 'never', hi: 'always',
-   find: 'Are their moves real concessions, or cosmetic ones that cost them nothing?',
-   t: [{label: 'Their moves are small or cosmetic', b: x => -0.8 * x * x}, {label: 'You need this deal more than they do', a: x => -0.35}],
-   a: {n: 'hold', f: x => -0.1, l: 'Without reciprocity, further concessions mostly teach them to wait. Holding has its own cost, though: it can stall a deal you need.'},
-   b: {n: 'trade', f: x => 2 * x - 1, l: 'They have been moving with you, so linked trades can keep the deal advancing without giving value away.'}},
-  {chip: 'Who names a number first?', sit: 'Someone has to put a number on the table.', q: 'what is this actually worth to them?', x: 'how sure you are of the range', lo: 'guessing', hi: 'certain',
-   find: 'Which benchmarks, precedents or alternatives define what they would consider reasonable?',
-   t: [{label: 'Your number has a credible benchmark', b: x => 0.25}, {label: 'They are far more experienced', b: x => -0.5 * (1 - x) * (1 - x)}],
-   a: {n: 'let them open', f: x => 0.15, l: 'With little sense of the range, your number risks anchoring in the wrong place. Their opening shows you where the room is, at the cost of letting them set the frame.'},
-   b: {n: 'go first', f: x => 1.1 * x - 0.5, l: 'Knowing the range lets a well-justified first offer shape the bargaining, though an overly aggressive one can end the conversation.'}},
-  {chip: 'Stuck on price', sit: 'The deal has narrowed to one number, and neither side will move.', q: 'is price really all they care about?', x: 'how differently you each value other terms', lo: 'the same', hi: 'very differently',
-   find: 'Which terms are cheap for you and valuable to them, and which are the reverse?',
-   t: [{label: 'Many terms are still open', b: x => 0.35 * x}, {label: 'Both sides are short on time', b: x => -0.2}],
-   a: {n: 'hold the core', f: x => 0.15, l: 'If both sides value the other terms similarly, adding issues mostly adds complexity; the work is in the price itself.'},
-   b: {n: 'widen', f: x => x - 0.2, l: 'Differences in what each side values create room for trades, though every added issue is one more thing to agree on.'}},
-  {chip: 'A partner broke a commitment', sit: 'A partner failed to deliver what they promised.', q: 'was it a mistake, or a sign of what’s coming?', x: 'how likely it was an honest mistake', lo: 'unlikely', hi: 'very likely',
-   find: 'Has this happened before, and how did they respond when it was raised?',
-   t: [{label: 'They are hard to replace', b: x => 0.4 * x, a: x => -0.1}, {label: 'The loss was large', b: x => -0.6 * (1 - x)}],
-   a: {n: 'protect', f: x => 0.4 * x, l: 'If the failure looks deliberate or likely to recur, safeguards protect you, though they also signal distrust and can cost you the relationship.'},
-   b: {n: 'repair', f: x => 2 * x - 1, l: 'If it was likely an honest mistake, repair preserves what the relationship is worth, provided expectations are reset and trust is rebuilt in stages.'}},
-  {chip: 'A key client wants a big discount', sit: 'A long-standing client is pushing hard on price.', q: 'will this relationship last?', x: 'how likely you’ll work together again', lo: 'one-off', hi: 'for years',
-   find: 'How likely is renewal, and what does this client’s goodwill mean for others?',
-   t: [{label: 'Other clients will hear about it', b: x => 0.3}, {label: 'Your margins are thin', b: x => -0.3}],
-   a: {n: 'take it now', f: x => 1.5 - x, l: 'With little future at stake, there is less reason to give ground, though how you handle this still travels to others who are watching.'},
-   b: {n: 'invest', f: x => 1, l: 'A long horizon makes restraint worthwhile, as long as your concessions are reciprocated rather than simply expected.'}},
-  {chip: 'AI is drafting our analysis', sit: 'Your team relies on AI for analysis and recommendations.', q: 'is the AI right this time?', x: 'how costly a mistake would be', lo: 'trivial', hi: 'severe',
-   find: 'What does an error actually cost here, and how often has the tool been wrong on this kind of task?',
-   t: [{label: 'The tool has a good record on this task', a: x => 0.35 * x}, {label: 'Errors would be hard to spot later', a: x => -0.35 * x * x}],
-   a: {n: 'let it run', f: x => -0.6 * x, l: 'When mistakes are cheap, the time saved probably outweighs the errors, though small errors compound if no one ever checks.'},
-   b: {n: 'check it', f: x => -0.2, l: 'When mistakes are costly, verification is worth the time, because confident output is hard to tell from correct output.'}},
-  {chip: 'Nobody owns the AI’s call', sit: 'An AI tool recommends, a team approves, and no one is clearly accountable.', q: 'if this goes wrong, who answers for it?', x: 'how much is riding on the decision', lo: 'little', hi: 'a lot',
-   find: 'Who would be asked to explain this decision if it went wrong?',
-   t: [{label: 'Decisions are easily reversed', a: x => 0.4 * x}, {label: 'Regulators or the public may scrutinize it', a: x => -0.35 * x * x}],
-   a: {n: 'let AI advise', f: x => 0.4 - 0.8 * x, l: 'At low stakes, broad AI input adds value without much risk, though habits formed now carry into higher-stakes decisions.'},
-   b: {n: 'name an owner', f: x => 0.25, l: 'When much is riding on it, someone has to own the decision, or accountability spreads thin across the people and the tool.'}}];
-
-// chart colours come from the light/dark theme in /style.css, read afresh on every draw
-function readCol() { const c = getComputedStyle(document.documentElement), g = n => c.getPropertyValue(n).trim();
-  return {a: g('--chart-a'), b: g('--chart-b'), ink: g('--ink'), mid: g('--muted'), line: g('--line'), card: g('--card')}; }
-let COL = readCol();
-const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
-const W = 720, H = 300, T = 18;
-let L, R, B, pw, ph, ks;
-let cur = 0, xv = 0.2, last = null, on = [];
-// value of a move: its base curve plus whatever the active toggles add
-const val = (s, k, x, base) => s[k].f(x) + (base ? 0 : s.t.reduce((v, t, i) => v + (on[i] && t[k] ? t[k](x) : 0), 0));
-const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
-const svg = $('chart');
-const cross = s => { let lo = 0, hi = 1; const d = x => val(s, 'b', x) - val(s, 'a', x); for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (d(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; };
-
-function draw() {
-  COL = readCol();
-  ks = Math.min(1.9, Math.max(1, 560 / (svg.clientWidth || 720)));
-  L = 30 + 16 * ks; R = 132 * ks; B = 34 + 18 * ks; pw = W - L - R; ph = H - T - B;
-  const s = S[cur], sw = cross(s);
-  const any = on.some(Boolean);
-  let ys = []; for (let i = 0; i <= 50; i++) for (const k of ['a', 'b']) { ys.push(val(s, k, i / 50)); if (any) ys.push(val(s, k, i / 50, true)); }
-  const y0 = Math.min(...ys), y1 = Math.max(...ys), pad = (y1 - y0) * 0.12 || 0.1;
-  const X = x => L + x * pw, Y = v => T + (1 - (v - (y0 - pad)) / (y1 - y0 + 2 * pad)) * ph;
-  svg.innerHTML = '';
-  el('rect', {x: X(0), y: T, width: X(sw) - X(0), height: ph, fill: COL.a, 'fill-opacity': .07});
-  el('rect', {x: X(sw), y: T, width: X(1) - X(sw), height: ph, fill: COL.b, 'fill-opacity': .07});
-  el('line', {x1: X(0), x2: X(1), y1: T + ph, y2: T + ph, stroke: COL.line});
-  const tips = sw > 0.005 && sw < 0.995;
-  if (tips) el('line', {x1: X(sw), x2: X(sw), y1: T, y2: T + ph, stroke: COL.mid, 'stroke-dasharray': '4 4'});
-  const st = el('text', {x: tips ? X(sw) : L + pw / 2, y: T + ph + 17 * ks, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid}); st.textContent = tips ? 'tipping point' : 'no tipping point: one move pays throughout';
-  const ax = el('text', {x: L + pw / 2, y: H - 8, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, fill: COL.ink}); ax.textContent = s.x + ' →';
-  const yl = el('text', {x: 14, y: T + ph / 2, 'text-anchor': 'middle', 'font-family': 'IBM Plex Sans', 'font-size': 13 * ks, fill: COL.mid, transform: `rotate(-90 14 ${T + ph / 2})`}); yl.textContent = 'how well it pays off';
-  if (any) for (const k of ['a', 'b']) {
-    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(val(s, k, x, true)).toFixed(1); }
-    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 2, 'stroke-opacity': .35, 'stroke-dasharray': '6 5'});
+(() => {
+  const button = document.getElementById('compare');
+  const reveal = show => {
+    document.getElementById('breakdown').hidden = !show;
+    document.getElementById('interpretation').hidden = !show;
+    button.setAttribute('aria-expanded', String(show));
+    button.textContent = show ? 'Show totals only' : 'Compare by customer type';
+  };
+  reveal(false);
+  button.hidden = false;
+  button.onclick = () => reveal(button.getAttribute('aria-expanded') !== 'true');
+  const form = document.getElementById('margin');
+  const money = new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',minimumFractionDigits:0,maximumFractionDigits:2});
+  function update(){
+    const show = (title, explanation) => {
+      document.getElementById('result').textContent = title;
+      document.getElementById('why').textContent = explanation;
+    };
+    if (!form.checkValidity()) return show('Check your figures', 'Enter a positive price, a nonnegative cost, a discount from 0 to 100%, and a whole number of sales from 0 to 100.');
+    const [price,cost,discount,sales] = [...form.querySelectorAll('input')].map(el=>el.valueAsNumber);
+    const cents = Math.round(price*100), expense = Math.round(cost*100);
+    const margin = cents-expense;
+    const reduced = Math.round(cents*(10000-Math.round(discount*100))/10000)-expense;
+    if(margin<=0) return show('Check the unit cost', 'The full price must exceed the variable cost for this comparison.');
+    if(!sales) return show('No full-price sales to match', 'Enter at least one full-price sale to compare the two offers.');
+    if(reduced<=0) return show('No volume can make up the difference', 'At this price, each discounted sale contributes '+money.format(reduced/100)+' toward fixed costs and profit.');
+    const total = margin*sales, needed = Math.ceil(total/reduced), extra = needed-sales;
+    const title = needed>100 ? 'Out of reach with 100 quotes' : extra+' extra '+(extra===1?'sale':'sales')+' per 100 quotes';
+    show(title, 'At full price, '+sales+(sales===1?' sale contributes ':' sales contribute ')+money.format(total/100)+'. At '+money.format(reduced/100)+' per discounted sale, it takes '+needed.toLocaleString('en-CA')+(needed===1?' sale':' sales')+' to match or exceed that amount.');
   }
-  for (const k of ['a', 'b']) {
-    let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(val(s, k, x)).toFixed(1); }
-    el('path', {d, fill: 'none', stroke: COL[k], 'stroke-width': 4, 'stroke-linecap': 'round'});
-    const t = el('text', {x: X(1) + 8 * ks, y: Y(val(s, k, 1)) + 5, 'font-family': 'IBM Plex Sans', 'font-size': 14 * ks, 'font-weight': 600, fill: COL.ink}); t.textContent = s[k].n;
-  }
-  const da = val(s, 'a', xv), db = val(s, 'b', xv), win = db > da ? 'b' : 'a';
-  const span = Math.max(...ys) - Math.min(...ys), gap = Math.abs(db - da) / span;
-  const level = gap < 0.07 ? 'close' : gap < 0.3 ? 'lean' : 'clear';
-  el('line', {x1: X(xv), x2: X(xv), y1: T, y2: T + ph, stroke: COL.ink, 'stroke-width': 1.5});
-  for (const k of ['a', 'b']) el('circle', {cx: X(xv), cy: Y(val(s, k, xv)), r: k === win ? 8 : 5, fill: k === win ? COL[k] : COL.card, stroke: COL[k], 'stroke-width': 3});
-  $('x').value = xv; $('ghost').hidden = !any;
-  const key = win + level;
-  if (key !== last) { const v = $('verdict'); v.style.boxShadow = 'inset 0 6px 0 ' + (level === 'close' ? COL.mid : COL[win]);
-    const other = win === 'a' ? 'b' : 'a';
-    const put = () => {
-      $('vh').textContent = level === 'close' ? `A close call between ${s.a.n} and ${s.b.n}` : level === 'lean' ? `Leaning toward: ${s[win].n}` : `On balance: ${s[win].n}`;
-      $('move').textContent = level === 'close' ? 'On what you know now, neither move clearly pays better. This is where finding out more is worth the most.' : s[win].l;
-      $('find').textContent = s.find; v.classList.remove('fade'); };
-    if (last === null) put(); else { v.classList.add('fade'); setTimeout(put, 160); } last = key; }
-}
-function toggles() { const box = $('togs'); box.innerHTML = '';
-  S[cur].t.forEach((t, i) => { const b = document.createElement('button'); b.className = 'tg'; b.type = 'button';
-    b.setAttribute('aria-pressed', !!on[i]); b.textContent = t.label;
-    b.onclick = () => { on[i] = !on[i]; b.setAttribute('aria-pressed', on[i]); last = null; draw(); }; box.appendChild(b); });
-  $('ghost').hidden = !on.some(Boolean); }
-function pick(i) { cur = i; xv = 0.2; last = null; on = []; const s = S[i];
-  document.querySelectorAll('.chip').forEach((c, j) => c.setAttribute('aria-pressed', j === i));
-  $('sit').textContent = s.sit; $('q').textContent = s.q;
-  $('lo').textContent = s.lo; $('hi').textContent = s.hi; $('x').setAttribute('aria-label', s.x); toggles(); draw(); }
-S.forEach((s, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.chip; b.onclick = () => pick(i); $('chips').appendChild(b); });
-new ResizeObserver(() => draw()).observe(svg);
-$('x').addEventListener('input', e => { xv = +e.target.value; draw(); });
-const toX = e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width; return Math.max(0, Math.min(1, (sx - L) / pw)); };
-let drag = false;
-svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); xv = toX(e); draw(); });
-svg.addEventListener('pointermove', e => { if (drag) { xv = toX(e); draw(); } });
-document.addEventListener('themechange', () => { last = null; draw(); });
-svg.addEventListener('pointerup', () => { drag = false; });
-pick(0);
+  form.oninput = update;
+  form.onreset = () => setTimeout(update,0);
+  form.onsubmit = e => e.preventDefault();
+  update();
+})();
 </script>
 <script src="/theme.js?v=tab-circle-1"></script>
 </body>
