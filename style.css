@@ -69,6 +69,8 @@ body :is(button[aria-pressed],button[aria-expanded],button.chip,button.tg,button
 .top nav [aria-expanded=true]+.sub,.top nav .menu:is(:hover,:focus-within)>a+.sub{display:block}
 
 .top nav ul>li.more{display:none}
+.top nav .more>button{min-width:44px}
+.top nav .more .sub>div{min-width:min(11rem,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto}
 .top .house,.top .theme{width:44px;height:44px;padding:0;flex:none;align-self:center}
 @media(prefers-reduced-motion:no-preference){
  .top nav .sub>div{animation:open-list .16s ease-out}
@@ -333,9 +335,7 @@ body .fold-list .foldable+details{margin-top:1rem}
 @media(max-width:410px){
  .top nav ul.enhanced>li:first-child{display:none}
 }
-@media(width > 410px){
- .top nav .more .sub a[href="/research/"]{display:none}
-}
+
 
 /* Individual cards shared with Model Collapse. Keep controls and artwork independent. */
 @media screen {
@@ -448,11 +448,8 @@ body .fold-list .foldable+details{margin-top:1rem}
   /* Move the visual selection with the link in the same layout pass. */
   header.top :is(a.house,nav ul>li:not(.more)>:is(a,button),nav .sub a)[aria-current],
   header.top nav [aria-expanded=true],
-  header.top .more:has(a[aria-current]:not([href="/research/"]))>button {
+  header.top nav ul>li.more>button[aria-current] {
     background:var(--ink)!important;color:var(--paper)!important
-  }
-  @media(max-width:410px){
-    header.top .more:has(a[aria-current])>button {background:var(--ink)!important;color:var(--paper)!important}
   }
   header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
   @media(max-width:940px) {

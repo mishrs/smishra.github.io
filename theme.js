@@ -46,7 +46,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=square-3">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-4">
     <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:var(--black-indigo)}}
@@ -110,14 +110,18 @@
   if (!list) return;
   const more = document.createElement('li');
   more.className = 'menu more';
-  more.innerHTML = '<button type="button">More</button><div class="sub" id="more-links"><div></div></div>';
-  list.querySelectorAll('li:first-child a,li:nth-child(n+3) a').forEach(link => {
-    more.querySelector('.sub>div').append(link.cloneNode(true));
-  });
+  more.innerHTML = `<button type="button" aria-label="Menu">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    </svg></button><div class="sub" id="more-links"><div></div></div>`;
+  const links = more.querySelector('.sub>div');
+  list.querySelectorAll(':scope > li > a').forEach(link => links.append(link.cloneNode(true)));
   const smallest=matchMedia('(max-width:410px)');
   function updateMore(){
-    const active=more.querySelector('a[aria-current]');
-    if(active&&(smallest.matches||active.pathname!=='/research/'))more.firstChild.setAttribute('aria-current','true');
+    const active=links.querySelector('a[aria-current]');
+    const hiddenInBar=active && active.pathname!=='/teaching/' &&
+      (smallest.matches || active.pathname!=='/research/');
+    if(hiddenInBar) more.firstChild.setAttribute('aria-current','true');
     else more.firstChild.removeAttribute('aria-current');
   }
   smallest.addEventListener('change',updateMore);
