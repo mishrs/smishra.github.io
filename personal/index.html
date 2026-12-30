@@ -23,11 +23,12 @@
 <style>
 #projects .project-head{border-bottom:0;padding-bottom:0;margin-bottom:0}
 #projects .project-group{border-top:0}
-.music-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:0 0 1.6rem}
+.music-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:0 0 1.6rem}
 .music-previews a,.project-preview{display:block;width:fit-content;max-width:100%}
 .music-previews svg,.project-preview svg{display:block;width:5rem;max-width:100%;margin:.55rem 0 .7rem;aspect-ratio:1;height:auto;border-radius:0;overflow:hidden}
+.music-previews svg{clip-path:circle(50%)}
 .music-previews p{margin:.35rem 0 0}
-@media(max-width:700px){.music-previews{grid-template-columns:1fr}}
+@media(max-width:960px){.music-previews{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
 .project-preview .accent{transition:transform .4s ease}
 .project-preview:is(:hover,:focus-visible) .accent{transform:translateY(-6px)}
@@ -73,18 +74,25 @@
             <div>
               <a href="https://modelcollapse.ca/" target="_blank" rel="noopener noreferrer" aria-label="Model Collapse (opens in a new tab)">
                 <strong>Model Collapse ↗</strong>
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#09071A"/><g class="grooves"><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></g></svg>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#09071A"/><g class="grooves"><g transform="translate(4 4) scale(.92)"><ellipse cx="50" cy="50" rx="44" ry="44" transform="rotate(0 50 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="55" cy="50" rx="38" ry="38" transform="rotate(0 55 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="32" transform="rotate(0 60 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><ellipse cx="65" cy="50" rx="26" ry="26" transform="rotate(0 65 50)" stroke="#FAF9F6" stroke-width="2.8" fill="none"/><circle cx="92" cy="50" r="6.5" fill="#E4A917"/></g></g></svg>
               </a>
               <p>I record the musicians I play with in my studio. Imprints of the ritual of regular connection.</p>
             </div>
             <div>
               <a href="https://tastyshapes.com/" target="_blank" rel="noopener noreferrer" aria-label="Tasty Shapes (opens in a new tab)">
                 <strong><span class="ts-wordmark">Tasty Shapes</span> ↗</strong>
-                <svg viewBox="0 0 100 100" aria-hidden="true" style="background:#09071A">
-                  <image class="vinyl" x="6" y="6" width="88" height="88" href="./tasty-shapes.svg?v=figtree620"/>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <image class="vinyl" x="0" y="0" width="100" height="100" href="./tasty-shapes.svg?v=figtree620"/>
                 </svg>
               </a>
-              <p>I play drums in this seven-piece lounge band. Listen to our versions of jazz standards, soul and retro pop, or see where we’re playing next.</p>
+              <p>I play drums in this seven-piece lounge band. Listen to our versions of jazz standards, soul, and retro pop, or see where we’re playing next.</p>
+            </div>
+            <div>
+              <a href="https://modelcollapse.ca/sessions?project=lsl" target="_blank" rel="noopener noreferrer" aria-label="Like Seeks Like (opens in a new tab)">
+                <strong>Like Seeks Like ↗</strong>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><image width="100" height="100" href="./lsl.svg"/></svg>
+              </a>
+              <p>We play beats live as a band, then improvise over them the way jazz musicians play over a tune.</p>
             </div>
           </div>
         </div>
