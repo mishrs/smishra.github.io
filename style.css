@@ -34,7 +34,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto;--bar-height:0px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--link);text-decoration-color:var(--link-ul);text-decoration-thickness:var(--ul-w);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--link-hover)}
@@ -72,10 +72,6 @@ body :is(button[aria-pressed],button[aria-expanded],button.chip,button.tg,button
 .top nav .more>button{min-width:44px}
 .top nav .more .sub>div{min-width:min(11rem,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto}
 .top .house,.top .theme{width:44px;height:44px;padding:0;flex:none;align-self:center}
-@media(prefers-reduced-motion:no-preference){
- .top nav .sub>div{animation:open-list .16s ease-out}
- @keyframes open-list{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-}
 @media(max-width:710px){
  .top nav ul.enhanced>li:nth-child(n+3){display:none}
  .top nav ul.enhanced>li.more{display:flex}
@@ -174,7 +170,7 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
   .yr{position:static}
   .covers{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 @media print{
   .top nav,.theme,.house{display:none}
   body{background:#fff}
@@ -224,11 +220,11 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  @keyframes unfold{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
 
-/* The site menu stays reachable. Nested tools and anchor targets clear its measured height. */
+/* The menu scrolls with the document. Local toolbars use the viewport edge. */
 @media screen {
- html {scroll-padding-top:calc(var(--bar-height,60px) + 6px)}
+ html {scroll-padding-top:6px}
  body .wrap>header.top,body .sitehead {
-   position:sticky;top:0;z-index:100;background:var(--paper);
+   position:relative;z-index:100;background:var(--paper);
    box-shadow:0 1px 0 var(--line);
  }
  body .wrap>header.top,body .sitehead header.top {padding-block:8px}
@@ -239,7 +235,7 @@ body #main .foldable a{text-decoration:underline;text-underline-offset:3px}
  body .stagebox .controls,body .kitchen .appbar,body .wrap .appbar {top:var(--bar-height,60px)}
  body .yr,body .split .answer,body #math {top:calc(var(--bar-height,60px) + 10px)}
  @media(min-width:961px){body #math {max-height:calc(100dvh - var(--bar-height,60px) - 24px)}}
- body .top nav .sub>div {max-height:calc(100dvh - var(--bar-height,60px) - 8px);overflow:auto}
+ body .top nav .sub>div {max-height:calc(100dvh - 72px);overflow:auto}
 }
 
 .picker .chip{transition-property:border-color}
@@ -407,7 +403,7 @@ body .fold-list .foldable+details{margin-top:1rem}
 @media screen {
   header.top,body .sitehead {
     --paper:#fff;--ink:var(--black-indigo);--muted:#504C62;
-    --focus:var(--ink);--control-radius:0;
+    --focus:var(--ink);--control-radius:8px;
   }
   [data-theme=dark] header.top,[data-theme=dark] body .sitehead,:host([data-theme=dark]) header.top {
     --paper:var(--black-indigo);--ink:var(--porcelain);--muted:#C9C6D9;
@@ -431,8 +427,7 @@ body .fold-list .foldable+details{margin-top:1rem}
   }
   header.top :is(a,button):focus-visible {outline:2px solid var(--ink);outline-offset:1px}
   header.top {
-    margin-inline:0;border-bottom:1px solid var(--ink);
-    --menu-hover:color-mix(in srgb,var(--ink) 7%,var(--paper))
+    margin-inline:0;border-bottom:1px solid var(--ink)
   }
   header.top nav ul>li>:is(a,button),header.top nav .sub a,header.top a.house {
     color:var(--ink);background:none;box-shadow:none;
@@ -442,14 +437,13 @@ body .fold-list .foldable+details{margin-top:1rem}
     background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--paper));
     border-radius:0;box-shadow:0 6px 20px #0001;gap:3px;padding:6px
   }
-  header.top :is(a.house,nav ul>li>:is(a,button),nav .sub a):hover {
-    background:var(--menu-hover)!important;color:var(--ink)!important
-  }
-  /* Move the visual selection with the link in the same layout pass. */
-  header.top :is(a.house,nav ul>li:not(.more)>:is(a,button),nav .sub a)[aria-current],
-  header.top nav [aria-expanded=true],
-  header.top nav ul>li.more>button[aria-current] {
+  header.top :is(a.house,nav a,nav button):is([aria-current],[aria-expanded=true],:focus-visible,:active) {
     background:var(--ink)!important;color:var(--paper)!important
+  }
+  @media(hover:hover){
+    header.top :is(a.house,nav a,nav button):hover {
+      background:var(--ink)!important;color:var(--paper)!important
+    }
   }
   header.top .theme::before {content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
   @media(max-width:940px) {

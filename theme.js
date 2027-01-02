@@ -30,8 +30,8 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-4">
-    <style>:host{display:block;position:sticky;top:0;z-index:100;background:var(--paper)}
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-5">
+    <style>:host{display:block;position:relative;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:var(--black-indigo)}}
     .top nav .sub>div{max-height:calc(100dvh - 70px);overflow:auto}
@@ -85,11 +85,6 @@
     }
   }
   const bar = scope.querySelector('.top');
-  if (bar && window.ResizeObserver) {
-    const measure = () => document.documentElement.style.setProperty('--bar-height',bar.offsetHeight+'px');
-    new ResizeObserver(measure).observe(bar);
-    measure();
-  }
   const list = bar?.querySelector('nav ul');
   if (!list) return;
   const more = document.createElement('li');
@@ -129,6 +124,7 @@
       }
     };
     mark();
+    window.addEventListener('hashchange',mark);
     new MutationObserver(mark).observe(bar,{attributes:true,attributeFilter:['data-course']});
   }
   const menus = [more,teaching].filter(Boolean);
