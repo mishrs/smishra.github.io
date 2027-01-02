@@ -30,7 +30,7 @@
     host.id='class-menu';
     document.body.prepend(host);
     scope = host.attachShadow({mode:'open'});
-    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-5">
+    scope.innerHTML = `<link rel="stylesheet" href="/style.css?v=menu-6">
     <style>:host{display:block;position:relative;z-index:100;background:var(--paper)}
     header.top{padding-block:8px}
     @media screen{.wrap:has(>header.top){background:#fff}:host([data-theme=dark]) .wrap:has(>header.top){background:var(--black-indigo)}}
